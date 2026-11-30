@@ -1,19 +1,19 @@
 ---
 title: ArmSoM Active Cooling Kit
-description: "ArmSoM active cooling kits for AIM7, CM5/CM7S, Sige6/Sige7S and Sige1/3/5/7, with photos, fan specifications, installation instructions and mechanical drawings."
-keywords: [ArmSoM, cooling, heatsink, fan, AIM7, CM5, CM7S, Sige6, Sige7S, Sige1, Sige3, Sige5, Sige7]
+description: "ArmSoM active cooling kits for AIM7, CM5/CM7S, Sige6 and Sige1/3/5/7, with photos, fan specifications, installation instructions and mechanical drawings."
+keywords: [ArmSoM, cooling, heatsink, fan, AIM7, CM5, CM7S, Sige6, Sige1, Sige3, Sige5, Sige7]
 image: /img/accessories/sige-active-cooling-fan-real.png
 sidebar_label: "ArmSoM Active Cooling Kit"
 sidebar_position: 16
 slug: /sige-active-cooling-kit
-toc_max_heading_level: 3
+toc_max_heading_level: 4
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM Active Cooling Kit
 
-<nav className="armsom-doc-shortcuts" aria-label="Section navigation"><a href="#product-introduction">Introduction</a><a href="#selection">Selection</a><a href="#photos">Product Views</a><a href="#3505s-cooling-fan">3505S Fan</a><a href="#installation">Installation</a><a href="#drawings">Drawings</a><a href="#product-certificates">Certificates</a><a href="#purchase">Purchasing</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section navigation"><a href="#product-introduction">Introduction</a><a href="#photos">Product Views</a><a href="#selection">Selection</a><a href="#fd3007">FD3007 Axial Fan</a><a href="#3505s-cooling-fan">3505S Blower Specifications</a><a href="#installation">Installation</a><a href="#drawings">Drawings</a><a href="#product-certificates">Certificates</a><a href="#purchase">Purchasing</a></nav>
 
 <span id="introduction" />
 
@@ -21,58 +21,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ArmSoM active cooling kits combine a **finned heatsink with a fan**. The base transfers heat from the chip to the fins, while airflow carries heat away during sustained workloads such as compilation, AI inference and multimedia processing.
 
-Four variants match **AIM7, CM5/CM7S, Sige6/Sige7S and Sige1/3/5/7**. **Sige6 and Sige7S use the same heatsink variant**. Check the board model, mounting holes, thermal contact area and fan power connector when selecting a kit.
+Four variants match **AIM7, CM5/CM7S, Sige6 and Sige1/3/5/7**. Check the board model, mounting holes, thermal contact area and fan power connector when selecting a kit.
 
-<span id="doc-section-2" />
-
-## 2. Selection and Specifications {#selection}
-
-| Variant | Compatible products | Visual identification | Mechanical files |
-| --- | --- | --- | --- |
-| [AIM7](#aim7) | [AIM7](/armsom-aim7) | Shaped mounting tabs, with the fan on one side of the fins | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
-| [CM5/CM7S](#cm5-cm7s) | [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | Rectangular body with mounting holes at the four corners | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
-| [Sige6/Sige7S](#sige6) | [Sige6](/armsom-sige6), [Sige7S](/armsom-sige7s) | Asymmetric outline with extended mounting tabs | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
-| [Sige1/3/5/7](#sige-blower) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige7](/armsom-sige7) | Elongated heatsink with a 3505S blower | Mechanical drawing and assembly video |
-
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6/Sige7S" /></a>
-  <figcaption>Left: AIM7. Center: CM5/CM7S. Right: the shared Sige6/Sige7S variant (labeled Sige6 in the drawing). Use these outlines to identify the variants; refer to the mechanical files for dimensions.</figcaption>
-</figure>
-
-The following fan ratings apply to the AIM7, CM5/CM7S and Sige6/Sige7S axial-fan variants. See section 4 for the 3505S blower specifications.
-
-| Item | Details |
-| --- | --- |
-| Cooling assembly | Black finned heatsink with an axial fan |
-| Fan model | FD03007S05H |
-| Fan label ratings | DC 5V, 0.2A |
-| Connection | Cable and connector; must match the FAN interface on the board or carrier |
-| Mounting | Fasten at the matching holes and fit a suitable thermal pad between the chip and heatsink base |
-
-The fan model, voltage and current are taken from the photographed samples. Check the label and supplied specifications for your production batch.
-
-:::tip Selecting a variant
-AIM7, CM5 and CM7S are compute modules. Also check clearance on the carrier board and inside the enclosure. Matching mounting holes do not imply matching fan connector pinouts; consult the relevant product documentation before wiring.
-:::
-
-<span id="compatibility" />
-
-Use the following thermal pad thicknesses for the Sige1/3/5/7 variant. For the other variants, select a pad to suit the actual contact gap.
-
-| Board | Thermal pad thickness |
-| --- | --- |
-| Sige1, Sige3, Sige5 | 2 mm |
-| Sige7 | 1 mm |
-
-:::tip Enclosure compatibility
-The Sige1/3/5/7 cooling kit and Sige DIY Case 1 cannot be installed together.
-:::
-
-## 3. Product Views {#photos}
+## 2. Product Views {#photos}
 
 Click a photo to open the larger image. The front shows the fan, fins and cable; the rear shows the mounting points and thermal contact base.
 
-### 3.1 AIM7 Variant {#aim7}
+### 2.1 AIM7 Variant {#aim7}
 
 For [ArmSoM AIM7](/armsom-aim7).
 
@@ -87,7 +42,7 @@ For [ArmSoM AIM7](/armsom-aim7).
   </figure>
 </div>
 
-### 3.2 CM5/CM7S Variant {#cm5-cm7s}
+### 2.2 CM5/CM7S Variant {#cm5-cm7s}
 
 For [ArmSoM CM5](/armsom-cm5) and [ArmSoM CM7S](/armsom-cm7s). Both modules use this heatsink variant.
 
@@ -102,24 +57,24 @@ For [ArmSoM CM5](/armsom-cm5) and [ArmSoM CM7S](/armsom-cm7s). Both modules use 
   </figure>
 </div>
 
-### 3.3 Sige6/Sige7S Variant {#sige6}
+### 2.3 Sige6 Variant {#sige6}
 
-For [ArmSoM Sige6](/armsom-sige6) and [ArmSoM Sige7S](/armsom-sige7s). Both boards use this heatsink variant.
+For [ArmSoM Sige6](/armsom-sige6).
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6/Sige7S variant · Front" loading="lazy" /></a>
-    <figcaption>Sige6/Sige7S variant · Front</figcaption>
+    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" /></a>
+    <figcaption>Sige6 variant · Front</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6/Sige7S variant · Rear" loading="lazy" /></a>
-    <figcaption>Sige6/Sige7S variant · Rear</figcaption>
+    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" /></a>
+    <figcaption>Sige6 variant · Rear</figcaption>
   </figure>
 </div>
 
 <span id="doc-section-1" />
 
-### 3.4 Sige1/3/5/7 Variant {#sige-blower}
+### 2.4 Sige1/3/5/7 Variant {#sige-blower}
 
 <span id="heatsink" />
 
@@ -128,27 +83,84 @@ For [ArmSoM Sige6](/armsom-sige6) and [ArmSoM Sige7S](/armsom-sige7s). Both boar
   <figcaption>Sige1/3/5/7 variant · Heatsink and blower</figcaption>
 </figure>
 
+<span id="doc-section-2" />
+
+## 3. Selection and Specifications {#selection}
+
+| Variant | Compatible products | Visual identification | Mechanical files |
+| --- | --- | --- | --- |
+| [AIM7](#aim7) | [AIM7](/armsom-aim7) | Shaped mounting tabs, with the fan on one side of the fins | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
+| [CM5/CM7S](#cm5-cm7s) | [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | Rectangular body with mounting holes at the four corners | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
+| [Sige6](#sige6) | [Sige6](/armsom-sige6) | Asymmetric outline with extended mounting tabs | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
+| [Sige1/3/5/7](#sige-blower) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige7](/armsom-sige7) | Elongated heatsink with a 3505S blower | Mechanical drawing and assembly video |
+
+<figure className="armsom-doc-figure">
+  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" /></a>
+  <figcaption>Left: AIM7. Center: CM5/CM7S. Right: Sige6. Use these outlines to identify the variants; refer to the mechanical files for dimensions.</figcaption>
+</figure>
+
+:::tip Selecting a variant
+AIM7, CM5 and CM7S are compute modules. Also check clearance on the carrier board and inside the enclosure. Matching mounting holes do not imply matching fan connector pinouts; consult the relevant product documentation before wiring.
+:::
+
+The Sige1/3/5/7 heatsink weighs 30 g. It is made of AL6063-T5 aluminium with a sandblasted, gloss black anodised finish.
+
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" /></a>
   <figcaption>Sige1/3/5/7 variant · Outline and dimensions</figcaption>
 </figure>
 
-- Material: AL6063-T5
-- Finish: Sandblasting + Oxidized Glossy Black
-- ​​Weight: 30g​
+<span id="compatibility" />
+
+Use the following thermal pad thicknesses for the Sige1/3/5/7 variant. For the other variants, select a pad to suit the actual contact gap.
+
+| Board | Thermal pad thickness |
+| --- | --- |
+| Sige1, Sige3, Sige5 | 2 mm |
+| Sige7 | 1 mm |
+
+:::tip Enclosure compatibility
+The Sige1/3/5/7 cooling kit and Sige DIY Case 1 cannot be installed together.
+:::
+
+### 3.1 FD3007 Axial Fan Specifications {#fd3007}
+
+The AIM7, CM5/CM7S and Sige6 kits use a black finned heatsink and an axial fan. The sample fan is labelled **FD03007S05H, 5 V DC, 0.2 A**. The manufacturer's FD3007 drawings show two connector variants with the same fan dimensions and mounting pattern.
+
+| Item | Specification for both variants |
+| --- | --- |
+| Fan dimensions | Length and width each 30.0 ± 0.3 mm, thickness 7.7 ± 0.3 mm |
+| Mounting-hole spacing | 24.0 ± 0.2 mm centre to centre in both directions |
+| Mounting holes | Four positions, each marked Ø3.3 ± 0.15 mm and Ø4.7 ± 0.15 mm on the drawing |
+| Leads | UL10064, 32 AWG, 50 ± 5 mm long |
+| Connector pitch | 0.8 mm |
+
+Choose the row that matches the number of pins on your fan plug. Pin numbers follow the manufacturer's drawings of the fan plug.
+
+| Fan plug | Pin 1 | Pin 2 | Pin 3 |
+| --- | --- | --- | --- |
+| 2-pin (2P) | Red, supply positive | Black, supply negative | — |
+| 3-pin (3P) | Red, supply positive | Black, supply negative | Blue, PWM speed-control input |
+
+Check the FAN header pinout on the board or carrier before connecting the fan. For example, the 2-pin J19 header on Sige6 V1.0 controls speed by switching the fan's negative supply lead. [Fan header guide](/interface-usage/fan)
+
+<figure className="armsom-doc-figure" style={{maxWidth: 600}}>
+  <img src={useBaseUrl('/img/accessories/heatsinks/fd3007-fan-dimensions.webp')} alt="Front and side views of the FD3007 fan showing mounting-hole spacing and the 2-pin plug wiring" loading="lazy" />
+  <figcaption>Manufacturer’s FD3007 dimension drawing (mm), showing the 2-pin version.</figcaption>
+</figure>
 
 <span id="doc-section-3" />
 
-## 4. 3505S Blower Specifications {#3505s-cooling-fan}
+### 3.2 3505S Blower Specifications {#3505s-cooling-fan}
 
-The specifications, lifespan and curves in this section apply to the 3505S blower used in the Sige1/3/5/7 variant.
+The Sige1/3/5/7 kit uses the 3505S blower.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
   <figcaption>3505S blower drawing</figcaption>
 </figure>
 
-### 4.1 Detailed Specifications {#detailed-specifications}
+#### 3.2.1 Detailed Specifications {#detailed-specifications}
 
 | **ITEM**                            | **SPECIFICATION/CONDITION**                             |
 |-------------------------------------|---------------------------------------------------------|
@@ -179,7 +191,7 @@ The specifications, lifespan and curves in this section apply to the 3505S blowe
 
 Source: 3505S blower approval specification V1.0 (2024-08-02). It separately lists rated current of 310mA (340mA maximum) and a DC5V-0.45A label. Rated current is measured after three minutes of continuous operation at rated voltage; these are distinct entries. The supplier calls the blue wire a PWM control lead, but compatibility with a board low-side switch must be verified for the fan part and carrier; do not wire it by color alone.
 
-### 4.2 Average Lifespan {#average-lifespan}
+#### 3.2.2 Average Lifespan {#average-lifespan}
 
 After continuous operation at a specified constant temperature, the average lifespan can be estimated if 90% of the units are still operational after testing.
 
@@ -189,7 +201,7 @@ After continuous operation at a specified constant temperature, the average life
 | Hydraumatic        | 40°C                  | 25,000                 |
 | Hydraumatic        | 60°C                  | 20,000                 |
 
-### 4.3 Fan Static Pressure and Airflow Curves {#fan-static-pressure-and-airflow-curves}
+#### 3.2.3 Fan Static Pressure and Airflow Curves {#fan-static-pressure-and-airflow-curves}
 
 | NO | Duty Cycle | Speed (RPM) | Current (mA) | Pressure (mm-H2O) | Air Flow (CFM) | SPL (dB(A)) @ 0.1m |
 |----|------------|-------------|--------------|------------------|----------------|---------------------|
@@ -200,7 +212,7 @@ After continuous operation at a specified constant temperature, the average life
   <figcaption>3505S static pressure and airflow curves</figcaption>
 </figure>
 
-### 4.4 Other Parameters {#other-parameters}
+#### 3.2.4 Other Parameters {#other-parameters}
 
 - Operating Temperature: Normal operation between -10°C to 50°C
 - Storage Temperature: After storage at -20°C to 40°C for 500 hours, and a 24-hour recovery period at room temperature, all functions operate normally
@@ -212,7 +224,7 @@ After continuous operation at a specified constant temperature, the average life
 
 <span id="doc-section-5" />
 
-## 5. Installation and Use {#installation}
+## 4. Installation and Use {#installation}
 
 1. Shut down and disconnect power. Align the heatsink with the mounting holes and check that it clears connectors and nearby components.
 2. Place a thermal pad suited to the contact gap between the chip and heatsink base. Remove its protective film before assembly.
@@ -224,7 +236,7 @@ After continuous operation at a specified constant temperature, the average life
 Disconnect power before installation or unplugging the fan. Do not identify power, GND or PWM by wire color alone, and do not force incompatible connectors. Overlong screws or an unsuitable thermal pad thickness can cause interference, board bending or poor contact.
 :::
 
-For connector locations and control methods, see the [AIM7](/armsom-aim7), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s), [Sige6](/armsom-sige6) and [Sige7S](/armsom-sige7s) product guides, and the [fan interface guide](/interface-usage/fan).
+For connector locations and control methods, see the [AIM7](/armsom-aim7), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) and [Sige6](/armsom-sige6) product guides, and the [fan interface guide](/interface-usage/fan).
 
 <span id="assembly-instructions" />
 
@@ -234,31 +246,31 @@ For the Sige1/3/5/7 variant, see the [ArmSoM assembly video](https://www.youtube
 
 <span id="doc-section-4" />
 
-## 6. Mechanical Drawings {#drawings}
+## 5. Mechanical Drawings {#drawings}
 
 | Variant | Document | Availability |
 | --- | --- | --- |
 | AIM7 | ArmSoM-AIM7 heatsink | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
 | CM5/CM7S | ArmSoM-CM5 / ArmSoM-CM7S heatsink | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
-| Sige6/Sige7S | ArmSoM-Sige6 / ArmSoM-Sige7S heatsink | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
+| Sige6 | ArmSoM-Sige6 heatsink | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
 | Sige1/3/5/7 | [Download the mechanical drawing](https://drive.google.com/file/d/1DQ92d9owV1JzpOhPE3L9g2yUZR8_7SDt/view?usp=drive_link) | Google Drive |
 
-The AIM7, CM5/CM7S and Sige6/Sige7S mechanical documents share one Google Drive folder. Select the drawing for your board model.
+The AIM7, CM5/CM7S and Sige6 mechanical documents share one Google Drive folder. Select the drawing for your board model.
 
 <span id="doc-section-6" />
 
-## 7. Product Certificates {#product-certificates}
+## 6. Product Certificates {#product-certificates}
 
 The certificate documentation below applies to the Sige1/3/5/7 variant.
 
-### 7.1 CE / FCC / RoHS {#ce--fcc--rohs}
+### 6.1 CE / FCC / RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
   <figcaption>Sige1/3/5/7 · CE / FCC / RoHS</figcaption>
 </figure>
 
-## 8. Purchasing and Inquiries {#purchase}
+## 7. Purchasing and Inquiries {#purchase}
 
 <span id="purchase-samples" />
 
@@ -270,4 +282,4 @@ The **Sige1/3/5/7 variant** is available from the following stores. Confirm the 
 | ArmSoM AliExpress store | [Purchase the cooling kit](https://aliexpress.com/item/3256807357737339.html) |
 | ArmSoM Taobao store | [Purchase the cooling kit](https://item.taobao.com/item.htm?id=824930133991) |
 
-For **AIM7, CM5/CM7S and Sige6/Sige7S variants**, samples, matching thermal pads and fasteners, volume orders, OEM/ODM or mechanical documentation, contact [sales@armsom.org](mailto:sales@armsom.org). Specify the board model, carrier board, enclosure and quantity so the matching configuration can be confirmed.
+For **AIM7, CM5/CM7S and Sige6 variants**, samples, matching thermal pads and fasteners, volume orders, OEM/ODM or mechanical documentation, contact [sales@armsom.org](mailto:sales@armsom.org). Specify the board model, carrier board, enclosure and quantity so the matching configuration can be confirmed.

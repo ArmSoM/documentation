@@ -277,9 +277,9 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [AIM7 专用散热器](./sige-active-cooling-kit#aim7) | [CM5/CM7S 专用散热器](./sige-active-cooling-kit#cm5-cm7s) | [Sige6/Sige7S 专用散热器](./sige-active-cooling-kit#sige6) |
+| [AIM7 专用散热器](./sige-active-cooling-kit#aim7) | [CM5/CM7S 专用散热器](./sige-active-cooling-kit#cm5-cm7s) | [Sige6 专用散热器](./sige-active-cooling-kit#sige6) |
 | --- | --- | --- |
-| ![AIM7 专用散热器](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S 专用散热器](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6/Sige7S 专用散热器](/img/accessories/heatsinks/sige6-front-optimized.webp) |
+| ![AIM7 专用散热器](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S 专用散热器](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6 专用散热器](/img/accessories/heatsinks/sige6-front-optimized.webp) |
 
 </div>
 

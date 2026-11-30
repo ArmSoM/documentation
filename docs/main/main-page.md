@@ -280,9 +280,9 @@ Check supported boards, pin assignments, cables, power and drivers before connec
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [AIM7 Heatsink](./sige-active-cooling-kit#aim7) | [CM5/CM7S Heatsink](./sige-active-cooling-kit#cm5-cm7s) | [Sige6/Sige7S Heatsink](./sige-active-cooling-kit#sige6) |
+| [AIM7 Heatsink](./sige-active-cooling-kit#aim7) | [CM5/CM7S Heatsink](./sige-active-cooling-kit#cm5-cm7s) | [Sige6 Heatsink](./sige-active-cooling-kit#sige6) |
 | --- | --- | --- |
-| ![AIM7 Heatsink](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S Heatsink](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6/Sige7S Heatsink](/img/accessories/heatsinks/sige6-front-optimized.webp) |
+| ![AIM7 Heatsink](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S Heatsink](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6 Heatsink](/img/accessories/heatsinks/sige6-front-optimized.webp) |
 
 </div>
 
