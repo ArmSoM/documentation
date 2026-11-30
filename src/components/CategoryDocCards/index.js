@@ -35,7 +35,7 @@ const groups = {
     deployment: /.*/,
   },
   accessories: {
-    imaging: /^(camera-module1|display-10-hd|display-7-hd)$/,
+    imaging: /^(camera-module\d+|display-10-hd|display-7-hd)$/,
     cooling: /^(sige-active-cooling-kit|sige-diy-case1)$/,
     storage: /.*/,
   },
