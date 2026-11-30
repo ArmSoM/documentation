@@ -1,0 +1,238 @@
+@import './sidebar-icons.css';
+
+.theme-doc-sidebar-container,
+.theme-doc-sidebar-menu,
+.theme-doc-toc-desktop {
+  --sidebar-text: var(--ifm-font-color-base);
+  --sidebar-muted: #546773;
+  --sidebar-icon-color: #647b86;
+  --sidebar-edge: var(--preview-edge, var(--ifm-color-emphasis-200));
+  --sidebar-surface: var(--preview-panel, var(--ifm-background-surface-color));
+  --sidebar-hover: #f1f5f7;
+  --sidebar-accent: #087582;
+  --sidebar-selected: #e6f4f4;
+  --sidebar-scroll: #c4d0d6;
+}
+
+[data-theme='dark'] :is(.theme-doc-sidebar-container, .theme-doc-sidebar-menu, .theme-doc-toc-desktop) {
+  --sidebar-muted: #adbdc8;
+  --sidebar-icon-color: #94a9b6;
+  --sidebar-hover: #20303b;
+  --sidebar-accent: #80dce2;
+  --sidebar-selected: #18393f;
+  --sidebar-scroll: #40525e;
+}
+
+.theme-doc-sidebar-menu {
+  --ifm-menu-color-background-hover: var(--sidebar-hover);
+  --ifm-menu-color-active: var(--sidebar-accent);
+  --ifm-menu-color-background-active: var(--sidebar-selected);
+  --sidebar-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 10 4-4 4 4' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.theme-doc-sidebar-menu .menu__list-item {
+  margin-block-start: 2px;
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible,
+.theme-doc-sidebar-menu .menu__link {
+  border-radius: 8px;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  position: relative;
+  min-width: 0;
+  min-height: 1.875rem;
+  padding: .25rem .65rem;
+  color: var(--sidebar-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-sidebar-menu > li > .menu__link,
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link {
+  min-height: 2.25rem;
+  gap: .65rem;
+  color: var(--sidebar-text);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-menu > li > .menu__link::before,
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link::before {
+  content: '';
+  flex: 0 0 1.0625rem;
+  height: 1.0625rem;
+  color: var(--sidebar-icon-color);
+  background: currentColor;
+  mask: var(--sidebar-icon) center / contain no-repeat;
+}
+
+.theme-doc-sidebar-menu > .sidebar-home {
+  padding-block-end: .5rem;
+  margin-block-end: .5rem;
+  border-block-end: 1px solid var(--sidebar-edge);
+}
+
+.theme-doc-sidebar-menu > .sidebar-faq {
+  margin-block-start: .55rem;
+  padding-block-start: .5rem;
+  border-block-start: 1px solid var(--sidebar-edge);
+}
+
+.theme-doc-sidebar-menu.menu__list .menu__list {
+  margin: .2rem 0 .45rem 1.125rem;
+  padding-inline-start: .625rem;
+  border-inline-start: 1px solid var(--sidebar-edge);
+}
+
+.theme-doc-sidebar-menu .menu__list-item--collapsed > .menu__list {
+  margin-block: 0;
+}
+
+.theme-doc-sidebar-menu .menu__caret {
+  flex: 0 0 2rem;
+  justify-content: center;
+  padding: 0;
+  color: var(--sidebar-icon-color);
+  border-radius: 7px;
+}
+
+.theme-doc-sidebar-menu .menu__caret::before,
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after {
+  width: .9rem;
+  min-width: .9rem;
+  height: .9rem;
+  background: currentColor;
+  filter: none;
+  mask: var(--sidebar-chevron) center / contain no-repeat;
+}
+
+.theme-doc-sidebar-menu .menu__link svg {
+  flex-shrink: 0;
+  width: .75em;
+  height: .75em;
+  opacity: .65;
+}
+
+/* An active section can contain the current page several levels down. */
+.theme-doc-sidebar-menu .menu__list-item-collapsible > .menu__link.menu__link--active,
+.theme-doc-sidebar-menu .menu__list-item-collapsible:has(> .menu__link--active) > .menu__caret {
+  color: var(--sidebar-accent);
+}
+
+.theme-doc-sidebar-menu .menu__link--active {
+  --sidebar-icon-color: var(--sidebar-accent);
+}
+
+.theme-doc-sidebar-menu .menu__list-item--collapsed > .menu__list-item-collapsible:has(> .menu__link--active),
+.theme-doc-sidebar-menu .menu__list-item-collapsible--active,
+.theme-doc-sidebar-menu .menu__link[aria-current='page'] {
+  background-color: var(--sidebar-selected);
+}
+
+.theme-doc-sidebar-menu .menu__list-item .menu__link[aria-current='page'] {
+  color: var(--sidebar-accent);
+  font-weight: 650;
+}
+
+.theme-doc-sidebar-menu .menu__list-item > .menu__link[aria-current='page']::after,
+.theme-doc-sidebar-menu .menu__list-item-collapsible--active::after {
+  content: '';
+  position: absolute;
+  inset-block: .45rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--sidebar-accent);
+  pointer-events: none;
+}
+
+.theme-doc-sidebar-menu :is(.menu__link, .menu__caret):focus-visible,
+.theme-doc-sidebar-container .menu + button:focus-visible {
+  outline: 2px solid var(--sidebar-accent);
+  outline-offset: -2px;
+}
+
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container .menu {
+    min-height: 0;
+    margin: 1rem .25rem 1rem .75rem;
+    padding: .625rem;
+    border: 1px solid var(--sidebar-edge);
+    border-radius: 16px;
+    background: var(--sidebar-surface);
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sidebar-scroll) transparent;
+    overscroll-behavior: contain;
+    scroll-padding-block: .625rem;
+  }
+
+  .theme-doc-sidebar-container .menu:has(+ button) {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .theme-doc-sidebar-container .menu + button {
+    flex-shrink: 0;
+    height: 2.5rem;
+    margin: 0 .25rem .75rem .75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--sidebar-edge);
+    border-radius: 0 0 16px 16px;
+    background: var(--sidebar-surface);
+    color: var(--sidebar-muted);
+    font-size: .875rem;
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .theme-doc-sidebar-container .menu + button:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-accent);
+  }
+
+  .theme-doc-sidebar-container .menu + button::before {
+    content: '';
+    display: inline-block;
+    width: 1rem;
+    height: .875rem;
+    margin-inline-end: .65rem;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    background: linear-gradient(to right, transparent 28%, currentColor 28% 38%, transparent 38%);
+    vertical-align: -.12em;
+  }
+
+  .theme-doc-sidebar-container .menu + button::after {
+    content: attr(title);
+  }
+
+  .theme-doc-sidebar-container .menu + button > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 996px) {
+  /* Each sliding pane owns its gutter so it remains exactly one drawer wide. */
+  .navbar-sidebar__items:has(.theme-doc-sidebar-menu) {
+    padding-inline: 0;
+  }
+
+  .navbar-sidebar__items:has(.theme-doc-sidebar-menu) > .navbar-sidebar__item {
+    padding-inline: .875rem;
+  }
+
+  .theme-doc-sidebar-menu .menu__list-item .menu__link,
+  .theme-doc-sidebar-menu .menu__caret {
+    min-height: 2.75rem;
+  }
+
+  .theme-doc-sidebar-menu .menu__caret {
+    flex-basis: 2.75rem;
+  }
+}

@@ -1,8 +1,9 @@
 // @ts-check
 
-const section = (label, dirName, overview) => ({
+const section = (label, dirName, overview, className) => ({
   type: 'category',
   label,
+  className,
   collapsible: true,
   collapsed: true,
   link: {type: 'doc', id: `main/${overview}`},
@@ -12,17 +13,18 @@ const section = (label, dirName, overview) => ({
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   main: [
-    {type: 'doc', id: 'main/main-page', label: 'Documentation Home'},
-    section('ArmSoM Product', 'ArmSoM Product', 'products'),
-    section('Getting Started', 'Getting Started', 'getting-start'),
-    section('Interface Usage', 'Interface Usage', 'interface-usage'),
-    section('Advanced Manual', 'Advanced Manual', 'advanced-manual'),
-    section('Build & Deploy', 'build_and_deploy', 'build-system-image'),
-    section('Accessories', 'Accessories', 'accessories'),
-    'main/FAQ',
+    {type: 'doc', id: 'main/main-page', label: 'Documentation Home', className: 'sidebar-home'},
+    section('ArmSoM Product', 'ArmSoM Product', 'products', 'sidebar-products'),
+    section('Getting Started', 'Getting Started', 'getting-start', 'sidebar-start'),
+    section('Interface Usage', 'Interface Usage', 'interface-usage', 'sidebar-interfaces'),
+    section('Advanced Manual', 'Advanced Manual', 'advanced-manual', 'sidebar-manual'),
+    section('Build & Deploy', 'build_and_deploy', 'build-system-image', 'sidebar-build'),
+    section('Accessories', 'Accessories', 'accessories', 'sidebar-accessories'),
+    {type: 'doc', id: 'main/FAQ', className: 'sidebar-faq'},
     {
       type: 'category',
       label: 'Community & Support',
+      className: 'sidebar-community',
       link: {type: 'doc', id: 'main/community'},
       collapsed: false,
       items: [

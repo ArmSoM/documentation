@@ -4,6 +4,8 @@
  * work well for content-centric websites.
  */
 
+@import './doc-sidebar.css';
+
 /* You can override the default Infima variables here. */
 :root {
   --ifm-color-primary: #34C5DD;
@@ -99,8 +101,6 @@
 .navbar__title { font-size: 1rem; letter-spacing: -.02em; }
 .navbar__link { font-size: .94rem; font-weight: 600; }
 .navbar .dropdown__menu { border: 1px solid var(--ifm-color-emphasis-200); border-radius: 12px; padding: .5rem; }
-.theme-doc-sidebar-container .menu { padding: 1rem .75rem; }
-.theme-doc-sidebar-menu > .menu__list-item { margin-top: .4rem; }
 .menu__link { border-radius: 7px; line-height: 1.45; padding: .55rem .75rem; }
 .menu__list .menu__list { margin-left: .8rem; padding-left: .55rem; border-left: 1px solid var(--ifm-color-emphasis-200); }
 [data-theme='light'] .menu__link--active,
@@ -621,10 +621,6 @@ body:has(.armsom-community-links) .markdown > h2 { margin-top: 2rem; padding-top
 /* Shared documentation design across both languages. */
 body:has(.theme-doc-markdown) { --ifm-color-primary:#087f8c; --ifm-heading-color:#16303e; --ifm-background-color:#fff; --ifm-background-surface-color:#fff; --ifm-color-emphasis-200:#e5eaee; --ifm-font-color-base:#364650; }
 body:has(.theme-doc-markdown) .navbar { box-shadow:none; border-bottom:1px solid var(--ifm-color-emphasis-200); }
-body:has(.theme-doc-markdown) .menu { padding:1.1rem .8rem; font-size:.95rem; }
-body:has(.theme-doc-markdown) .menu__link { border-radius:7px; padding:.55rem .8rem; }
-body:has(.theme-doc-markdown) .menu__link--active { background:#e8f5f5; color:#087582; }
-body:has(.theme-doc-markdown) .theme-doc-sidebar-container { background:#f9fbfc; }
 body:has(.theme-doc-markdown) .table-of-contents { font-size:.8rem; border-left:1px solid var(--ifm-color-emphasis-200); }
 body:has(.theme-doc-markdown) .markdown { line-height:1.85; font-size:15px; }
 body:has(.theme-doc-markdown) .markdown > h1 { font-size:clamp(2rem,3vw,2.8rem); letter-spacing:-.045em; margin-top:1.5rem; }
@@ -658,9 +654,8 @@ body:has(.theme-doc-markdown) .armsom-doc-shortcuts a { border:0; font-size:.85r
 body:has(.theme-doc-markdown) .armsom-product-gallery { border-radius:12px; overflow:hidden; }
 body:has(.theme-doc-markdown) .theme-admonition { box-shadow:none; border-radius:10px; }
 [data-theme='dark'] body:has(.theme-doc-markdown) { --ifm-heading-color:#e1eff5; --ifm-background-color:#10171d; --ifm-background-surface-color:#151f27; --ifm-font-color-base:#c0ced7; --ifm-color-emphasis-200:#293742; }
-[data-theme='dark'] body:has(.theme-doc-markdown) :is(.theme-doc-sidebar-container,.armsom-paths a,.armsom-doc-shortcuts a,.preview-product__visual) { background:#16242c; }
+[data-theme='dark'] body:has(.theme-doc-markdown) :is(.armsom-paths a,.armsom-doc-shortcuts a,.preview-product__visual) { background:#16242c; }
 [data-theme='dark'] body:has(.theme-doc-markdown) .markdown table:not(.gpio-table):not(.gpio_style table) th { background:#1a2c36; color:#d8e8ef; }
-[data-theme='dark'] body:has(.theme-doc-markdown) .menu__link--active { background:#173b40; color:#7ae0e4; }
 [data-theme='dark'] .preview-resources a:hover { background:#18343c; }
 @media(max-width:700px) { .preview-product { grid-template-columns:1fr; }.preview-product__visual img { max-width:636px !important; }.preview-resources { grid-template-columns:1fr; }.preview-resources a { border-right:0; border-bottom:1px solid var(--ifm-color-emphasis-200); } }
 @media(max-width:560px) { body:has(.theme-doc-markdown) .armsom-choice-grid { grid-template-columns:1fr; } }
@@ -687,12 +682,7 @@ body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container {
 body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container > .row { margin-left:0; margin-right:0; }
 body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container > .row > .col { min-width:0; }
 body:has(.theme-doc-markdown) .theme-doc-breadcrumbs { margin-bottom:1.8rem; }
-body:has(.theme-doc-markdown) .menu__link--active { background:#fff; box-shadow:0 1px 4px #1830410a; border:1px solid #deebef; }
-body:has(.theme-doc-markdown) .menu__link:not(.menu__link--active) { border:1px solid transparent; }
-body:has(.theme-doc-markdown) .theme-doc-toc-desktop { padding-left:12px; }
 [data-theme='dark'] body:has(.theme-doc-markdown) { --preview-canvas:#0c1218; --preview-panel:#151e27; --preview-edge:#2b3845; }
-[data-theme='dark'] body:has(.theme-doc-markdown) .theme-doc-sidebar-container { background:var(--preview-canvas); }
-[data-theme='dark'] body:has(.theme-doc-markdown) .menu__link--active { background:#1b3039; border-color:#2b4953; }
 @media(min-width:997px) and (max-width:1250px) {
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container { padding:28px 18px !important; }
 }
@@ -716,34 +706,19 @@ body:has(.theme-doc-markdown) .theme-doc-toc-desktop { padding-left:12px; }
  body:has(.theme-doc-markdown) { --doc-sidebar-width:272px; }
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) { padding:16px 12px 28px 6px; }
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container { max-width:none; padding:28px 22px 32px !important; }
- body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container > .row > .col:first-child { --ifm-col-width:78%; }
- body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container > .row > .col:last-child:not(:first-child) { --ifm-col-width:22%; }
+ /* Let the article take the remaining space after reserving the outline column. */
+ body:has(.theme-doc-markdown) main > .container > .row > .col:first-child:has(+ .col--3) { max-width:none !important; }
+ body:has(.theme-doc-markdown) main > .container > .row > .col--3:has(.theme-doc-toc-desktop) {
+   --ifm-col-width:clamp(12.75rem, 24%, 23rem);
+   padding-inline:.75rem .25rem;
+ }
+ body:has(.theme-doc-toc-desktop) .preview-contact { bottom:.625rem; }
+ body:has(.theme-doc-toc-desktop) .preview-contact > summary { padding-block:.5rem; }
 }
 @media(max-width:996px) {
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) { padding:12px 8px 20px; }
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container { padding:24px 18px 28px !important; }
-}/* Independent sidebar sections, with a clear current-page indicator. */
-body:has(.theme-doc-markdown) .menu__list .menu__list {margin:.25rem 0 .65rem .85rem;padding-left:.65rem;border-left:1px solid var(--preview-edge);}
-body:has(.theme-doc-markdown) .menu__link {min-height:40px;transition:background-color .15s,color .15s;}
-body:has(.theme-doc-markdown) .menu__link:hover {background:#e6edf1;color:#116f7b;}
-body:has(.theme-doc-markdown) .menu__link:focus-visible,body:has(.theme-doc-markdown) .menu__caret:focus-visible {outline:2px solid #118b9b;outline-offset:2px;}
-body:has(.theme-doc-markdown) .menu__link--sublist.menu__link--active {background:transparent;box-shadow:none;border-color:transparent;font-weight:650;}
-body:has(.theme-doc-markdown) .menu__link--active:not(.menu__link--sublist) {background:#fff;color:#087582;box-shadow:inset 3px 0 #1598a7;font-weight:700;}
-body:has(.theme-doc-markdown) .menu__link--sublist::after {background-size:1.05rem;opacity:.65;}
-/* Emphasize top-level navigation without changing child document labels. */
-.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
-.theme-doc-sidebar-item-link-level-1 > .menu__link {
-  font-weight: 700;
-  color: var(--ifm-font-color-base);
 }
-body:has(.theme-doc-markdown) .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link--active {
-  font-weight: 700;
-  color: var(--ifm-color-primary);
-}
-body:has(.theme-doc-markdown) .menu {scrollbar-width:thin;scrollbar-color:#c5d2db transparent;overscroll-behavior:contain;scroll-padding-block:24px;}
-[data-theme='dark'] body:has(.theme-doc-markdown) .menu__link:hover {background:#20313d;color:#83dfe6;}
-[data-theme='dark'] body:has(.theme-doc-markdown) .menu__link--active:not(.menu__link--sublist) {background:#1b3039;color:#83dfe6;}
-@media(prefers-reduced-motion:reduce) {body:has(.theme-doc-markdown) .menu__link {transition:none;}}
 
 /* Shared reading details; keep pinout colors and original image dimensions. */
 body:has(.theme-doc-markdown) .theme-doc-markdown > header h1 {font-size:clamp(1.9rem,3vw,2.8rem);letter-spacing:-.035em;line-height:1.25;overflow-wrap:anywhere;}
@@ -752,7 +727,6 @@ body:has(.theme-doc-markdown) .markdown :is(pre,details,.alert,blockquote) {bord
 body:has(.theme-doc-markdown) .markdown pre {max-width:100%;overflow-x:auto;}
 body:has(.theme-doc-markdown) .pagination-nav__link {border-radius:12px;background:var(--preview-panel);border-color:var(--preview-edge);}
 body:has(.theme-doc-markdown) .pagination-nav__link:hover {border-color:var(--ifm-link-color);}
-body:has(.theme-doc-markdown) .theme-doc-toc-desktop a {line-height:1.6;}
 body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow-wrap:anywhere;}
 @media(min-width:997px) {
  body:has(.theme-doc-markdown) main:has(.theme-doc-markdown) > .container > .row > .col:only-child {--ifm-col-width:100%;max-width:100%;}
