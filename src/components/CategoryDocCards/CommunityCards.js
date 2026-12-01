@@ -1,3 +1,4 @@
+import localizeText from '@site/src/utils/localizeText';
 import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
@@ -55,7 +56,7 @@ const paths = {
 
 export default function CommunityCards({items}) {
   const {i18n: {currentLocale}} = useDocusaurusContext();
-  const language = currentLocale === 'zh' ? 'zh' : 'en';
+
   return (
     <div className="armsom-community-links">
       {items.map(item => {
@@ -71,10 +72,10 @@ export default function CommunityCards({items}) {
               </span>
               <h3>{item.label}</h3>
             </div>
-            <p>{channel?.[language] ?? (language === 'zh' ? '访问此平台，了解 ArmSoM 的更多资讯。' : 'Visit this channel for more from ArmSoM.')}</p>
+            <p>{localizeText(currentLocale, channel?.en ?? 'Visit this channel for more from ArmSoM.', channel?.zh ?? '访问此平台，了解 ArmSoM 的更多资讯。')}</p>
             <span className="armsom-community-card__destination">
               <span>{host}</span><span aria-hidden="true">↗</span>
-              <span className="sr-only">{language === 'zh' ? '（在新标签页打开）' : ' (opens in a new tab)'}</span>
+              <span className="sr-only">{localizeText(currentLocale, ' (opens in a new tab)', '（在新标签页打开）')}</span>
             </span>
           </a>
         );

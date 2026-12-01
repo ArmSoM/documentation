@@ -1,0 +1,1371 @@
+---
+title: "ArmSoM Sige3 | Документация по одноплатному компьютеру RK3568B2"
+description: "ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводительным четырехъядерным процессором приложений с низким энергопотреблением, предназначенным для персональных мобильных интернет-устройств и устройств AloT. Sige3 поддерживает до 4K@60 HDMI, MIPI DSI, MIPI CSI, USB портов, Gigabit Ethernet, 2.5G сетевых портов, PCIe 3.0, 40-PIN GPIO заголовок расширения и RTC."
+keywords: [armsom-sige3, RK3568B2 Development Boards, rk3568 SBC]
+sidebar_label: "Sige3"
+sidebar_position: 2
+slug: /armsom-sige3
+image: /img/sige/sige3-bananer.jpg
+toc_collapsible: true
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+---
+
+# Введение продукта: Sige3 {#product-introduction-sige3}
+
+Давайте познакомимся с Sige3 за 5 минут.
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Сертификаты продукции</a><a href="#doc-section-6">Заявление о поставках</a></nav>
+
+<span id="doc-section-1" className="armsom-section-anchor" />
+
+## Обзор {#overview}
+
+ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводительным четырехъядерным процессором приложений с низким энергопотреблением, предназначенным для персональных мобильных интернет-устройств и устройств AloT. Sige3 поддерживает до 4K@60 HDMI, MIPI DSI, MIPI CSI, USB портов, Gigabit Ethernet, 2.5G сетевых портов, PCIe 3.0, 40-PIN GPIO заголовок расширения и RTC.
+
+![ArmSoM-Sige3](/img/sige/sige3-bananer.jpg)
+
+<div className="armsom-image-caption">ArmSoM-Sige3</div>
+
+
+### Ключевые характеристики {#key-specifications}
+
+- **SOC**: Rockchip RK3568B2
+- **CPU**: Четырехъядерный процессор Cortex-A55 @ 2GHz
+- **GPU**: ARM Мали G52
+- **ВПУ/кодек**:
+  - **Аппаратное декодирование**: Аппаратное декодирование H.265/VP9 (HEVC) (до 4Kp60)
+  - **Аппаратное кодирование**: Аппаратное кодирование H.264 (до 1080p60)
+- **RAM**: 2/4/8 GB 32-бит LPDDR4x
+- **Вспышка**: 8/16/32/64 GB eMMC
+- **WIFI/BT**: Встроенный IEEE 802.11a/b/g/n/ac/ax WIFI6 и BT5.3 [син43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
+- **Рабочее напряжение**: Широкий диапазон входного напряжения от 4.5V до 18V (допуск напряжения ±5%)
+- **Рабочая температура**: 0℃ ~ 80℃
+- **Операционная система**:
+  - **Rockchip официальная поддержка**: Debian11, Buildroot
+  - **Сторонняя поддержка**: Armbian
+- **PCB**: 8-слойная конструкция печатной платы
+- **Вес**: 42.3g
+- **Размеры**: 92mm × 62mm x 14.6mm
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+## Начало работы {#getting-started}
+
+<a href="#sige-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>✈️</i>
+        </div>
+        <div class="content">
+            <h2>Sige3 Руководство пользователя</h2>
+            <p>Как начать использовать Sige</p>
+        </div>
+    </div>
+</a>
+
+
+
+
+
+<span id="doc-section-3" className="armsom-section-anchor" />
+
+## Аппаратное обеспечение {#hardware}
+
+### Аппаратный интерфейс {#hardware-interface}
+
+![ArmSoM-Sige3 front & back](/img/sige/sige3-layout.jpg)
+
+<div className="armsom-image-caption">ArmSoM-Sige3 спереди &amp; сзади</div>
+
+![ArmSoM-sige7-Metal-shell](/img/sige/sige7-Metal-shell.jpeg)
+
+<div className="armsom-image-caption">ArmSoM-sige7-Металлическая оболочка</div>
+
+
+:::tip
+
+На Sige3 имеется два интерфейса Type-C, которые выглядят одинаково, но только один из них (Type-C DC IN) служит интерфейсом ввода питания.
+
+:::
+
+### Спецификация оборудования {#hardware-spec}
+
+<details>
+    <summary>
+        Sige3 Технические характеристики оборудования
+    </summary>
+    <table>
+    <thead>
+        <tr>
+            <th>Категория</th>
+            <th>Спецификация</th>
+        </tr>
+    </thead>
+    <tbody align="left">
+        <tr>
+            <th>SOC</th>
+            <th><li>РокЧип RK3568B2</li></th>
+        </tr>
+        <tr>
+            <th>CPU</th>
+            <th><li>RK3568B2 Четырехъядерный процессор Cortex-A55</li></th>
+        </tr>
+        <tr>
+            <th>GPU</th>
+            <th><li>ARM Мали G52</li><li>Поддерживает OpenGL ES3.2/2.0/1.1, Vulkan1.1</li></th>
+        </tr>
+        <tr>
+            <th>ВПУ/кодек</th>
+            <th><li>Аппаратное декодирование: аппаратное декодирование H.265/VP9 (HEVC) (до 4Kp60)</li><li>Аппаратное кодирование: аппаратное кодирование H.264 (до 1080p60)</li></th>
+        </tr>
+        <tr>
+            <th>RAM</th>
+            <th><li>2/4/8 GB 32-бит LPDDR4x</li></th>
+        </tr>
+        <tr>
+            <th>Вспышка</th>
+            <th><li>8/16/32/64 GB eMMC</li><li>Поддержка расширения карты MicroSD</li></th>
+        </tr>
+        <tr>
+            <th>PCIe</th>
+            <th><li>1x M.2 Разъем Key M (PCIe 3.0 ×2), расширяемый твердотельный накопитель: Тип 2280/2260/2242/2230</li></th>
+        </tr>
+        <tr>
+            <th>Сеть</th>
+            <th><li>1x 2.5G Ethernet</li><li>1x Гигабитный Ethernet</li><li>Встроенный IEEE 802.11a/b/g/n/ac/ax WIFI6 и BT5.3 (<a href="https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo">син43752</a>)</li></th>
+        </tr>
+        <tr>
+            <th>Видеовыход</th>
+            <th><li>1x HDMI OUT2.0b, поддерживает 4K@60fps</li></th>
+        </tr>
+        <tr>
+            <th>Аудио</th>
+            <th><li>1x HDMI аудиовыход</li><li>1x аудиовыход HP-OUT</li></th>
+        </tr>
+        <tr>
+            <th>USB Порты</th>
+            <th><li>2x USB2.0, поддерживает высокую скорость (480Mbps), полную скорость (12Mbps) и низкую скорость (1.5Mbps)</li><li>1x USB Тип-C 3.0</li></th>
+        </tr>
+        <tr>
+            <th>40-ПИН-код</th>
+            <th><li>Совместим с Raspberry Pi 40-PIN, поддерживает различные периферийные устройства.</li><li>Поддерживает UART/SPI/I2C/I2S/PWM/5V Power/3.3V Power</li></th>
+        </tr>
+        <tr>
+            <th>Другое</th>
+            <th><li>1x 5V разъем вентилятора</li><li>1x Входной разъем батареи для маломощного чипа RTC HYM8563TS</li><li>2x светодиоды: зеленый светодиод мигает, когда система работает нормально, красный светодиод контролируется пользователем.</li></th>
+        </tr>
+        <tr>
+            <th>Мощность</th>
+            <th><li>Поддерживает USB PD Type-C 2.0, 9V/2A, 12V/2A, 15V/2A</li></th>
+        </tr>
+        <tr>
+            <th>Кнопки</th>
+            <th><li>1x Кнопка сброса, поддерживает перезагрузку</li><li>1x Кнопка Maskrom, поддерживает вход в режим программирования Maskrom.</li></th>
+        </tr>
+        <tr>
+            <th>Система</th>
+            <th><li>Rockchip официальная поддержка: Debian11, Buildroot</li><li>Сторонняя поддержка: Armbian</li></th>
+        </tr>
+        <tr>
+            <th>Размеры</th>
+            <th><li>92 mm x 62 mm</li></th>
+        </tr>
+        <tr>
+            <th>Рабочая температура</th>
+            <th><li>0℃ ~ 80℃</li></th>
+        </tr>
+    </tbody>
+</table>
+</details>
+
+<details>
+    <summary>
+       Сравнение характеристик Sige7/5/3/1
+    </summary>
+
+|        | Sige7  | Sige5 | Sige3 |Sige1 |
+| --------- | ----- | --- |--- | --- | 
+| Процесс SoC | 8нм | 8нм | 22нм | 28нм |  
+| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
+| GPU | АРМ Мали-G610 MP4  | Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
+| NPU | 6TOPS@INT8(3 ядро NPU)  | 6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
+| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
+| eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
+| TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Да| Да |   Да|
+| Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
+| Декодер |  8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 и AVS2 и т. д. до 8K@30fps or4K@120fps| 4КП60 Х.265/Х.264/ВП9  |  H.265, H.264, AVS2 4K@60fps|
+| Кодер | 8K@30fps H.265 / H.264| H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
+| Wi-Fi | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
+| PCIE | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
+| Ethernet | 2x 2.5G Ethernet |   2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
+| USB Хозяин | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
+| USB-C | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
+| MIPI CSI/DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 1x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI  |   -|
+| 40-PIN-заголовок| да | да | да | да |
+| светодиоды | 2x светодиодов | 2x светодиодов |2x светодиодов |  2x светодиодов|
+|Размеры платы| 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm |
+
+</details>
+
+### RK3528 Блок-схема {#rk3528-block-diagram}
+
+<details>
+    <summary>
+        RK3528 Блок-схема
+    </summary>
+    <img
+  src="/img/sige/rk3528.png"
+  alt="rk3528 block diagram"
+  className="session-details-live-video"/>
+</details>
+
+### Определения контактов оборудования {#hardware-pin-definitions}
+
+<details>
+    <summary>
+        40-PIN-заголовок
+    </summary>
+<div className='gpio_style'>
+
+| GPIO номер | Функция | Пин-код | Пин-код | Функция | GPIO номер |
+ :-----------: | :-------------: | :--------: | :--------: | :--------: | :------------: | 
+| |   +3.3V   | <div className='red'>1</div>  |  <div className='red'>2</div>   |   +5.0V  |             |
+|108|   I2C5_SDA_M0 / PDM_SDI1_M2 / GPIO3_B4_d | <div className='green'>3</div>  |  <div className='red'>4</div>   |   +5.0V    |   |      |
+|107| I2C5_SCL_M0 / PDM_SDI0_M2 / GPIO3_B3_d   |  <div className='green'>5</div>  | <div className='black'>6</div>  |GND ||             |
+|91| I2S1_SDI0_M2 / GPIO2_D3  |  <div className='green'>7</div>  | <div className='green'>8</div>  |  <div className='orange-txt'>UART2_TX_M0</div> / GPIO0_D1_u |25|
+|   |   GND    |  <div className='black'>9</div>  | <div className='green'>10</div> |  <div className='orange-txt'>UART2_RX_M0</div> / GPIO0_D0_u |     24      |
+| 97 |  SPI1_CS0_M1 / GPIO3_A1  | <div className='green'>11</div>  | <div className='green'>12</div> | GPIO4_A5_d / I2S3_SCLK_M0  / UART1_RTSN    |     133     |
+|99|I2S3_SCLK_M0 / GPIO3_A3 | <div className='green'>13</div>  | <div className='black'>14</div> |    GND     |             |
+| 103 | GPIO3_A7 | <div className='green'>15</div>  | <div className='green'>16</div> | GPIO3_B0_d  | 104 |
+|  |  +3.3V | <div className='red'>17</div> | <div className='green'>18</div> |  GPIO3_B1_d / PWM8_M0 / UART4_RX_M1  |105|
+| 83 | UART9_RTSn_M0 / SPI2_MOSI / GPIO2_C3_d | <div className='green'>19</div>  | <div className='black'>20</div> |    GND     |   |
+| 82 | SPI2_MISO / GPIO2_C2_d  | <div className='green'>21</div>  | <div className='green'>22</div> | GPIO3_B2_d / PWM9_M0 / UART4_TX_M1 |  106 |
+| 81 | SPI2_CLK / GPIO2_C1_d  | <div className='green'>23</div>  | <div className='green'>24</div> |  SPI2_CS0 / GPIO2_C4_d  /UART9_CTSn_M0 | 84 |
+| |  GND | <div className='black'>25</div>  | <div className='green'>26</div> |  GPIO2_C5_d / SPI2_CS1_M0 / UART8_TX_M0  |     85      |
+|  110 | I2C3_SDA_M1 / PWM11_M0 / GPIO3_B6_d |  <div className='green'>27</div>  | <div className='green'>28</div> | I2C3_SCL_M1 / PWM10_M0 / GPIO3_B5_d  | 109 |
+|111|PWM12_M0 / UART3_TX_M1 / GPIO3_B7  | <div className='green'>29</div>  | <div className='black'>30</div> |    GND     |           |
+|112|   UART3_RX_M1 / PWM13_M0 / GPIO3_C0| <div className='green'>31</div>  | <div className='green'>32</div> | GPIO3_C4_d / PWM14_M0 / UART7_TX_M1  | 116    |
+| 117  | PWM15_M0 / UART7_RX_M1 / GPIO3_C5_d | <div className='green'>33</div>  | <div className='black'>34</div> |    GND     |      |
+| 134  | I2S3_LRCK_M0 / I2S1_LRCK / GPIO4_A6_d   | <div className='green'>35</div>  | <div className='green'>36</div> |  GPIO3_C2_d / UART5_TX_M1 |   114 |
+| 115 | SPI1_CLK_M1 / UART5_RX_M1 / GPIO3_C3_d| <div className='green'>37</div> | <div className='green'>38</div> |  GPIO3_A6_d / I2S3_SDI_M0    |   102   |
+| |  GND | <div className='black'>39</div>  | <div className='green'>40</div> | GPIO3_A5_d / I2S3_SDO_M0   |     101     |
+
+</div>
+</details>
+
+<details>
+    <summary>
+        FAN
+    </summary>
+
+Разъем 0.8mm (CON3400)
+
+|Пин-код |Назначение |   Описание |
+ :--------: | :---------: | :--------: | 
+|1    | VCC_5V0 | 5V Выходная мощность |
+|2    | GND | GND |
+|3    | PWM | PWM контроль |
+</details>
+
+<details>
+    <summary>
+        HPOUT
+    </summary>
+
+Разъем 0.8mm (CON3200)
+
+|Пин-код        | Назначение  | Описание|
+ :--------: | :---------: | :--------: | 
+|1          | AOR         | правый канал      |
+|2          | AOL         | левый канал      |
+|3          | GND         | GND          |
+</details>
+
+<details>
+    <summary>
+        VRTC
+    </summary>
+
+Разъем 0.8mm (CON2200)
+
+|Пин-код        | Назначение  | Описание|
+ :--------: | :---------: | :--------: | 
+|1          | +         | Положительный полюс      |
+|2          | -         | Отрицательный полюс    |
+</details>
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Ресурсы {#resources}
+
+### Исходный код {#source-code}
+
+<div class="cards">
+    <a href="https://github.com/armbian/build" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📚</i>
+            </div>
+            <div class="content">
+                <h2>Armbian </h2>
+                <p>Armbian Linux каркас сборки</p>
+            </div>
+        </div>
+    </a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📗</i>
+        </div>
+        <div class="content">
+            <h2>ядро Sige3</h2>
+            <p>Улучшено Rockchip Linux</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>Sige3 убут</h2>
+            <p>ArmSoM/u-загрузка</p>
+        </div>
+    </div>
+</a>
+</div>
+
+### Официальное изображение {#official-image}
+
+Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+
+#### Скачать {#download}
+
+Следующие системы были протестированы и проверены официальным лицом ArmSoM:
+
+Адрес сетевого диска: 
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Ссылка на Google Диск</span>
+</a>
+
+| логотип  | Описание  | Скачать|
+|:--------: | :---------: | :--------:  | 
+| ![Debian 11](/img/sige/debian11-1.png) | **Debian 11 для Sige3:** <br/>Debian 11 (Яблочко) изображения системы. Откройте соответствующую папку продукта на общем диске; Там перечислены доступные версии и варианты для настольных компьютеров. | [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android9-box](/img/sige/Android9-box-1.png) | **Android9 Box для Sige3:** <br/>Версия Android 9 Box — это операционная система Android, специально разработанная для ТВ-боксов. Он основан на Android 9 Pie и ориентирован на оптимизацию пользовательского опыта и производительности для устройств с большим экраном. | [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)      |
+
+### Сторонняя система   {#third-party-system}
+
+| логотип  | Описание  | Скачать|
+|:--------: | :---------: | :--------:  | 
+|![armbian-logo](/img/armbian-logo.png) | **Armbian для Sige3 :** <br/>  Armbian — это платформа сборки вычислений, которая позволяет пользователям создавать готовые к использованию образы с работающими ядрами в переменных конфигурациях пользовательского пространства для различных одноплатных компьютеров. Он предоставляет различные предварительные образы для некоторых поддерживаемых плат. Обычно это ароматизаторы Debian или Ubuntu. | [изображение армянина](https://armbian.com/boards/armsom-sige3)     |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Ubuntu-Rockchip для Sige3:** <br/> Целью этого проекта является предоставление возможностей Ubuntu по умолчанию для устройств Rockchip RK3588. Начните сегодня с образа сервера или рабочего стола Ubuntu для знакомой среды. | [образ Ubuntu-Rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|[леде](https://github.com/coolsnowwolf/lede) | **Леде для Sige3 :** <br/>lede — это модульная и автоматизированная встроенная система Linux с мощными сетевыми компонентами и возможностью масштабирования. |[Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+
+### Аппаратные ресурсы  {#hardware-resources}
+
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📄</i>
+            </div>
+            <div class="content">
+                <h2>Sige3 СЧ</h2>
+            </div>
+        </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>Sige3 2D</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📜</i>
+        </div>
+        <div class="content">
+            <h2>Sige3 СМД</h2>
+        </div>
+    </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📑</i>
+        </div>
+        <div class="content">
+            <h2>Технический паспорт</h2>
+        </div>
+    </div>
+</a>
+<a href="https://www.printables.com/model/1234582-armsom-sige7-case" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💡</i>
+        </div>
+        <div class="content">
+            <h2>Дело 3D</h2>
+        </div>
+    </div>
+</a>
+</div>
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Сертификаты продукции {#product-certificates}
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Заявление о поставках {#supply-statement}
+
+ArmSoM-Sige3 будут производиться как минимум до сентября 2034.
+
+## Аксессуары {#accessories}
+
+Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
+
+<div class="cards">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 1</h2>
+        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-HD</h2>
+        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/sige-diy-case.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Чехол Sige DIY 1</h2>
+        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/sige-active-cooling-fan-real.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения</h2>
+        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
+    </div>
+</div>
+</a>
+</div>
+
+## Приобретение образцов {#purchase-samples}
+ArmSoM Официальный сайт: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
+
+ArmSoM Официальный магазин AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175) 
+
+ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+
+## Примечания {#notes}
+
+:::caution
+осторожно [Электростатическая защита]
+1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
+2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
+3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
+4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
+5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
+6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
+7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
+
+:::
+
+:::danger [Управление теплом]
+
+Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
+
+:::
+
+<!-- SIGE_MANUAL_START -->
+<span id="sige-manual" />
+
+:::note
+
+Полное руководство по семейству Sige приведено ниже. Интерфейсы различаются в зависимости от модели; используйте характеристики оборудования на этой странице, чтобы выбрать соответствующие разделы. Оригинальные этикетки моделей и примеры сохраняются.
+
+:::
+
+## Sige3 Руководство пользователя {#sige-manual-sige-family-user-manual}
+
+Руководство пользователя Sige помогает пользователям понять основы использования продуктов Sige и необходимые приготовления для начала использования ArmSoM-Sige🚀.
+
+<details>
+    <summary>
+       Сравнение характеристик Sige7/5/3/1
+    </summary>
+
+|        | Sige7  | Sige5 | Sige3 |Sige1 |
+| --------- | ----- | --- |--- | --- | 
+| Процесс SoC | 8нм | 8нм | 22нм | 28нм |  
+| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
+| GPU | АРМ Мали-G610 MP4  | Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
+| NPU | 6TOPS@INT8(3 ядро NPU)  | 6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
+| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
+| eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
+| TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Да| Да |   Да|
+| Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
+| Декодер |  8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 и AVS2 и т. д. до 8K@30fps or4K@120fps| 4КП60 Х.265/Х.264/ВП9  |  H.265, H.264, AVS2 4K@60fps|
+| Кодер | 8K@30fps H.265 / H.264| H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
+| Wi-Fi | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
+| PCIE | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
+| Ethernet | 2x 2.5G Ethernet |   2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
+| USB Хозяин | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
+| USB-C | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
+| MIPI CSI/DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 1x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI  |   -|
+| 40-PIN-заголовок| да | да | да | да |
+| светодиоды | 2x светодиодов | 2x светодиодов |2x светодиодов |  2x светодиодов|
+|Размеры платы| 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm |
+
+</details>
+
+<!-- ## Comparison of Sige7/5 and RPI5 Specifications
+|        | Sige7  | Sige5 | Raspberry Pi5 |
+| --------- | ----- | --- |--- | 
+| SoC Process | 8nm | 8nm | 16nm |
+| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
+| GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
+| NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
+| TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
+| Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
+| Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
+| Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
+| Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
+| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
+| USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
+| USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
+| MIPI CSI/DSI | 2x 4-lane MIPI CSI <br/> 1x 4-lane MIPI DSI | 2x 4-lane MIPI CSI <br/> 1x 4-lane MIPI DSI | Dual 4-lane MIPI CSI/DSI transceivers |
+| 40-PIN Header| yes | yes | yes | 
+| LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
+|Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Изображение мигает</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+
+<span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
+
+### Начало работы {#sige-manual-getting-started}
+
+Прежде чем начать использовать продукт ArmSoM-Sige, подготовьте следующие предметы:
+
+#### Необходимые инструменты {#sige-manual-tools-required}
+* Источник питания
+* Установка системы (выберите один):
+  * Встроенная загрузка eMMC
+    * USB Кабель Type-C для записи изображений на серию Sige из порта typec, для подключения серии Sige к ПК необходим кабель передачи данных Type-C.
+  * Загрузка карты MicroSD/TF
+    * Карта MicroSD/TF-карта класса 10 или выше, с SDHC не менее 8GB и устройством для чтения карт
+    * Следующие высокоскоростные TF-карты были протестированы и проверены командой ArmSoM:
+      * SanDisk 32GB TF (MicroSD) (рекомендуется для разработчиков)
+      * Выделенная карта памяти SanDisk 32GB TF (MicroSD) для видеорегистраторов и мониторинга безопасности (рекомендуется для долгосрочной эксплуатации)
+      * SanDisk TF 8G Класс 10 microSD
+      * SanDisk TF 128G Класс 10 microSD XC TF 128G 48MB/S
+
+Вы можете настроить Sige как интерактивный компьютер с рабочим столом или как автономный компьютер, доступный только через сеть. Чтобы настроить Sige в качестве автономного компьютера, настройте имя хоста, учетную запись пользователя, сетевое подключение и SSH во время первоначальной установки ОС. Если вы хотите использовать Sige напрямую, вам потребуются следующие дополнительные аксессуары:
+
+**Дополнительные аксессуары**
+* Клавиатура и мышь
+* HDMI Монитор и HDMI Кабель
+* Ethernet-кабель
+* Модуль камеры
+  * Рекомендуется: [камера-модуль1](./armsom-camera-module1) модуль.
+* ЖК-дисплей
+  * Рекомендуется: [Дисплей 10 HD](./armsom-display-10-hd).
+* Аудиокабель, вертикальное гнездо 0.8mm.
+* Батарея RTC, вертикальное гнездо 0.8mm.
+* Вентилятор, 0.8mm вертикальная розетка.
+
+#### Источник питания {#sige-manual-power-supply}
+
+В таблице ниже показаны характеристики мощности, необходимые для питания серии ArmSoM-Sige. Можно использовать любой качественный блок питания, обеспечивающий правильный режим питания.
+
+| Модель    | Рекомендуемая мощность (напряжение/ток) | Режим мощности |
+| -------- | ---------------------------------- | ---------- |
+| Sige7    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-ПД     |
+| Sige5    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-ПД     |
+| Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-ПД     |
+| Sige1    | 5V/2.5A, 12V/2A                    | Не-ПД     |
+
+Вставьте источник питания в порт с надписью «DCIN». Пожалуйста, убедитесь, что используете правильный порт!
+
+<span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
+
+### Изображение мигает {#sige-manual-image-flashing}
+
+<div class="cards">
+    <a href="./getting-start/flash-img" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>🎇</i>
+            </div>
+            <div class="content">
+                <h2>Флэш-образ системы</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+<span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
+
+### Использование интерфейса {#sige-manual-interface-usage}
+
+Если вы используете продукты ArmSoM-Sige впервые, ознакомьтесь с аппаратными интерфейсами каждого продукта, чтобы лучше понять следующее содержание.
+
+| Аппаратный интерфейс | [Sige7](./armsom-sige7#hardware-interface) | [Sige5](./armsom-sige5#hardware-interface) | [Sige1](./armsom-sige1#hardware-interface) |
+| ------------------ | ------------------------------------------ | ----------------------------------------- | ----------------------------------------- |
+
+#### Отладка последовательного порта {#sige-manual-debug-serial-port}
+
+Подключите последовательный кабель USB к TTL следующим образом:
+
+![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+
+<div className="armsom-image-caption">вооружение-sige7-отладка</div>
+
+
+| Sige7/5/3/1       | Подключение | Последовательный модуль |
+| ----------------- | ---------- | ------------- |
+| **GND** (контактный номер 6)   | --->       | GND           |
+| **TX** (контактный номер 8)    | --->       | RX            |
+| **RX** (контактный номер 10)   | --->       | TX            |
+
+#### Ethernet-порт {#sige-manual-ethernet-port}
+
+1. Сначала подключите один конец сетевого кабеля к порту Ethernet ArmSoM-SigeX, а другой конец — к маршрутизатору. Убедитесь, что сеть работает.
+2. После загрузки системы она автоматически назначит IP-адрес порту Ethernet через DHCP без какой-либо дополнительной настройки.
+3. Чтобы проверить IP-адрес в системе ArmSoM-SigeX Linux, используйте следующую команду:
+
+```bash
+armsom@armsom-sige7:~$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: enP4p65s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether c6:9c:b0:7e:2b:1f brd ff:ff:ff:ff:ff:ff permaddr aa:a6:84:1b:0d:21
+    inet 192.168.10.54/24 brd 192.168.10.255 scope global dynamic noprefixroute enP4p65s0
+       valid_lft 86221sec preferred_lft 86221sec
+    inet6 fe80::5bb0:d96f:926d:b334/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: enP2p33s0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether be:ed:22:01:47:d9 brd ff:ff:ff:ff:ff:ff permaddr a2:fb:fa:79:de:fb
+4: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state DORMANT group default qlen 1000
+    link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+```
+
+Есть три способа проверить IP-адрес ArmSoM-SigeX после его запуска:
+
+- Подключите монитор HDMI, войдите в систему и используйте команду терминала. `ip a` для просмотра IP-адреса.
+- Используйте [отладка последовательного порта](#sige-manual-debug-serial-port) терминал и введите `ip a` Команда для проверки IP-адреса.
+- Если ни последовательный порт отладки, ни монитор HDMI недоступны, вы можете проверить IP-адрес порта Ethernet ArmSoM-SigeX через интерфейс управления маршрутизатора. Однако иногда этот метод может не отображать IP-адрес ArmSoM-SigeX. Если вы его не видите, попробуйте выполнить следующие действия по устранению неполадок:
+  - Проверьте, правильно ли запустилась система Linux. Если зеленый свет на ArmSoM-SigeX горит постоянно, это обычно означает, что система загрузилась правильно; если горит только красный индикатор, система не загрузилась должным образом.
+  - Убедитесь, что сетевой кабель надежно подключен, или попробуйте другой кабель.
+  - Попробуйте использовать другой роутер. Общие проблемы с маршрутизаторами включают невозможность назначить IP-адреса или назначить их правильно, но не отобразить их в интерфейсе маршрутизатора.
+  - Если альтернативный маршрутизатор недоступен, используйте монитор HDMI или последовательный порт отладки для проверки IP-адреса.
+
+:::tip
+
+Обратите внимание, что DHCP, автоматически назначающий IP-адрес ArmSoM-SigeX, не требует дополнительной настройки.
+
+:::
+
+4. Используйте `ping` инструмент для проверки сетевого подключения.
+
+Команда для проверки сетевого подключения показана ниже. Вы можете остановить `ping` команду с помощью сочетания клавиш Ctrl+C.
+
+```bash
+armsom@armsom-sige7:~$ ping www.baidu.com
+PING www.a.shifen.com (183.2.172.185): 56 data bytes
+64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+^C
+--- www.a.shifen.com ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+```
+
+#### WIFI {#sige-manual-wifi}
+
+Продукты серии ArmSoM-Sige оснащены встроенным модулем Wi-Fi, поэтому нет необходимости во внешних сетевых устройствах. Они используют [стандартная антенна 4-го поколения](https://www.armsom.org/product-page/sige7-metal-shell).
+
+**Подключение к WIFI через командную строку в образе сервера**
+
+1. Сначала войдите в систему Linux одним из следующих способов:
+   - Если ArmSoM-SigeX подключен к сетевому кабелю, вы можете войти в систему удаленно через SSH.
+   - Если ArmSoM-SigeX подключен через последовательный порт отладки, используйте последовательный терминал для входа в систему Linux.
+   - Если ArmSoM-SigeX подключен к монитору HDMI, вы можете войти в систему Linux через дисплей HDMI.
+
+2. Используйте `nmcli dev wifi` Команда для сканирования доступных точек доступа WIFI:
+
+   ```bash
+   # 1. Enable WIFI
+   armsom@armsom-sige:/# nmcli r wifi on
+   # 2. Scan for WIFI
+   armsom@armsom-sige:/# nmcli dev wifi
+   # 3. Connect to a WIFI network
+   armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   ```
+
+   ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
+
+3. Используйте `nmcli` команда для подключения к отсканированному WIFI:
+
+   - Заменить `wifi_name` с названием точки доступа WIFI, к которой вы хотите подключиться.
+   - Заменить `wifi_password` с паролем для точки доступа WIFI.
+
+   ```bash
+   armsom@armsom-sige7:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
+   Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
+   ```
+
+4. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WIFI:
+
+   ```bash
+   armsom@armsom-sige7:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86321sec preferred_lft 86321sec
+       inet6 fe80::850d:3119:e0:afa3/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+5. Используйте `ping` команда для проверки подключения к сети WIFI. Вы можете прервать `ping` команда с помощью сочетания клавиш Ctrl+C:
+
+   ```bash
+   armsom@armsom-sige7:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Подключение к WIFI через графический интерфейс на образе сервера**
+
+1. Войдите в систему Linux одним из следующих способов:
+   - Если плата разработки подключена к сетевому кабелю, вы можете войти в систему удаленно через SSH.
+   - Если плата разработки подключена через последовательный порт отладки, используйте последовательный терминал для входа в систему Linux (используйте MobaXterm для последовательного программного обеспечения, поскольку minicom не может отображать графический интерфейс).
+   - Если плата разработки подключена к монитору HDMI, войдите в систему Linux через дисплей HDMI.
+
+2. Введите `nmtui` Команда в терминале, чтобы открыть интерфейс подключения WIFI:
+
+   ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
+
+   ```bash
+   armsom@armsom-sige7:~$ nmtui
+   ```
+
+3. Выберите «Активировать соединение» и нажмите Enter:
+
+   ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
+
+4. Выберите точку доступа WIFI, к которой хотите подключиться, и введите пароль. После успешного подключения рядом с именем подключенного WIFI появится звездочка «*»:
+
+   ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
+
+5. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WIFI:
+
+   ```bash
+   armsom@armsom-sige7:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86316sec preferred_lft 86316sec
+       inet6 fe80::a422:3494:3147:92d/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+6. Используйте `ping` команда для проверки подключения к сети WIFI. Вы можете прервать `ping` команда с помощью сочетания клавиш Ctrl+C:
+
+   ```bash
+   armsom@armsom-sige7:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Метод тестирования изображения рабочего стола**
+
+1. Нажмите значок конфигурации сети на рабочем столе (не подключайте сетевой кабель во время тестирования WIFI).
+2. После подключения к WIFI откройте браузер и проверьте, есть ли у вас доступ к Интернету:
+
+   ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
+
+**Настройки сети**
+<div class="cards">
+<a href="./getting-start/startup/#3-login-method" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🎾</i>
+        </div>
+        <div class="content">
+            <h2>Методы входа</h2>
+            <p>Доступ к последовательному порту, доступ по SSH</p>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#56-static-network-configuration" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🌐</i>
+        </div>
+        <div class="content">
+            <h2>Установить статический IP-адрес</h2>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#57-create-wifi-hotspot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>Точка доступа Wi-Fi</h2>
+        </div>
+    </div>
+</a>
+</div>
+
+#### BT {#sige-manual-bt}
+
+```
+# 1. Activate bluetooth  
+armsom@armsom-sige7:/# service bluetooth start
+# 2. Enter to bluetoothctl
+armsom@armsom-sige7:/# bluetoothctl
+# 3. Input the below commands to connect
+armsom@armsom-sige7:/# power on
+armsom@armsom-sige7:/# agent on
+armsom@armsom-sige7:/# default-agent
+armsom@armsom-sige7:/# scan on
+armsom@armsom-sige7:/# pair yourDeviceMAC
+```
+#### HDMI {#sige-manual-hdmi}
+
+| Модель | Sige7 | Sige5 | Sige3 | Sige1 |
+| ----- | ----- | ----- | ----- | ----- |
+| Разрешение | 8Kp60 | 4Кр120 | 4Kp60 | 4Kp60 |
+
+1. Подключите ArmSoM-Sige к дисплею HDMI с помощью кабеля HDMI.
+2. Если после загрузки системы Linux на дисплее HDMI отображается изображение, интерфейс HDMI работает правильно.
+
+:::tip
+
+Обратите внимание, что многие ноутбуки, хотя и имеют порты HDMI, обычно имеют только выход HDMI и не поддерживают вход HDMI. Это означает, что вы не можете отображать вывод HDMI с другого устройства на экране ноутбука. Прежде чем подключать HDMI платы разработки к порту HDMI ноутбука, убедитесь, что ваш ноутбук поддерживает HDMI функциональность. Если дисплея нет, сначала проверьте, является ли ваша система настольной версией; версии сервера могут отображать только терминал.
+
+:::
+
+##### HDMI к тесту дисплея VGA {#sige-manual-hdmi-to-vga-display-test}
+1. Необходимые аксессуары:
+- Конвертер HDMI в VGA
+- Кабель VGA и дисплей с портом VGA.
+
+2. Тест дисплея с HDMI на VGA показан ниже:
+
+![sige-hdmi-vga](/img/general-tutorial/sige-hdmi-vga.jpg)
+
+<div className="armsom-image-caption">Sige-HDMI-VGA</div>
+
+
+:::tip
+
+При использовании преобразования HDMI в VGA дополнительная настройка для продуктов ArmSoM-Sige или системы Linux не требуется. Если у вас возникли проблемы, проверьте преобразователь HDMI в VGA, кабель VGA и дисплей на наличие проблем.
+
+:::
+#### USB {#sige-manual-usb}
+
+| Модель | Sige7 | Sige5 | Sige3 | Sige1 |
+| ----- | ----- | ----- | ----- | ----- |
+| USB | 1x Type-C 3.0, 1x USB3.0, 1x USB2.0 | 1x Type-C 3.0, 1x USB3.0, 1x USB2.0 | 1x Type-C 3.0, 1x USB3.0, 1x USB2.0 | 2x USB2.0 |
+
+:::info
+
+Интерфейсы USB можно расширить с помощью концентратора USB.
+
+:::
+
+##### Тестирование USB Мыши или Клавиатуры {#sige-manual-testing-usb-mouse-or-keyboard}
+1. Вставьте клавиатуру USB в порт USB продукта ArmSoM-Sige.
+2. Подключите изделие ArmSoM-Sige к дисплею HDMI.
+3. Если мышь или клавиатура нормально управляют системой, интерфейс USB работает правильно (мышь будет работать только в настольных версиях системы).
+
+##### Тестирование устройства хранения USB {#sige-manual-testing-usb-storage-device}
+1. Вставьте флэш-накопитель USB или внешний жесткий диск USB в порт USB продукта ArmSoM-Sige.
+2. Выполните следующую команду; если ты видишь `sdX` вывод, диск USB распознан успешно:
+```
+armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+major minor  #blocks  name
+   8        0  122880000 sda
+```
+3. Используйте `mount` команда для подключения диска USB к `/mnt` и просмотрите файлы на диске USB:
+```
+armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+```
+4. После установки используйте `df -h` Команда для проверки использования емкости диска USB и точки монтирования:
+```
+armsom@armsom-sige7:/test# df -h | grep "sd"
+/dev/sda        4.7G  4.7G     0  100% /test
+```
+
+##### USB Камера {#sige-manual-usb-camera}
+
+1. Подготовьте камеру USB, поддерживающую протокол UVC, и подключите ее к порту USB продукта ArmSoM-Sige.
+
+2. Используйте `v4l2-ctl` команда для просмотра информации об узле устройства камеры USB, которая должна быть `/dev/video0`:
+```
+armsom@armsom-sige7:/# v4l2-ctl --list-devices
+Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
+        /dev/video40
+        /dev/video41
+        /dev/media4
+```
+
+3. В настольной системе вы можете использовать тестовый стенд Cheese/V4L2, чтобы напрямую открыть камеру USB.
+
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+
+<div className="armsom-image-caption">Sige-USB-камера</div>
+
+
+Вы также можете использовать команды терминала для предварительного просмотра камеры:
+```bash
+armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
+```
+
+Чтобы сделать снимок:
+```bash
+armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+```
+
+Чтобы записать видео:
+```bash
+gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
+```
+
+![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+
+<div className="armsom-image-caption">оружие-sige7-gst</div>
+
+
+#### М.2 Ключ М {#sige-manual-m2-key-m}
+
+ArmSoM-Sige7/5/3 имеет разъем M.2 Key M:
+
+- Изделие оснащено разъемом M.2 Key M на задней панели. На плате имеется стандартное монтажное отверстие M.2 2280 для установки твердотельного накопителя M.2 2280 NVMe.  
+  **<font color='red'>Примечание. Этот интерфейс M.2 не поддерживает твердотельные накопители M.2 SATA.</font>**
+
+```
+armsom@armsom-sige:/# mkdir temp
+armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+```
+
+#### Аудио {#sige-manual-audio}
+
+Просмотр звуковых карт в системе:  
+
+```bash 
+armsom@armsom-sige:/# aplay -l  
+**** List of PLAYBACK Hardware Devices ****  
+card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
+ Subdevices: 1/1  
+ Subdevice #0: subdevice #0  
+card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
+  Subdevices: 1/1  
+  Subdevice #0: subdevice #0  
+card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
+  Subdevices: 1/1  
+  Subdevice #0: subdevice #0
+```
+
+#### FAN {#sige-manual-fan}
+
+Изделия Sige оснащены вентилятором 5V с разъемом 0.8mm.
+
+В настоящее время вентилятор работает в пяти состояниях по умолчанию:
+
+| Температурный диапазон | Государство | PWM Скорость |
+| ----------------- | ----- | --------- |
+| Менее 50°C    | 0     | 0         |
+| 50°C - 55°C       | 1     | 50        |
+| 55°C - 60°C       | 2     | 100       |
+| 60°C - 65°C       | 3     | 150       |
+| 65°C - 70°C       | 4     | 200       |
+| Выше 70°C        | 5     | 250       |
+
+```
+// Check current fan speed
+armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+```
+
+#### 40 ПИН-код {#sige-manual-40-pin}
+
+Продукты Sige имеют разъем 40-PIN GPIO, совместимый с большинством датчиков, представленных на рынке.   
+
+##### Проводка-армбиан Инструкция {#sige-manual-wiring-armbian-instructions}
+
+Загрузите код электропроводки с сайта [проводка-армбиан](https://github.com/ArmSoM/wiring-armbian).
+
+- Проверьте вывод `gpio readall` команда, как показано ниже:
+
+:::note
+
+Ниже приведены исторические данные Sige7 от WiringOP, а не ссылки на проводку для текущих плат. Его старое сопоставление контактов 13/15 отличается от схемы V1.1: 13=GPIO3_C0 (112), 15=GPIO3_B7 (111). Следуйте определению контактов продукта и проверьте соответствие установленной платы WiringOP. Не используйте повторно эти номера примеров на других моделях Sige.
+
+:::
+
+```
+ +------+-----+----------+--------+---+  ArmSoM-Sige7(BPI-M7) +---+--------+----------+-----+------+  
+ | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |  
+ +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+  
+ |      |     |     3.3V |        |   |  1 || 2  |   |        | 5V       |     |      |  
+ |  139 |   0 |    SDA.7 |     IN | 1 |  3 || 4  |   |        | 5V       |     |      |  
+ |  138 |   1 |    SCL.7 |     IN | 1 |  5 || 6  |   |        | GND      |     |      |  
+ |  115 |   2 |    PWM15 |    OUT | 0 |  7 || 8  | 1 | ALT10  | GPIO0_B5 | 3   | 13   |  
+ |      |     |      GND |        |   |  9 || 10 | 1 | ALT10  | GPIO0_B6 | 4   | 14   |  
+ |  113 |   5 | GPIO3_C1 |     IN | 0 | 11 || 12 | 1 | IN     | GPIO3_B5 | 6   | 109  |  
+ |  111 |   7 | GPIO3_B7 |     IN | 0 | 13 || 14 |   |        | GND      |     |      |  
+ |  112 |   8 | GPIO3_C0 |     IN | 0 | 15 || 16 | 0 | IN     | GPIO3_A4 | 9   | 100  |  
+ |      |     |     3.3V |        |   | 17 || 18 | 1 | IN     | GPIO4_C4 | 10  | 148  |  
+ |   42 |  11 | SPI0_TXD |     IN | 1 | 19 || 20 |   |        | GND      |     |      |  
+ |   41 |  12 | SPI0_RXD |     IN | 1 | 21 || 22 |   |        | SARADC_IN4 |     |      |  
+ |   43 |  14 | SPI0_CLK |     IN | 1 | 23 || 24 | 1 | IN     | SPI0_CS0 | 15  | 44   |  
+ |      |     |      GND |        |   | 25 || 26 | 1 | IN     | SPI0_CS1 | 16  | 45   |  
+ |  150 |  17 | GPIO4_C6 |     IN | 1 | 27 || 28 | 0 | OUT    | GPIO4_C5 | 18  | 149  |  
+ |   63 |  19 | GPIO1_D7 |     IN | 1 | 29 || 30 |   |        | GND      |     |      |  
+ |   47 |  20 | GPIO1_B7 |     IN | 1 | 31 || 32 | 0 | IN     | GPIO3_C2 | 21  | 114  |  
+ |  103 |  22 | GPIO3_A7 |     IN | 1 | 33 || 34 |   |        | GND      |     |      |  
+ |  110 |  23 | GPIO3_B6 |     IN | 0 | 35 || 36 | 0 | IN     | GPIO3_B1 | 24  | 105  |  
+ |    0 |  25 | GPIO0_A0 |     IN | 1 | 37 || 38 | 0 | IN     | GPIO3_B2 | 26  | 106  |  
+ |      |     |      GND |        |   | 39 || 40 | 1 | IN     | GPIO3_B3 | 27  | 107  |  
+ +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+  
+ | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |  
+ +------+-----+----------+--------+---+  ArmSoM-Sige7(BPI-M7) +---+--------+----------+-----+------+  
+```
+
+- Установите вывод GPIO в режим вывода. Третий параметр требует номера wPi, соответствующего выводу.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+```
+
+- Установите вывод GPIO для вывода низкого уровня. После настройки можно измерить напряжение на выводе мультиметром; если отображается 0V, низкий уровень установлен успешно.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+```
+
+- Установите вывод GPIO для вывода высокого уровня. После настройки можно измерить напряжение на выводе мультиметром; если отображается 3.3V, высокий уровень установлен успешно.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+```
+
+- Метод настройки для других контактов аналогичен; просто измените номер wPi на номер соответствующего контакта.
+
+#### RGB LED {#sige-manual-rgb-led}
+
+Sige оснащен двумя светодиодными индикаторами пользователя: зеленым и красным. 
+
+- Пользовательский зеленый светодиод  
+  Постоянно указывает работающее ядро по умолчанию.   
+
+- Пользовательский красный светодиод
+  По умолчанию выключено, может контролироваться пользователем.  
+
+Пользователи могут управлять с помощью команд:   
+
+```  
+armsom@armsom-sige:/# sudo su  
+armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger  
+armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+```
+
+#### RTC {#sige-manual-rtc}
+
+- Sige имеет **hym8563** РТК-чип.  
+- Сначала вставьте батарею RTC, используя контактный разъем 2, чтобы подать питание на микросхему RTC.
+- Обратите внимание, что мы должны оставить батарею RTC в разъеме RTC и подтвердить создание устройства rtc hym8563. 
+
+```bash 
+armsom@armsom-sige:/# dmesg | grep rtc  
+[ 6.407133] rtc-hym8563 6-0051: rtc information is valid  
+[ 6.412731] rtc-hym8563 6-0051: registered as rtc0  
+[ 6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)  
+```
+
+- Найдите rtc0, затем используйте следующие команды для установки системного времени и синхронизации с rtc0:  
+
+```bash
+armsom@armsom-sige7:/# hwclock -r  
+2023-11-03 10:32:40.461910+00:00  
+armsom@armsom-sige7:/# date  
+Fri 3rd Nov 10:33:12 UTC 2023
+armsom@armsom-sige7:/# hwclock -w  
+armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom-sige7:/# poweroff  
+```
+
+- Выключите батарею RTC на 10+ минут, вставьте батарею снова, загрузите Sige7 и проверьте, синхронизированы ли RTC с системными часами:   
+
+```bash
+armsom@armsom-sige7:/# hwclock -r  
+2023-11-03 10:35:40.461910+00:00  
+armsom@armsom-sige7:/# date
+Fri 3rd Nov 10:36:01 UTC 2023
+```
+
+#### MIPI CSI {#sige-manual-mipi-csi}
+##### Использование ArmSoM Camera-Module1 {#sige-manual-using-armsom-camera-module1}
+
+В камере используется [камера-модуль1](./armsom-camera-module1). После подключения и включения модуля камеры вы можете просмотреть журнал загрузки.
+
+```bash
+root@armsom-sige7:/# dmesg | grep ov13850
+[    2.302905] ov13850 5-0010: driver version: 00.01.05
+[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
+[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
+[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
+[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
+[    2.303213] ov13850 5-0010: could not get default pinstate
+[    2.303220] ov13850 5-0010: could not get sleep pinstate
+[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
+[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
+[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
+```
+
+##### Снимайте изображения с помощью `v4l2-ctl` {#sige-manual-capture-images-using-v4l2-ctl}
+
+```bash
+# MIPI-CSI1
+root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+# MIPI-CSI0
+root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+```
+
+##### Запишите видео с помощью `gst-launch-1.0` {#sige-manual-record-video-using-gst-launch-10}
+
+```bash
+# MIPI-CSI1
+root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+# MIPI-CSI0
+root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+root@armsom-sige3:/# gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+```
+
+![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+
+<div className="armsom-image-caption">вооружение-w3-imx415-камера</div>
+
+
+[ArmSoM Модуль камеры1](./armsom-camera-module1)
+ 
+#### MIPI ДСИ {#sige-manual-mipi-dsi}
+
+ArmSoM-Sige7/5/3 поддерживает максимальное разрешение до 4K@60Hz..
+
+1. Подключите кабели, как показано на рисунке ниже.
+
+![sige7-display-10-hd](/img/general-tutorial/display-10-hd.png)
+
+<div className="armsom-image-caption">sige7-display-10-hd</div>
+
+
+2. Настройка 10.1-дюймового MIPI ЖК-экрана
+
+- По умолчанию для изображения Linux не включена конфигурация ЖК-экрана MIPI. Чтобы использовать ЖК-экран MIPI, вам необходимо включить его вручную.
+
+- Использование `nano` открыть `/boot/armbianEnv.txt` файл:
+
+```bash
+sudo nano /boot/armbianEnv.txt
+```
+
+- В этом файле найдите или добавьте ключевое слово «overlays=".
+
+```bash
+// Choose according to your product
+overlays=armsom-sige7-display-10hd // Sige7
+overlays=armsom-sige5-display-10hd // Sige5
+overlays=armsom-sige3-display-10hd // Sige3
+```
+
+Сочетания клавиш: Ctrl + S для сохранения, Ctrl + X для выхода.
+
+После редактирования перезагрузите устройство, чтобы применить настройки наложений и поддержать дисплей 10 HD.
+
+<span id="sige-manual-doc-section-4" className="armsom-section-anchor" />
+
+### CPU/GPU/NPU/DDR {#sige-manual-cpugpunpuddr}
+
+В следующем примере используется Sige7, чтобы проиллюстрировать, как установить фиксированную частоту и режимы производительности для ЦП, графического процессора, NPU и DDR.
+
+#### Настройки фиксированной частоты {#sige-manual-fixed-frequency-settings}
+##### Фиксированная частота процессора {#sige-manual-cpu-fixed-frequency}
+ЦП ArmSoM-Sige7 состоит из 4 ядер A55 и 4 ядер A76, управляемых тремя отдельными группами. Узлы следующие:
+
+```
+/sys/devices/system/cpu/cpufreq/policy0: (corresponding to 4 A55: CPU0-3)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+/sys/devices/system/cpu/cpufreq/policy4: (corresponding to 2 A76: CPU4-5)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+/sys/devices/system/cpu/cpufreq/policy6: (corresponding to 2 A76: CPU6-7)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
+408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
+conservative ondemand userspace powersave performance schedutil 
+```
+
+По умолчанию установлен режим автоматического масштабирования частоты: schedutil (для восстановления установите этот режим).
+
+###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // Set frequency to 2016000
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // Verify if set successfully
+2016000
+```
+Две другие группы ЦП можно настроить аналогичным образом, управляя соответствующими узлами.
+
+##### Фиксированная частота графического процессора {#sige-manual-gpu-fixed-frequency}
+###### Путь к узлу графического процессора {#sige-manual-gpu-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
+available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
+1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+По умолчанию установлен режим автоматического масштабирования частоты: simple_ondemand (для восстановления установите этот режим).
+
+###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-1}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // Set frequency to 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
+1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
+28@300000000Hz
+```
+
+##### Фиксированная частота DDR {#sige-manual-ddr-fixed-frequency}
+###### Путь к узлу DDR {#sige-manual-ddr-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
+available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
+528000000 1068000000 1560000000 2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+По умолчанию установлен режим автоматического масштабирования частоты: dmc_ondemand (для восстановления установите этот режим).
+
+###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-2}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // Set frequency to 2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
+2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/load  // Check DDR load
+7@528000000Hz
+```
+
+##### Фиксированная частота NPU {#sige-manual-npu-fixed-frequency}
+###### Путь к узлу NPU {#sige-manual-npu-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
+available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies       
+200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes 
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+По умолчанию установлен режим автоматического масштабирования частоты: simple_ondemand (для восстановления установите этот режим).
+
+###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-3}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // Set frequency to 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
+1000000000
+root@armsom-sige7:/ # cat /sys/kernel/debug/rknpu/load // Check NPU load
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+```
+
+#### Режимы производительности {#sige-manual-performance-modes}
+
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fb000000.gpu/governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+```
+
+<!-- SIGE_MANUAL_END -->

@@ -1,3 +1,4 @@
+import localizeText from '@site/src/utils/localizeText';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
@@ -11,7 +12,7 @@ const activeClass = 'table-of-contents__link--active';
 
 export default function CollapsibleDocTOC({toc, minHeadingLevel, maxHeadingLevel, collapsible}) {
   const {i18n: {currentLocale}} = useDocusaurusContext();
-  const zh = currentLocale === 'zh';
+
   const tree = useFilteredAndTreeifiedTOC({toc, minHeadingLevel, maxHeadingLevel});
   const navRef = useRef(null);
   const lastActive = useRef(null);
@@ -93,7 +94,7 @@ export default function CollapsibleDocTOC({toc, minHeadingLevel, maxHeadingLevel
                   className={styles.toggle}
                   aria-expanded={expanded.has(node.id)}
                   aria-controls={`doc-toc-${node.id}`}
-                  aria-label={`${zh ? (expanded.has(node.id) ? '收起' : '展开') : (expanded.has(node.id) ? 'Collapse' : 'Expand')} ${node.value.replace(/<[^>]*>/g, '')}`}
+                  aria-label={`${expanded.has(node.id) ? localizeText(currentLocale, 'Collapse', '收起') : localizeText(currentLocale, 'Expand', '展开')} ${node.value.replace(/<[^>]*>/g, '')}`}
                   onClick={() => toggle(node.id)}>
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                     <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -109,7 +110,7 @@ export default function CollapsibleDocTOC({toc, minHeadingLevel, maxHeadingLevel
   }
 
   if (!tree.length) return null;
-  const title = zh ? '本页目录' : 'On this page';
+  const title = localizeText(currentLocale, "On this page", "本页目录");
   return (
     <nav ref={navRef} className={`${styles.toc} theme-doc-toc-desktop thin-scrollbar`} aria-label={title}>
       <div className={styles.header}>
@@ -121,8 +122,8 @@ export default function CollapsibleDocTOC({toc, minHeadingLevel, maxHeadingLevel
         </div>
         {branches.length > 0 && (
           <div className={styles.actions}>
-            <button type="button" disabled={expanded.size === branches.length} onClick={() => setExpanded(new Set(branches))}>{zh ? '全部展开' : 'Expand all'}</button>
-            <button type="button" disabled={expanded.size === 0} onClick={() => setExpanded(new Set())}>{zh ? '全部收起' : 'Collapse all'}</button>
+            <button type="button" disabled={expanded.size === branches.length} onClick={() => setExpanded(new Set(branches))}>{localizeText(currentLocale, "Expand all", "全部展开")}</button>
+            <button type="button" disabled={expanded.size === 0} onClick={() => setExpanded(new Set())}>{localizeText(currentLocale, "Collapse all", "全部收起")}</button>
           </div>
         )}
       </div>

@@ -1,0 +1,854 @@
+--- 
+keywords: [armsom, armsom-sige, SBC, maker kit, Rockchip]
+sidebar_label: "Erste Schritte mit der Sige-Serie"
+sidebar_position: 17
+slug: /sige-family-started
+---
+Beschreibung: „Offizielle ArmSoM technische Dokumentation für das Sige Family Benutzerhandbuch. Hier finden Sie Produktspezifikationen, Konfigurationsschritte, Nutzungsanleitungen und eingebettete Entwicklungsreferenzen.“
+Bild: /img/armsom-social-card.png
+# Benutzerhandbuch der Sige-Familie  {#sige-family-user-manual}
+
+Das Sige-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von Sige-Produkten und die notwendigen Vorbereitungen zu verstehen, um mit der Verwendung Ihres ArmSoM-Sige🚀 zu beginnen
+
+<details>
+    <summary>
+       Vergleich der Spezifikationen für Sige7/5/3/1
+    </summary>
+
+|        | Sige7  | Sige5 | Sige3 |Sige1 |
+| --------- | ----- | --- |--- | --- | 
+| SoC-Prozess | 8nm | 8nm | 22nm | 28nm |  
+| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz und Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz und Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
+| GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM Mali-450 GPU |
+| NPU | 6TOPS@INT8(3 NPU-Kern)  | 6TOPS@INT8(2 NPU-Kern) | 1TOP@INT8 | - |
+| RAM | 4GB/8GB/16GB/32GB 64-Bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-Bit LPDDR4x |  2/4GB 32-Bit LPDDR4x|
+| eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
+| TF-Karte | Molex-Steckplatz, Spezifikationsversion 2.x/3.x/4.x (SDSC/SDHC/SDXC)| Ja| Ja |   Ja|
+| Ausgabe | 1x HDMI 2.1, unterstützt 8K@60fps <br/> 1x MIPI DSI bis 4K@60fps <br/> 1x DP 1.4 bis 8K@30fps | 1x HDMI 2.1, unterstützt 4K@120fps <br/> 1x MIPI DSI, bis 2K@60fps <br/>  1x DP1.4, bis 4K@120fps | 1x MIPI DSI bis 2K@60fps <br/> 1x HDMI OUT2.0, unterstützt 4K@60fps |  1x HDMI OUT2.0b, unterstützt 4K@60fps|
+| Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 und AVS2 usw. bis 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
+| Encoder | 8K@30fps H.265 / H.264| H.264 und H.265 bis 4K@60fps| 1080P60 H.264/H.265 | H.264 und H.265 bis to1080@60fps|
+| WLAN | AP6275P Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDB | SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDB |   SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDBs | SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDBs|
+| PCIE | PCIe 3.0 4-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 2.1 1-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 3.0 2-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt |  - |
+| Ethernet | 2x 2.5G Ethernet |   2x Gigabit-Ethernet| Gigabit-Ethernet und 2.5G-Ethernet| Gigabit-Ethernet und 2.5G-Ethernet|
+| USB Gastgeber | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
+| USB-C | 1x USB-C Stromanschluss & 1x USB Typ-C 3.0（DP1.4/OTG） | 1x USB-C Stromanschluss & 1x USB Typ-C 3.0（DP1.4/OTG）| 1x USB-C Stromanschluss & 1x USB3.0 OTG |  1x USB-C Stromanschluss & 1x USB2.0 OTG|
+| MIPI CSI/DSI | 2x 4-Spur MIPI CSI <br/> 1x 4-Lane MIPI DSI | 2x 4-Spur MIPI CSI <br/> 1x 4-Lane MIPI DSI | 1x 4-Spur MIPI CSI <br/> 1x 4-Lane MIPI DSI  |   -|
+| 40-PIN-Header| ja | ja | ja | ja |
+| LEDs | 2x LEDs | 2x LEDs |2x LEDs |  2x LEDs|
+|Brettabmessungen| 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm |
+
+</details>
+
+<!-- ## Comparison of Sige7/5 and RPI5 Specifications
+|        | Sige7  | Sige5 | Raspberry Pi5 |
+| --------- | ----- | --- |--- | 
+| SoC Process | 8nm | 8nm | 16nm |
+| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
+| GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
+| NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
+| TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
+| Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
+| Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
+| Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
+| Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
+| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
+| USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
+| USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
+| MIPI CSI/DSI | 2x 4-lane MIPI CSI <br/> 1x 4-lane MIPI DSI | 2x 4-lane MIPI CSI <br/> 1x 4-lane MIPI DSI | Dual 4-lane MIPI CSI/DSI transceivers |
+| 40-PIN Header| yes | yes | yes | 
+| LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
+|Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Erste Schritte</a><a href="#doc-section-2">Bild blinkt</a><a href="#doc-section-3">Schnittstellennutzung</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+
+<span id="doc-section-1" className="armsom-section-anchor" />
+
+## Erste Schritte {#getting-started}
+
+Bevor Sie mit der Verwendung des ArmSoM-Sige-Produkts beginnen, bereiten Sie bitte die folgenden Dinge vor:
+
+### Erforderliche Werkzeuge {#tools-required}
+* Stromversorgung
+* Systeminstallation (wählen Sie eine aus):
+  * Onboard-eMMC-Boot
+    * USB Typ-C-Kabel zum Schreiben von Bildern vom Typc-Anschluss auf die Sige-Serie. Sie benötigen ein Typ-C-Datenkabel, um die Sige-Serie und den PC zu verbinden.
+  * MicroSD-Karte/TF-Karte booten
+    * MicroSD-Karte/TF-Karte, Klasse 10 oder höher, mit mindestens 8GB SDHC und einem Kartenleser
+    * Die folgenden Hochgeschwindigkeits-TF-Karten wurden vom ArmSoM-Team getestet und verifiziert:
+      * SanDisk 32GB TF (MicroSD) (empfohlen für Entwickler)
+      * SanDisk 32GB TF (MicroSD) für Dashcams und Sicherheitsüberwachung, dedizierte Speicherkarte (empfohlen für Langzeitbetrieb)
+      * SanDisk TF 8G-Klasse 10 microSD
+      * SanDisk TF 128G Klasse 10 microSD XC TF 128G 48MB/S
+
+Sie können Sige als interaktiven Computer mit Desktop oder als Headless-Computer konfigurieren, auf den nur über das Netzwerk zugegriffen werden kann. Um Sige als Headless-Computer einzurichten, konfigurieren Sie bei der Erstinstallation des Betriebssystems den Hostnamen, das Benutzerkonto, die Netzwerkverbindung und SSH. Wenn Sie Sige direkt nutzen möchten, benötigen Sie folgendes zusätzliches Zubehör:
+
+**Optionales Zubehör**
+* Tastatur und Maus
+* HDMI Monitor und HDMI Kabel
+* Ethernet-Kabel
+* Kameramodul
+  * Empfohlen: [Kameramodul1](./armsom-camera-module1) Modul.
+* LCD-Display
+  * Empfohlen: [Anzeige 10 HD](./armsom-display-10-hd).
+* Audiokabel, 0.8mm vertikale Buchse.
+* RTC-Batterie, 0.8mm vertikale Buchse.
+* Ventilator, 0.8mm vertikale Steckdose.
+
+### Stromversorgung {#power-supply}
+
+Die folgende Tabelle zeigt die erforderlichen Leistungsspezifikationen für die Stromversorgung der ArmSoM-Sige-Serie. Sie können jedes hochwertige Netzteil verwenden, das den richtigen Strommodus bietet.
+
+| Modell    | Empfohlene Leistung (Spannung/Strom) | Power-Modus |
+| -------- | ---------------------------------- | ---------- |
+| Sige7    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
+| Sige5    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
+| Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
+| Sige1    | 5V/2.5A, 12V/2A                    | Nicht-PD     |
+
+Stecken Sie das Netzteil in den mit „DCIN“ gekennzeichneten Anschluss. Bitte achten Sie darauf, den richtigen Port zu verwenden!
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+## Bild blinkt {#image-flashing}
+
+<div class="cards">
+    <a href="./getting-start/flash-img" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>🎇</i>
+            </div>
+            <div class="content">
+                <h2>Flash-System-Image</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+<span id="doc-section-3" className="armsom-section-anchor" />
+
+## Schnittstellennutzung {#interface-usage}
+
+Wenn Sie ArmSoM-Sige-Produkte zum ersten Mal verwenden, machen Sie sich bitte mit den Hardwareschnittstellen der einzelnen Produkte vertraut, um den folgenden Inhalt besser zu verstehen.
+
+| Hardware-Schnittstelle | [Sige7](./armsom-sige7#hardware-interface) | [Sige5](./armsom-sige5#hardware-interface) | [Sige1](./armsom-sige1#hardware-interface) |
+| ------------------ | ------------------------------------------ | ----------------------------------------- | ----------------------------------------- |
+
+### Debuggen Sie die serielle Schnittstelle {#debug-serial-port}
+
+Schließen Sie das serielle USB-Kabel wie folgt an:
+
+![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+
+<div className="armsom-image-caption">armsom-sige7-debug</div>
+
+
+| Sige7/5/3/1       | Verbindung | Serielles Modul |
+| ----------------- | ---------- | ------------- |
+| **GND** (Pin 6)   | --->       | GND           |
+| **TX** (Pin 8)    | --->       | RX            |
+| **RX** (Pin 10)   | --->       | TX            |
+
+### Ethernet-Port {#ethernet-port}
+
+1. Stecken Sie zunächst ein Ende des Netzwerkkabels in den Ethernet-Port des ArmSoM-SigeX und verbinden Sie das andere Ende mit einem Router. Stellen Sie sicher, dass das Netzwerk funktionsfähig ist.
+2. Nach dem Systemstart weist es dem Ethernet-Port automatisch über DHCP eine IP-Adresse zu, ohne dass eine zusätzliche Konfiguration erforderlich ist.
+3. Um die IP-Adresse im ArmSoM-SigeX Linux-System zu überprüfen, verwenden Sie den folgenden Befehl:
+
+```bash
+armsom@armsom-sige7:~$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: enP4p65s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether c6:9c:b0:7e:2b:1f brd ff:ff:ff:ff:ff:ff permaddr aa:a6:84:1b:0d:21
+    inet 192.168.10.54/24 brd 192.168.10.255 scope global dynamic noprefixroute enP4p65s0
+       valid_lft 86221sec preferred_lft 86221sec
+    inet6 fe80::5bb0:d96f:926d:b334/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: enP2p33s0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether be:ed:22:01:47:d9 brd ff:ff:ff:ff:ff:ff permaddr a2:fb:fa:79:de:fb
+4: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state DORMANT group default qlen 1000
+    link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+```
+
+Es gibt drei Möglichkeiten, die IP-Adresse von ArmSoM-SigeX nach dem Start zu überprüfen:
+
+- Schließen Sie einen HDMI-Monitor an, melden Sie sich beim System an und verwenden Sie den Terminalbefehl `ip a` um die IP-Adresse anzuzeigen.
+- Benutzen Sie die [Debuggen Sie die serielle Schnittstelle](#debug-serial-port) Terminal und geben Sie die ein `ip a` Befehl zum Überprüfen der IP-Adresse.
+- Wenn weder der serielle Debug-Port noch der HDMI-Monitor verfügbar sind, können Sie die IP-Adresse des ArmSoM-SigeX-Ethernet-Ports über die Verwaltungsschnittstelle des Routers überprüfen. Bei dieser Methode kann es jedoch vorkommen, dass die IP-Adresse ArmSoM-SigeX nicht angezeigt wird. Wenn Sie es nicht sehen können, versuchen Sie die folgenden Schritte zur Fehlerbehebung:
+  - Überprüfen Sie, ob das Linux-System ordnungsgemäß gestartet ist. Wenn das grüne Licht am ArmSoM-SigeX dauerhaft leuchtet, bedeutet dies im Allgemeinen, dass das System korrekt gestartet wurde; Wenn nur das rote Licht leuchtet, wurde das System nicht ordnungsgemäß gebootet.
+  - Stellen Sie sicher, dass das Netzwerkkabel fest angeschlossen ist, oder versuchen Sie es mit einem anderen Kabel.
+  - Versuchen Sie es mit einem anderen Router. Zu den häufigen Problemen mit Routern gehört, dass IP-Adressen nicht oder nicht richtig zugewiesen werden können, sie aber nicht auf der Schnittstelle des Routers angezeigt werden.
+  - Wenn kein alternativer Router verfügbar ist, verwenden Sie einen HDMI-Monitor oder den seriellen Debug-Port, um die IP-Adresse zu überprüfen.
+
+:::tip
+
+Beachten Sie, dass für die automatische Zuweisung einer IP-Adresse durch DHCP an den ArmSoM-SigeX keine zusätzliche Konfiguration erforderlich ist.
+
+:::
+
+4. Benutzen Sie die `ping` Tool zur Überprüfung der Netzwerkkonnektivität.
+
+Der Befehl zum Testen der Netzwerkkonnektivität ist unten dargestellt. Sie können das stoppen `ping` Befehl mit der Tastenkombination Strg+C.
+
+```bash
+armsom@armsom-sige7:~$ ping www.baidu.com
+PING www.a.shifen.com (183.2.172.185): 56 data bytes
+64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+^C
+--- www.a.shifen.com ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+```
+
+### WIFI {#wifi}
+
+Die Produkte der ArmSoM-Sige-Serie verfügen über ein integriertes WLAN-Modul, sodass keine externen Netzwerkgeräte erforderlich sind. Sie verwenden a [Standardantenne der 4ten Generation](https://www.armsom.org/product-page/sige7-metal-shell).
+
+**Herstellen einer Verbindung zu WLAN über die Befehlszeile im Server-Image**
+
+1. Melden Sie sich zunächst mit einer der folgenden Methoden beim Linux-System an:
+   - Wenn der ArmSoM-SigeX an ein Netzwerkkabel angeschlossen ist, können Sie sich remote über SSH anmelden.
+   - Wenn das ArmSoM-SigeX über einen seriellen Debug-Port angeschlossen ist, verwenden Sie ein serielles Terminal, um sich beim Linux-System anzumelden.
+   - Wenn der ArmSoM-SigeX an einen HDMI-Monitor angeschlossen ist, können Sie sich über das HDMI-Display am Linux-System anmelden.
+
+2. Benutzen Sie die `nmcli dev wifi` Befehl zum Scannen nach verfügbaren WLAN-Hotspots:
+
+   ```bash
+   # 1. Enable WIFI
+   armsom@armsom-sige:/# nmcli r wifi on
+   # 2. Scan for WIFI
+   armsom@armsom-sige:/# nmcli dev wifi
+   # 3. Connect to a WIFI network
+   armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   ```
+
+   ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
+
+3. Benutzen Sie die `nmcli` Befehl zum Herstellen einer Verbindung zum gescannten WLAN:
+
+   - Ersetzen `wifi_name` mit dem Namen des WLAN-Hotspots, zu dem Sie eine Verbindung herstellen möchten.
+   - Ersetzen `wifi_password` mit dem Passwort für den WLAN-Hotspot.
+
+   ```bash
+   armsom@armsom-sige7:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
+   Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
+   ```
+
+4. Benutzen Sie die `ip addr show wlan0` Befehl zum Anzeigen der WLAN-IP-Adresse:
+
+   ```bash
+   armsom@armsom-sige7:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86321sec preferred_lft 86321sec
+       inet6 fe80::850d:3119:e0:afa3/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+5. Benutzen Sie die `ping` Befehl zum Testen der WIFI-Netzwerkkonnektivität. Sie können das unterbrechen `ping` Befehl mit der Tastenkombination Strg+C:
+
+   ```bash
+   armsom@armsom-sige7:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Herstellen einer Verbindung zu WIFI über die GUI auf dem Server-Image**
+
+1. Melden Sie sich mit einer der folgenden Methoden beim Linux-System an:
+   - Wenn das Entwicklungsboard an ein Netzwerkkabel angeschlossen ist, können Sie sich remote über SSH anmelden.
+   - Wenn das Entwicklungsboard über einen seriellen Debug-Port angeschlossen ist, verwenden Sie ein serielles Terminal, um sich beim Linux-System anzumelden (verwenden Sie MobaXterm für serielle Software, da Minicom die grafische Oberfläche nicht anzeigen kann).
+   - Wenn das Entwicklungsboard mit einem HDMI-Monitor verbunden ist, melden Sie sich über das HDMI-Display am Linux-System an.
+
+2. Geben Sie die ein `nmtui` Befehl im Terminal, um die WIFI-Verbindungsschnittstelle zu öffnen:
+
+   ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
+
+   ```bash
+   armsom@armsom-sige7:~$ nmtui
+   ```
+
+3. Wählen Sie „Verbindung aktivieren“ und drücken Sie die Eingabetaste:
+
+   ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
+
+4. Wählen Sie den WLAN-Hotspot aus, mit dem Sie eine Verbindung herstellen möchten, und geben Sie das Passwort ein. Nach einer erfolgreichen Verbindung erscheint ein Sternchen „*“ neben dem Namen des verbundenen WLANs:
+
+   ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
+
+5. Benutzen Sie die `ip addr show wlan0` Befehl zum Anzeigen der WLAN-IP-Adresse:
+
+   ```bash
+   armsom@armsom-sige7:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86316sec preferred_lft 86316sec
+       inet6 fe80::a422:3494:3147:92d/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+6. Benutzen Sie die `ping` Befehl zum Testen der WIFI-Netzwerkkonnektivität. Sie können das unterbrechen `ping` Befehl mit der Tastenkombination Strg+C:
+
+   ```bash
+   armsom@armsom-sige7:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Testmethode für Desktop-Image**
+
+1. Klicken Sie auf dem Desktop auf das Netzwerkkonfigurationssymbol (stellen Sie sicher, dass Sie während des WLAN-Tests kein Netzwerkkabel anschließen).
+2. Nachdem Sie eine WLAN-Verbindung hergestellt haben, öffnen Sie einen Browser, um zu prüfen, ob Sie auf das Internet zugreifen können:
+
+   ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
+
+**Netzwerkeinstellungen**
+<div class="cards">
+<a href="./getting-start/startup/#3-login-method" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🎾</i>
+        </div>
+        <div class="content">
+            <h2>Anmeldemethoden</h2>
+            <p>Zugriff auf serielle Schnittstelle, SSH-Zugriff</p>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#56-static-network-configuration" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🌐</i>
+        </div>
+        <div class="content">
+            <h2>Statische IP-Adresse festlegen</h2>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#57-create-wifi-hotspot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>WLAN-Hotspot</h2>
+        </div>
+    </div>
+</a>
+</div>
+
+### BT   {#bt}
+
+```
+# 1. Activate bluetooth  
+armsom@armsom-sige7:/# service bluetooth start
+# 2. Enter to bluetoothctl
+armsom@armsom-sige7:/# bluetoothctl
+# 3. Input the below commands to connect
+armsom@armsom-sige7:/# power on
+armsom@armsom-sige7:/# agent on
+armsom@armsom-sige7:/# default-agent
+armsom@armsom-sige7:/# scan on
+armsom@armsom-sige7:/# pair yourDeviceMAC
+```
+### HDMI {#hdmi}
+
+| Modell | Sige7 | Sige5 | Sige3 | Sige1 |
+| ----- | ----- | ----- | ----- | ----- |
+| Auflösung | 8Kp60 | 4Kp120 | 4Kp60 | 4Kp60 |
+
+1. Verbinden Sie den ArmSoM-Sige über ein HDMI-Kabel mit einem HDMI-Display.
+2. Wenn nach dem Booten des Linux-Systems auf dem HDMI-Display ein Bild angezeigt wird, funktioniert die HDMI-Schnittstelle ordnungsgemäß.
+
+:::tip
+
+Beachten Sie, dass viele Laptops zwar über HDMI-Anschlüsse verfügen, aber normalerweise nur über einen HDMI-Ausgang verfügen und HDMI nicht unterstützen. Dies bedeutet, dass Sie den HDMI-Ausgang von einem anderen Gerät nicht auf dem Bildschirm des Laptops anzeigen können. Bevor Sie den HDMI des Entwicklungsboards an den HDMI-Anschluss eines Laptops anschließen, stellen Sie sicher, dass Ihr Laptop HDMI in der Funktionalität unterstützt. Wenn keine Anzeige erfolgt, prüfen Sie zunächst, ob es sich bei Ihrem System um eine Desktop-Version handelt; Serverversionen zeigen möglicherweise nur ein Terminal an.
+
+:::
+
+#### HDMI zum VGA-Anzeigetest {#hdmi-to-vga-display-test}
+1. Benötigtes Zubehör:
+- HDMI zu VGA-Konverter
+- Ein VGA-Kabel und ein Display mit VGA-Anschluss
+
+2. Der HDMI-zu-VGA-Anzeigetest ist unten dargestellt:
+
+![sige-hdmi-vga](/img/general-tutorial/sige-hdmi-vga.jpg)
+
+<div className="armsom-image-caption">sige-hdmi-vga</div>
+
+
+:::tip
+
+Bei Verwendung der HDMI-zu-VGA-Konvertierung ist keine zusätzliche Konfiguration für die ArmSoM-Sige-Produkte oder das Linux-System erforderlich. Wenn Probleme auftreten, überprüfen Sie den HDMI-zu-VGA-Konverter, das VGA-Kabel und das Display auf Probleme.
+
+:::
+### USB {#usb}
+
+| Modell | Sige7 | Sige5 | Sige3 | Sige1 |
+| ----- | ----- | ----- | ----- | ----- |
+| USB | 1x Typ-C 3.0, 1x USB3.0, 1x USB2.0 | 1x Typ-C 3.0, 1x USB3.0, 1x USB2.0 | 1x Typ-C 3.0, 1x USB3.0, 1x USB2.0 | 2x USB2.0 |
+
+:::info
+
+USB-Schnittstellen können durch den Einsatz eines USB-Hubs erweitert werden.
+
+:::
+
+#### Testen von USB Maus oder Tastatur {#testing-usb-mouse-or-keyboard}
+1. Stecken Sie eine USB-Tastatur in den USB-Anschluss des ArmSoM-Sige-Produkts.
+2. Verbinden Sie das ArmSoM-Sige-Produkt mit einem HDMI-Display.
+3. Wenn die Maus oder Tastatur das System normal bedient, funktioniert die USB-Schnittstelle ordnungsgemäß (die Maus funktioniert nur in Desktop-Versionen des Systems).
+
+#### Testen des USB Speichergeräts {#testing-usb-storage-device}
+1. Stecken Sie ein USB-Flash-Laufwerk oder eine USB externe Festplatte in den USB-Anschluss des ArmSoM-Sige-Produkts.
+2. Führen Sie den folgenden Befehl aus; wenn du siehst `sdX` Ausgabe, das Laufwerk USB wurde erfolgreich erkannt:
+```
+armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+major minor  #blocks  name
+   8        0  122880000 sda
+```
+3. Benutzen Sie die `mount` Befehl zum Mounten des Laufwerks USB `/mnt` und sehen Sie sich die Dateien auf dem Laufwerk USB an:
+```
+armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+```
+4. Verwenden Sie nach der Montage die `df -h` Befehl zum Überprüfen der Kapazitätsauslastung und des Bereitstellungspunkts des Laufwerks USB:
+```
+armsom@armsom-sige7:/test# df -h | grep "sd"
+/dev/sda        4.7G  4.7G     0  100% /test
+```
+
+#### USB Kamera {#usb-camera}
+
+1. Bereiten Sie eine USB-Kamera vor, die das UVC-Protokoll unterstützt, und schließen Sie sie an den USB-Anschluss des ArmSoM-Sige-Produkts an.
+
+2. Benutzen Sie die `v4l2-ctl` Befehl zum Anzeigen der Geräteknoteninformationen der Kamera USB, die vorhanden sein sollten `/dev/video0`:
+```
+armsom@armsom-sige7:/# v4l2-ctl --list-devices
+Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
+        /dev/video40
+        /dev/video41
+        /dev/media4
+```
+
+3. Auf einem Desktop-System können Sie die Cheese/V4L2-Prüfbank verwenden, um die USB-Kamera direkt zu öffnen.
+
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+
+<div className="armsom-image-caption">sige-usb-cam</div>
+
+
+Sie können auch Terminalbefehle verwenden, um eine Vorschau der Kamera anzuzeigen:
+```bash
+armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
+```
+
+So nehmen Sie ein Foto auf:
+```bash
+armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+```
+
+So nehmen Sie ein Video auf:
+```bash
+gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
+```
+
+![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+
+<div className="armsom-image-caption">armsom-sige7-gst</div>
+
+
+### M.2 Schlüssel M {#m2-key-m}
+
+Der ArmSoM-Sige7/5/3 bietet einen M.2 Key M-Anschluss:
+
+- Das Produkt verfügt auf der Rückseite über einen M.2 Key M-Anschluss. Die Platine verfügt über ein standardmäßiges M.2 2280-Montageloch für den Einsatz einer M.2 2280 NVMe SSD.  
+  **<font color='red'>Hinweis: Diese M.2-Schnittstelle unterstützt keine M.2 SATA SSDs.</font>**
+
+```
+armsom@armsom-sige:/# mkdir temp
+armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+```
+
+### Audio {#audio}
+
+Soundkarten im System anzeigen:  
+
+```bash 
+armsom@armsom-sige:/# aplay -l  
+**** List of PLAYBACK Hardware Devices ****  
+card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
+ Subdevices: 1/1  
+ Subdevice #0: subdevice #0  
+card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
+  Subdevices: 1/1  
+  Subdevice #0: subdevice #0  
+card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
+  Subdevices: 1/1  
+  Subdevice #0: subdevice #0
+```
+
+### FAN {#fan}
+
+Sige-Produkte sind mit einem 5V-Lüfter über einen 0.8mm-Anschluss ausgestattet.
+
+Der Lüfter arbeitet derzeit in fünf Standardzuständen:
+
+| Temperaturbereich | Staat | PWM Geschwindigkeit |
+| ----------------- | ----- | --------- |
+| Weniger als 50°C    | 0     | 0         |
+| 50°C - 55°C       | 1     | 50        |
+| 55°C - 60°C       | 2     | 100       |
+| 60°C - 65°C       | 3     | 150       |
+| 65°C - 70°C       | 4     | 200       |
+| Über 70°C        | 5     | 250       |
+
+```
+// Check current fan speed
+armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+```
+
+### 40 PIN   {#40-pin}
+
+Sige-Produkte bieten einen 40-PIN GPIO-Header, der mit den meisten Sensoren auf dem Markt kompatibel ist.   
+
+#### Anleitung zur Verkabelung des Armbian {#wiring-armbian-instructions}
+
+Laden Sie den wiringOP-Code herunter von [Verkabelung-Armbian](https://github.com/ArmSoM/wiring-armbian).
+
+- Testen Sie die Ausgabe des `gpio readall` Befehl wie unten gezeigt:
+
+:::note
+
+Das Folgende ist eine historische Sige7-Ausgabe von WiringOP, keine Verkabelungsreferenz für aktuelle Platinen. Die alte Zuordnung für die Pins 13/15 unterscheidet sich vom V1.1-Schema: 13=GPIO3_C0 (112), 15=GPIO3_B7 (111). Befolgen Sie die Pin-Definition des Produkts und überprüfen Sie die installierte WiringOP-Platinenzuordnung. Verwenden Sie diese Beispielnummern nicht für andere Sige-Modelle.
+
+:::
+
+```
+ +------+-----+----------+--------+---+  ArmSoM-Sige7(BPI-M7) +---+--------+----------+-----+------+  
+ | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |  
+ +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+  
+ |      |     |     3.3V |        |   |  1 || 2  |   |        | 5V       |     |      |  
+ |  139 |   0 |    SDA.7 |     IN | 1 |  3 || 4  |   |        | 5V       |     |      |  
+ |  138 |   1 |    SCL.7 |     IN | 1 |  5 || 6  |   |        | GND      |     |      |  
+ |  115 |   2 |    PWM15 |    OUT | 0 |  7 || 8  | 1 | ALT10  | GPIO0_B5 | 3   | 13   |  
+ |      |     |      GND |        |   |  9 || 10 | 1 | ALT10  | GPIO0_B6 | 4   | 14   |  
+ |  113 |   5 | GPIO3_C1 |     IN | 0 | 11 || 12 | 1 | IN     | GPIO3_B5 | 6   | 109  |  
+ |  111 |   7 | GPIO3_B7 |     IN | 0 | 13 || 14 |   |        | GND      |     |      |  
+ |  112 |   8 | GPIO3_C0 |     IN | 0 | 15 || 16 | 0 | IN     | GPIO3_A4 | 9   | 100  |  
+ |      |     |     3.3V |        |   | 17 || 18 | 1 | IN     | GPIO4_C4 | 10  | 148  |  
+ |   42 |  11 | SPI0_TXD |     IN | 1 | 19 || 20 |   |        | GND      |     |      |  
+ |   41 |  12 | SPI0_RXD |     IN | 1 | 21 || 22 |   |        | SARADC_IN4 |     |      |  
+ |   43 |  14 | SPI0_CLK |     IN | 1 | 23 || 24 | 1 | IN     | SPI0_CS0 | 15  | 44   |  
+ |      |     |      GND |        |   | 25 || 26 | 1 | IN     | SPI0_CS1 | 16  | 45   |  
+ |  150 |  17 | GPIO4_C6 |     IN | 1 | 27 || 28 | 0 | OUT    | GPIO4_C5 | 18  | 149  |  
+ |   63 |  19 | GPIO1_D7 |     IN | 1 | 29 || 30 |   |        | GND      |     |      |  
+ |   47 |  20 | GPIO1_B7 |     IN | 1 | 31 || 32 | 0 | IN     | GPIO3_C2 | 21  | 114  |  
+ |  103 |  22 | GPIO3_A7 |     IN | 1 | 33 || 34 |   |        | GND      |     |      |  
+ |  110 |  23 | GPIO3_B6 |     IN | 0 | 35 || 36 | 0 | IN     | GPIO3_B1 | 24  | 105  |  
+ |    0 |  25 | GPIO0_A0 |     IN | 1 | 37 || 38 | 0 | IN     | GPIO3_B2 | 26  | 106  |  
+ |      |     |      GND |        |   | 39 || 40 | 1 | IN     | GPIO3_B3 | 27  | 107  |  
+ +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+  
+ | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |  
+ +------+-----+----------+--------+---+  ArmSoM-Sige7(BPI-M7) +---+--------+----------+-----+------+  
+```
+
+- Stellen Sie den GPIO-Pin auf den Ausgabemodus ein. Der dritte Parameter erfordert die wPi-Nummer, die dem Pin entspricht.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+```
+
+- Stellen Sie den GPIO-Pin so ein, dass er einen niedrigen Pegel ausgibt. Nach der Einstellung können Sie die Spannung am Pin mit einem Multimeter messen; Wenn 0V angezeigt wird, wurde der niedrige Pegel erfolgreich eingestellt.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+```
+
+- Stellen Sie den GPIO-Pin so ein, dass ein hoher Pegel ausgegeben wird. Nach der Einstellung können Sie die Spannung am Pin mit einem Multimeter messen; Wenn 3.3V angezeigt wird, wurde der hohe Pegel erfolgreich eingestellt.
+
+```
+root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+```
+
+- Die Einrichtungsmethode für andere Pins ist ähnlich; Ändern Sie einfach die wPi-Nummer in die entsprechende Pin-Nummer.
+
+### RGB LED {#rgb-led}
+
+Sige verfügt über zwei Benutzeranzeige-LEDs: eine grüne LED und eine rote LED. 
+
+- Grüne Benutzer-LED  
+  Zeigt ständig an, dass der Kernel standardmäßig ausgeführt wird.   
+
+- Rote Benutzer-LED
+  Standardmäßig deaktiviert, kann vom Benutzer gesteuert werden.  
+
+Benutzer können mit Befehlen steuern:   
+
+```  
+armsom@armsom-sige:/# sudo su  
+armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger  
+armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+```
+
+### RTC   {#rtc}
+
+- Die Seite verfügt über eine **hym8563** RTC-Chip.  
+- Legen Sie zunächst die RTC-Batterie über den 2-Pin-Header ein, um den RTC-IC mit Strom zu versorgen.
+- Beachten Sie, dass wir die RTC-Batterie im RTC-Anschluss belassen und das erstellte RTC-Hym8563-Gerät bestätigen sollten. 
+
+```bash 
+armsom@armsom-sige:/# dmesg | grep rtc  
+[ 6.407133] rtc-hym8563 6-0051: rtc information is valid  
+[ 6.412731] rtc-hym8563 6-0051: registered as rtc0  
+[ 6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)  
+```
+
+- Suchen Sie nach rtc0 und verwenden Sie dann die folgenden Befehle, um die Systemzeit einzustellen und mit rtc0 zu synchronisieren:  
+
+```bash
+armsom@armsom-sige7:/# hwclock -r  
+2023-11-03 10:32:40.461910+00:00  
+armsom@armsom-sige7:/# date  
+Fri 3rd Nov 10:33:12 UTC 2023
+armsom@armsom-sige7:/# hwclock -w  
+armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom-sige7:/# poweroff  
+```
+
+- Schalten Sie die RTC-Batterie für 10+ Minuten aus, legen Sie die Batterie erneut ein und starten Sie Sige7 und prüfen Sie, ob RTC mit der Systemuhr synchronisiert ist:   
+
+```bash
+armsom@armsom-sige7:/# hwclock -r  
+2023-11-03 10:35:40.461910+00:00  
+armsom@armsom-sige7:/# date
+Fri 3rd Nov 10:36:01 UTC 2023
+```
+
+### MIPI CSI {#mipi-csi}
+#### Verwendung von ArmSoM Kamera-Modul1 {#using-armsom-camera-module1}
+
+Die Kamera nutzt das [Kameramodul1](./armsom-camera-module1). Nachdem Sie das Kameramodul angeschlossen und eingeschaltet haben, können Sie das Bootprotokoll anzeigen.
+
+```bash
+root@armsom-sige7:/# dmesg | grep ov13850
+[    2.302905] ov13850 5-0010: driver version: 00.01.05
+[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
+[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
+[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
+[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
+[    2.303213] ov13850 5-0010: could not get default pinstate
+[    2.303220] ov13850 5-0010: could not get sleep pinstate
+[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
+[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
+[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
+```
+
+#### Erfassen Sie Bilder mit `v4l2-ctl` {#capture-images-using-v4l2-ctl}
+
+```bash
+# MIPI-CSI1
+root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+# MIPI-CSI0
+root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+```
+
+#### Nehmen Sie Videos auf mit `gst-launch-1.0` {#record-video-using-gst-launch-10}
+
+```bash
+# MIPI-CSI1
+root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+# MIPI-CSI0
+root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+root@armsom-sige3:/# gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+```
+
+![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+
+<div className="armsom-image-caption">armsom-w3-imx415-kamera</div>
+
+
+[ArmSoM Kamera-Modul1](./armsom-camera-module1)
+ 
+### MIPI DSI {#mipi-dsi}
+
+Der ArmSoM-Sige7/5/3 unterstützt eine maximale Auflösung von bis zu 4K@60Hz.
+
+1. Schließen Sie die Kabel wie in der Abbildung unten gezeigt an.
+
+![sige7-display-10-hd](/img/general-tutorial/display-10-hd.png)
+
+<div className="armsom-image-caption">sige7-display-10-hd</div>
+
+
+2. Konfigurieren des 10.1-Zoll MIPI LCD-Bildschirms
+
+- Standardmäßig ist für das Linux-Bild die MIPI-LCD-Bildschirmkonfiguration nicht aktiviert. Um den MIPI LCD-Bildschirm verwenden zu können, müssen Sie ihn manuell aktivieren.
+
+- Benutzen `nano` um das zu öffnen `/boot/armbianEnv.txt` Datei:
+
+```bash
+sudo nano /boot/armbianEnv.txt
+```
+
+- Suchen Sie in dieser Datei das Schlüsselwort „overlays=" oder fügen Sie es hinzu.
+
+```bash
+// Choose according to your product
+overlays=armsom-sige7-display-10hd // Sige7
+overlays=armsom-sige5-display-10hd // Sige5
+overlays=armsom-sige3-display-10hd // Sige3
+```
+
+Tastenkombinationen: Strg + S zum Speichern Strg + X zum Beenden
+
+Starten Sie das Gerät nach der Bearbeitung neu, um die Overlays-Einstellungen zu übernehmen und Display 10 HD zu unterstützen.
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## CPU/GPU/NPU/DDR {#cpugpunpuddr}
+
+Im folgenden Beispiel wird Sige7 verwendet, um zu veranschaulichen, wie die festen Frequenz- und Leistungsmodi für CPU, GPU, NPU und DDR festgelegt werden.
+
+### Feste Frequenzeinstellungen {#fixed-frequency-settings}
+#### CPU-Festfrequenz {#cpu-fixed-frequency}
+Die ArmSoM-Sige7 CPU besteht aus 4 A55-Kernen und 4 A76-Kernen, die in drei separaten Gruppen verwaltet werden. Die Knoten lauten wie folgt:
+
+```
+/sys/devices/system/cpu/cpufreq/policy0: (corresponding to 4 A55: CPU0-3)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+/sys/devices/system/cpu/cpufreq/policy4: (corresponding to 2 A76: CPU4-5)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+/sys/devices/system/cpu/cpufreq/policy6: (corresponding to 2 A76: CPU6-7)
+affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
+cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
+
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
+408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
+conservative ondemand userspace powersave performance schedutil 
+```
+
+Der Standardwert ist der automatische Frequenzskalierungsmodus: schedutil (zum Wiederherstellen auf diesen Modus einstellen).
+
+##### Manuelle Festfrequenzeinstellungen {#manual-fixed-frequency-settings}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // Set frequency to 2016000
+root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // Verify if set successfully
+2016000
+```
+Die anderen beiden CPU-Gruppen können durch Bedienung der entsprechenden Knoten auf ähnliche Weise eingestellt werden.
+
+#### Feste GPU-Frequenz {#gpu-fixed-frequency}
+##### GPU-Knotenpfad {#gpu-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
+available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
+1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+Die Standardeinstellung ist der automatische Frequenzskalierungsmodus: simple_ondemand (zum Wiederherstellen auf diesen Modus einstellen).
+
+##### Manuelle Festfrequenzeinstellungen {#manual-fixed-frequency-settings-1}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // Set frequency to 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
+1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
+28@300000000Hz
+```
+
+#### DDR-Festfrequenz {#ddr-fixed-frequency}
+##### DDR-Knotenpfad {#ddr-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
+available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
+528000000 1068000000 1560000000 2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+Die Standardeinstellung ist der automatische Frequenzskalierungsmodus: dmc_ondemand (zum Wiederherstellen auf diesen Modus einstellen).
+
+##### Manuelle Festfrequenzeinstellungen  {#manual-fixed-frequency-settings-2}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // Set frequency to 2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
+2112000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/load  // Check DDR load
+7@528000000Hz
+```
+
+#### NPU-Festfrequenz {#npu-fixed-frequency}
+##### NPU-Knotenpfad {#npu-node-path}
+```
+root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
+available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies       
+200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes 
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+Die Standardeinstellung ist der automatische Frequenzskalierungsmodus: simple_ondemand (zum Wiederherstellen auf diesen Modus einstellen).
+
+##### Manuelle Festfrequenzeinstellungen  {#manual-fixed-frequency-settings-3}
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // Manual fixed frequency mode: userspace
+root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // Set frequency to 1000000000
+root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
+1000000000
+root@armsom-sige7:/ # cat /sys/kernel/debug/rknpu/load // Check NPU load
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+```
+
+### Leistungsmodi {#performance-modes}
+
+```
+root@armsom-sige7:/ $ su
+root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fb000000.gpu/governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
+root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+```

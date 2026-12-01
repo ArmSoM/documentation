@@ -1,0 +1,176 @@
+---
+title: "ArmSoM AIM3 | Документация вычислительного модуля RK3568B2"
+image: /img/armsom-social-card.png
+description: "ArmSoM-AIM3"
+keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+sidebar_label: "AIM3"
+sidebar_position: 3
+slug: /armsom-aim3
+toc_collapsible: true
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+---
+
+# AIM3 Обзор продукта {#aim3-product-overview}
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Технические характеристики оборудования</a><a href="#doc-section-4">Ресурсы для разработки</a><a href="#doc-section-5">Сертификаты</a><a href="#doc-section-6">Доступность</a></nav>
+
+<span id="doc-section-1" className="armsom-section-anchor" />
+
+## Обзор {#overview}
+ArmSoM-AIM3 — это однокристальная система общего назначения (SoC) среднего и высокого класса, отличающаяся высокой производительностью и низким энергопотреблением. Созданный по техпроцессу 22nm, он объединяет:
+- Четырехъядерный процессор ARM Cortex-A55 @ 2GHz
+- Графический процессор ARM Mali G52
+- NPU с поддержкой INT8/INT16/FP16/BFP16 с вычислительной мощностью 1 TOPS@INT8
+- Усовершенствованный блок обработки видео, поддерживающий:
+  - 4Kp60 H.265/VP9 декодирование
+  - 1080p60 Кодировка H.264
+
+### Ключевые характеристики {#key-specifications}
+- **SOC**: Rockchip RK3568
+- **Память**: 2/4/8GB LPDDR4x
+- **Хранение**: 8/16/32/64GB eMMC
+- **Входная мощность**: 4.5V-18V (допуск ±5%)
+- **Рабочая температура**: 0℃ ~ 60℃
+- **Размеры**: 92×62×14.6mm
+- **Поддержка ОС**:
+  - Официально: Android 12, Debian 11, Buildroot
+  - Сообщество: Armbian
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+## Начало работы {#getting-started}
+<a href="./armsom-aim7#aim-io-user-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📝</i>
+        </div>
+        <div class="content">
+            <h2>Руководство пользователя AIM-IO</h2>
+            <p>Краткое руководство по использованию AIM-IO</p>
+        </div>
+    </div>
+</a>
+
+<span id="doc-section-3" className="armsom-section-anchor" />
+
+## Технические характеристики оборудования {#hardware-specifications}
+
+### Макет интерфейса {#interface-layout}
+![ArmSoM-AIM3-a](/img/aim/aim3-a.png)
+
+<div className="armsom-image-caption">ArmSoM-AIM3-a</div>
+
+![ArmSoM-AIM3-b](/img/aim/aim3-b.png)
+
+<div className="armsom-image-caption">ArmSoM-AIM3-b</div>
+
+
+:::tip
+
+Все контакты GPIO поддерживают совместимость с платами разработки NVIDIA Jetson TX2 и Nano и имеют идентичный форм-фактор.
+
+:::
+
+### Блок-схема {#block-diagram}
+(Сохранить исходный путь к диаграмме)
+
+### Подробные характеристики {#detailed-specifications}
+<details>
+    <summary>Полные характеристики оборудования</summary>
+
+<table>
+    <thead>
+        <tr>
+            <th>Категория</th>
+            <th>Особенности</th>
+      </tr>
+    </thead>
+    <tbody align="left">
+        <tr>
+            <th>Дисплей</th>
+            <td><li>1× HDMI интерфейс</li><li>Интерфейс 1× eDP, представленный отдельно от HDMI</li><li>1× 4-полоса MIPI Интерфейс DSI; перевозчик должен проложить необходимые полосы</li></td>
+        </tr>
+        <tr>
+            <th>Камера</th>
+            <td><li>2x 2-полоса MIPI CSI (2.5Gbps на полосу)</li></td>
+        </tr>
+        <tr>
+            <th>сеть</th>
+            <td>
+              <li>1x GMAC с интерфейсом RGMII/RMII</li>
+              <li>10/100/1000Mbps поддержка</li>
+            </td>
+        </tr>
+        <tr>
+            <th>высокоскоростной</th>
+            <th><li>1x PCIe 2.0</li>
+            <li>1x PCIe 3.0x2</li>
+            <li>1x SATA</li>
+            </th>
+        </tr>
+        <tr>
+            <th>USB</th>
+            <td><li>1x USB 3.0 (1-е поколение)</li><li>3x USB 2.0</li></td>
+        </tr>
+        <tr>
+            <th>I/O</th>
+            <td><li>Отладка UART x1, UART+FC x2</li>
+                <li>SPI x2, I2C x4 (1.8V/3.3V)</li>
+                <li>CAN x1, I2S x2</li>
+                <li>СД 4.0/SDIO 3.0</li>
+                <li>PWM x4, GPIOs</li></td>
+        </tr>
+    </tbody>
+</table>
+</details>
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Ресурсы для разработки {#development-resources}
+
+### Исходники SDK {#sdk-sources}
+(Та же структура карточек с английскими названиями)
+
+### Официальные изображения {#official-images}
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске.
+
+| OS | Описание | Скачать |
+|:---:|:---|:---:|
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 для AIM3:** <br/>Debian 12 (Книжный червь) образы системы. Откройте соответствующую папку продукта на общем диске; Там перечислены доступные версии и варианты для настольных компьютеров. | [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![android](/img/sige/android.png) | **Android 12 для AIM3:**  Улучшенный контроль конфиденциальности и функции на базе искусственного интеллекта | Скоро |
+
+### Изображения сообщества {#community-images}
+| OS | Описание | Скачать |
+|:---:|:---|:---:|
+| ![armbian](/img/armbian-logo.png) | **Armbian для AIM3:**  Настраиваемые сборки Linux для SBC | [Armbian Изображение](https://armbian.com/boards?vendor=armsom) |
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Сертификаты {#certifications}
+- Соответствует CE/FCC/RoHS
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Доступность {#availability}
+ArmSoM-AIM3 будут производиться как минимум до августа 2034.
+
+## Покупка {#purchasing}
+- Официальный магазин: 
+- OEM запросы: sales@armsom.org
+
+## Важные примечания {#important-notes}
+:::caution
+осторожно [Защита от ЭСР]
+1. При работе всегда надевайте антистатические браслеты на запястья.
+2. Храните в антистатических пакетах, когда не используете.
+3. Избегайте прямого контакта с компонентами IC.
+
+:::
+
+:::danger [Управление температурным режимом]
+- Температура поверхности чипа может превышать 60°C без охлаждения.
+- Используйте официальный [комплекты охлаждения](./sige-active-cooling-kit) или сторонние решения
+- Обеспечьте надлежащую вентиляцию во время работы.
+
+:::

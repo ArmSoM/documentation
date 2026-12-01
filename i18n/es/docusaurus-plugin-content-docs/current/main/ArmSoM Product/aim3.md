@@ -1,0 +1,176 @@
+---
+title: "ArmSoM AIM3 | Documentación del módulo de cómputo RK3568B2"
+image: /img/armsom-social-card.png
+description: "ArmSoM-AIM3"
+keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+sidebar_label: "AIM3"
+sidebar_position: 3
+slug: /armsom-aim3
+toc_collapsible: true
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+---
+
+# AIM3 Descripción general del producto {#aim3-product-overview}
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Empezando</a><a href="#doc-section-3">Especificaciones de hardware</a><a href="#doc-section-4">Recursos de desarrollo</a><a href="#doc-section-5">Certificaciones</a><a href="#doc-section-6">Disponibilidad</a></nav>
+
+<span id="doc-section-1" className="armsom-section-anchor" />
+
+## Descripción general {#overview}
+ArmSoM-AIM3 es un sistema en chip (SoC) de uso general de gama media a alta que ofrece alto rendimiento y bajo consumo de energía. Construido sobre tecnología de proceso 22nm, integra:
+- CPU ARM Cortex-A55 de cuatro núcleos a 2GHz
+- GPU ARM Mali G52
+- NPU compatible con INT8/INT16/FP16/BFP16 con potencia informática 1 TOPS@INT8
+- Unidad de procesamiento de video avanzada que admite:
+  - 4Kp60 H.265/VP9 decodificación
+  - 1080p60 H.264 codificación
+
+### Especificaciones clave {#key-specifications}
+- **SOC**: Rockchip RK3568
+- **Memoria**: 2/4/8GB LPDDR4x
+- **Almacenamiento**: 8/16/32/64GB eMMC
+- **Entrada de energía**: 4.5V-18V (±5% de tolerancia)
+- **Temperatura de funcionamiento**: 0℃ ~ 60℃
+- **Dimensiones**: 92×62×14.6mm
+- **Soporte de sistema operativo**:
+  - Oficial: Android 12, Debian 11, Buildroot
+  - Comunidad: Armbian
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+## Empezando {#getting-started}
+<a href="./armsom-aim7#aim-io-user-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📝</i>
+        </div>
+        <div class="content">
+            <h2>Manual de usuario de AIM-IO</h2>
+            <p>Guía de inicio rápido para AIM-IO</p>
+        </div>
+    </div>
+</a>
+
+<span id="doc-section-3" className="armsom-section-anchor" />
+
+## Especificaciones de hardware {#hardware-specifications}
+
+### Diseño de interfaz {#interface-layout}
+![ArmSoM-AIM3-a](/img/aim/aim3-a.png)
+
+<div className="armsom-image-caption">ArmSoM-AIM3-a</div>
+
+![ArmSoM-AIM3-b](/img/aim/aim3-b.png)
+
+<div className="armsom-image-caption">ArmSoM-AIM3-b</div>
+
+
+:::tip
+
+Todos los pines GPIO mantienen la compatibilidad con las placas de desarrollo NVIDIA Jetson TX2 y Nano, con un factor de forma idéntico.
+
+:::
+
+### Diagrama de bloques {#block-diagram}
+(Conserve la ruta del diagrama original)
+
+### Especificaciones detalladas {#detailed-specifications}
+<details>
+    <summary>Especificaciones completas de hardware</summary>
+
+<table>
+    <thead>
+        <tr>
+            <th>categoría</th>
+            <th>Características</th>
+      </tr>
+    </thead>
+    <tbody align="left">
+        <tr>
+            <th>Pantalla</th>
+            <td><li>1× HDMI interfaz</li><li>1× interfaz eDP, expuesta por separado de HDMI</li><li>1× 4-carril MIPI interfaz DSI; el transportista debe encaminar los carriles requeridos</li></td>
+        </tr>
+        <tr>
+            <th>cámara</th>
+            <td><li>2x 2-carril MIPI CSI (2.5Gbps por carril)</li></td>
+        </tr>
+        <tr>
+            <th>Redes</th>
+            <td>
+              <li>1x GMAC con interfaz RGMII/RMII</li>
+              <li>10/100/1000Mbps soporte</li>
+            </td>
+        </tr>
+        <tr>
+            <th>alta velocidad</th>
+            <th><li>1x PCIe 2.0</li>
+            <li>1x PCIe 3.0x2</li>
+            <li>1x SATA</li>
+            </th>
+        </tr>
+        <tr>
+            <th>USB</th>
+            <td><li>1x USB 3.0 (Gen1)</li><li>3x USB 2.0</li></td>
+        </tr>
+        <tr>
+            <th>I/O</th>
+            <td><li>Depurar UART x1, UART+FC x2</li>
+                <li>SPI x2, I2C x4 (1.8V/3.3V)</li>
+                <li>CAN x1, I2S x2</li>
+                <li>SD 4.0/SDIO 3.0</li>
+                <li>PWM x4, GPIOs</li></td>
+        </tr>
+    </tbody>
+</table>
+</details>
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Recursos de desarrollo {#development-resources}
+
+### Fuentes del SDK {#sdk-sources}
+(Misma estructura de tarjeta con títulos en inglés)
+
+### Imágenes oficiales {#official-images}
+ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida.
+
+| OS | Descripción | Descargar |
+|:---:|:---|:---:|
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para AIM3:** <br/>Debian 12 (Ratón de biblioteca) imágenes del sistema. Abra la carpeta del producto correspondiente en la unidad compartida; Las versiones disponibles y las variantes de escritorio se enumeran allí. | [Carpeta raíz de Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![android](/img/sige/android.png) | **Android 12 para AIM3:**  Controles de privacidad mejorados y funciones impulsadas por IA | Próximamente |
+
+### Imágenes de la comunidad {#community-images}
+| OS | Descripción | Descargar |
+|:---:|:---|:---:|
+| ![armbian](/img/armbian-logo.png) | **Armbian para AIM3:**  Construcciones Linux personalizables para SBC | [Armbian Imagen](https://armbian.com/boards?vendor=armsom) |
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Certificaciones {#certifications}
+- Cumple con CE/FCC/RoHS
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Disponibilidad {#availability}
+ArmSoM-AIM3 permanecerá en producción hasta al menos agosto 2034.
+
+## Compra {#purchasing}
+- Tienda oficial: 
+- Consultas de fabricantes de equipos originales: sales@armsom.org
+
+## Notas importantes {#important-notes}
+:::caution
+precaución [Protección ESD]
+1. Utilice siempre muñequeras antiestáticas al manipular
+2. Guárdelo en bolsas antiestáticas cuando no esté en uso.
+3. Evite el contacto directo con los componentes IC
+
+:::
+
+:::danger [Gestión Térmica]
+- La temperatura de la superficie del chip puede exceder los 60°C sin enfriarse
+- uso oficial [kits de enfriamiento](./sige-active-cooling-kit) o soluciones de terceros
+- Asegúrese de que haya una ventilación adecuada durante el funcionamiento.
+
+:::

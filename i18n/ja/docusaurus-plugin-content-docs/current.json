@@ -1,0 +1,70 @@
+{
+  "version.label": {
+    "message": "次へ",
+    "description": "The label for version current"
+  },
+  "sidebar.main.category.ArmSoM Product": {
+    "message": "ArmSoM 製品",
+    "description": "The label for category ArmSoM Product in sidebar main"
+  },
+  "sidebar.main.category.Getting Started": {
+    "message": "はじめに",
+    "description": "The label for category Getting Started in sidebar main"
+  },
+  "sidebar.main.category.Interface Usage": {
+    "message": "インターフェースの使用法",
+    "description": "The label for category Interface Usage in sidebar main"
+  },
+  "sidebar.main.category.Advanced Manual": {
+    "message": "応用マニュアル",
+    "description": "The label for category Advanced Manual in sidebar main"
+  },
+  "sidebar.main.category.Build & Deploy": {
+    "message": "構築と展開",
+    "description": "The label for category Build & Deploy in sidebar main"
+  },
+  "sidebar.main.category.Accessories": {
+    "message": "付属品",
+    "description": "The label for category Accessories in sidebar main"
+  },
+  "sidebar.main.category.Community & Support": {
+    "message": "コミュニティとサポート",
+    "description": "The label for category Community & Support in sidebar main"
+  },
+  "sidebar.main.link.Official Website": {
+    "message": "公式ウェブサイト",
+    "description": "The label for link Official Website in sidebar main, linking to https://www.armsom.org/"
+  },
+  "sidebar.main.link.Blog": {
+    "message": "ブログ",
+    "description": "The label for link Blog in sidebar main, linking to https://blog.armsom.org/"
+  },
+  "sidebar.main.link.Forum": {
+    "message": "フォーラム",
+    "description": "The label for link Forum in sidebar main, linking to https://forum.armsom.org/"
+  },
+  "sidebar.main.link.Discord": {
+    "message": "Discord",
+    "description": "The label for link Discord in sidebar main, linking to https://discord.com/invite/THfTEatpfK"
+  },
+  "sidebar.main.link.GitHub": {
+    "message": "GitHub",
+    "description": "The label for link GitHub in sidebar main, linking to https://github.com/ArmSoM"
+  },
+  "sidebar.main.link.Twitter": {
+    "message": "ツイッター",
+    "description": "The label for link Twitter in sidebar main, linking to https://twitter.com/ArmSoM_Global"
+  },
+  "sidebar.main.link.Mastodon": {
+    "message": "マストドン",
+    "description": "The label for link Mastodon in sidebar main, linking to https://mastodon.social/@armsom_jackson"
+  },
+  "sidebar.main.link.bilibili": {
+    "message": "ビリビリ",
+    "description": "The label for link bilibili in sidebar main, linking to https://space.bilibili.com/101696800"
+  },
+  "sidebar.main.doc.Documentation Home": {
+    "message": "ドキュメントホーム",
+    "description": "The label for the doc item Documentation Home in sidebar main, linking to the doc main/main-page"
+  }
+}

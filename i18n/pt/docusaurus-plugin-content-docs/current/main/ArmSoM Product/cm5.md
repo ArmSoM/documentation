@@ -1,0 +1,1512 @@
+---
+title: "ArmSoM CM5 | RK3576 Documentação do módulo de computação"
+description: "ArmSoM CM5 é um módulo de computação RK3576 para produtos embarcados personalizados, combinando uma CPU de 8-core, desempenho de NPU de até 6 TOPS, processamento multimídia e suporte de design de placa transportadora."
+keywords: [ArmSoM CM5, RK3576 compute module, system on module, embedded AI, custom carrier board]
+sidebar_label: "CM5"
+sidebar_position: 5
+slug: /armsom-cm5
+image: /img/cm/cm5.png
+toc_collapsible: true
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+---
+
+# Introdução do produto: ArmSoM-CM5 {#product-introduction-armsom-cm5}
+
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Visão geral</a><a href="#doc-section-2">Manual do usuário</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">Visão geral de CM5-IO</a><a href="#cm5-io-doc-section-1">CM5-IO Hardware</a><a href="#doc-section-4">Recursos</a></nav>
+
+<span id="doc-section-1" className="armsom-section-anchor" />
+
+## CM5 Visão geral {#overview}
+
+O ArmSoM-CM5 é um módulo de computação desenvolvido pela plataforma AIOT de alto desempenho Rockchip RK3576 de segunda geração 8nm. Ele integra um Cortex-A72 quad-core @ 2.2GHz e um Cortex-A53 quad-core @ 1.8GHz, junto com um coprocessador NEON dedicado, um NPU 6 TOPS e suporta até 16GB de grande memória. Ele suporta codificação e decodificação de vídeo 4K, apresenta um rico conjunto de interfaces e oferece suporte a vários sistemas operacionais.
+
+![ArmSoM-CM5](/img/cm/cm5.png)
+
+<div className="armsom-image-caption">ArmSoM-CM5</div>
+
+
+:::tip
+ Rockchip RK3576
+- [ArmSoM-Sige5](./armsom-sige5) Computador de Placa Única;
+- [ArmSoM-CM5](./armsom-cm5) RK3576 CM5 Módulo de computação, [ArmSoM-CM5-IO](#cm5-io) CM5 placa IO complementar;
+
+Aproveitando um ecossistema robusto e uma variedade de acessórios de expansão, ArmSoM ajuda os usuários a fazer uma transição fácil do conceito para o protótipo e para a produção em massa, tornando-o uma plataforma criativa ideal para criadores, sonhadores e amadores.
+
+:::
+
+:::tip
+
+Há um problema com o Pin 21 no ArmSoM-CM5 v1.2 não funcionando corretamente, mas foi corrigido na v1.3. As placas atualmente à venda e as que serão lançadas são todas v1.3 ou superior, então você pode comprá-las e usá-las com confiança. Também lançaremos o CM5 v2.0 (versão LPDDR4X) posteriormente para acomodar diferentes faixas de preço de memória.
+
+:::
+
+### Especificações principais {#key-specifications}
+
+- **SOC:** Rockchip RK3576
+- **CPU:** Integra Cortex-A72 quad-core @ 2.2GHz, Cortex-A53 quad-core @ 1.8GHz e um coprocessador NEON dedicado.
+- **GPU:** GPU ARM Mali G52 MC3.
+- **NPU:** Potência de computação de até 6 TOPS (INT8), suportando computação de precisão mista INT4/INT8/INT16.
+- **Codec VPU/Vídeo:**
+  - **Decodificação:** Suporta H.264, H.265, VP9, AV1 e AVS2 até 8K@30fps ou 4K@120fps e decodificação JPEG de alta qualidade até 4K@60fps.
+  - **Codificação:** Suporta H.264 e H.265，JPEG até 4K@60fps.
+- **RAM:** 2/4/8/16GB 32bit LPDDR5 (V1.3) / LPDDR4X (V2.0), com RK3576 suportando até 16GB.
+- **Flash:** 32/64/128GB eMMC.
+- **WIFI/BT**: IEEE integrado 802.11a/b/g/n/ac/ax WIFI6 e BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
+- **Tensão de entrada do módulo:** Recomendado 4V; não deve exceder 5.5V
+- **Temperatura operacional:** 0℃ ~ 80℃
+- **Peso:** 12g
+- **Dimensões:**
+    - CM5: 55 x 40 mm x 4.9mm
+    - CM5-IO: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 polegadas)
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+## Primeiros passos {#getting-started}
+
+<a href="#cm5-io-getting-started" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>✈️</i>
+        </div>
+        <div class="content">
+            <h2>CM5 Manual do usuário</h2>
+            <p>Como começar a usar seu módulo CM5</p>
+        </div>
+    </div>
+</a>
+
+<span id="doc-section-3" className="armsom-section-anchor" />
+
+## CM5 Hardware {#hardware}
+
+### Interface de Hardware {#hardware-interface}
+
+![ArmSoM-CM5-front & back](/img/cm/armsom-cm5-front&back1.jpg)
+
+<div className="armsom-image-caption">ArmSoM-CM5-frente &amp; atrás</div>
+
+![ArmSoM-CM5-rpi-cm4-io](/img/cm/cm5-rpi-cm4-io.png)
+
+<div className="armsom-image-caption">ArmSoM-CM5-rpi-cm4-io</div>
+
+
+:::tip
+- Projetado como um conector placa a placa.
+- Devido às limitações de PIN do chip RK3576, ele suporta apenas 1 HDMI e 1 DSI, enquanto o Raspberry Pi CM4 suporta até 2 HDMI e 2 DSI.
+- AmrSoM-CM5 possui PCIe e USB3 adicionais em comparação com o Raspberry Pi CM4.
+
+Você pode usar o rodapé Raspberry Pi CM4.
+
+:::
+
+### ArmSoM CM5 versus Raspberry Pi CM4 {#armsom-cm5-vs-raspberry-pi-cm4}
+
+Abaixo está uma tabela de comparação entre ArmSoM CM5 e Raspberry Pi CM4:
+
+| Especificação           | ArmSoM CM5                        | Framboesa Pi CM4               |
+|-------------------------|----------------------------------|--------------------------------|
+| **Processador**           | **RK3576SoC**                    | Broadcom BCM2711               |
+| **Arquitetura de CPU**    | **ARM Cortex-A72 de quatro núcleos e Cortex-A53 de quatro núcleos** | ARM Cortex-A72 de quatro núcleos      |
+| **GPU**                 | **GPU ARM Mali G52 MC3**          | VideoCore VI                   |
+| **Memória**              | **Até 16GB LPDDR5 (V1.3) / LPDDR4X (V2.0)**             | 1GB, 2GB, 4GB, 8GB LPDDR4      |
+| **Armazenamento**             | eMMC armazenamento (capacidades opcionais) | Sem armazenamento integrado, suporta cartões microSD |
+| **Saída de exibição**      | 1x HDMI 2.1, 1x DP               | 2x HDMI 2.0                    |
+| **Resolução de vídeo**    | **Suporta 4K@120fps**            | Suporta 4K@30fps              |
+| **Interface de rede**   | Gigabit PHY integrado com sinais MDI expostos | 1x porta Gigabit Ethernet       |
+| **USB Portas**           | USB/DP + USB/PCIe/SATA multiplexação; veja notas de interface   | 1x USB 2.0                  |
+| **GPIO**                | GPIO exposto através de conectores; CM5-IO fornece o cabeçalho 40-pin | 40-PIN GPIO                    |
+| **Expansibilidade**       | PCIe0/SATA0 + PCIe1/SATA1/USB3     | 1x PCIe 2.0                    |
+| **Interface da câmera**    | 1x 4-pista MIPI CSI, 1x 2-pista MIPI CSI | 1x 4-pista MIPI CSI, 1x 2-pista MIPI CSI |
+| **Interface de exibição**   | 1x 4-pista MIPI DSI                | 2x 4-pista MIPI DSI             |
+| **Entrada de energia**         | 5V                                | 5V                             |
+| **Dimensões**          | 55mm x 40mm                       | 55mm x 40mm                    |
+| **Suporte ao sistema operacional** | Debian, Android, Ubuntu, etc. | Raspberry Pi OS, Ubuntu, outros|
+| **Casos de uso primários**   | Desenvolvimento de IA, sistemas embarcados, controle industrial, projetos DIY, educação, IoT | Projetos DIY, educação, IoT, etc. |
+
+### CM5 Diagrama de blocos {#cm5-block-diagram}
+
+![ArmSoM-CM5-product](/img/cm/cm5-product.png)
+
+<div className="armsom-image-caption">ArmSoM-CM5-produto</div>
+
+
+### Especificações de hardware {#hardware-spec}
+
+<table>
+    <thead>
+        <tr>
+            <th>Categoria</th>
+            <th>Função</th>
+      </tr>
+    </thead>
+    <tbody align="left">
+    <tr>
+            <th>SOC</th>
+            <th><li>RockChip RK3576</li></th>
+        </tr>
+        <tr>
+            <th>CPU</th>
+            <th><li>RK3576 Quad-core Cortex-A72@2.2GHz e Quad-core Cortex-A53@1.8GHz, processo 8nm</li></th>
+        </tr>
+        <tr>
+            <th>GPU</th>
+            <th><li>GPU ARM Mali G52 MC3</li><li>Totalmente compatível com OpenGL ES 1.1, 2.0 e 3.2, OpenCL até 2.0 e Vulkan 1.1. O mecanismo de hardware 2D dedicado com MMU maximiza o desempenho da tela e fornece uma operação muito suave.</li></th>
+        </tr>
+        <tr>
+            <th>NPU</th>
+            <th><li>6 TOPS@INT8</li><li>Suporta precisão mista INT4, INT8, INT16, FP16, BF16 e TF32</li><li>Suporta estruturas de aprendizagem profunda: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN, etc.</li></th>
+        </tr>
+         <tr>
+            <th>VPU/codec</th>
+            <th><li>Decodificação de hardware: Suporta H.264, H.265, VP9, AV1 e AVS2 até 8K@30fps ou 4K@120fps e decodificação JPEG de alta qualidade até 4K@60fps.</li><li>Codificação de hardware: Suporta H.264 e H.265，JPEG até 4K@60fps.</li></th>
+        </tr>
+         <tr>
+            <th>ISP</th>
+            <th><li>ISP, 16MP</li></th>
+        </tr>
+        <tr >
+            <th>RAM</th>
+            <th><li>2GB/4GB/8GB/16GB (até 16GB) 32 bits LPDDR5 (V1.3) / LPDDR4X (V2.0)</li></th>
+        </tr>
+        <tr >
+            <th>Flash</th>
+            <th><li>32/64/128GB eMMC</li><li>Expansão MicroSD através de um slot de cartão de operadora</li><li>PCIe 2.1 ×1 NVMe SSD através do soquete M.2 M-Key em CM5-IO</li></th>
+        </tr>
+        <tr>
+            <th>Exibição</th>
+            <th><li>1x HDMI FORA 2.1, suporta 4K@120fps</li><li>1x MIPI Resolução DSI até 2560×1600@60Hz</li><li>1x DP 1.4 resolução até 4K@120fps</li></th>
+        </tr>
+        <tr>
+            <th>Câmera</th>
+            <th><li>1x 4Pistas MIPI CSI, até 2.5Gbps por pista</li><li>1x 2Pistas MIPI CSI, até 2.5Gbps por pista</li></th>
+        </tr>
+        <tr>
+            <th>Rede</th>
+            <th>
+              <li>Gigabit Ethernet PHY integrado (família RTL8211F), com sinais diferenciais MDI expostos através do conector placa a placa; o soquete RJ45 está no suporte</li>
+               <li>IEEE integrado 802.11a/b/g/n/ac/ax WIFI6 e BT5.3 <a href="https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo">syn43752</a></li>
+            </th>
+        </tr>
+        <tr>
+            <th>PCIe</th>
+            <th><li>2 interfaces multiplexadas PCIe 2.1 ×1 (até 5GT/s); veja as notas da interface abaixo</li></th>
+        </tr>
+         <tr>
+            <th>USB</th>
+            <th><li>1 USB 3.2 Grupo de interface Gen1/DP (Modo Alt Type-C)</li><li>1 adicional USB 3.2 Interface Gen1 multiplexada com PCIe1 / SATA1; ambos os grupos possuem sinais complementares USB 2.0, sujeitos a restrições de multiplexação</li></th>
+        </tr>
+        <tr>
+            <th>Áudio</th>
+            <th><li>SPDIF_Tx x1</li><li>Áudio analógico esquerdo/direito fornecido pelo codec ES8388 em CM5-IO</li><li>i2s x1</li></th>
+        </tr>
+         <tr>
+            <th rowspan="3">Outros</th>
+            <th ><li>UART DEPURAÇÃO x1</li><li>VENTILADOR x1</li><li>RTC x1</li></th>
+        </tr>
+    </tbody>
+</table>
+
+### Interfaces de Módulo e Multiplexação {#module-interfaces}
+
+Com base nos esquemas CM5 V1.3 e CM5-IO V1.1 e na folha de dados RK3576 V1.0 (páginas 16–20). Os limites de chips não implicam disponibilidade simultânea de todas as interfaces; a operação real depende da fiação da portadora e da configuração do software.
+
+| Grupo de interfaces | Funções disponíveis | Restrições |
+| --- | --- | --- |
+| USBDP | USB 3.2 Gen1 (5Gbps) / DP 1.4, com modo Alt Type-C | DP até 4K@120Hz; USB e DP compartilham faixas de alta velocidade e exigem uma configuração de faixa correspondente |
+| Combinação PHY0 | PCIe 2.1 ×1 / SATA 3.1 | Selecione um; PCIe até 5GT/s, SATA até 6GT/s |
+| Combinação PHY1 | PCIe 2.1 ×1 / SATA 3.1 / USB 3.2 Gen1 | Selecione um; selecionar PCIe1 ou SATA1 desativa USB3 OTG1 e seu companheiro USB2 OTG1 |
+| HDMI | HDMI 2.1, até 4K@120Hz | CM5-IO fornece um soquete HDMI; a multiplexação HDMI/eDP em nível de chip por si só não estabelece suporte de operadora para eDP |
+| MIPI DSI | 1×4-lane D-PHY, até 2560×1600@60Hz | Requer sincronização de painel, drivers e cabeamento compatíveis |
+| MIPICSI | 1×4-via + 1×2-via | Conforme roteado em CM5-IO |
+
+CM5-IO usa PCIe0 para M.2 e o modo USB da outra interface combinada para seu hub USB. Os conectores microSD, M.2, 40 pinos, ventilador e fone de ouvido estão na operadora; o módulo expõe os sinais correspondentes. USB 3.2 Gen1 também é comumente chamado de USB 3.0 (5Gbps).
+
+### RK3576 Diagrama de blocos {#rk3576-block-diagram}
+<details>
+    <summary>
+        RK3576 Diagrama de blocos
+    </summary>
+    <img
+  src="/img/sige/rk3576.png"
+  alt="rk3576 block diagram"
+  className="session-details-live-video"/>
+</details>
+
+### Definições de pinos de hardware {#hardware-pin-definitions}
+
+![ArmSoM-cm5-pinlist](/img/cm/cm5-pinlist.png)
+
+<div className="armsom-image-caption">ArmSoM-cm5-lista de pinos</div>
+
+
+### Características elétricas {#electrical-characteristics}
+Aqui está uma tabela que mostra o consumo atual de ArmSoM-CM5 e ArmSoM-CM5-IO em diferentes estados:
+
+| Não. | Produto | SoC | Tensão de entrada CC | Corrente de espera (interface do sistema operacional) | Corrente desligada | Corrente máxima (teste de estresse da CPU) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3 | CM5 | RK3576 | 4.0 V | 350 mA | 0.1 mA | 1040 mA |
+| 4 | CM5-IO | RK3576 | 12.0 V | 480 mA | 27 mA | 735 mA |
+
+A tensão de entrada do módulo CM5 recomendada é 4.0V e não deve exceder 5.5V. A tabela mantém as medições originais de consumo de energia. A entrada CM5-IO 12.0V refere-se à entrada da placa portadora, não à alimentação do módulo; siga os requisitos de energia CM5-IO separados abaixo.
+
+
+## CM5-IO Introdução ao produto {#cm5-io}
+
+A CM5-IO é a placa IO para ArmSoM CM5, com dimensões de 100x80x29 mm. É um computador de IA em miniatura projetado especificamente para fabricantes, alunos e desenvolvedores, permitindo a rápida aplicação da tecnologia de IA em vários dispositivos inteligentes.
+
+<span id="cm5-io-doc-section-1" className="armsom-section-anchor" />
+
+## CM5-IO Informações de hardware {#cm5-io-hardware-information}
+
+### Especificações de hardware {#cm5-io-hardware-specifications}
+
+A placa CM5-IO é uma placa de expansão projetada especificamente para o módulo de computação CM5, visando auxiliar no desenvolvimento de sistemas e placas embarcadas.
+
+- 1x HDMI saída, 1x saída Typec (DP)
+- 4x USB 3.0 Tipo-A, expandido por um hub RTS5411S compartilhando um link upstream USB 3.0
+- Gigabit Ethernet RJ45 com taps PoE expostos em J5; A alimentação PoE requer um módulo de alimentação PoE compatível
+- Atualização de firmware e modo de dispositivo via USB Type-C
+- GPIO: 40-cabeçalho PIN
+- Conector de alimentação: Conector DC Barrel para entrada de energia 12V, diâmetro externo 5.5mm, diâmetro interno 2.0mm, centro positivo, externo negativo
+- Expansão: M.2 (tecla M, suporta PCIe), microSD
+- MIPI DSI: 1x 4-lane MIPI DSI, capacidade de chip até 2560×1600@60Hz, sujeito a suporte de painel e software
+- MIPI CSI0: 1x 4-lane MIPI CSI, cada pista até 2.5Gbps
+- MIPI CSI1: 1x 2-lane MIPI CSI, cada pista até 2.5Gbps
+- Outros: HPOUT, FAN, VRTC
+- Faixa de tensão: 5V-23V
+- Dimensões: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 polegadas)
+- Peso: 65.2g
+
+### Interfaces de Hardware {#cm5-io-hardware-interfaces}
+
+![ArmSoM-cm5-io](/img/cm/cm5-io-layout.png)
+
+<div className="armsom-image-caption">ArmSoM-cm5-io</div>
+
+
+:::tip
+
+A placa cm5-io usa uma fonte de alimentação 12V DC.
+
+:::
+
+### Definição de alfinete {#cm5-io-pin-definition}
+
+<details>
+    <summary>
+        40-cabeçalho PIN
+    </summary>
+<div className='gpio_style'>
+
+| número GPIO |  Função |   Fixar    |  Fixar     |  Função  | número GPIO |
+ :-----------: | :-------------: | :--------: | :--------: | :--------: | :------------: | 
+| |   +3.3V   | <div className='red'>1</div>  |  <div className='red'>2</div>   |   +5.0V  |      |  
+|140| CAN1_RX_M2 / I2C3_SDA_M0 / UART2_RX_M1 / GPIO4_B4_d   | <div className='green'>3</div>  |  <div className='red'>4</div>   |   +5.0V    |      |
+|141| CAN1_TX_M2 / I2C3_SCL_M0 / UART2_TX_M1 / GPIO4_B5_d   |  <div className='green'>5</div>  | <div className='black'>6</div>  |GND | -           |
+|20| PWM0_CH0_M0 / GPIO0_C4_d  |  <div className='green'>7</div>  | <div className='green'>8</div>  |  <div className='orange-txt'>UART0_TX_M0</div> / GPIO0_D4_u |28|
+|  - |   GND    |  <div className='black'>9</div>  | <div className='green'>10</div> |  <div className='orange-txt'>UART0_RX_M0</div> / GPIO0_D5_u |     29      |
+| - |  -   | <div className='green'>11</div>  | <div className='green'>12</div> | -    |     -     |
+|-|- | <div className='green'>13</div>  | <div className='black'>14</div> |    GND     |             |
+| - | - | <div className='green'>15</div>  | <div className='green'>16</div> | GPIO2_D1_d /  UART4_RX_M0 / I2C6_SDA_M2 / PWM2_CH1_M2  | 89 |
+|  |  +3.3V | <div className='red'>17</div> | <div className='green'>18</div> |   GPIO2_D0_d / UART4_TX_M0 / I2C6_SCL_M2 / PWM2_CH0_M2  |88|
+| 97 |  I2C7_SDA_M1 / SPI3_MOSI_M0 / UART3_RX_M0 / GPIO3_A1_d | <div className='green'>19</div>  | <div className='black'>20</div> |    GND     |  - |
+| 98 |  CAN1_TX_M3 / SPI3_MISO_M0 / SPDIF_RX1_M1 / UART3_CTSN_M0 / GPIO3_A2_d  | <div className='green'>21</div>  | <div className='green'>22</div> | SARADC_VIN4 |  - |
+| 96 |  I2C7_SCL_M1 / SPI3_CLK_M0 / UART3_TX_M0 / GPIO3_A0_d  | <div className='green'>23</div>  | <div className='green'>24</div> | GPIO3_A3_d / CAN1_RX_M3 / SPI3_CSN0_M0  / UART3_RTSN_M0 / SPDIF_TX1_M1 | 99|
+|- |  GND | <div className='black'>25</div>  | <div className='green'>26</div> | - | - |
+|  111 |  I2C4_SDA_M3 / UART2_RX_M2 / GPIO3_B7_d |  <div className='green'>27</div>  | <div className='green'>28</div> | GPIO2_D6_d / PWM2_CH6_M2 / SAI3_MCLK_M2  | 94 |
+|112| I2C4_SCL_M3 / UART2_TX_M2 / GPIO3_C0_d  | <div className='green'>29</div>  | <div className='black'>30</div> |    GND     |      -     |
+|126|   SPI3_MOSI_M1 / PWM2_CH6_M3 / GPIO3_D6_d| <div className='green'>31</div>  | <div className='green'>32</div> | -  | -  |
+| -  | - | <div className='green'>33</div>  | <div className='black'>34</div> |    GND     |  -    |
+| -  | -   | <div className='green'>35</div>  | <div className='green'>36</div> |  - |   - |
+| - | - | <div className='green'>37</div> | <div className='green'>38</div> |  -    |   -   |
+| -|  GND | <div className='black'>39</div>  | <div className='green'>40</div> | -   |     -     |
+
+</div>
+</details>
+
+:::note
+ Compartilhado 40 pinos e sinal de ventilador
+Fixar 28 ações `PWM2_CH6_M2 / SAI3_MCLK_M2` com controle de ventilador; estas não podem ser configuradas como duas funções independentes simultaneamente. Um `-` na tabela indica uma função não exposta nesta operadora e não deve ser tratada como um GPIO disponível. O pino 22 é uma entrada ADC, não um GPIO digital de uso geral.
+
+:::
+
+
+<details>
+    <summary>
+        FAN
+    </summary>
+0.8mm conector (CN32)
+
+|Fixar |Tarefa |   Descrição |
+ :--------: | :---------: | :--------: | 
+|1    | VCC_5V0 | 5V Saída de energia |
+|2    | GND | GND |
+|3    | Retorno do ventilador comutado | Conectado ao coletor Q45 e controlado por Q45/Q46; não é uma saída PWM de nível lógico direto |
+</details>
+
+<details>
+    <summary>
+        HPOUT
+    </summary>
+0.8mm conector (CN3)
+
+|Fixar        | Tarefa  | Descrição|
+ :--------: | :---------: | :--------: | 
+|1          | AOR         | canal certo      |
+|2          | AOL         | canal esquerdo      |
+|3          | GND         | GND          |
+</details>
+
+<details>
+    <summary>
+        VRTC
+    </summary>
+
+0.8mm conector (J27)
+
+|Fixar        | Tarefa  | Descrição|
+ :--------: | :---------: | :--------: | 
+|1          | +         | Pólo positivo      |
+|2          | -         | Pólo negativo    |
+</details>
+
+<details>
+    <summary>
+        Entrada PoE (J5)
+    </summary>
+
+| Fixar  | Tarefa | Descrição |
+| :--: | :--------: | :---------: |
+|  1   |    VC1     |     TX1     |
+|  2   |    VC2     |     RX1     |
+|  3   |    VC3     |     TX2     |
+|  4   |    VC4     |     RX2     |
+
+</details>
+
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Recursos {#resources}
+
+<div class="cards">
+<a href="https://github.com/ArmSoM/manifests" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>ArmSom-bsp </h2>
+            <p>Construindo um Sistema Linux</p>
+        </div>
+    </div>
+</a>
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian </h2>
+            <p>Armbian Linux estrutura de construção</p>
+        </div>
+    </div>
+</a>
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📗</i>
+        </div>
+        <div class="content">
+            <h2>CM5 núcleo</h2>
+            <p>Melhorado Rockchip Linux</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>CM5uboot</h2>
+            <p>ArmSoM/u-boot</p>
+        </div>
+    </div>
+</a>
+
+<a href="/pt/advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📕</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>Modelos de IA para Rockchip chips</p>
+        </div>
+    </div>
+</a>
+</div>
+
+### Imagem Oficial {#official-image}
+
+ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](https://docs.armsom.org/getting-start/flash-img)📤
+
+#### Baixar {#download}
+
+Os seguintes sistemas foram testados e verificados pelo oficial ArmSoM:
+
+Endereço do disco de rede: 
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Link do Google Drive</span>
+</a>
+
+| logotipo  | Descrição  | Baixar|
+|:--------: | :---------: | :--------:  | 
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para CM5:** <br/>Debian 12 (Bookworm) imagens do sistema. Abra a pasta do produto correspondente na unidade compartilhada; as versões disponíveis e variantes de desktop estão listadas lá. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **Android14 para CM5:** <br/>Torne o seu dispositivo mais pessoal, protegido e acessível com a mais recente atualização do sistema operacional. Qualidade de foto aprimorada, novos temas e papéis de parede gerados por IA. Atualizações de privacidade para sua saúde, segurança e dados. E recursos de acessibilidade expandidos. |[Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 LTS para CM5:** <br/>Ubuntu 22.04 Imagens do sistema LTS (Jammy Jellyfish). Selecione a imagem correspondente na pasta do produto no drive compartilhado. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+
+### Sistema de Terceiros   {#third-party-system}
+
+| logotipo  | Descrição  | Baixar|
+|:--------: | :---------: | :--------:  | 
+|![armbian-logo](/img/armbian-logo.png) | **Armbian para CM5 :** <br/>  Armbian é uma estrutura de construção de computação que permite aos usuários criar imagens prontas para uso com kernels funcionais em configurações variáveis de espaço de usuário para vários computadores de placa única. Ele fornece várias imagens pré-construídas para algumas placas suportadas. Geralmente são com sabor Debian ou Ubuntu. |**CM5-IO**:[imagem armiana](https://armbian.com/boards/armsom-cm5-io)   <br/>  **CM5-RPI-CM4-IO**:[imagem armiana](https://armbian.com/boards/armsom-cm5-rpi-cm4-io)   |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip para CM5:** <br/> Este projeto visa fornecer uma experiência Ubuntu padrão para dispositivos Rockchip RK3588. Comece hoje mesmo com uma imagem de servidor ou desktop Ubuntu para um ambiente familiar. | [imagem ubuntu-rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+
+### Recursos de hardware  {#hardware-resources}
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>CM5 Recursos de hardware</span>
+</a>
+<br/>
+
+[ArmSoM-CM5 tabela de pinos](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - mesa de pinos
+
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📦</i>
+            </div>
+            <div class="content">
+                <h2>CM5</h2>
+                <p>SCH,2D</p>
+            </div>
+        </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📗</i>
+            </div>
+            <div class="content">
+                <h2>CM5-IO</h2>
+                <p>SCH,PCB,2D,SMD</p>
+            </div>
+        </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>Ficha técnica</h2>
+            <p>IC, ficha técnica do conector</p>
+        </div>
+    </div>
+</a>
+</div>
+
+<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
+
+### CM5-IO Recursos {#cm5-io-resources}
+
+<div class="cards">
+<a href="https://github.com/ArmSoM/manifests" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>ArmSom-bsp </h2>
+            <p>Construindo um Sistema Linux</p>
+        </div>
+    </div>
+</a>
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian </h2>
+            <p>Armbian Linux estrutura de construção</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rk3576-andriod-sdk" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Android14 SDK</h2>
+            <p>Melhorado Rockchip Android</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📗</i>
+        </div>
+        <div class="content">
+            <h2>CM5 núcleo</h2>
+            <p>Melhorado Rockchip Linux</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>CM5uboot</h2>
+            <p>ArmSoM/u-boot</p>
+        </div>
+    </div>
+</a>
+
+<a href="/pt/advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📕</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>Modelos de IA para Rockchip chips</p>
+        </div>
+    </div>
+</a>
+</div>
+
+#### Imagens Oficiais {#cm5-io-official-images}
+
+ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](https://docs.armsom.org/getting-start/flash-img)📤
+
+##### Baixar {#cm5-io-download}
+
+Os seguintes sistemas foram testados e verificados pelo oficial ArmSoM:
+
+Endereço do disco de rede: 
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Link do Google Drive</span>
+</a>
+
+| Logotipo | Descrição | Baixar |
+|:----:|:-----------:|:--------:|
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para CM5-IO:** <br/>Debian 12 (Bookworm) imagens do sistema. Abra a pasta do produto correspondente na unidade compartilhada; as versões disponíveis e variantes de desktop estão listadas lá. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 LTS para CM5-IO:** <br/>Ubuntu 22.04 Imagens do sistema LTS (Jammy Jellyfish). Selecione a imagem correspondente na pasta do produto no drive compartilhado. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Android](/img/sige/android.png) | **Android 14 para CM5:** <br/> A atualização mais recente do sistema operacional torna seu dispositivo mais personalizado, seguro e acessível. Oferece qualidade de foto aprimorada, novos temas e papéis de parede gerados por IA. As atualizações de privacidade protegem sua saúde, segurança e dados, ao mesmo tempo que expandem os recursos de acessibilidade. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+
+#### Imagens de terceiros {#cm5-io-third-party-images}
+
+| Logotipo | Descrição | Baixar |
+|:----:|:-----------:|:--------:|
+| ![armbian-logo](/img/armbian-logo.png) | **Armbian para CM5:** <br/> Armbian é uma estrutura de construção que permite aos usuários criar imagens prontas para uso com um kernel funcional baseado em várias configurações de espaço de usuário para computadores de placa única. Ele fornece uma variedade de imagens pré-construídas para alguns SBCs suportados, normalmente baseados em Debian ou Ubuntu. | [Armbian Imagem](https://armbian.com/boards/armsom-cm5-io) |
+| ![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4) | **Ubuntu-Rockchip para CM5:** <br/> Este projeto visa fornecer a experiência Ubuntu padrão para dispositivos Rockchip RK3588. Comece imediatamente escolhendo o servidor Ubuntu apropriado ou imagem de desktop e desfrute de um ambiente familiar. | [Ubuntu-Rockchip Imagem](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
+
+#### Recursos de hardware {#cm5-io-hardware-resources}
+
+Obtenha esquemas, PCB, DXF e outras documentações de hardware para o kit de desenvolvimento cm5-io para iniciar seu desenvolvimento rapidamente.
+
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>CM5 Recursos de hardware</span>
+</a>
+<br/>
+
+[ArmSoM-CM5 tabela de pinos](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - mesa de pinos
+
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📦</i>
+            </div>
+            <div class="content">
+                <h2>CM5</h2>
+                <p>SCH,2D</p>
+            </div>
+        </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📗</i>
+            </div>
+            <div class="content">
+                <h2>CM5-IO</h2>
+                <p>SCH,PCB,2D,SMD</p>
+            </div>
+        </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>Ficha técnica</h2>
+            <p>IC, ficha técnica do conector</p>
+        </div>
+    </div>
+</a>
+</div>
+
+
+## CM5 Manual do usuário {#cm5-manual}
+
+<span id="cm5-io-doc-section-3" className="armsom-section-anchor" />
+
+### Primeiros passos {#cm5-io-getting-started}
+
+Preparando-se para uso de CM5-IO
+
+:::tip
+
+No texto a seguir, "CM5 Kit" refere-se a CM5 + CM5-IO.
+
+:::
+
+#### Preparação de ferramentas {#cm5-io-tools-preparation}
+* Fonte de alimentação
+* Instalação do sistema (escolha uma)
+  * **eMMC Inicialização**
+    * USB Cabo Tipo C: Use um cabo Tipo C para gravar a imagem no Kit CM5 através da porta Tipo C. Você precisará de um cabo Tipo C para conectar o Kit CM5 ao seu PC.
+  * **Inicialização do cartão MicroSD/TF**
+    * Cartão MicroSD/TF: Classe 10 ou superior, pelo menos 8GB SDHC e um leitor de cartão.
+    * Abaixo estão os cartões TF de alta velocidade testados e verificados pela equipe ArmSoM:
+      * SanDisk 32GB TF (MicroSD) (recomendado para desenvolvedores)
+      * SanDisk 32GB TF (MicroSD) Cartão de armazenamento específico para Dashcam e vigilância (recomendado para operação de longo prazo)
+      * SanDisk TF 8G Classe10 microSD
+      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S
+
+Você pode configurar o Kit CM5 como um computador desktop interativo ou como um computador headless que só pode ser acessado pela rede. Para configurar o Kit CM5 como um computador headless, configure o nome do host, a conta do usuário, a conexão de rede e o SSH durante a instalação inicial do sistema operacional. Se você planeja usar o Kit CM5 diretamente, você precisará dos seguintes acessórios adicionais:
+
+**Acessórios opcionais**
+* Teclado e mouse
+* HDMI monitor e HDMI cabo
+* Cabo Ethernet
+* Módulo de câmera
+  * Para uma câmera com faixa 4, é recomendado usar o [módulo de câmera1](./armsom-camera-module1).
+  * Para uma câmera de 2 pistas, use o Raspberry Pi [módulo de câmera-v2](https://www.raspberrypi.com/products/camera-module-v2/).
+* Visor LCD
+  * É recomendado usar o [Tela 10 HD](./armsom-display-10-hd).
+* Cabo de áudio, soquete vertical 0.8mm.
+* Bateria RTC, soquete vertical 0.8mm.
+* Ventilador, soquete vertical 0.8mm.
+
+#### Fonte de alimentação {#cm5-io-power-supply}
+
+* Suporta adaptador DC 12V, 2.5mm
+
+#### Escolhendo um método de flash {#cm5-io-choosing-a-flashing-method}
+<div class="cards">
+    <a href="./getting-start/flash-img" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>🎇</i>
+            </div>
+            <div class="content">
+                <h2>Piscando a imagem do sistema</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+<span id="cm5-io-doc-section-4" className="armsom-section-anchor" />
+
+### Uso da interface {#cm5-io-interface-usage}
+
+Se você estiver usando o Kit CM5 pela primeira vez, familiarize-se com o [interfaces de hardware](#cm5-io-hardware-interfaces) de cada produto, o que o ajudará a entender melhor o conteúdo a seguir.
+
+#### Depurando porta serial {#cm5-io-debugging-serial-port}
+
+Conecte o cabo serial USB ao TTL conforme mostrado abaixo:
+
+![cm5io-debug](/img/cm/cm5io-debug.png)
+
+<div className="armsom-image-caption">cm5io-debug</div>
+
+
+| CM5-IO       | Conectar  | Módulo serial |
+| -------------|----------|---------------|
+| **GND** (pino 6) | ---> | GND |
+| **TX** (pino 8)  | ---> | RX |
+| **RX** (pino 10) | ---> | TX |
+
+#### Porta Ethernet {#cm5-io-ethernet-port}
+
+1. Primeiro, insira uma extremidade do cabo Ethernet na porta Ethernet do Kit CM5 e conecte a outra extremidade ao roteador, garantindo que a rede esteja funcionando corretamente.
+2. Após a inicialização do sistema, um endereço IP será atribuído automaticamente à placa Ethernet via DHCP, sem necessidade de configuração adicional.
+3. Para visualizar o endereço IP no sistema Linux no Kit CM5, use o seguinte comando:
+
+```
+root@armsom-cm5:/# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether c6:9c:b0:7e:2b:1f brd ff:ff:ff:ff:ff:ff permaddr aa:a6:84:1b:0d:21
+    inet 192.168.10.78/24 brd 192.168.10.255 scope global dynamic noprefixroute enP4p65s0
+       valid_lft 86221sec preferred_lft 86221sec
+    inet6 fe80::5bb0:d96f:926d:b334/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether cc:64:1a:33:b5:40 brd ff:ff:ff:ff:ff:ff
+4: wlan1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether ce:64:1a:33:b5:40 brd ff:ff:ff:ff:ff:ff
+```
+
+Após a inicialização do Kit CM5, existem três maneiras de verificar o endereço IP:
+
+- Conecte um monitor HDMI, faça login no sistema e use o terminal para entrar no `ip a` comando para verificar o endereço IP.
+- Conecte um [depurar porta serial](#Debugging Serial Port) e use o terminal para entrar no `ip a` comando para verificar o endereço IP.
+- Se você não possui uma porta serial de depuração ou um monitor HDMI, você também pode verificar o endereço IP da porta Ethernet do kit CM5 através da interface de gerenciamento do roteador. No entanto, às vezes o endereço IP pode não estar visível no roteador. Se o endereço IP não estiver visível, solucione o problema da seguinte forma:
+    - Primeiro, verifique se o sistema Linux iniciou normalmente. Se a luz verde no Kit CM5 estiver constante, geralmente ele iniciou corretamente.
+    - Verifique se o cabo Ethernet está conectado corretamente ou tente um cabo diferente.
+    - Tente usar um roteador diferente, pois foram encontrados problemas em que os roteadores não conseguem atribuir endereços IP corretamente ou o endereço IP atribuído não aparece no roteador.
+    - Se nenhum outro roteador estiver disponível, você precisará conectar um monitor HDMI ou usar uma porta serial de depuração para verificar o endereço IP.
+
+:::tip
+
+Observe que a atribuição automática de IP DHCP no Kit CM5 não requer nenhuma configuração.
+
+:::
+
+4. Use o `ping` ferramenta para verificar a conectividade da rede.
+
+O comando para testar a conectividade de rede é mostrado abaixo. Você pode interromper o `ping` comando pressionando `Ctrl+C`.
+
+```bash
+root@armsom-cm5:~$ ping www.baidu.com
+PING www.a.shifen.com (183.2.172.185): 56 data bytes
+64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+^C
+--- www.a.shifen.com ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+```
+
+#### Wi-Fi {#cm5-io-wifi}
+
+O kit CM5 inclui um módulo WiFi integrado, portanto, nenhum dispositivo de rede externo é necessário. Ele usa o [antena padrão da 4ª geração](https://www.armsom.org/product-page/sige7-metal-shell).
+
+**Conecte-se ao WiFi usando a imagem do servidor via linha de comando**
+
+1. Primeiro, faça login no sistema Linux. Você pode fazer isso de três maneiras:
+   - Se o Kit CM5 estiver conectado a um cabo de rede, você poderá fazer login remotamente via SSH.
+   - Se o Kit CM5 estiver conectado a uma porta serial de depuração, você poderá usar um terminal serial para efetuar login.
+   - Se o kit CM5 estiver conectado a um display HDMI, você poderá fazer login usando o terminal exibido na tela HDMI.
+
+2. Use o `nmcli dev wifi` comando para procurar pontos de acesso WiFi próximos.
+
+   ```bash
+   # 1. Enable WiFi
+   root@armsom-cm5:/# nmcli r wifi on
+   # 2. Scan for WiFi
+   root@armsom-cm5:/# nmcli dev wifi
+   # 3. Connect to a WiFi network
+   root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   ```
+
+   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+
+3. Use o `nmcli` comando para conectar-se à rede WiFi verificada:
+
+   - Substituir `wifi_name` com o nome do ponto de acesso WiFi ao qual você deseja se conectar.
+   - Substituir `wifi_password` com a senha desse ponto de acesso WiFi.
+
+   ```bash
+   root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
+   Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
+   ```
+
+4. Use o `ip addr show wlan0` comando para visualizar o endereço IP da conexão WiFi.
+
+   ```bash
+   root@armsom-cm5:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86321sec preferred_lft 86321sec
+       inet6 fe80::850d:3119:e0:afa3/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+5. Use o `ping` comando para testar a conectividade de rede via WiFi. Você pode interromper o comando ping usando `Ctrl+C`.
+
+   ```bash
+   root@armsom-cm5:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Conecte-se ao WiFi usando a imagem do servidor via interface gráfica**
+
+1. Faça login no sistema Linux. Você pode fazer isso de três maneiras:
+   - Se o Kit CM5 estiver conectado a um cabo de rede, você poderá fazer login remotamente via SSH.
+   - Se o Kit CM5 estiver conectado a uma porta serial de depuração, você pode usar um terminal serial para fazer login (use MobaXterm, pois o Minicom não pode exibir a interface gráfica).
+   - Se o kit CM5 estiver conectado a um display HDMI, você poderá fazer login usando o terminal exibido na tela HDMI.
+
+2. Na linha de comando, digite o `nmtui` comando para abrir a interface de conexão WiFi.
+
+   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+
+   ```bash
+   root@armsom-cm5:~$ nmtui
+   ```
+
+3. Selecione "Ativar uma conexão" e pressione Enter.
+
+   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+
+4. Selecione o ponto de acesso WiFi ao qual deseja se conectar e digite a senha. Uma vez conectado, um asterisco (*) aparecerá próximo à rede WiFi conectada.
+
+   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+
+5. Use o `ip addr show wlan0` comando para visualizar o endereço IP da conexão WiFi.
+
+   ```bash
+   root@armsom-cm5:~$ ip addr show wlan0
+   4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+       link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
+       inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
+          valid_lft 86316sec preferred_lft 86316sec
+       inet6 fe80::a422:3494:3147:92d/64 scope link noprefixroute
+          valid_lft forever preferred_lft forever
+   ```
+
+6. Use o `ping` comando para testar a conectividade da rede WiFi. Você pode interromper o comando ping usando `Ctrl+C`.
+
+   ```bash
+   root@armsom-cm5:~$ ping www.baidu.com
+   PING www.a.shifen.com (183.2.172.185): 56 data bytes
+   64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
+   64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
+   64 bytes from 183.2.172.185: icmp_seq=2 ttl=53 time=8.511 ms
+   64 bytes from 183.2.172.185: icmp_seq=3 ttl=53 time=8.673 ms
+   ^C
+   --- www.a.shifen.com ping statistics ---
+   4 packets transmitted, 4 packets received, 0% packet loss
+   round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
+   ```
+
+**Método de teste para imagem de desktop**
+
+1. Clique no ícone de configuração de rede na área de trabalho (certifique-se de que o cabo de rede esteja desconectado ao testar o WiFi).
+2. Depois de se conectar com sucesso ao WiFi, você pode abrir um navegador para verificar se consegue acessar a Internet.
+
+   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+
+**Configurações de rede**
+**Configurações de rede**
+<div class="cards">
+<a href="./getting-start/startup/#3-login-method" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🎾</i>
+        </div>
+        <div class="content">
+            <h2>Métodos de login</h2>
+            <p>Acesso à porta serial, acesso SSH</p>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#56-static-network-configuration" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>🌐</i>
+        </div>
+        <div class="content">
+            <h2>Definir endereço IP estático</h2>
+        </div>
+    </div>
+</a>
+<a href="./getting-start/startup-network#57-create-wifi-hotspot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>Ponto de acesso Wi-Fi</h2>
+        </div>
+    </div>
+</a>
+</div>
+
+#### Bluetooth {#cm5-io-bluetooth}
+
+```bash
+# 1. Activate Bluetooth
+root@armsom-cm5:/# service bluetooth start
+# 2. Enter bluetoothctl
+root@armsom-cm5:/# bluetoothctl
+# 3. Enter the following commands to connect
+root@armsom-cm5:/# power on
+root@armsom-cm5:/# agent on
+root@armsom-cm5:/# default-agent
+root@armsom-cm5:/# scan on
+root@armsom-cm5:/# pair yourDeviceMAC
+```
+
+#### HDMI {#cm5-io-hdmi}
+
+O kit CM5 suporta HDMI até 4Kp120.
+
+1. Use um cabo HDMI para conectar o kit CM5 a um monitor HDMI.
+2. Após inicializar o sistema Linux, se o display HDMI tiver uma saída de imagem, isso indica que a interface HDMI está funcionando normalmente.
+
+:::tip
+
+Nota: Muitos laptops possuem uma porta HDMI, mas geralmente suporta apenas saída, não entrada HDMI. Isso significa que ele não pode exibir a saída HDMI de outros dispositivos na tela do laptop. Se você planeja conectar o HDMI da placa de desenvolvimento à porta HDMI de um laptop, primeiro confirme se o seu laptop suporta entrada HDMI. Se HDMI não exibir nada, verifique se o sistema que você está usando possui uma versão desktop, pois a versão do servidor exibirá apenas um terminal.
+
+:::
+
+##### HDMI para teste de exibição VGA {#cm5-io-hdmi-to-vga-display-test}
+
+1. Você precisará dos seguintes acessórios:
+   - HDMI para adaptador VGA
+   - Um cabo VGA e um monitor que suporte entrada VGA
+
+2. O teste de exibição de HDMI para VGA é mostrado abaixo:
+
+![sige-hdmi-vga](/img/general-tutorial/sige-hdmi-vga.jpg)
+
+<div className="armsom-image-caption">sige-hdmi-vga</div>
+
+
+:::tip
+
+Ao usar HDMI para monitor VGA, não há necessidade de configurar nada no kit CM5 ou no sistema Linux. Contanto que a interface HDMI na placa de desenvolvimento seja exibida corretamente, ela deverá funcionar. Se você encontrar problemas, verifique o adaptador HDMI para VGA, cabo VGA e monitor.
+
+:::
+
+#### USB {#cm5-io-usb}
+
+##### USB Teste de conexão de mouse ou teclado {#cm5-io-usb-mouse-or-keyboard-connection-test}
+
+1. Insira um teclado USB na porta CM5 do Kit USB.
+2. Conecte o kit CM5 a um display HDMI.
+3. Se o mouse ou teclado puder operar o sistema normalmente, isso indica que a porta USB está funcionando corretamente (o mouse só pode ser usado em uma versão desktop do sistema).
+
+##### USB Teste de conexão do dispositivo de armazenamento {#cm5-io-usb-storage-device-connection-test}
+
+1. Insira uma unidade flash USB ou disco rígido externo USB na porta USB do kit CM5.
+2. Execute o seguinte comando. Se você vir uma saída para `sdX`, indica que a unidade USB foi reconhecida com sucesso:
+
+```bash
+root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+major minor  #blocks  name
+   8        0  122880000 sda
+```
+
+3. Use o `mount` comando para montar a unidade USB em `/mnt/`, e então você pode visualizar os arquivos na unidade USB:
+
+```bash
+root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+```
+
+4. Após a montagem, utilize o `df -h` comando para verificar a capacidade da unidade USB e o ponto de montagem:
+
+```bash
+root@armsom-cm5:/test# df -h | grep "sd"
+/dev/sda        4.7G  4.7G     0  100% /test
+```
+
+##### USB Câmera {#cm5-io-usb-camera}
+
+1. Prepare uma câmera USB que suporte o protocolo UVC e, em seguida, insira a câmera USB na porta USB do kit CM5.
+
+2. Use o `v4l2-ctl` comando para ver as informações do nó do dispositivo para a câmera USB, que será `/dev/video0`:
+
+```bash
+root@armsom-cm5:/# v4l2-ctl --list-devices
+Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
+        /dev/video40
+        /dev/video41
+        /dev/media4
+```
+
+3. Em um sistema desktop, você pode usar o Cheese/V4L2 Test Bench para abrir diretamente a câmera USB:
+
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+
+<div className="armsom-image-caption">sige-usb-cam</div>
+
+
+Você também pode usar comandos de terminal para abrir a visualização da câmera:
+
+```bash
+root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
+```
+
+Comando para tirar uma foto:
+
+```bash
+root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+```
+
+Comando para gravar um vídeo:
+
+```bash
+gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
+```
+
+![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+
+<div className="armsom-image-caption">armsom-sige7-gst</div>
+
+
+#### M.2 Tecla M {#cm5-io-m2-key-m}
+
+O Kit CM5 possui um conector M.2 Key M:
+
+- Na parte traseira do produto, há um conector M.2 Key M. A placa inclui um orifício de montagem padrão M.2 2280 para implantar um SSD M.2 2280 NVMe.  
+  **<font color='red'>Nota: Esta interface M.2 não suporta SSDs M.2 SATA.</font>**
+
+```
+root@armsom-cm5:/# mkdir temp
+root@armsom-cm5:/# mount /dev/nvme0n1 temp
+```
+
+#### Áudio {#cm5-io-audio}
+
+Verifique as placas de som do sistema.
+
+```bash
+root@armsom-cm5:/# aplay -l
+**** List of PLAYBACK Hardware Devices ****
+card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+```
+
+Antes de reproduzir o áudio, você precisa primeiro ativar os controles de áudio relevantes.
+```bash
+root@armsom-cm5:/# amixer -c 0 cset numid=72 on
+root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+```
+
+Reproduzir áudio
+
+```bash
+root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+#### FAN {#cm5-io-fan}
+
+O kit CM5 vem com uma ventoinha 5V usando um conector 0.8mm.
+
+O ventilador tem cinco estados padrão:
+
+| Temperatura | Estado | PWM Velocidade |
+| ----------- | ----- | --------- |
+| Abaixo de 50°C   | 0     | 0         |
+| 50°C-55°C    | 1     | 50        |
+| 55°C-60°C    | 2     | 100       |
+| 60°C-65°C    | 3     | 150       |
+| 65°C-70°C    | 4     | 200       |
+| Acima de 70°C   | 5     | 250       |
+
+```bash
+// Check the current speed 
+root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+```
+
+#### 40 PIN {#cm5-io-40-pin}
+
+O kit CM5 fornece um conector 40-PIN GPIO, compatível com a maioria dos sensores do mercado.
+
+#### RGB LED {#cm5-io-rgb-led}
+
+O Kit CM5 possui um LED verde.
+
+- **LED verde do usuário:** Por padrão, permanece aceso para indicar que o sistema está operando normalmente.
+
+#### RTC {#cm5-io-rtc}
+
+- O kit CM5 está equipado com um RTC IC **LK8563S**.
+- Primeiro, insira a bateria RTC no conector de 2 pinos para alimentar o RTC IC.
+- Nota: A bateria RTC deve permanecer no conector RTC e confirmar que o dispositivo RTC LK8563S foi criado.
+
+```bash
+root@armsom-cm5:/# dmesg | grep rtc
+[    3.476710] rtc-hym8563 2-0051: rtc information is valid
+[    3.488534] rtc-hym8563 2-0051: registered as rtc0
+[    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
+```
+
+- Localize rtc0 e use os seguintes comandos para definir a hora do sistema e sincronizá-la com rtc0.
+
+```bash
+root@armsom-cm5:/# hwclock -r
+2023-11-03 10:32:40.461910+00:00
+root@armsom-cm5:/# date
+Fri Nov 03 2023 10:33:12 UTC
+root@armsom-cm5:/# hwclock -w
+root@armsom-cm5:/# hwclock -r
+root@armsom-cm5:/# poweroff
+```
+
+- Remova a bateria RTC, aguarde 10 minutos ou mais, reinsira a bateria RTC e ligue Sige7. Verifique se o RTC está sincronizado com o relógio do sistema.
+
+```bash
+root@armsom-cm5:/# hwclock -r
+2023-11-03 10:35:40.461910+00:00
+root@armsom-cm5:/# date
+Fri Nov 03 2023 10:36:01 UTC
+```
+
+#### MIPI-CSI {#cm5-io-mipi-csi}
+
+<a href="/pt/advanced-manual/armsom-camera" className="card-link">
+  <div className="card">
+    <div className="icon" aria-hidden="true"><i>📷</i></div>
+    <div className="content">
+      <h2>ArmSoM Aplicativos de câmera</h2>
+      <p>Use Cheese ou guvcview para selecionar uma câmera, alternar resoluções, visualizar, tirar fotos e gravar vídeos. Nas imagens de desktop e de servidor, o comando armsom-camera também permite escolher a câmera, a resolução e a taxa de quadros.</p>
+    </div>
+  </div>
+</a>
+
+As instruções abaixo cobrem a fiação, habilitando a sobreposição e usando os comandos originais de captura e visualização. Esses comandos utilizam a resolução do sensor selecionada pelo driver por padrão.
+
+##### Habilitar configuração da câmera {#cm5-io-enable-camera-configuration}
+Antes de usar uma câmera, habilite a sobreposição da árvore de dispositivos da câmera localizando as duas linhas a seguir:
+```bash
+root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
+```
+Remova o comentário da linha da câmera que deseja usar, salve o arquivo, saia e reinicie.
+
+##### Comandos Básicos {#cm5-io-basic-commands}
+- Primeiro, verifique o nome do nó do dispositivo atribuído a cada câmera em diferentes situações:                      
+1. Quando ambas as câmeras estão habilitadas ao mesmo tempo, a câmera IMX219 geralmente é `video22` e a câmera OV13850 geralmente é `video31`.                 
+2. Quando apenas uma câmera está habilitada, seu nó geralmente é `video11`.
+
+- Visualize a topologia de mídia. Quando ambas as câmeras estão habilitadas, a câmera IMX219 geralmente é `media0` e a câmera OV13850 geralmente é `media1`.
+
+```bash
+root@armsom:/# media-ctl -d /dev/media1 -p
+```
+
+Veja os formatos de vídeo suportados pelo nó de vídeo.
+```bash
+root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+Format Video Capture Multiplanar:
+        Width/Height      : 2112/1568
+        Pixel Format      : 'NV12' (Y/UV 4:2:0)
+        Field             : None
+        Number of planes  : 1
+        Flags             :
+        Colorspace        : sRGB
+        Transfer Function : Rec. 709
+        YCbCr/HSV Encoding: Rec. 709
+        Quantization      : Full Range
+        Plane 0           :
+           Bytes per Line : 2112
+           Size Image     : 4967424
+```
+
+##### Instale gst-launch-1.0 {#cm5-io-install-gst-launch-10}
+- Verifique se o sistema possui gst-launch-1.0 instalado; caso contrário, você precisará instalá-lo primeiro.
+
+Antes de atualizar o índice, verifique o relógio do sistema e os repositórios em [Atualizar a lista de fontes de pacotes APT](/pt/getting-start/apt-update#fresh-image-apt).
+
+```bash
+root@armsom:/# apt-get update
+root@armsom:/# apt-get install gstreamer1.0*
+```
+
+##### Usando o módulo de câmera ArmSoM1 {#cm5-io-using-the-armsom-camera-module1}
+
+Esta câmera usa o [módulo de câmera1](./armsom-camera-module1) módulo. Após conectar e ligar o módulo da câmera, verifique o log de inicialização.
+
+```bash
+root@armsom:/# dmesg | grep ov13850
+[    2.302905] ov13850 5-0010: driver version: 00.01.05
+[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
+[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
+[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
+[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
+[    2.303213] ov13850 5-0010: could not get default pinstate
+[    2.303220] ov13850 5-0010: could not get sleep pinstate
+[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
+[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
+[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
+```
+Substituir `/dev/video31` nos comandos abaixo com o nó de vídeo realmente registrado em seu sistema.
+- Capture uma foto JPEG.
+```bash
+# video31 or video11
+sudo systemctl restart rkaiq_3A.service
+# Capture 45 frames for auto exposure. The fixed filename keeps the last photo.
+gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
+  video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+  videoconvert ! jpegenc ! multifilesink location=ov13850.jpg
+```
+
+- Pré-visualização (requer um monitor para visualização em tempo real)
+```bash
+# video31 or video11
+root@armsom:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+```
+![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+
+<div className="armsom-image-caption">câmera armsom-w3-imx415</div>
+
+
+
+##### Usando o módulo de câmera Raspberry Pi 2 {#cm5-io-using-raspberry-pi-camera-module-2}
+
+Esta câmera usa o [Módulo de câmera Raspberry Pi 2](https://www.raspberrypi.com/products/camera-module-v2/) módulo. Após conectar e ligar o módulo da câmera, verifique o log de inicialização.
+
+```bash
+root@armsom:/# dmesg | grep imx219
+[    4.049680] imx219 4-0010: driver version: 00.01.02
+[    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
+[    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
+[    4.074477] rockchip-csi2-dphy csi2-dphy4: dphy4 matches m01_b_imx219 4-0010:bus type 5
+```
+
+Após confirmar que o driver está carregado, execute o seguinte comando para tirar uma foto ou gravar um vídeo
+
+- tire uma foto
+```bash
+# video22 or video11
+# Capture 45 frames for auto exposure. The fixed filename keeps the last photo.
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video22 num-buffers=45 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoconvert ! jpegenc ! multifilesink location=imx219.jpg
+```
+
+<figure className="armsom-doc-figure">
+
+![CM5 IMX219 sample photo of a desk and a rubber duck](/img/cm/cm5-imx219-sample.webp)
+
+<figcaption>CM5 · IMX219</figcaption>
+</figure>
+
+- gravar um vídeo
+```bash
+# video22 or video11
+root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
+```
+
+- Pré-visualização (requer um monitor para visualização em tempo real)
+```bash
+# video22 or video11
+root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
+```
+
+:::tip
+
+Devido às diferenças nas versões espelhadas, algumas versões requerem a instalação manual do gstreamer1.0. Nestes casos, se ocorrer um erro ao usar o comando acima para capturar imagens, você pode remover o prefixo GST_V4L2SRC_MAX_RESOLUTION=3280x2464 e capturar as imagens diretamente.
+
+:::
+
+#### MIPI DSI {#cm5-io-mipi-dsi}
+
+O Kit CM5 suporta resoluções de até 2560×1600@60Hz.
+
+1. Conecte o cabo plano conforme mostrado na imagem abaixo:
+
+![cm5-io-display-10-hd](/img/cm/cm5-io-display-10-hd.png)
+
+<div className="armsom-image-caption">cm5-io-display-10-hd</div>
+
+
+2. Configurando uma tela LCD de 10.1 polegadas MIPI:
+
+- A imagem Linux não habilita a configuração da tela LCD MIPI por padrão. Para usar a tela LCD MIPI, você precisa habilitá-la manualmente.
+
+- Usar `nano` para abrir o `/boot/armbianEnv.txt` arquivo:
+
+```bash
+sudo nano /boot/armbianEnv.txt
+```
+
+- Encontre ou adicione a palavra-chave "overlays=" no arquivo.
+
+```bash
+// Choose one based on the product you have
+overlays=armsom-cm5-io-display-10hd // cm5-kit
+overlays=armsom-cm5-rpi-cm4-io-display // cm5-rpi-cm4-io
+```
+
+Teclas de atalho: Ctrl + S para salvar Ctrl + X para sair
+
+```bash
+// Remount the file system
+root@armsom-cm5-io:/home/armsom# sudo mount -o remount 
+// or
+root@armsom-cm5-io:/home/armsom# sync
+```
+
+Se você também precisar usar a funcionalidade de toque, precisará carregar o driver correspondente:
+
+```bash
+root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+```
+
+Reinicie o dispositivo para aplicar as configurações de sobreposições e ativar o suporte Display 10 HD.
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Declaração de Fornecimento  {#supply-declaration}
+
+ArmSoM-CM5 permanecerá em produção pelo menos até agosto 2034.
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Acessórios {#accessories}
+
+Os acessórios oficiais projetados para ArmSoM-CM5-IO destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
+
+<div class="cards">
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Tela-10-HD</h2>
+        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Módulo de câmera 1</h2>
+        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
+    </div>
+</div>
+</a>
+</div>
+
+## Comprar amostras {#purchase-samples}
+
+ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+
+ArmSoM Loja oficial do AliExpress: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
+
+ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
+
+Para OEM e ODM, entre em contato com: sales@armsom.org
+
+<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+
+### CM5-IO · Compra de amostras {#cm5-io-purchase-samples}
+
+ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+
+ArmSoM Loja oficial do AliExpress: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
+
+ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
+
+Para OEM e ODM, entre em contato com: sales@armsom.org
+
+## O que os outros dizem sobre o CM5? {#what-do-others-say-about-the-cm5}
+
+- [seu foss ArmSoM-CM5](https://itsfoss.com/armsom-cm5):ArmSoM CM5 Substituição poderosa para Raspberry Pi CM4
+- [Tecnicamente inseguro](https://www.youtube.com/watch?v=pfsBDO3XehA&list=PLtGrcSFVfrfRbFqx8nbtYvVVwbHp_Nza4): ArmSoM CM5 &#124; Ele consegue vencer o Raspberry Pi CM5?
+- [Platima Tinkers](https://www.youtube.com/watch?v=p55ehXBBLPE): ArmSoM CM5 Revisão: RK3576 Módulo de computação com REAL CM4 Compatibilidade
+- [comparar](https://sbc.compare/83-armsom-cm5-8gb): CM5 Comparação de benchmark em sbc.compare
+
+<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
+
+### CM5-IO · O que os outros dizem sobre o CM5? {#cm5-io-what-do-others-say-about-the-cm5}
+
+- [seu foss ArmSoM-CM5](https://itsfoss.com/armsom-cm5):ArmSoM CM5 Substituição poderosa para Raspberry Pi CM4
+- [Tecnicamente inseguro](https://www.youtube.com/watch?v=pfsBDO3XehA&list=PLtGrcSFVfrfRbFqx8nbtYvVVwbHp_Nza4): ArmSoM CM5 &#124; Ele consegue vencer o Raspberry Pi CM5?
+
+## Caso de uso {#use-case}
+
+- [aprendizado de máquina de ponta](https://www.armsom.org/post/accelerating-conservation-science-with-armsom-cm5-som): aprendizado de máquina de ponta
+
+## Notas {#notes}
+
+:::caution [Proteção Eletrostática]
+1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.
+2. A montagem deve ser realizada em ambiente seguro eletrostático, evitando operações em condições secas e de baixa umidade.
+3. Quando não estiver em uso, guarde o dispositivo em um saco antiestático e mantenha-o em um ambiente com temperatura controlada e baixa umidade para evitar o acúmulo de eletricidade estática.
+4. Ao manusear o dispositivo, evite atritos ou colisões para evitar a geração de eletricidade estática que pode causar danos.
+5. Ao segurar o dispositivo, tente evitar o contato direto com os chips da placa-mãe para evitar danos estáticos.
+6. Não conecte ou desconecte fios ou outros dispositivos enquanto o dispositivo estiver funcionando para evitar danos causados por picos elétricos.
+7. Ao conectar ou desconectar as interfaces de expansão GPIO/MIPI, certifique-se de desligar a energia e desconectar o cabo de alimentação para evitar danos causados pela corrente elétrica.
+
+:::
+
+:::danger
+perigo [Gerenciamento de calor]
+
+Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [dissipador de calor dedicado](./sige-active-cooling-kit#cm5-cm7s), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
+
+:::
+
+### CM5-IO · Notas {#cm5-io-notes}
+
+:::caution [Proteção Eletrostática]
+1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.
+2. A montagem deve ser realizada em ambiente seguro eletrostático, evitando operações em condições secas e de baixa umidade.
+3. Quando não estiver em uso, guarde o dispositivo em um saco antiestático e mantenha-o em um ambiente com temperatura controlada e baixa umidade para evitar o acúmulo de eletricidade estática.
+4. Ao manusear o dispositivo, evite atritos ou colisões para evitar a geração de eletricidade estática que pode causar danos.
+5. Ao segurar o dispositivo, tente evitar o contato direto com os chips da placa-mãe para evitar danos estáticos.
+6. Não conecte ou desconecte fios ou outros dispositivos enquanto o dispositivo estiver funcionando para evitar danos causados por picos elétricos.
+7. Ao conectar ou desconectar as interfaces de expansão GPIO/MIPI, certifique-se de desligar a energia e desconectar o cabo de alimentação para evitar danos causados pela corrente elétrica.
+
+:::
+
+:::danger
+perigo [Gerenciamento de calor]
+
+Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [dissipador de calor dedicado](./sige-active-cooling-kit#cm5-cm7s), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
+
+:::
+

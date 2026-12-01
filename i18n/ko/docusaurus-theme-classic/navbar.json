@@ -1,0 +1,66 @@
+{
+  "logo.alt": {
+    "message": "ArmSoM",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Website": {
+    "message": "웹사이트",
+    "description": "Navbar item with label Website"
+  },
+  "item.label.Docs": {
+    "message": "문서",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Products": {
+    "message": "제품",
+    "description": "Navbar item with label Products"
+  },
+  "item.label.Get Started": {
+    "message": "시작하기",
+    "description": "Navbar item with label Get Started"
+  },
+  "item.label.Downloads": {
+    "message": "다운로드",
+    "description": "Navbar item with label Downloads"
+  },
+  "item.label.Blog": {
+    "message": "블로그",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.Sige7 · RK3588": {
+    "message": "Sige7 · RK3588",
+    "description": "Navbar item with label Sige7 · RK3588"
+  },
+  "item.label.Sige5 · RK3576": {
+    "message": "Sige5 · RK3576",
+    "description": "Navbar item with label Sige5 · RK3576"
+  },
+  "item.label.CM5 · RK3576": {
+    "message": "CM5 · RK3576",
+    "description": "Navbar item with label CM5 · RK3576"
+  },
+  "item.label.AIM7 · RK3588": {
+    "message": "AIM7 · RK3588",
+    "description": "Navbar item with label AIM7 · RK3588"
+  },
+  "item.label.All Products": {
+    "message": "모든 제품",
+    "description": "Navbar item with label All Products"
+  },
+  "item.label.Flash an Image": {
+    "message": "이미지 플래시",
+    "description": "Navbar item with label Flash an Image"
+  },
+  "item.label.Boot & Login": {
+    "message": "부팅 및 로그인",
+    "description": "Navbar item with label Boot & Login"
+  },
+  "item.label.Sige Quick Start": {
+    "message": "Sige 빠른 시작",
+    "description": "Navbar item with label Sige Quick Start"
+  },
+  "item.label.AIM Quick Start": {
+    "message": "AIM 빠른 시작",
+    "description": "Navbar item with label AIM Quick Start"
+  }
+}

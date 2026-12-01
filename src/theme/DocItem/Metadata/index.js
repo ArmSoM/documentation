@@ -42,7 +42,7 @@ function createSchema(metadata, frontMatter, assets, description) {
     description,
     url,
     image,
-    inLanguage: metadata.permalink?.startsWith('/zh/') ? 'zh-CN' : 'en',
+    inLanguage: ({zh: 'zh-CN', de: 'de', ja: 'ja', ru: 'ru', ko: 'ko', es: 'es', pt: 'pt', fr: 'fr'})[metadata.permalink?.split('/')[1]] || 'en',
   };
 
   if (metadata.source?.includes('ArmSoM Product')) {

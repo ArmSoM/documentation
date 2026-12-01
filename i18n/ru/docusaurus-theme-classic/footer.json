@@ -1,0 +1,78 @@
+{
+  "link.title.Documentation": {
+    "message": "Документация",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.About": {
+    "message": "О",
+    "description": "The title of the footer links column with title=About in the footer"
+  },
+  "link.title.Community": {
+    "message": "Сообщество",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.title.Support": {
+    "message": "Поддержка",
+    "description": "The title of the footer links column with title=Support in the footer"
+  },
+  "link.item.label.Documentation Home": {
+    "message": "Документация Главная",
+    "description": "The label of footer link with label=Documentation Home linking to /"
+  },
+  "link.item.label.Downloads": {
+    "message": "Загрузки",
+    "description": "The label of footer link with label=Downloads linking to /getting-start/cloud-disk"
+  },
+  "link.item.label.Flash an Image": {
+    "message": "Прошить изображение",
+    "description": "The label of footer link with label=Flash an Image linking to /getting-start/flash-img"
+  },
+  "link.item.label.FAQ": {
+    "message": "FAQ",
+    "description": "The label of footer link with label=FAQ linking to /armsom-faqs"
+  },
+  "link.item.label.Home": {
+    "message": "Главная",
+    "description": "The label of footer link with label=Home linking to https://www.armsom.org/"
+  },
+  "link.item.label.Products": {
+    "message": "Продукты",
+    "description": "The label of footer link with label=Products linking to https://www.armsom.org/category/all-products"
+  },
+  "link.item.label.News": {
+    "message": "Новости",
+    "description": "The label of footer link with label=News linking to https://www.armsom.org/news"
+  },
+  "link.item.label.ODM": {
+    "message": "ODM",
+    "description": "The label of footer link with label=ODM linking to https://www.armsom.org/odm"
+  },
+  "link.item.label.Blog": {
+    "message": "Блог",
+    "description": "The label of footer link with label=Blog linking to https://blog.armsom.org/"
+  },
+  "link.item.label.Twitter": {
+    "message": "Твиттер",
+    "description": "The label of footer link with label=Twitter linking to https://twitter.com/ArmSoM_Global"
+  },
+  "link.item.label.YouTube": {
+    "message": "Ютуб",
+    "description": "The label of footer link with label=YouTube linking to https://www.youtube.com/channel/UCVJQJTAx11UBYwOVD-1r94w"
+  },
+  "link.item.label.bilibili": {
+    "message": "билибили",
+    "description": "The label of footer link with label=bilibili linking to https://space.bilibili.com/101696800"
+  },
+  "link.item.label.CSDN": {
+    "message": "CSDN",
+    "description": "The label of footer link with label=CSDN linking to https://blog.csdn.net/nb124667390"
+  },
+  "link.item.label.Forum": {
+    "message": "Форум",
+    "description": "The label of footer link with label=Forum linking to https://forum.armsom.org/"
+  },
+  "link.item.label.Github": {
+    "message": "Гитхаб",
+    "description": "The label of footer link with label=Github linking to https://github.com/armsom"
+  }
+}
