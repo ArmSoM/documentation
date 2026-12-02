@@ -456,6 +456,18 @@ Pin 28 shares `PWM2_CH6_M2 / SAI3_MCLK_M2` with fan control; these cannot be con
         </div>
     </div>
 </a>
+
+<a href="/advanced-manual/charsiu" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💬</i>
+        </div>
+        <div class="content">
+            <h2>charsiu</h2>
+            <p>LLMs on Armbian</p>
+        </div>
+    </div>
+</a>
 </div>
 
 ### Official Image
@@ -602,6 +614,18 @@ Network disk address:
         <div class="content">
             <h2>RKNN-LLM</h2>
             <p>AI models to Rockchip chips</p>
+        </div>
+    </div>
+</a>
+
+<a href="/advanced-manual/charsiu" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💬</i>
+        </div>
+        <div class="content">
+            <h2>charsiu</h2>
+            <p>LLMs on Armbian</p>
         </div>
     </div>
 </a>
