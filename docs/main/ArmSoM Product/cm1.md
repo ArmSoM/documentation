@@ -322,6 +322,7 @@ The following text uses CM1 Kit to represent CM1+CM1-IO
 
 ### Tool preparation
 * 5/12v power supply
+  * Power the CM1-IO carrier board through its 12 V DC jack. When using the CM1 module on its own, you can power it through its 5 V USB Type-C port.
 * system installation
   * Onboard NAND startup
     * USB Type-C data cable, write the image from the Type-C port to the CM1 kit, you need a Type-C data cable to connect the CM1 kit and PC.

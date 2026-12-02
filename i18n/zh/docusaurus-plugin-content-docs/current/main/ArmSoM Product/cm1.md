@@ -347,6 +347,7 @@ ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录�
 ### 电源
 
 * 支持 DC 12V适配器，2.5mm
+* CM1-IO 底板通过 12 V DC 接口供电。单独使用 CM1 核心板时，可通过核心板上的 USB Type-C 接口接入 5 V 电源。
 
 ### 烧录方式选择
 <div class="cards">
