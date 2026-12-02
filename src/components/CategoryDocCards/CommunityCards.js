@@ -58,28 +58,27 @@ export default function CommunityCards({items}) {
   const {i18n: {currentLocale}} = useDocusaurusContext();
 
   return (
-    <div className="armsom-community-links">
+    <ul className="directory-grid" role="list">
       {items.map(item => {
         const host = new URL(item.href).hostname;
         const channel = channels[host];
         return (
-          <a key={item.href} className="card armsom-community-card" href={item.href} target="_blank" rel="noopener noreferrer">
-            <div className="armsom-community-card__heading">
-              <span className="armsom-community-card__icon" aria-hidden="true">
+          <li key={item.href}>
+            <a className="directory-card directory-card--external" href={item.href} target="_blank" rel="noopener noreferrer">
+              <span className="directory-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <path d={paths[channel?.icon ?? 'globe']} />
                 </svg>
               </span>
-              <h3>{item.label}</h3>
-            </div>
-            <p>{localizeText(currentLocale, channel?.en ?? 'Visit this channel for more from ArmSoM.', channel?.zh ?? '访问此平台，了解 ArmSoM 的更多资讯。')}</p>
-            <span className="armsom-community-card__destination">
-              <span>{host}</span><span aria-hidden="true">↗</span>
+              <h3 className="directory-card__title">{item.label}</h3>
+              <span className="directory-card__arrow" aria-hidden="true" />
+              <p className="directory-card__description">{localizeText(currentLocale, channel?.en ?? 'Visit this channel for more from ArmSoM.', channel?.zh ?? '访问此平台，了解 ArmSoM 的更多资讯。')}</p>
+              <span className="directory-card__host">{host}</span>
               <span className="sr-only">{localizeText(currentLocale, ' (opens in a new tab)', '（在新标签页打开）')}</span>
-            </span>
-          </a>
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

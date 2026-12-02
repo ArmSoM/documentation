@@ -1,7 +1,51 @@
 import React from 'react';
-import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
-import DocCardList from '@theme/DocCardList';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import {filterDocCardListItems, useCurrentSidebarCategory} from '@docusaurus/theme-common';
+import {useDocById} from '@docusaurus/theme-common/internal';
+import DocCard from '@theme/DocCard';
 import CommunityCards from './CommunityCards';
+import './overview.css';
+
+const sectionIcons = {
+  products: 'sidebar-products',
+  'getting-start': 'sidebar-start',
+  'interface-usage': 'sidebar-interfaces',
+  'advanced-manual': 'sidebar-manual',
+  'build-system-image': 'sidebar-build',
+  accessories: 'sidebar-accessories',
+  community: 'sidebar-community',
+};
+
+const thumbnails = new Set([
+  'sige1', 'sige3', 'sige5', 'sige6', 'sige7', 'sige7s', 'aim3', 'aim5', 'aim7',
+  'cm1', 'cm3', 'cm5', 'cm7s', 'lm7', 'w3', 'forge1', 'kvm', 'p2pro',
+  'camera-module1', 'camera-module2', 'display-10-hd', 'display-7-hd',
+  'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module',
+]);
+
+function DirectoryLink({item, showHardware}) {
+  const doc = useDocById(item.docId);
+  const id = item.docId?.split('/').pop();
+  const hasPhoto = showHardware && thumbnails.has(id);
+  const imageRoot = useBaseUrl('/img/catalog/');
+  const description = item.description ?? doc?.description;
+
+  return (
+    <Link href={item.href} className={`directory-card${hasPhoto ? ' directory-card--hardware' : ''}`}>
+      {hasPhoto ? (
+        <span className="directory-card__photo">
+          <img src={`${imageRoot}${id}.webp`} alt="" width="144" height="96" loading="lazy" decoding="async" />
+        </span>
+      ) : (
+        <span className="directory-card__icon" aria-hidden="true" />
+      )}
+      <h3 className="directory-card__title">{item.label}</h3>
+      <span className="directory-card__arrow" aria-hidden="true" />
+      {description && <p className="directory-card__description" title={description}>{description}</p>}
+    </Link>
+  );
+}
 
 // Keep titles, descriptions, links and order in the sidebar/document metadata.
 // Unclassified entries appear in the last group so new documents stay visible.
@@ -54,8 +98,18 @@ export default function CategoryDocCards({section, group}) {
     return rules.find(([, pattern]) => pattern.test(key))?.[0] === group;
   });
   return (
-    <div className="armsom-category-overview">
-      {section === 'community' ? <CommunityCards items={selected} /> : <DocCardList items={selected} />}
+    <div className={`armsom-category-overview ${sectionIcons[section]}`}>
+      {section === 'community' ? <CommunityCards items={selected} /> : (
+        <ul className="directory-grid" role="list">
+          {filterDocCardListItems(selected).map(item => (
+            <li key={item.href ?? item.label}>
+              {item.type === 'link'
+                ? <DirectoryLink item={item} showHardware={section === 'products' || section === 'accessories'} />
+                : <DocCard item={item} />}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
