@@ -52,12 +52,27 @@ armsom-cm7s v1.1 Los pines CN2 2 y 4 no funcionan, se solucionarán en la próxi
 * **RAM**:Soporta 4GB/8GB/16GB/32GB LPDDR4/LPDDR4x
 * **eMMC**：32/64/128/256GB eMMC
 * **interfaz**：Conector de pines 3×100 integrado (DF40C-100DP-04V), admite buses multiplexados y pines de control como Type-C/DP1.4, HDMI 2.1/eDP1.3, MIPI DPHY/CSI, USB 3.0/2.0, SATA III/PCIe 2.1 ×1, SDIO 3.0/RGMII, SDMMC y I2C/I2S/UART/SPI/CAN/PWM/GPIO.
-* **Fuente de alimentación**:Entrada CC 5V (MAX 2500mA); Salida CC 3.3V/1.8V (MÁX. 600mA)
+- **Tensión de entrada del módulo**: Se recomiendan 4.0V; no superar 5.5V
 * **Tamaño**：55 x 40 x 1.6 mm
 * **Temperatura de funcionamiento**：0℃ ~ 80 ℃
-* **Entrada**:CC 5V MÁXIMO 2500mA
+- **Corriente de entrada de pico**: 3A
 * **Salida**: CC 3.3 V máx. 600 mA y DC 1.8 V máx. 600 mA
 * **Tamaño de placa de circuito impreso**：55 x 40 x 1.6 mm (L x W x H)
+
+### Alimentación del módulo {#module-power-supply}
+
+| Parámetro | Recomendación |
+| --- | --- |
+| Tensión de alimentación recomendada | 4.0V DC |
+| Límite superior de entrada | 5.5V; límite que no debe superarse, no tensión de funcionamiento recomendada |
+| Corriente de entrada de pico | 3A en la entrada del módulo, sin la placa portadora ni los periféricos |
+
+**¿Se puede alimentar el módulo directamente con 5V?**
+
+Diseñe la alimentación para 4.0V regulados en lugar de adoptar 5V por defecto. La entrada del PMIC no debe superar 5.5V. El error del convertidor DC-DC, el sobreimpulso de arranque o los transitorios de carga pueden superar ese límite y dañar el PMIC. Deje margen de tensión; no se base únicamente en el valor nominal de la fuente.
+
+La fuente debe suministrar los 3A de pico del módulo, con margen adicional para la placa portadora, los periféricos y los transitorios. Compruebe tensión, rizado y sobreimpulsos de arranque y de cambios de carga en la entrada del módulo. Estos valores solo se aplican al módulo. Respete las especificaciones independientes de los conectores DC, USB y periféricos. No conecte una entrada de la portadora, como 12V, directamente a los pines de alimentación del módulo.
+
 
 ### Interfaces de módulo y funciones multiplexadas {#module-interfaces}
 
@@ -117,7 +132,7 @@ Aquí hay un cuadro comparativo de las especificaciones del ArmSoM CM7s y el Ras
 | **Ampliabilidad**            | 1× SATA III / PCIe 2.1 ×1; 1× SATA III / PCIe 2.1 ×1 / USB 3.0 (multiplexado dentro de cada grupo) | 1x PCIe 2.0                    |
 | **Interfaz de cámara**         | 2× 2-carril D-PHY RX; CSI RX: 1× 4-carril o 2× 2-carril | 2x 4-canal MIPI CSI     |
 | **Interfaz de visualización**        | MIPI D-PHY TX:1× 4-carril + 1× 2-carril | 2x 4-canal MIPI DSI     |
-| **Entrada de energía**              | 5V                                        | 5V                          |
+| **Entrada de energía**              | Se recomiendan 4.0V; no superar 5.5V | 5V                          |
 | **Dimensiones**               | 55mm x 40mm                               | 55mm x 40mm                    |
 | **Soporte del sistema operativo** | Debian, Android, Ubuntu, Armbian, etc.    | Sistema operativo Raspberry Pi, Ubuntu, etc.  |
 | **Casos de uso primario**        | Tabletas de alta gama, informática de vanguardia, IA, informática en la nube, AR/VR, seguridad inteligente, hogar inteligente y más  | Sistemas integrados, control industrial, IA/aprendizaje automático, señalización digital, IoT, informática de punta       |

@@ -57,7 +57,7 @@ With the powerful ecosystem and variety of extension modules, ArmSoM can help us
   - **Hardware encoding**: 8K@30fps H.265 / H.264
 - **RAM**: 4GB/8GB/16GB (max 32GB) 64bit LPDDR4/LPDDR4x
 - **Flash**: 16GB/32GB/64GB/128GB eMMC
-- **Operating voltage**: 4V (±5% voltage variation)  
+- **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
 - **Operating temperature**: 0°C ~ 70°C
 - **Interface type**: LGA package, 506 pins in total
 - **Operating systems**: 
@@ -66,6 +66,23 @@ With the powerful ecosystem and variety of extension modules, ArmSoM can help us
 - **PCB**: 12-layer PCB design
 - **Weight**: About 13.4g  
 - **Size**: 45mm × 50mm × 4.5mm (top: 2.2mm + PCB: 1.2mm + bottom: 1.1mm)
+
+### Module power supply guidance {#module-power-supply}
+
+| Item | Guidance |
+| --- | --- |
+| Recommended supply voltage | 4.0V DC |
+| Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
+| Peak input current | 3A at the module input, excluding the carrier and peripherals |
+
+**Can the module be powered directly from 5V?**
+
+Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
+
+The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+
+The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the recommended regulation target. The 5.5V ceiling does not establish the entire 3.8–5.5V interval as a validated operating range.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

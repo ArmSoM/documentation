@@ -54,7 +54,7 @@ Avec le puissant écosystème et la variété des modules d'extension, ArmSoM pe
 - RAM: 8GB/16GB/32GB (max. 32GB) 64bit LPDDR4x
 - Flash: 32GB/64GB/128GB eMMC
 - Type d'interface: connecteur SO-DIMM 260pin, compatible avec Jetson TX2 NX
-- **Tension d'entrée du module**: 4V recommandé; ne doit pas dépasser 5V.
+- **Tension d’entrée du module**: 4.0V recommandés ; ne pas dépasser 5.5V. Courant d’entrée de crête: 3A.
 - Température: Température de fonctionnement: 0°C à 80°C, Température de stockage: -20°C à 85°C
 - Humidité : Humidité relative : Fonctionnement : 10% à 90%, Stockage : 5% à 95%
 - système d'exploitation:
@@ -63,6 +63,21 @@ Avec le puissant écosystème et la variété des modules d'extension, ArmSoM pe
 - PCB: Conception de panneaux PCB de couche 12
 - Poids: 17.3g
 - Taille: 69.6 mm x 45 mm
+
+### Alimentation du module {#module-power-supply}
+
+| Paramètre | Recommandation |
+| --- | --- |
+| Tension d’alimentation recommandée | 4.0V DC |
+| Limite supérieure de la tension d’entrée | 5.5V : limite à ne pas dépasser, et non tension de fonctionnement recommandée |
+| Courant d’entrée de crête | 3A à l’entrée du module, hors carte porteuse et périphériques |
+
+**Peut-on alimenter directement le module en 5V ?**
+
+Concevez l’alimentation pour une tension régulée de 4.0V plutôt que de retenir 5V par défaut. L’entrée du PMIC ne doit pas dépasser 5.5V. L’erreur de sortie du convertisseur DC-DC, le dépassement au démarrage ou les transitoires de charge peuvent franchir cette limite et endommager le PMIC. Prévoyez une marge de tension ; la valeur nominale de l’alimentation ne suffit pas.
+
+L’alimentation doit fournir le courant de crête de 3A du module, avec une marge supplémentaire pour la carte porteuse, les périphériques et les transitoires. Vérifiez la tension, l’ondulation et les dépassements au démarrage et lors des changements de charge à l’entrée du module. Ces valeurs concernent uniquement le module. Respectez les spécifications propres aux connecteurs DC, à l’USB et aux périphériques. Ne raccordez pas une entrée de carte porteuse telle que 12V directement aux broches d’alimentation du module.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -1108,7 +1123,7 @@ Vous pouvez configurer le ArmSoM-AIM comme un ordinateur interactif avec une int
 
 #### Alimentation électrique {#aim-io-power-supply}
 
-La série ArmSoM-AIM nécessite une spécification d'alimentation de 12V/2-3A. Vous pouvez utiliser toute alimentation de haute qualité qui fournit le mode de puissance correct.
+Utilisez une alimentation de qualité de 12V/2-3A pour l’entrée DC de la carte porteuse AIM-IO, avec le connecteur et le mode d’alimentation requis. Cette spécification concerne la carte porteuse, pas la tension du module ; voir [alimentation du module](#module-power-supply).
 
 Branchez l'alimentation dans la prise de courant du baril DC, en vous assurant d'utiliser le bon port!
 

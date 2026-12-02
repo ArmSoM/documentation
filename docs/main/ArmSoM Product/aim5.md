@@ -37,12 +37,27 @@ It is applicable to ARM PC, edge computing, personal mobile Internet devices and
   - Hard coded: Supports H.264 and H.265, with JPEG being the highest 4K@60fps .
 - RAM: 8/16GB 32-bit LPDDR5, RK3576 supports up to 16GB.
 - Flash: 32/64/128GB eMMC.
-- Working voltage: With a wide range of input voltages, from 5V to 23V (voltage error ± 5%)
+- **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
 - Working temperature：0℃ ~ 80℃
 - Operating System
   - Rockchip official support：Android 14，Debian12，Buildroot
   - Third party support：Armbian
 - Size：69.6 mm x 45 mm
+
+### Module power supply guidance {#module-power-supply}
+
+| Item | Guidance |
+| --- | --- |
+| Recommended supply voltage | 4.0V DC |
+| Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
+| Peak input current | 3A at the module input, excluding the carrier and peripherals |
+
+**Can the module be powered directly from 5V?**
+
+Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
+
+The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -496,7 +511,7 @@ You can set up the ArmSoM-AIM as an interactive computer with a desktop interfac
 
 #### Power Supply {#aim-io-power-supply}
 
-The ArmSoM-AIM series requires a power supply specification of 12V/2-3A. You can use any high-quality power supply that provides the correct power mode.
+Use a high-quality 12V/2-3A supply for the AIM-IO carrier-board DC input, matching its connector and required power mode. This is the carrier input specification, not the module supply voltage; see [module power supply guidance](#module-power-supply).
 
 Plug the power supply into the DC barrel jack, ensuring you use the correct port!
 

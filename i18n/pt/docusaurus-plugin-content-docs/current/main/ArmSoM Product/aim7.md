@@ -55,7 +55,7 @@ Com o poderoso ecossistema e a variedade de módulos de extensão, o ArmSoM pode
 - RAM: 8GB/16GB/32GB (máx. 32GB) 64bit LPDDR4x
 - Flash: 32GB/64GB/128GB eMMC
 - Tipo de interface: conector SO-DIMM de 260pin, compatível com Jetson TX2 NX
-- **Tensão de entrada do módulo**: 4V recomendado; não deve exceder 5V.
+- **Tensão de entrada do módulo**: 4.0V recomendados; não ultrapassar 5.5V. Corrente de pico de entrada: 3A.
 - Temperatura: Temperatura operacional: 0°C a 80°C, Temperatura de armazenamento: -20°C a 85°C
 - Umidade: Umidade relativa: Operação: 10% a 90%, Armazenamento: 5% a 95%
 - sistema operacional:
@@ -64,6 +64,21 @@ Com o poderoso ecossistema e a variedade de módulos de extensão, o ArmSoM pode
 - PCB: design de placa PCB de camada 12
 - peso: 17.3g
 - Tamanho: 69.6 mm x 45 mm
+
+### Alimentação do módulo {#module-power-supply}
+
+| Parâmetro | Orientação |
+| --- | --- |
+| Tensão de alimentação recomendada | 4.0V DC |
+| Limite superior de entrada | 5.5V; limite que não pode ser ultrapassado, não a tensão de funcionamento recomendada |
+| Corrente de pico de entrada | 3A na entrada do módulo, excluindo a placa portadora e os periféricos |
+
+**O módulo pode ser alimentado diretamente com 5V?**
+
+Dimensione a alimentação para 4.0V regulados, em vez de adotar 5V como padrão. A entrada do PMIC não pode ultrapassar 5.5V. O erro do conversor DC-DC, a sobretensão no arranque ou os transientes de carga podem ultrapassar esse limite e danificar o PMIC. Reserve margem de tensão; não considere apenas o valor nominal da fonte.
+
+A fonte deve suportar os 3A de pico do módulo, com margem adicional para a placa portadora, os periféricos e os transientes. Verifique a tensão, a ondulação e as sobretensões no arranque e nas mudanças de carga na entrada do módulo. Estes valores aplicam-se apenas ao módulo. Siga as especificações próprias das entradas DC, USB e dos periféricos. Não ligue uma entrada da portadora, como 12V, diretamente aos pinos de alimentação do módulo.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -1113,7 +1128,7 @@ Você pode configurar o ArmSoM-AIM como um computador interativo com interface d
 
 #### Fonte de alimentação {#aim-io-power-supply}
 
-A série ArmSoM-AIM requer uma especificação de fonte de alimentação de 12V/2-3A. Você pode usar qualquer fonte de alimentação de alta qualidade que forneça o modo de energia correto.
+Use uma fonte de qualidade de 12V/2-3A na entrada DC da placa portadora AIM-IO, com o conector e o modo de alimentação adequados. Esta especificação refere-se à portadora, não à tensão do módulo; consulte [alimentação do módulo](#module-power-supply).
 
 Conecte a fonte de alimentação ao conector DC, certificando-se de usar a porta correta!
 

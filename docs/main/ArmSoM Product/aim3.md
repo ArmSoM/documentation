@@ -30,12 +30,27 @@ ArmSoM-AIM3 is a mid-to-high-end general-purpose System-on-Chip (SoC) featuring 
 - **SOC**: Rockchip RK3568
 - **Memory**: 2/4/8GB LPDDR4x
 - **Storage**: 8/16/32/64GB eMMC
-- **Power Input**: 4.5V-18V (±5% tolerance)
+- **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
 - **Operating Temp**: 0℃ ~ 60℃
 - **Dimensions**: 92×62×14.6mm
 - **OS Support**:
   - Official: Android 12, Debian 11, Buildroot
   - Community: Armbian
+
+### Module power supply guidance {#module-power-supply}
+
+| Item | Guidance |
+| --- | --- |
+| Recommended supply voltage | 4.0V DC |
+| Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
+| Peak input current | 3A at the module input, excluding the carrier and peripherals |
+
+**Can the module be powered directly from 5V?**
+
+Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
+
+The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

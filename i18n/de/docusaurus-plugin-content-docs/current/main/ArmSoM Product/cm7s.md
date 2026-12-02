@@ -52,12 +52,27 @@ armsom-cm7s v1.1 Die CN2-Pins 2 und 4 funktionieren nicht, werden in der nächst
 * **RAM**：Unterstützt 4GB/8GB/16GB/32GB LPDDR4/LPDDR4x
 * **eMMC**：32/64/128/256GB eMMC
 * **Schnittstelle**：On-Board 3×100-Pin-Anschluss (DF40C-100DP-04V), unterstützt Multiplexbusse und Steuerpins wie Typ-C/DP1.4, HDMI 2.1/eDP1.3, MIPI DPHY/CSI, USB 3.0/2.0, SATA III/PCIe 2.1 ×1, SDIO 3.0/RGMII, SDMMC und I2C/I2S/UART/SPI/CAN/PWM/GPIO.
-* **Stromversorgung**：Eingang DC 5V (MAX 2500mA); Ausgang DC 3.3V/1.8V (MAX 600mA)
+- **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden
 * **Größe**：55 x 40 x 1.6 mm
 * **Betriebstemperatur**：0℃ ~ 80 ℃
-* **Eingabe**：DC 5V MAX 2500mA
+- **Spitzeneingangsstrom**: 3A
 * **Ausgabe**: DC 3.3 V max. 600 mA und DC 1.8 V max. 600 mA
 * **PCB-Größe**：55 x 40 x 1.6 mm (L x W x H)
+
+### Stromversorgung des Moduls {#module-power-supply}
+
+| Parameter | Empfehlung |
+| --- | --- |
+| Empfohlene Versorgungsspannung | 4.0V DC |
+| Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
+| Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
+
+**Kann das Modul direkt mit 5V versorgt werden?**
+
+Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
+
+Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
+
 
 ### Modulschnittstellen und Multiplexfunktionen {#module-interfaces}
 
@@ -117,7 +132,7 @@ Hier ist eine Vergleichstabelle der Spezifikationen für den ArmSoM CM7s und den
 | **Erweiterbarkeit**            | 1× SATA III / PCIe 2.1 ×1; 1× SATA III / PCIe 2.1 ×1 / USB 3.0 (multiplext innerhalb jeder Gruppe) | 1x PCIe 2.0                    |
 | **Kameraschnittstelle**         | 2× 2-Lane D-PHY RX; CSI RX: 1× 4-Lane oder 2× 2-Lane | 2x 4-Kanal MIPI CSI     |
 | **Anzeigeschnittstelle**        | MIPI D-PHY TX:1× 4-Lane + 1× 2-Lane | 2x 4-Kanal MIPI DSI     |
-| **Leistungsaufnahme**              | 5V                                        | 5V                          |
+| **Leistungsaufnahme**              | 4.0V empfohlen; 5.5V dürfen nicht überschritten werden | 5V                          |
 | **Abmessungen**               | 55mm x 40mm                               | 55mm x 40mm                    |
 | **Betriebssystemunterstützung** | Debian, Android, Ubuntu, Armbian usw.    | Raspberry Pi OS, Ubuntu usw.  |
 | **Primäre Anwendungsfälle**        | High-End-Tablets, Edge Computing, KI, Cloud Computing, AR/VR, Smart Security, Smart Home und mehr  | Eingebettete Systeme, industrielle Steuerung, KI/maschinelles Lernen, Digital Signage, IoT, Edge Computing       |

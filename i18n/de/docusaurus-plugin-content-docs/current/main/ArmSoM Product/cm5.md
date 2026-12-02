@@ -53,12 +53,29 @@ Es gibt ein Problem mit Pin 21 auf ArmSoM-CM5 v1.2, das nicht richtig funktionie
 - **RAM:** 2/4/8/16GB 32bit LPDDR5 (V1.3) / LPDDR4X (V2.0), wobei RK3576 bis zu unterstützt 16GB.
 - **Blitz:** 32/64/128GB eMMC.
 - **WIFI/BT**: Integriertes IEEE 802.11a/b/g/n/ac/ax WIFI6 und BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
-- **Moduleingangsspannung:** Empfohlen 4V; darf 5.5V nicht überschreiten
+- **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden. Spitzeneingangsstrom: 3A.
 - **Betriebstemperatur:** 0℃ ~ 80℃
 - **Gewicht:** 12g
 - **Abmessungen:**
     - CM5: 55 x 40 mm x 4.9mm
     - CM5-IO: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 Zoll)
+
+### Stromversorgung des Moduls {#module-power-supply}
+
+| Parameter | Empfehlung |
+| --- | --- |
+| Empfohlene Versorgungsspannung | 4.0V DC |
+| Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
+| Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
+
+**Kann das Modul direkt mit 5V versorgt werden?**
+
+Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
+
+Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
+
+Die CPU-Stresstestwerte gelten für die jeweiligen Messbedingungen und sind keine Spitzenwerte für alle Lastfälle. Die Modulversorgung muss weiterhin 3A Spitzenstrom unterstützen.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -119,7 +136,7 @@ Nachfolgend finden Sie eine Vergleichstabelle zwischen ArmSoM CM5 und Raspberry 
 | **Erweiterbarkeit**       | PCIe0/SATA0 + PCIe1/SATA1/USB3     | 1x PCIe 2.0                    |
 | **Kameraschnittstelle**    | 1x 4-Lane MIPI CSI, 1x 2-Lane MIPI CSI | 1x 4-Lane MIPI CSI, 1x 2-Lane MIPI CSI |
 | **Anzeigeschnittstelle**   | 1x 4-Lane MIPI DSI                | 2x 4-Lane MIPI DSI             |
-| **Leistungsaufnahme**         | 5V                                | 5V                             |
+| **Leistungsaufnahme**         | 4.0V empfohlen; 5.5V dürfen nicht überschritten werden | 5V                             |
 | **Abmessungen**          | 55mm x 40mm                       | 55mm x 40mm                    |
 | **Betriebssystemunterstützung** | Debian, Android, Ubuntu usw. | Raspberry Pi OS, Ubuntu, andere|
 | **Primäre Anwendungsfälle**   | KI-Entwicklung, eingebettete Systeme, industrielle Steuerung, DIY-Projekte, Bildung, IoT | DIY-Projekte, Bildung, IoT usw. |

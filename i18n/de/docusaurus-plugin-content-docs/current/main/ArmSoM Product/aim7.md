@@ -55,7 +55,7 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 - RAM: 8GB/16GB/32GB (maximal 32GB) 64Bit LPDDR4x
 - Blitz: 32GB/64GB/128GB eMMC
 - Schnittstellentyp: 260poliger SO-DIMM-Anschluss, kompatibel mit Jetson TX2 NX
-- **Eingangsspannung des Moduls**: 4V empfohlen; darf 5V nicht überschreiten.
+- **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden. Spitzeneingangsstrom: 3A.
 - Temperatur: Betriebstemperatur: 0°C bis 80°C, Lagertemperatur: -20°C bis 85°C
 - Luftfeuchtigkeit: Relative Luftfeuchtigkeit: Betrieb: 10 % bis 90 %, Lagerung: 5 % bis 95 %
 - Betriebssystem:
@@ -64,6 +64,21 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 - Leiterplatte: 12-Lagen-Leiterplattendesign
 - Gewicht: 17.3g
 - Größe: 69.6 mm x 45 mm
+
+### Stromversorgung des Moduls {#module-power-supply}
+
+| Parameter | Empfehlung |
+| --- | --- |
+| Empfohlene Versorgungsspannung | 4.0V DC |
+| Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
+| Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
+
+**Kann das Modul direkt mit 5V versorgt werden?**
+
+Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
+
+Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -1113,7 +1128,7 @@ Sie können das ArmSoM-AIM als interaktiven Computer mit Desktop-Oberfläche ein
 
 #### Stromversorgung {#aim-io-power-supply}
 
-Die ArmSoM-AIM-Serie erfordert eine Stromversorgungsspezifikation von 12V/2-3A. Sie können jedes hochwertige Netzteil verwenden, das den richtigen Strommodus bietet.
+Verwenden Sie am DC-Eingang der AIM-IO-Trägerplatine ein hochwertiges 12V/2-3A-Netzteil mit passendem Anschluss und Versorgungsmodus. Dies ist die Eingangsspezifikation der Trägerplatine, nicht die Modulspannung; siehe [Stromversorgung des Moduls](#module-power-supply).
 
 Stecken Sie das Netzteil in die DC-Hohlbuchse und achten Sie darauf, dass Sie den richtigen Anschluss verwenden!
 

@@ -48,12 +48,27 @@ armsom-cm7s v1.1 CN2 pins 2 and 4 aren't working, will be fixed in the next v1.2
 * **RAM**：Supports 4GB/8GB/16GB/32GB LPDDR4/LPDDR4x
 * **eMMC**：32/64/128/256GB eMMC
 * **interface**：On-board 3×100-pin connector (DF40C-100DP-04V), supports multiplexed buses and control pins like Type-C/DP1.4, HDMI 2.1/eDP1.3, MIPI DPHY/CSI, USB 3.0/2.0, SATA III/PCIe 2.1 ×1, SDIO 3.0/RGMII, SDMMC, and I2C/I2S/UART/SPI/CAN/PWM/GPIO.
-* **Power supply**：Input DC 5V (MAX 2500mA); Output DC 3.3V/1.8V (MAX 600mA)
+- **Module input voltage**: 4.0V recommended; must not exceed 5.5V
 * **Size**：55 x 40 x 1.6 mm
 * **Operating temperature**：0℃ ~ 80 ℃
-* **Input**：DC 5V MAX 2500mA
+- **Peak input current**: 3A
 * **Output**: DC 3.3 V max. 600 mA and DC 1.8 V max. 600 mA
 * **PCB size**：55 x 40 x 1.6 mm (L x W x H)
+
+### Module power supply guidance {#module-power-supply}
+
+| Item | Guidance |
+| --- | --- |
+| Recommended supply voltage | 4.0V DC |
+| Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
+| Peak input current | 3A at the module input, excluding the carrier and peripherals |
+
+**Can the module be powered directly from 5V?**
+
+Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
+
+The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+
 
 ### Module interfaces and multiplexed functions {#module-interfaces}
 
@@ -110,7 +125,7 @@ Here's a comparison chart of the specs for the ArmSoM CM7s and the Raspberry Pi 
 | **Expandability**            | 1× SATA III / PCIe 2.1 ×1; 1× SATA III / PCIe 2.1 ×1 / USB 3.0 (multiplexed within each group) | 1x PCIe 2.0                    |
 | **Camera Interface**         | 2× 2-lane D-PHY RX; CSI RX: 1× 4-lane or 2× 2-lane | 2x 4-channel MIPI CSI     |
 | **Display Interface**        | MIPI D-PHY TX：1× 4-lane + 1× 2-lane | 2x 4-channel MIPI DSI     |
-| **Power Input**              | 5V                                        | 5V                          |
+| **Power Input**              | 4.0V recommended; must not exceed 5.5V | 5V                          |
 | **Dimensions**               | 55mm x 40mm                               | 55mm x 40mm                    |
 | **Operating System Support** | Debian, Android, Ubuntu, Armbian, etc.    | Raspberry Pi OS, Ubuntu, etc.  |
 | **Primary Use Cases**        | High-end tablets, edge computing, AI, cloud computing, AR/VR, smart security, smart home, and more  | Embedded systems, industrial control, AI/machine learning, digital signage, IoT, edge computing       |

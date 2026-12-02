@@ -30,12 +30,27 @@ ArmSoM-AIM3 ist ein Allzweck-System-on-Chip (SoC) der mittleren bis oberen Preis
 - **SOC**: Rockchip RK3568
 - **Erinnerung**: 2/4/8GB LPDDR4x
 - **Lagerung**: 8/16/32/64GB eMMC
-- **Leistungsaufnahme**: 4.5V-18V (±5% Toleranz)
+- **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden. Spitzeneingangsstrom: 3A.
 - **Betriebstemp**: 0℃ ~ 60℃
 - **Abmessungen**: 92×62×14.6mm
 - **Betriebssystemunterstützung**:
   - Offiziell: Android 12, Debian 11, Buildroot
   - Gemeinschaft: Armbian
+
+### Stromversorgung des Moduls {#module-power-supply}
+
+| Parameter | Empfehlung |
+| --- | --- |
+| Empfohlene Versorgungsspannung | 4.0V DC |
+| Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
+| Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
+
+**Kann das Modul direkt mit 5V versorgt werden?**
+
+Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
+
+Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

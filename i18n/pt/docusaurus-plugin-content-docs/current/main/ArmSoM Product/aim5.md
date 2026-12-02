@@ -37,12 +37,27 @@ ArmSoM-AIM5 adota processador de plataforma AIOT de alto desempenho Rockchip RK3
   - Codificado: Suporta H.264 e H.265, com JPEG sendo o mais alto 4K@60fps .
 - RAM: 8/16GB 32 bits LPDDR5, RK3576 suporta até 16GB.
 - Flash: 32/64/128GB eMMC.
-- Tensão de trabalho: Com uma ampla faixa de tensões de entrada, de 5V a 23V (erro de tensão ± 5%)
+- **Tensão de entrada do módulo**: 4.0V recomendados; não ultrapassar 5.5V. Corrente de pico de entrada: 3A.
 - Temperatura de trabalho:0℃ ~ 80℃
 - Sistema operacional
   - Rockchip suporte oficial:Android 14，Debian12，Buildroot
   - Suporte de terceiros:Armbian
 - Tamanho: 69.6 mm x 45 mm
+
+### Alimentação do módulo {#module-power-supply}
+
+| Parâmetro | Orientação |
+| --- | --- |
+| Tensão de alimentação recomendada | 4.0V DC |
+| Limite superior de entrada | 5.5V; limite que não pode ser ultrapassado, não a tensão de funcionamento recomendada |
+| Corrente de pico de entrada | 3A na entrada do módulo, excluindo a placa portadora e os periféricos |
+
+**O módulo pode ser alimentado diretamente com 5V?**
+
+Dimensione a alimentação para 4.0V regulados, em vez de adotar 5V como padrão. A entrada do PMIC não pode ultrapassar 5.5V. O erro do conversor DC-DC, a sobretensão no arranque ou os transientes de carga podem ultrapassar esse limite e danificar o PMIC. Reserve margem de tensão; não considere apenas o valor nominal da fonte.
+
+A fonte deve suportar os 3A de pico do módulo, com margem adicional para a placa portadora, os periféricos e os transientes. Verifique a tensão, a ondulação e as sobretensões no arranque e nas mudanças de carga na entrada do módulo. Estes valores aplicam-se apenas ao módulo. Siga as especificações próprias das entradas DC, USB e dos periféricos. Não ligue uma entrada da portadora, como 12V, diretamente aos pinos de alimentação do módulo.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -500,7 +515,7 @@ Você pode configurar o ArmSoM-AIM como um computador interativo com interface d
 
 #### Fonte de alimentação {#aim-io-power-supply}
 
-A série ArmSoM-AIM requer uma especificação de fonte de alimentação de 12V/2-3A. Você pode usar qualquer fonte de alimentação de alta qualidade que forneça o modo de energia correto.
+Use uma fonte de qualidade de 12V/2-3A na entrada DC da placa portadora AIM-IO, com o conector e o modo de alimentação adequados. Esta especificação refere-se à portadora, não à tensão do módulo; consulte [alimentação do módulo](#module-power-supply).
 
 Conecte a fonte de alimentação ao conector DC, certificando-se de usar a porta correta!
 

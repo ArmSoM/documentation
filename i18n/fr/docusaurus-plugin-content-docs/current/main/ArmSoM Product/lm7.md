@@ -58,7 +58,7 @@ Avec le puissant écosystème et la variété des modules d'extension, ArmSoM pe
   - **Encodage matériel**: 8K@30fps H.265 / H.264
 - **RAM**: 4GB/8GB/16GB (max. 32GB) 64bit LPDDR4/LPDDR4x
 - **Flash**: 16GB/32GB/64GB/128GB eMMC
-- **Tension de fonctionnement**: 4V (variation de tension ±5%)  
+- **Tension d’entrée du module**: 4.0V recommandés ; ne pas dépasser 5.5V. Courant d’entrée de crête: 3A.
 - **Température de fonctionnement**: 0°C ~ 70°C
 - **Type d'interface**: Paquet LGA, pins 506 au total
 - **Systèmes d'exploitation**: 
@@ -67,6 +67,23 @@ Avec le puissant écosystème et la variété des modules d'extension, ArmSoM pe
 - **PCB**: Conception de PCB de la couche 12
 - **Poids**: A propos de 13.4g  
 - **Taille**: 45mm × 50mm × 4.5mm (haut : 2.2mm + PCB : 1.2mm + bas : 1.1mm)
+
+### Alimentation du module {#module-power-supply}
+
+| Paramètre | Recommandation |
+| --- | --- |
+| Tension d’alimentation recommandée | 4.0V DC |
+| Limite supérieure de la tension d’entrée | 5.5V : limite à ne pas dépasser, et non tension de fonctionnement recommandée |
+| Courant d’entrée de crête | 3A à l’entrée du module, hors carte porteuse et périphériques |
+
+**Peut-on alimenter directement le module en 5V ?**
+
+Concevez l’alimentation pour une tension régulée de 4.0V plutôt que de retenir 5V par défaut. L’entrée du PMIC ne doit pas dépasser 5.5V. L’erreur de sortie du convertisseur DC-DC, le dépassement au démarrage ou les transitoires de charge peuvent franchir cette limite et endommager le PMIC. Prévoyez une marge de tension ; la valeur nominale de l’alimentation ne suffit pas.
+
+L’alimentation doit fournir le courant de crête de 3A du module, avec une marge supplémentaire pour la carte porteuse, les périphériques et les transitoires. Vérifiez la tension, l’ondulation et les dépassements au démarrage et lors des changements de charge à l’entrée du module. Ces valeurs concernent uniquement le module. Respectez les spécifications propres aux connecteurs DC, à l’USB et aux périphériques. Ne raccordez pas une entrée de carte porteuse telle que 12V directement aux broches d’alimentation du module.
+
+La spécification initiale du LM7, 4.0V ±5% (3.8–4.2V), reste la cible de régulation recommandée. La limite de 5.5V ne valide pas toute la plage 3.8–5.5V comme plage de fonctionnement.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

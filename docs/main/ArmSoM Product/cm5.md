@@ -49,12 +49,29 @@ There's a problem with Pin 21 on the ArmSoM-CM5 v1.2 not working properly, but i
 - **RAM:** 2/4/8/16GB 32bit LPDDR5 (V1.3) / LPDDR4X (V2.0), with RK3576 supporting up to 16GB.
 - **Flash:** 32/64/128GB eMMC.
 - **WIFI/BT**:  Onboard IEEE 802.11a/b/g/n/ac/ax WIFI6 and BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
-- **Module input voltage:** Recommended 4V; must not exceed 5.5V
+- **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
 - **Operating Temperature:** 0℃ ~ 80℃
 - **Weight:** 12g
 - **Dimensions:**
     - CM5: 55 x 40 mm x 4.9mm
     - CM5-IO: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 inches)
+
+### Module power supply guidance {#module-power-supply}
+
+| Item | Guidance |
+| --- | --- |
+| Recommended supply voltage | 4.0V DC |
+| Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
+| Peak input current | 3A at the module input, excluding the carrier and peripherals |
+
+**Can the module be powered directly from 5V?**
+
+Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
+
+The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+
+The CPU stress-test currents in the table are measurements under those test conditions, not peaks for every workload. The module supply must still support a 3A peak input current.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -114,7 +131,7 @@ Below is a comparison table between ArmSoM CM5 and Raspberry Pi CM4:
 | **Expandability**       | PCIe0/SATA0 + PCIe1/SATA1/USB3     | 1x PCIe 2.0                    |
 | **Camera Interface**    | 1x 4-lane MIPI CSI, 1x 2-lane MIPI CSI | 1x 4-lane MIPI CSI, 1x 2-lane MIPI CSI |
 | **Display Interface**   | 1x 4-lane MIPI DSI                | 2x 4-lane MIPI DSI             |
-| **Power Input**         | 5V                                | 5V                             |
+| **Power Input**         | 4.0V recommended; must not exceed 5.5V | 5V                             |
 | **Dimensions**          | 55mm x 40mm                       | 55mm x 40mm                    |
 | **Operating System Support** | Debian, Android, Ubuntu, etc. | Raspberry Pi OS, Ubuntu, others|
 | **Primary Use Cases**   | AI development, embedded systems, industrial control, DIY projects, education, IoT | DIY projects, education, IoT, etc. |

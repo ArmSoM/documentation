@@ -59,7 +59,7 @@ Con el poderoso ecosistema y la variedad de módulos de extensión, ArmSoM puede
   - **Codificación de hardware**: 8K@30fps H.265 / H.264
 - **RAM**: 4GB/8GB/16GB (máximo 32GB) 64bit LPDDR4/LPDDR4x
 - **destello**: 16GB/32GB/64GB/128GB eMMC
-- **Tensión de funcionamiento**: 4V (±5% variación de voltaje)  
+- **Tensión de entrada del módulo**: Se recomiendan 4.0V; no superar 5.5V. Corriente de entrada de pico: 3A.
 - **Temperatura de funcionamiento**: 0°C ~ 70°C
 - **Tipo de interfaz**: Paquete LGA, 506 pines en total
 - **Sistemas operativos**: 
@@ -68,6 +68,23 @@ Con el poderoso ecosistema y la variedad de módulos de extensión, ArmSoM puede
 - **PCB**: Diseño de PCB de 12 capas
 - **Peso**: Aproximadamente 13.4g  
 - **Tamaño**: 45mm × 50mm × 4.5mm (arriba: 2.2mm + PCB: 1.2mm + abajo: 1.1mm)
+
+### Alimentación del módulo {#module-power-supply}
+
+| Parámetro | Recomendación |
+| --- | --- |
+| Tensión de alimentación recomendada | 4.0V DC |
+| Límite superior de entrada | 5.5V; límite que no debe superarse, no tensión de funcionamiento recomendada |
+| Corriente de entrada de pico | 3A en la entrada del módulo, sin la placa portadora ni los periféricos |
+
+**¿Se puede alimentar el módulo directamente con 5V?**
+
+Diseñe la alimentación para 4.0V regulados en lugar de adoptar 5V por defecto. La entrada del PMIC no debe superar 5.5V. El error del convertidor DC-DC, el sobreimpulso de arranque o los transitorios de carga pueden superar ese límite y dañar el PMIC. Deje margen de tensión; no se base únicamente en el valor nominal de la fuente.
+
+La fuente debe suministrar los 3A de pico del módulo, con margen adicional para la placa portadora, los periféricos y los transitorios. Compruebe tensión, rizado y sobreimpulsos de arranque y de cambios de carga en la entrada del módulo. Estos valores solo se aplican al módulo. Respete las especificaciones independientes de los conectores DC, USB y periféricos. No conecte una entrada de la portadora, como 12V, directamente a los pines de alimentación del módulo.
+
+Se mantiene 4.0V ±5% (3.8–4.2V) como objetivo de regulación recomendado para LM7. El límite de 5.5V no valida todo el intervalo 3.8–5.5V como rango de funcionamiento.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

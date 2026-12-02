@@ -30,12 +30,27 @@ ArmSoM-AIM3 es un sistema en chip (SoC) de uso general de gama media a alta que 
 - **SOC**: Rockchip RK3568
 - **Memoria**: 2/4/8GB LPDDR4x
 - **Almacenamiento**: 8/16/32/64GB eMMC
-- **Entrada de energía**: 4.5V-18V (±5% de tolerancia)
+- **Tensión de entrada del módulo**: Se recomiendan 4.0V; no superar 5.5V. Corriente de entrada de pico: 3A.
 - **Temperatura de funcionamiento**: 0℃ ~ 60℃
 - **Dimensiones**: 92×62×14.6mm
 - **Soporte de sistema operativo**:
   - Oficial: Android 12, Debian 11, Buildroot
   - Comunidad: Armbian
+
+### Alimentación del módulo {#module-power-supply}
+
+| Parámetro | Recomendación |
+| --- | --- |
+| Tensión de alimentación recomendada | 4.0V DC |
+| Límite superior de entrada | 5.5V; límite que no debe superarse, no tensión de funcionamiento recomendada |
+| Corriente de entrada de pico | 3A en la entrada del módulo, sin la placa portadora ni los periféricos |
+
+**¿Se puede alimentar el módulo directamente con 5V?**
+
+Diseñe la alimentación para 4.0V regulados en lugar de adoptar 5V por defecto. La entrada del PMIC no debe superar 5.5V. El error del convertidor DC-DC, el sobreimpulso de arranque o los transitorios de carga pueden superar ese límite y dañar el PMIC. Deje margen de tensión; no se base únicamente en el valor nominal de la fuente.
+
+La fuente debe suministrar los 3A de pico del módulo, con margen adicional para la placa portadora, los periféricos y los transitorios. Compruebe tensión, rizado y sobreimpulsos de arranque y de cambios de carga en la entrada del módulo. Estos valores solo se aplican al módulo. Respete las especificaciones independientes de los conectores DC, USB y periféricos. No conecte una entrada de la portadora, como 12V, directamente a los pines de alimentación del módulo.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

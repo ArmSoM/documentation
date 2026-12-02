@@ -53,12 +53,29 @@ Há um problema com o Pin 21 no ArmSoM-CM5 v1.2 não funcionando corretamente, m
 - **RAM:** 2/4/8/16GB 32bit LPDDR5 (V1.3) / LPDDR4X (V2.0), com RK3576 suportando até 16GB.
 - **Flash:** 32/64/128GB eMMC.
 - **WIFI/BT**: IEEE integrado 802.11a/b/g/n/ac/ax WIFI6 e BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
-- **Tensão de entrada do módulo:** Recomendado 4V; não deve exceder 5.5V
+- **Tensão de entrada do módulo**: 4.0V recomendados; não ultrapassar 5.5V. Corrente de pico de entrada: 3A.
 - **Temperatura operacional:** 0℃ ~ 80℃
 - **Peso:** 12g
 - **Dimensões:**
     - CM5: 55 x 40 mm x 4.9mm
     - CM5-IO: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 polegadas)
+
+### Alimentação do módulo {#module-power-supply}
+
+| Parâmetro | Orientação |
+| --- | --- |
+| Tensão de alimentação recomendada | 4.0V DC |
+| Limite superior de entrada | 5.5V; limite que não pode ser ultrapassado, não a tensão de funcionamento recomendada |
+| Corrente de pico de entrada | 3A na entrada do módulo, excluindo a placa portadora e os periféricos |
+
+**O módulo pode ser alimentado diretamente com 5V?**
+
+Dimensione a alimentação para 4.0V regulados, em vez de adotar 5V como padrão. A entrada do PMIC não pode ultrapassar 5.5V. O erro do conversor DC-DC, a sobretensão no arranque ou os transientes de carga podem ultrapassar esse limite e danificar o PMIC. Reserve margem de tensão; não considere apenas o valor nominal da fonte.
+
+A fonte deve suportar os 3A de pico do módulo, com margem adicional para a placa portadora, os periféricos e os transientes. Verifique a tensão, a ondulação e as sobretensões no arranque e nas mudanças de carga na entrada do módulo. Estes valores aplicam-se apenas ao módulo. Siga as especificações próprias das entradas DC, USB e dos periféricos. Não ligue uma entrada da portadora, como 12V, diretamente aos pinos de alimentação do módulo.
+
+As correntes do teste de esforço da CPU correspondem às condições medidas, não aos picos de todas as cargas. A fonte do módulo deve continuar a suportar uma corrente de pico de 3A.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -119,7 +136,7 @@ Abaixo está uma tabela de comparação entre ArmSoM CM5 e Raspberry Pi CM4:
 | **Expansibilidade**       | PCIe0/SATA0 + PCIe1/SATA1/USB3     | 1x PCIe 2.0                    |
 | **Interface da câmera**    | 1x 4-pista MIPI CSI, 1x 2-pista MIPI CSI | 1x 4-pista MIPI CSI, 1x 2-pista MIPI CSI |
 | **Interface de exibição**   | 1x 4-pista MIPI DSI                | 2x 4-pista MIPI DSI             |
-| **Entrada de energia**         | 5V                                | 5V                             |
+| **Entrada de energia**         | 4.0V recomendados; não ultrapassar 5.5V | 5V                             |
 | **Dimensões**          | 55mm x 40mm                       | 55mm x 40mm                    |
 | **Suporte ao sistema operacional** | Debian, Android, Ubuntu, etc. | Raspberry Pi OS, Ubuntu, outros|
 | **Casos de uso primários**   | Desenvolvimento de IA, sistemas embarcados, controle industrial, projetos DIY, educação, IoT | Projetos DIY, educação, IoT, etc. |

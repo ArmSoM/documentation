@@ -50,12 +50,29 @@ En exploitant un écosystème robuste et une variété d'accessoires d'expansion
 - **RAM:** 2/4/8/16GB 32bit LPDDR5 (V1.3) / LPDDR4X (V2.0), avec RK3576 supportant jusqu'à 16GB.
 - **Flash :** 32/64/128GB eMMC.
 - **WIFI/BT**: embarqués IEEE 802.11a/b/g/n/ac/ax WIFI6 et BT5.3 [Syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
-- **Tension d'entrée du module:** 4V recommandé; ne doit pas dépasser 5.5V
+- **Tension d’entrée du module**: 4.0V recommandés ; ne pas dépasser 5.5V. Courant d’entrée de crête: 3A.
 - **Température de fonctionnement:** 0℃ ~ 80℃
 - **Poids :** 12g
 - **Dimensions:**
     - CM5: 55 x 40 mm x 4.9mm
     - CM5-IO: 100 x 80 x 29 mm (3.94 x 3.15 x 1.14 pouces)
+
+### Alimentation du module {#module-power-supply}
+
+| Paramètre | Recommandation |
+| --- | --- |
+| Tension d’alimentation recommandée | 4.0V DC |
+| Limite supérieure de la tension d’entrée | 5.5V : limite à ne pas dépasser, et non tension de fonctionnement recommandée |
+| Courant d’entrée de crête | 3A à l’entrée du module, hors carte porteuse et périphériques |
+
+**Peut-on alimenter directement le module en 5V ?**
+
+Concevez l’alimentation pour une tension régulée de 4.0V plutôt que de retenir 5V par défaut. L’entrée du PMIC ne doit pas dépasser 5.5V. L’erreur de sortie du convertisseur DC-DC, le dépassement au démarrage ou les transitoires de charge peuvent franchir cette limite et endommager le PMIC. Prévoyez une marge de tension ; la valeur nominale de l’alimentation ne suffit pas.
+
+L’alimentation doit fournir le courant de crête de 3A du module, avec une marge supplémentaire pour la carte porteuse, les périphériques et les transitoires. Vérifiez la tension, l’ondulation et les dépassements au démarrage et lors des changements de charge à l’entrée du module. Ces valeurs concernent uniquement le module. Respectez les spécifications propres aux connecteurs DC, à l’USB et aux périphériques. Ne raccordez pas une entrée de carte porteuse telle que 12V directement aux broches d’alimentation du module.
+
+Les courants du test de charge CPU sont mesurés dans ces conditions et ne représentent pas les crêtes de toutes les charges. L’alimentation du module doit toujours fournir un courant de crête de 3A.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -115,7 +132,7 @@ Voici un tableau de comparaison entre ArmSoM CM5 et Raspberry Pi CM4:
 | **Élargissement**       | PCIe0/SATA0 + PCIe1/SATA1/USB3     | 1x PCIe 2.0                    |
 | **Interface caméra**    | 1x 4-lane MIPI CSI, 1x 2-lane MIPI CSI | 1x 4-lane MIPI CSI, 1x 2-lane MIPI CSI |
 | **Interface d'affichage**   | 1x 4-lane MIPI DSI                | 2x 4-lane MIPI DSI             |
-| **Puissance**         | 5V                                | 5V                             |
+| **Puissance**         | 4.0V recommandés ; ne pas dépasser 5.5V | 5V                             |
 | **Dimensions**          | 55mm x 40mm                       | 55mm x 40mm                    |
 | **Support du système d'exploitation** | Debian, Android, Ubuntu, etc. | Raspberry Pi OS, Ubuntu, autres|
 | **Cas d'utilisation principale**   | Développement AI, systèmes embarqués, contrôle industriel, projets de bricolage, éducation, IoT | Projets de bricolage, éducation, IdO, etc. |

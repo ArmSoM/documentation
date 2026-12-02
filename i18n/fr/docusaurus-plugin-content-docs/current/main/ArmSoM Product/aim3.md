@@ -30,12 +30,27 @@ ArmSoM-AIM3 est un système général de haute qualité à haut débit (SoC) off
 - **SOC**: Rockchip RK3568
 - **Mémoire**: 2/4/8GB LPDDR4x
 - **Stockage**: 8/16/32/64GB eMMC
-- **Puissance**: 4.5V-18V (±5% de tolérance)
+- **Tension d’entrée du module**: 4.0V recommandés ; ne pas dépasser 5.5V. Courant d’entrée de crête: 3A.
 - **Temps d'exploitation**: 0℃ ~ 60℃
 - **Dimensions**: 92×62×14.6mm
 - **Soutien OS**:
   - Officiel: Android 12, Debian 11, Buildroot
   - Communauté: Armbian
+
+### Alimentation du module {#module-power-supply}
+
+| Paramètre | Recommandation |
+| --- | --- |
+| Tension d’alimentation recommandée | 4.0V DC |
+| Limite supérieure de la tension d’entrée | 5.5V : limite à ne pas dépasser, et non tension de fonctionnement recommandée |
+| Courant d’entrée de crête | 3A à l’entrée du module, hors carte porteuse et périphériques |
+
+**Peut-on alimenter directement le module en 5V ?**
+
+Concevez l’alimentation pour une tension régulée de 4.0V plutôt que de retenir 5V par défaut. L’entrée du PMIC ne doit pas dépasser 5.5V. L’erreur de sortie du convertisseur DC-DC, le dépassement au démarrage ou les transitoires de charge peuvent franchir cette limite et endommager le PMIC. Prévoyez une marge de tension ; la valeur nominale de l’alimentation ne suffit pas.
+
+L’alimentation doit fournir le courant de crête de 3A du module, avec une marge supplémentaire pour la carte porteuse, les périphériques et les transitoires. Vérifiez la tension, l’ondulation et les dépassements au démarrage et lors des changements de charge à l’entrée du module. Ces valeurs concernent uniquement le module. Respectez les spécifications propres aux connecteurs DC, à l’USB et aux périphériques. Ne raccordez pas une entrée de carte porteuse telle que 12V directement aux broches d’alimentation du module.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

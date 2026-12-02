@@ -59,7 +59,7 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
   - **Hardware-Kodierung**: 8K@30fps H.265 / H.264
 - **RAM**: 4GB/8GB/16GB (maximal 32GB) 64bit LPDDR4/LPDDR4x
 - **Blitz**: 16GB/32GB/64GB/128GB eMMC
-- **Betriebsspannung**: 4V (±5 % Spannungsschwankung)  
+- **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden. Spitzeneingangsstrom: 3A.
 - **Betriebstemperatur**: 0°C ~ 70°C
 - **Schnittstellentyp**: LGA-Gehäuse, insgesamt 506 Pins
 - **Betriebssysteme**: 
@@ -68,6 +68,23 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 - **PCB**: 12-Lagen-PCB-Design
 - **Gewicht**: Ungefähr 13.4g  
 - **Größe**: 45mm × 50mm × 4.5mm (oben: 2.2mm + Leiterplatte: 1.2mm + unten: 1.1mm)
+
+### Stromversorgung des Moduls {#module-power-supply}
+
+| Parameter | Empfehlung |
+| --- | --- |
+| Empfohlene Versorgungsspannung | 4.0V DC |
+| Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
+| Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
+
+**Kann das Modul direkt mit 5V versorgt werden?**
+
+Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
+
+Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
+
+Die ursprünglichen 4.0V ±5% (3.8–4.2V) bleiben das empfohlene Regelziel für LM7. Die Obergrenze von 5.5V bestätigt nicht den gesamten Bereich von 3.8–5.5V als geprüften Betriebsbereich.
+
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

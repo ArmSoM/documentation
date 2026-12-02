@@ -48,12 +48,27 @@ Le module offre une variété d'interfaces de bus et d'extension, prend en charg
 * **RAM**:Supports 4GB/8GB/16GB/32GB LPDDR4/LPDDR4x
 * **eMMC**：32/64/128/256GB eMMC
 * **interface**:Composant de broches 3×100 (DF40C-100DP-04V), prend en charge les bus multiplexés et les broches de commande comme Type-C/DP1.4, HDMI 2.1/eDP1.3, MIPI DPHY/CSI, USB 3.0/2.0, SATA III/PCIe 2.1 ×1, SDIO 3.0/RGMII, SDMMC, et I2C/I2S/UART/SPI/CAN/PWM/GPIO.
-* **Alimentation électrique**:Input DC 5V (MAX 2500mA); sortie DC 3.3V/1.8V (MAX 600mA)
+- **Tension d’entrée du module**: 4.0V recommandés ; ne pas dépasser 5.5V
 * **Taille**：55 x 40 x 1.6 mm
 * **Température de fonctionnement**：0℃ ~ 80 ℃
-* **Entrée**:DC 5V MAX 2500mA
+- **Courant d’entrée de crête**: 3A
 * **Produit**: DC 3.3 V max. 600 mA et DC 1.8 V max. 600 mA
 * **Taille des PCB**：55 x 40 x 1.6 mm (L x W x H)
+
+### Alimentation du module {#module-power-supply}
+
+| Paramètre | Recommandation |
+| --- | --- |
+| Tension d’alimentation recommandée | 4.0V DC |
+| Limite supérieure de la tension d’entrée | 5.5V : limite à ne pas dépasser, et non tension de fonctionnement recommandée |
+| Courant d’entrée de crête | 3A à l’entrée du module, hors carte porteuse et périphériques |
+
+**Peut-on alimenter directement le module en 5V ?**
+
+Concevez l’alimentation pour une tension régulée de 4.0V plutôt que de retenir 5V par défaut. L’entrée du PMIC ne doit pas dépasser 5.5V. L’erreur de sortie du convertisseur DC-DC, le dépassement au démarrage ou les transitoires de charge peuvent franchir cette limite et endommager le PMIC. Prévoyez une marge de tension ; la valeur nominale de l’alimentation ne suffit pas.
+
+L’alimentation doit fournir le courant de crête de 3A du module, avec une marge supplémentaire pour la carte porteuse, les périphériques et les transitoires. Vérifiez la tension, l’ondulation et les dépassements au démarrage et lors des changements de charge à l’entrée du module. Ces valeurs concernent uniquement le module. Respectez les spécifications propres aux connecteurs DC, à l’USB et aux périphériques. Ne raccordez pas une entrée de carte porteuse telle que 12V directement aux broches d’alimentation du module.
+
 
 ### Interfaces de modules et fonctions multiplexées {#module-interfaces}
 
@@ -110,7 +125,7 @@ Voici un tableau comparatif des spécifications pour le ArmSoM CM7s et le Raspbe
 | **Élargissement**            | 1× SATA III / PCIe 2.1 ×1; 1× SATA III / PCIe 2.1 ×1 / USB 3.0 (multiplexes au sein de chaque groupe) | 1x PCIe 2.0                    |
 | **Interface caméra**         | 2× 2-lane D-PHY RX; CSI RX: 1× 4-lane ou 2× 2-lane | 2x 4-canal MIPI CSI     |
 | **Interface d'affichage**        | MIPI D-PHY TX:1× 4-lane + 1× 2-lane | 2x 4-canal MIPI DSI     |
-| **Puissance**              | 5V                                        | 5V                          |
+| **Puissance**              | 4.0V recommandés ; ne pas dépasser 5.5V | 5V                          |
 | **Dimensions**               | 55mm x 40mm                               | 55mm x 40mm                    |
 | **Support du système d'exploitation** | Debian, Android, Ubuntu, Armbian, etc.    | Raspberry Pi OS, Ubuntu, etc.  |
 | **Cas d'utilisation principale**        | Tablettes haut de gamme, calcul de bord, AI, cloud computing, AR/VR, sécurité intelligente, maison intelligente et plus  | Systèmes embarqués, contrôle industriel, apprentissage de l'intelligence artificielle/machine, signalisation numérique, IoT, calcul de bord       |
