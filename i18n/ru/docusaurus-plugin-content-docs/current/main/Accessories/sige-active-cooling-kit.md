@@ -25,19 +25,19 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 ## 2. Просмотры продуктов {#photos}
 
-Нажмите на фотографию, чтобы открыть увеличенное изображение. На лицевой стороне изображен вентилятор, ребра и кабель; на задней стороне показаны точки крепления и основание термоконтакта.
+На лицевой стороне изображен вентилятор, ребра и кабель; на задней стороне показаны точки крепления и основание термоконтакта.
 
 ### 2.1 AIM7 Вариант {#aim7}
 
 Для [ArmSoM AIM7](/ru/armsom-aim7).
 
-<div className="armsom-heatsink-views">
+<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
     <figcaption>вариант AIM7 · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
     <figcaption>вариант AIM7 · Задний</figcaption>
   </figure>
 </div>
@@ -48,11 +48,11 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
     <figcaption>Вариант CM5/CM7S · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
     <figcaption>Вариант CM5/CM7S · Задний</figcaption>
   </figure>
 </div>
@@ -63,11 +63,11 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
     <figcaption>вариант Sige6 · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
     <figcaption>вариант Sige6 · Задний</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ ArmSoM комплекты активного охлаждения сочетаю
 <span id="heatsink" />
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan-real.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Вариант Sige1/3/5/7 · Радиатор и вентилятор</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ ArmSoM комплекты активного охлаждения сочетаю
 | [Sige1/3/5/7](#sige-blower) | [Sige1](/ru/armsom-sige1), [Sige3](/ru/armsom-sige3), [Sige5](/ru/armsom-sige5), [Sige7](/ru/armsom-sige7) | Удлиненный радиатор с вентилятором 3505S | Механический чертеж и видео по сборке |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" /></a>
+  <img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" />
   <figcaption>Слева: AIM7. Центр: CM5/CM7S. Справа: Sige6. Используйте эти схемы, чтобы определить варианты; размеры см. в механических файлах.</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ AIM7, CM5 и CM7S — вычислительные модули. Также пр
 Радиатор Sige1/3/5/7 весит 30 г. Он изготовлен из алюминия AL6063-T5 с пескоструйной обработкой и черным глянцевым анодированием.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" />
   <figcaption>Вариант Sige1/3/5/7 · Контур и размеры</figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ AIM7, CM5 и CM7S — вычислительные модули. Также пр
 В комплекте Sige1/3/5/7 используется вентилятор 3505S.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" />
   <figcaption>3505S чертеж воздуходувки</figcaption>
 </figure>
 
@@ -212,7 +212,7 @@ AIM7, CM5 и CM7S — вычислительные модули. Также пр
 | 1  | 100%       | 10,000      | 310          | 26.75            | 2.0            | 54                  |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/cooling-kit-air-flow.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" /></a>
+  <img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" />
   <figcaption>3505S кривые статического давления и расхода воздуха</figcaption>
 </figure>
 
@@ -272,7 +272,7 @@ AIM7, CM5 и CM7S — вычислительные модули. Также пр
 ### 6.1 CE/FCC/RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" />
   <figcaption>Sige1/3/5/7 · CE/FCC/RoHS</figcaption>
 </figure>
 

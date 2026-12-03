@@ -25,19 +25,19 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 ## 2. 제품 조회수 {#photos}
 
-더 큰 이미지를 열려면 사진을 클릭하세요. 전면에는 팬, 핀, 케이블이 표시됩니다. 후면에는 장착 지점과 열 접점 베이스가 표시됩니다.
+전면에는 팬, 핀, 케이블이 표시됩니다. 후면에는 장착 지점과 열 접점 베이스가 표시됩니다.
 
 ### 2.1 AIM7 변형 {#aim7}
 
 에 대한 [ArmSoM AIM7](/ko/armsom-aim7).
 
-<div className="armsom-heatsink-views">
+<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
     <figcaption>AIM7 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
     <figcaption>AIM7 변형 · 후면</figcaption>
   </figure>
 </div>
@@ -48,11 +48,11 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
     <figcaption>CM5/CM7S 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
     <figcaption>CM5/CM7S 변형 · 후면</figcaption>
   </figure>
 </div>
@@ -63,11 +63,11 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
     <figcaption>Sige6 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
     <figcaption>Sige6 변형 · 후면</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 <span id="heatsink" />
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan-real.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Sige1/3/5/7 변형 · 방열판 및 송풍기</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 | [Sige1/3/5/7](#sige-blower) | [Sige1](/ko/armsom-sige1), [Sige3](/ko/armsom-sige3), [Sige5](/ko/armsom-sige5), [Sige7](/ko/armsom-sige7) | 3505S 송풍기가 장착된 길쭉한 방열판 | 기계 도면 및 조립 영상 |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" /></a>
+  <img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" />
   <figcaption>왼쪽: AIM7. 중앙: CM5/CM7S. 오른쪽: Sige6. 이러한 개요를 사용하여 변형을 식별하십시오. 치수는 기계 파일을 참조하십시오.</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ AIM7, CM5 및 CM7S는 컴퓨팅 모듈입니다. 또한 캐리어 보드와 인�
 Sige1/3/5/7 방열판의 무게는 30g입니다. AL6063-T5 알루미늄으로 제작되었으며 샌드블라스트 처리된 광택 검정색 양극산화 처리 마감 처리되어 있습니다.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" />
   <figcaption>Sige1/3/5/7 변형 · 외형 및 치수</figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ AIM7, CM5/CM7S 및 Sige6 키트는 검정색 핀 방열판과 축류 팬을 사�
 Sige1/3/5/7 키트는 3505S 송풍기를 사용합니다.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" />
   <figcaption>3505S 송풍기 그림</figcaption>
 </figure>
 
@@ -212,7 +212,7 @@ Sige1/3/5/7 키트는 3505S 송풍기를 사용합니다.
 | 1  | 100%       | 10,000      | 310          | 26.75            | 2.0            | 54                  |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/cooling-kit-air-flow.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" /></a>
+  <img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" />
   <figcaption>3505S 정압 및 기류 곡선</figcaption>
 </figure>
 
@@ -272,7 +272,7 @@ AIM7, CM5/CM7S 및 Sige6 기계 문서는 하나의 Google 드라이브 폴더�
 ### 6.1 CE / FCC / RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" />
   <figcaption>Sige1/3/5/7 · CE / FCC / RoHS</figcaption>
 </figure>
 

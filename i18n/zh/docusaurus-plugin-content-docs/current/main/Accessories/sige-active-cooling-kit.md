@@ -25,19 +25,19 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 
 ## 2. 产品展示 {#photos}
 
-点击图片可查看大图。正面展示风扇、鳍片与线缆，背面用于观察安装孔位和导热底面。
+正面展示风扇、鳍片与线缆，背面用于观察安装孔位和导热底面。
 
 ### 2.1 AIM7 款 {#aim7}
 
 适用于 [ArmSoM AIM7](/armsom-aim7)。
 
-<div className="armsom-heatsink-views">
+<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 款 · 正面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 款 · 正面" loading="lazy" />
     <figcaption>AIM7 款 · 正面</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 款 · 背面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 款 · 背面" loading="lazy" />
     <figcaption>AIM7 款 · 背面</figcaption>
   </figure>
 </div>
@@ -48,11 +48,11 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S 款 · 正面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S 款 · 正面" loading="lazy" />
     <figcaption>CM5/CM7S 款 · 正面</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S 款 · 背面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S 款 · 背面" loading="lazy" />
     <figcaption>CM5/CM7S 款 · 背面</figcaption>
   </figure>
 </div>
@@ -63,11 +63,11 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 款 · 正面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 款 · 正面" loading="lazy" />
     <figcaption>Sige6 款 · 正面</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 款 · 背面" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 款 · 背面" loading="lazy" />
     <figcaption>Sige6 款 · 背面</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 <span id="heatsink" /><span id="散热器" />
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan-real.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 款主动散热套件" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 款主动散热套件" />
   <figcaption>Sige1/3/5/7 款 · 散热器与鼓风机</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 | [Sige1/3/5/7 款](#sige-blower) | [Sige1](/armsom-sige1)、[Sige3](/armsom-sige3)、[Sige5](/armsom-sige5)、[Sige7](/armsom-sige7) | 长条散热器 + 3505S 鼓风机 | [结构图][散热资料]与[安装视频](#assembly-instructions) |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="三款散热器外形对应关系：从左到右为 AIM7、CM5/CM7S、Sige6" /></a>
+  <img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="三款散热器外形对应关系：从左到右为 AIM7、CM5/CM7S、Sige6" />
   <figcaption>外形对应关系：左为 AIM7，中为 CM5/CM7S，右为 Sige6 款。此图用于选型识别，尺寸请查看结构文件。</figcaption>
 </figure>
 
@@ -106,7 +106,7 @@ AIM7、CM5 和 CM7S 为核心板，安装时还应确认载板及外壳的空间
 Sige1/3/5/7 款的散热器采用 AL6063-T5 铝合金，表面喷砂后做亮黑氧化处理，重量为 30 g。
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 款散热器结构图" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 款散热器结构图" />
   <figcaption>Sige1/3/5/7 款 · 结构与尺寸</figcaption>
 </figure>
 
@@ -158,7 +158,7 @@ AIM7、CM5/CM7S 和 Sige6 款采用黑色鳍片散热器和轴流风扇。实物
 Sige1/3/5/7 款配用 3505S 鼓风机。
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" />
   <figcaption>3505S 鼓风机结构图</figcaption>
 </figure>
 
@@ -210,7 +210,7 @@ Sige1/3/5/7 款配用 3505S 鼓风机。
 | 1  | 100%       | 10,000      | 310          | 26.75            | 2.0            | 54                  |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/cooling-kit-air-flow.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" /></a>
+  <img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" />
   <figcaption>3505S 静压与气流曲线</figcaption>
 </figure>
 
@@ -272,7 +272,7 @@ Sige1/3/5/7 款可参考 [ArmSoM 安装视频](https://www.youtube.com/watch?v=a
 ### 6.1 CE / FCC / RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" />
   <figcaption>Sige1/3/5/7 · CE / FCC / RoHS</figcaption>
 </figure>
 

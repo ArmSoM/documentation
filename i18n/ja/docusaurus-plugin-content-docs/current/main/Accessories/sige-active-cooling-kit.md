@@ -25,19 +25,19 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 ## 2。製品ビュー {#photos}
 
-写真をクリックすると大きな画像が開きます。正面にはファン、フィン、ケーブルが示されています。背面には取り付けポイントと熱接触ベースが示されています。
+正面にはファン、フィン、ケーブルが示されています。背面には取り付けポイントと熱接触ベースが示されています。
 
 ### 2.1 AIM7 バリアント {#aim7}
 
 のために [ArmSoM AIM7](/ja/armsom-aim7).
 
-<div className="armsom-heatsink-views">
+<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
     <figcaption>AIM7 バリアント · フロント</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
     <figcaption>AIM7 バリアント・リア</figcaption>
   </figure>
 </div>
@@ -48,11 +48,11 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
     <figcaption>CM5/CM7S バリエーション・フロント</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
     <figcaption>CM5/CM7S バリアント・リア</figcaption>
   </figure>
 </div>
@@ -63,11 +63,11 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
     <figcaption>Sige6 バリアント · フロント</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
     <figcaption>Sige6 バリアント・リア</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 <span id="heatsink" />
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan-real.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Sige1/3/5/7 バリエーション · ヒートシンクとブロワー</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 | [Sige1/3/5/7](#sige-blower) | [Sige1](/ja/armsom-sige1), [Sige3](/ja/armsom-sige3), [Sige5](/ja/armsom-sige5), [Sige7](/ja/armsom-sige7) | 3505S ブロワーを備えた細長いヒートシンク | 機械製図と組立ビデオ |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" /></a>
+  <img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" />
   <figcaption>左: AIM7。センター: CM5/CM7S。右: Sige6。これらのアウトラインを使用してバリアントを識別します。寸法については機械ファイルを参照してください。</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ AIM7、CM5、CM7S はコンピューティング モジュールです。キャ�
 Sige1/3/5/7 ヒートシンクの重量は 30 g です。 AL6063-T5 アルミニウム製で、サンドブラスト仕上げの光沢のある黒の陽極酸化仕上げが施されています。
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" />
   <figcaption>Sige1/3/5/7 バリエーション・外形と寸法</figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ AIM7、CM5/CM7S、Sige6 キットは、黒色のフィン付きヒートシン�
 Sige1/3/5/7 キットは3505S ブロワーを使用します。
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" />
   <figcaption>3505S ブロワー図面</figcaption>
 </figure>
 
@@ -212,7 +212,7 @@ Sige1/3/5/7 キットは3505S ブロワーを使用します。
 | 1  | 100%       | 10,000      | 310          | 26.75            | 2.0            | 54                  |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/cooling-kit-air-flow.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" /></a>
+  <img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" />
   <figcaption>3505S 静圧と風量曲線</figcaption>
 </figure>
 
@@ -272,7 +272,7 @@ AIM7、CM5/CM7S、Sige6 の機械文書は、1 つの Google ドライブ フォ
 ### 6.1 CE / FCC / RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" />
   <figcaption>Sige1/3/5/7 · CE / FCC / RoHS</figcaption>
 </figure>
 

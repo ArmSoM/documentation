@@ -25,19 +25,19 @@ Vier Varianten passen **AIM7, CM5/CM7S, Sige6 und Sige1/3/5/7**. Überprüfen Si
 
 ## 2. Produktansichten {#photos}
 
-Klicken Sie auf ein Foto, um das größere Bild zu öffnen. Auf der Vorderseite sind Lüfter, Lamellen und Kabel zu sehen; Auf der Rückseite sind die Befestigungspunkte und der Thermokontaktsockel zu sehen.
+Auf der Vorderseite sind Lüfter, Lamellen und Kabel zu sehen; Auf der Rückseite sind die Befestigungspunkte und der Thermokontaktsockel zu sehen.
 
 ### 2.1 AIM7 Variante {#aim7}
 
 Für [ArmSoM AIM7](/de/armsom-aim7).
 
-<div className="armsom-heatsink-views">
+<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
     <figcaption>AIM7 Variante · Vorne</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/aim7-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
     <figcaption>AIM7-Variante · Hinten</figcaption>
   </figure>
 </div>
@@ -48,11 +48,11 @@ Für [ArmSoM CM5](/de/armsom-cm5) und [ArmSoM CM7S](/de/armsom-cm7s). Beide Modu
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
     <figcaption>Variante CM5/CM7S · Vorne</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/cm5-cm7s-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
     <figcaption>Variante CM5/CM7S · Hinten</figcaption>
   </figure>
 </div>
@@ -63,11 +63,11 @@ Für [ArmSoM Sige6](/de/armsom-sige6).
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-front.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
     <figcaption>Sige6 Variante · Vorne</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <a href="/img/accessories/heatsinks/sige6-back.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" /></a>
+    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
     <figcaption>Sige6-Variante · Hinten</figcaption>
   </figure>
 </div>
@@ -79,7 +79,7 @@ Für [ArmSoM Sige6](/de/armsom-sige6).
 <span id="heatsink" />
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan-real.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Variante Sige1/3/5/7 · Kühlkörper und Lüfter</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ Für [ArmSoM Sige6](/de/armsom-sige6).
 | [Sige1/3/5/7](#sige-blower) | [Sige1](/de/armsom-sige1), [Sige3](/de/armsom-sige3), [Sige5](/de/armsom-sige5), [Sige7](/de/armsom-sige7) | Verlängerter Kühlkörper mit einem 3505S-Gebläse | Video zur mechanischen Zeichnung und Montage |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/heatsinks/compatibility.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" /></a>
+  <img src={useBaseUrl('/img/accessories/heatsinks/compatibility.png')} alt="Heatsink outlines, from left to right: AIM7, CM5/CM7S and Sige6" />
   <figcaption>Links: AIM7. Mitte: CM5/CM7S. Rechts: Sige6. Verwenden Sie diese Umrisse, um die Varianten zu identifizieren; Die Abmessungen finden Sie in den mechanischen Dateien.</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ AIM7, CM5 und CM7S sind Rechenmodule. Überprüfen Sie außerdem den Abstand auf
 Der Sige1/3/5/7 Kühlkörper wiegt 30 g. Es besteht aus AL6063-T5-Aluminium mit sandgestrahlter, glänzend schwarz eloxierter Oberfläche.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-heatsink.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-heatsink.png')} alt="Sige1/3/5/7 heatsink mechanical drawing" />
   <figcaption>Variante Sige1/3/5/7 · Umriss und Abmessungen</figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ Wählen Sie die Reihe aus, die der Anzahl der Pins Ihres Lüftersteckers entspri
 Das Kit Sige1/3/5/7 verwendet das Gebläse 3505S.
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-active-cooling-fan.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan.png')} alt="sige-active-cooling-fan" />
   <figcaption>3505S Gebläsezeichnung</figcaption>
 </figure>
 
@@ -212,7 +212,7 @@ Nach Dauerbetrieb bei einer vorgegebenen konstanten Temperatur kann die durchsch
 | 1  | 100%       | 10,000      | 310          | 26.75            | 2.0            | 54                  |
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/cooling-kit-air-flow.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" /></a>
+  <img src={useBaseUrl('/img/accessories/cooling-kit-air-flow.png')} alt="cooling-kit-air-flow" />
   <figcaption>3505S statische Druck- und Luftstromkurven</figcaption>
 </figure>
 
@@ -272,7 +272,7 @@ Die untenstehende Zertifikatsdokumentation gilt für die Variante Sige1/3/5/7.
 ### 6.1 CE/FCC/RoHS {#ce--fcc--rohs}
 
 <figure className="armsom-doc-figure">
-  <a href="/img/accessories/sige-cooling-ce-fc-rohs.webp" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" /></a>
+  <img src={useBaseUrl('/img/accessories/sige-cooling-ce-fc-rohs.webp')} alt="sige-cooling-ce-fc-rohs" />
   <figcaption>Sige1/3/5/7 · CE / FCC / RoHS</figcaption>
 </figure>
 
