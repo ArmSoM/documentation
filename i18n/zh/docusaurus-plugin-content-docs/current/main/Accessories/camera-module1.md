@@ -1,7 +1,7 @@
 ---
 description: "ArmSoM 官方技术文档：ArmSoM Camera module 1。提供产品规格、配置步骤、使用说明和嵌入式开发参考。"
 keywords: [ArmSoM, Rockchip, 嵌入式Linux, 开发板, "ArmSoM Camera module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "摄像头module 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ OV13850 模块具有以下特点：
 * 高达 4 通道 MIPI 串行输出
 * 工作温度范围：0 ℃～60 ℃，存储温度范围：-30 ℃～80 ℃
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>armsom-camera-module1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="ArmSoM 摄像头 Module 1 正面，可见镜头和排线接口" />
+  <figcaption>摄像头模组正面</figcaption>
 </figure>
 
 
@@ -38,6 +38,12 @@ OV13850 模块具有以下特点：
 - AIM7
 
 ## 3. 引脚定义 {#引脚定义}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="已连接 FPC 排线的 ArmSoM 摄像头 Module 1" />
+  <figcaption>连接 FPC 排线后的摄像头模组</figcaption>
+</figure>
+
 |PIN NO| SYMBOL| Description |
 | -------- | ----------- | ----------- |
 |1| GND| Ground

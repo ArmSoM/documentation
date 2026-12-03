@@ -1,7 +1,7 @@
 ---
 description: "Официальная техническая документация ArmSoM для модуля камеры ArmSoM 1. Найдите спецификации продукта, этапы настройки, руководство по использованию и ссылки на встроенные разработки."
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM  Camera Module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "Модуль камеры 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ ArmSoM использует высокопроизводительную све�
 * До 4-канала MIPI последовательного выхода
 * Диапазон рабочих температур: 0 ℃~60 ℃, диапазон температур хранения: -30 ℃~80 ℃.
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>Armsom-камера-модуль1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="Вид спереди на ArmSoM Camera Module 1 с объективом и разъёмом для шлейфа" />
+  <figcaption>Вид модуля камеры спереди</figcaption>
 </figure>
 
 
@@ -42,6 +42,12 @@ ArmSoM использует высокопроизводительную све�
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Распиновка {#pinout}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 с подключённым шлейфом FPC" />
+  <figcaption>Модуль камеры с подключённым шлейфом FPC</figcaption>
+</figure>
+
 |№ контакта| SYMBOL| Описание |
 | -------- | ----------- | ----------- |
 |1| GND| Земля

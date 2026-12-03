@@ -1,7 +1,7 @@
 ---
 description: "ArmSoM カメラモジュール 1 の公式 ArmSoM 技術文書。製品仕様、構成手順、使用上のガイダンス、および組み込み開発リファレンスを検索します。"
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM  Camera Module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "カメラモジュール 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ OV13850 モジュールには次の特徴があります。
 * 最大4チャンネルMIPIのシリアル出力
 * 使用温度範囲:0℃~60℃、保管温度範囲:-30℃~80℃
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>armsom-カメラモジュール1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 の正面。レンズとケーブルコネクターが見える" />
+  <figcaption>カメラモジュールの正面</figcaption>
 </figure>
 
 
@@ -42,6 +42,12 @@ OV13850 モジュールには次の特徴があります。
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3。ピン配列 {#pinout}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="FPC ケーブルを接続した ArmSoM Camera Module 1" />
+  <figcaption>FPC ケーブルを接続したカメラモジュール</figcaption>
+</figure>
+
 |ピン番号| SYMBOL| 説明 |
 | -------- | ----------- | ----------- |
 |1| GND| 地面

@@ -1,7 +1,7 @@
 ---
 description: "Offizielle ArmSoM technische Dokumentation für ArmSoM Kameramodul 1. Hier finden Sie Produktspezifikationen, Konfigurationsschritte, Nutzungshinweise und Referenzen zur eingebetteten Entwicklung."
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM  Camera Module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "Kameramodul 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ Dual Wire Serial Bus Control (SCCB)
 * Bis zu 4-Kanal MIPI serielle Ausgabe
 * Arbeitstemperaturbereich: 0 ℃~60 ℃, Lagertemperaturbereich: -30 ℃~80 ℃
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>armsom-camera-module1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 von vorne mit Objektiv und Flachbandanschluss" />
+  <figcaption>Vorderansicht des Kameramoduls</figcaption>
 </figure>
 
 
@@ -42,6 +42,12 @@ Dual Wire Serial Bus Control (SCCB)
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Pinbelegung {#pinout}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 mit angeschlossenem FPC-Flachbandkabel" />
+  <figcaption>Kameramodul mit angeschlossenem FPC-Flachbandkabel</figcaption>
+</figure>
+
 |Pin-Nr.| SYMBOL| Beschreibung |
 | -------- | ----------- | ----------- |
 |1| GND| Boden

@@ -1,7 +1,7 @@
 ---
 description: "Documentação técnica oficial ArmSoM para ArmSoM Módulo de câmera 1. Encontre especificações de produtos, etapas de configuração, orientações de uso e referências de desenvolvimento incorporadas."
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM  Camera Module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "Módulo de câmera 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ Controle de barramento serial de fio duplo (SCCB)
 * Saída serial de até 4 canais MIPI
 * Faixa de temperatura de trabalho: 0 ℃~60 ℃, faixa de temperatura de armazenamento: -30 ℃~80 ℃
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>armsom-camera-module1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="Vista frontal do ArmSoM Camera Module 1 com a lente e o conector do cabo" />
+  <figcaption>Vista frontal do módulo de câmera</figcaption>
 </figure>
 
 
@@ -42,6 +42,12 @@ Controle de barramento serial de fio duplo (SCCB)
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Pinagem {#pinout}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 com o cabo flexível FPC conectado" />
+  <figcaption>Módulo de câmera com o cabo flexível FPC conectado</figcaption>
+</figure>
+
 |N.º do pino| SYMBOL| Descrição |
 | -------- | ----------- | ----------- |
 |1| GND| Terreno

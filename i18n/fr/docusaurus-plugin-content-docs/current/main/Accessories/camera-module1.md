@@ -1,7 +1,7 @@
 ---
 description: "Documentation technique officielle de ArmSoM pour ArmSoM  Camera Module 1. Retrouvez les spécifications du produit, les étapes de configuration, les instructions d’utilisation et les références pour le développement embarqué."
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM  Camera Module 1"]
-image: /img/armsom-social-card.png
+image: /img/accessories/armsom-camera-module1.png
 sidebar_label: "Module caméra 1"
 slug: /armsom-camera-module1
 sidebar_position: 15
@@ -25,9 +25,9 @@ Contrôle de bus série à double fil (SCCB)
 * Jusqu'à 4 canaux MIPI sortie série
 * Plage de température de fonctionnement : 0 ℃~60 ℃, plage de température de stockage : -30 ℃~80 ℃
 
-<figure className="armsom-doc-figure">
-  <a href="/img/accessories/armsom-camera-module1.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-camera-module1.png')} alt="armsom-camera-module1" /></a>
-  <figcaption>armsom-caméra-module1</figcaption>
+<figure className="armsom-doc-figure" style={{maxWidth: 310}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-front.webp')} width="848" height="848" style={{height: 'auto'}} alt="Vue de face de l’ArmSoM Camera Module 1 avec l’objectif et le connecteur de nappe" />
+  <figcaption>Vue de face du module caméra</figcaption>
 </figure>
 
 
@@ -42,6 +42,12 @@ Contrôle de bus série à double fil (SCCB)
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Brochage {#pinout}
+
+<figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
+  <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 avec sa nappe FPC raccordée" />
+  <figcaption>Module caméra avec la nappe FPC raccordée</figcaption>
+</figure>
+
 |Nº de broche| SYMBOL| Descriptif |
 | -------- | ----------- | ----------- |
 |1| GND| Sol
