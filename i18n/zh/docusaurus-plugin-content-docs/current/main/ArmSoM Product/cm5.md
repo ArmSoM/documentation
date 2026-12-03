@@ -463,6 +463,18 @@ CM5-IO Board 使用12V DC供电。
         </div>
     </div>
 </a>
+
+<a href="/advanced-manual/charsiu" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💬</i>
+        </div>
+        <div class="content">
+            <h2>charsiu</h2>
+            <p>在 Armbian 上运行大模型</p>
+        </div>
+    </div>
+</a>
 </div>
 
 ### 官方镜像
