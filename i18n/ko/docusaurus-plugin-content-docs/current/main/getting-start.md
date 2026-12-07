@@ -16,7 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 제품의 사용 가능한 이미지에 따라 GNOME, XFCE 데스크탑 또는 서버 에디션을 선택하고 학습, 임베디드 개발, 멀티미디어 애플리케이션 및 서비스 배포를 위해 APT가 포함된 소프트웨어를 설치하세요. 개발자는 오픈 소스를 사용하여 커널, 장치 트리 및 루트 파일 시스템을 사용자 정의할 수도 있습니다. [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure style={{maxWidth: '860px', margin: '1.5rem auto'}}>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS Debian 12 XFCE desktop running on CM5" width="1920" height="1080" style={{width: '100%', height: 'auto', borderRadius: '12px'}} />
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS Debian 12 XFCE desktop running on CM7S" width="1920" height="1080" style={{width: '100%', height: 'auto', borderRadius: '12px'}} />
   <figcaption className="armsom-image-caption">ArmSoM OS 데스크탑: Debian 12 · XFCE</figcaption>
 </figure>
 

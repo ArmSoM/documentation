@@ -16,7 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 Dependendo das imagens disponíveis do seu produto, escolha um desktop GNOME ou XFCE, ou uma edição Server, e instale software com APT para aprendizagem, desenvolvimento embarcado, aplicativos multimídia e implantação de serviços. Os desenvolvedores também podem personalizar o kernel, a árvore de dispositivos e o sistema de arquivos raiz usando o código aberto [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure style={{maxWidth: '860px', margin: '1.5rem auto'}}>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS Debian 12 XFCE desktop running on CM5" width="1920" height="1080" style={{width: '100%', height: 'auto', borderRadius: '12px'}} />
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS Debian 12 XFCE desktop running on CM7S" width="1920" height="1080" style={{width: '100%', height: 'auto', borderRadius: '12px'}} />
   <figcaption className="armsom-image-caption">ArmSoM Área de trabalho do SO: Debian 12 · XFCE</figcaption>
 </figure>
 
