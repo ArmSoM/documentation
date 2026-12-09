@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM7s Product Introduction
 
 Let's get to know the ArmSoM-CM7s and ArmSoM-CM7s-IO in 5 minutes
@@ -543,7 +545,7 @@ You can set up the CM7s as an interactive computer with a desktop, or as a headl
 * Ethernet cable
 * Camera module
   * For the 4-lane camera, we recommend the [camera-module1](./armsom-camera-module1) module (OV13850).
-  * For the 2-lane camera, we recommend the [camera-module-v2](https://www.raspberrypi.com/products/camera-module-v2/) module (IMX219).
+  * For a two-lane IMX219 camera, use [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) or [ArmSoM Camera Module 2](./armsom-camera-module2).
 * LCD display
   * We recommend [Display 10 HD](./armsom-display-10-hd).
 * 3.5mm wired headphones.
@@ -721,6 +723,29 @@ mount: /test: /dev/sda1 already mounted on /test.
 armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
+
+##### USB Camera {#cm7s-usb-camera}
+
+1. Connect a UVC-compatible USB camera to a USB host port on CM7s-IO.
+
+2. Use `v4l2-ctl --list-devices` to find your USB camera's capture node. This example uses `/dev/video40`.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+In a desktop session, use the following command to preview with hardware decoding. This example uses the `/dev/video40` capture node.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 #### 3.6 M.2 Key M
 
@@ -985,7 +1010,7 @@ root@armsom:~# sudo hwclock -r -f /dev/rtc0
 
 The instructions below cover wiring, enabling the overlay and using the original capture and preview commands. These commands use the sensor resolution selected by the driver by default.
 
-CM7s-IO supports a two-lane IMX219 (Raspberry Pi Camera Module 2) on CAM0 and a four-lane OV13850 ([ArmSoM camera-module1](./armsom-camera-module1)) on CAM1. Power off before connecting ribbon cables and check their orientation.
+CM7s-IO supports a two-lane IMX219 on CAM0 and a four-lane OV13850 ([ArmSoM camera-module1](./armsom-camera-module1)) on CAM1. Power off before connecting ribbon cables and check their orientation.
 
 ##### Enable Camera Configuration
 
@@ -1071,7 +1096,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 **Record video (H.264 / MP4):**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 The image must include the matching Rockchip encoder plugin. Check with `gst-inspect-1.0 mpph264enc`.
@@ -1079,10 +1104,19 @@ The image must include the matching Rockchip encoder plugin. Check with `gst-ins
 **Preview:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### IMX219 Camera
+
+You can use [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) or [ArmSoM Camera Module 2](./armsom-camera-module2). Both modules use the Sony IMX219 sensor.
 
 Capture and preview use `3280×2464 @ 15 FPS`. Do not configure this full-resolution mode for 30 FPS.
 
@@ -1100,13 +1134,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 This example uses MJPEG software encoding with `1920×1080 @ 15 FPS` ISP output and saves an AVI file.
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
+gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
 **Preview:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` is a mode-selection extension in some SDK images. If unsupported, omit it and use a mode supported by the actual node.
@@ -1118,7 +1152,7 @@ Download the [CM7s dual-window preview script](/files/cm7s-dual-camera-preview.p
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 cm7s-dual-camera-preview.py
+python3 cm7s-dual-camera-preview.py
 ```
 
 The script targets a 1920×1080 screen, with IMX219 on the left and OV13850 on the right. Each ISP output is 640×480, scaled proportionally to 960×720 without cropping. Update the camera list if node numbers differ. Press `Ctrl+C` to exit.
@@ -1158,11 +1192,11 @@ ArmSoM-CM7s will be produced at least until August 2034.
 
 The official accessories we designed for the ArmSoM-CM7s-IO are meant to help you get the best performance from your computer.
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Display-10-hd</h2>
@@ -1174,11 +1208,35 @@ The official accessories we designed for the ArmSoM-CM7s-IO are meant to help yo
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Camera-module1</h2>
         <p>The camera-module1 is compatible with the OV13850 and is a low-power camera module.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Active Cooling Kit</h2>
+        <p>Heatsink and fan kit for CM5 / CM7S.</p>
     </div>
 </div>
 </a>

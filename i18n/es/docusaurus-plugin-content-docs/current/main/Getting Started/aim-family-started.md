@@ -170,15 +170,17 @@ armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
 
 1. Conecte una cámara USB que admita UVC a un puerto ArmSoM-AIM USB.
 2. uso `v4l2-ctl --list-devices` para identificar el nodo del dispositivo de la cámara, como `/dev/video0`.
-3. En una imagen de escritorio, abra la cámara con Cheese o V4L2 Test Bench. También puedes obtener una vista previa, capturar una imagen o grabar un vídeo con GStreamer:
+3. En una sesión de escritorio, puedes abrir la cámara USB directamente con Cheese/guvcview. Consulta [ArmSoM Aplicaciones de cámara](../Advanced%20Manual/2.armsom-camera.md) para ver las instrucciones.
+
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
+
+<div className="armsom-image-caption">sige-usb-cam</div>
+
+También puedes obtener una vista previa, capturar una imagen o grabar un vídeo con GStreamer:
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink
 ```
-
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
-
-<div className="armsom-image-caption">sige-usb-cam</div>
 
 
 <span id="doc-section-3" className="armsom-section-anchor" />

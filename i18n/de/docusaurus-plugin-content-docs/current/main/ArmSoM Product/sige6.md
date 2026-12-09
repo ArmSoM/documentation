@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # Produkteinführung: Sige6 {#product-introduction-sige6}
 
@@ -1434,8 +1436,17 @@ Nachdem Sie den obigen Befehl ausgeführt haben, können Sie sehen, dass einige 
 
 <div className="armsom-image-caption">armsom-w3-imx415-kamera</div>
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 ##### 3.13.2 Verwendung der IMX219-Kamera {#3132--using-the-imx219-camera}
+
+Sie können [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) oder [ArmSoM Camera Module 2](./armsom-camera-module2) verwenden. Beide Module nutzen den Sony-IMX219-Sensor.
+
 Die Testmethode ist die gleiche wie oben, mit dem folgenden Befehl
 ```bash
 root@localhost:/# ./csi_test_mplane 0 0 1920 1080 ./ 5 5
@@ -1645,6 +1656,55 @@ Die ArmSoM-Sige6 werden mindestens bis Januar 2036 produziert.
 
 ## Zubehör {#accessories}
 
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#sige6" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM Aktiver Kühlsatz · Sige6" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Aktiver Kühlsatz</h2>
+        <p>Kühlkörper und Lüfter für Sige6.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Kaufen Sie Muster  {#purchase-samples}
 ArmSoM Onlineshop: 

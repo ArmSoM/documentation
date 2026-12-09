@@ -448,7 +448,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 1. UVC 프로토콜을 지원하는 USB 카메라를 준비하여 ArmSoM-Sige 제품의 USB 포트에 연결하세요.
 
-2. 사용 `v4l2-ctl` USB 카메라의 장치 노드 정보를 보는 명령입니다. `/dev/video0`:
+2. `v4l2-ctl --list-devices`로 USB 카메라의 캡처 장치 노드를 확인합니다. 이 예에서는 `/dev/video40`을 사용합니다.
 ```
 armsom@armsom-sige7:/# v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
@@ -457,21 +457,15 @@ Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/media4
 ```
 
-3. 데스크탑 시스템에서는 Cheese/V4L2 테스트 벤치를 사용하여 USB 카메라를 직접 열 수 있습니다.
+3. 데스크톱 환경에서는 Cheese/guvcview로 USB 카메라를 바로 열 수 있습니다. 사용 방법은 [ArmSoM 카메라 애플리케이션](../Advanced%20Manual/2.armsom-camera.md)을 참고하세요.
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">sige-usb-캠</div>
 
-
-터미널 명령을 사용하여 카메라를 미리 볼 수도 있습니다.
-```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
-
 사진을 캡처하려면:
 ```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 비디오를 녹화하려면:
@@ -479,9 +473,17 @@ armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! vid
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+ArmSoM 데스크톱 이미지를 실행하는 Sige5의 그래픽 세션에서 1080p30 MJPEG를 지원하는 USB 카메라를 하드웨어 디코딩으로 미리 볼 수 있습니다. `/dev/video40`을 카메라의 실제 캡처 장치 노드로 바꾸세요.
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 ### M.2 키M {#m2-key-m}
@@ -674,24 +676,27 @@ root@armsom-sige7:/# dmesg | grep ov13850
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 # MIPI-CSI0
-root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 ```
 
 #### 다음을 사용하여 비디오를 녹화합니다. `gst-launch-1.0` {#record-video-using-gst-launch-10}
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 # MIPI-CSI0
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-root@armsom-sige3:/# gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
 
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">armsom-w3-imx415-카메라</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 [ArmSoM 카메라 모듈1](./armsom-camera-module1)

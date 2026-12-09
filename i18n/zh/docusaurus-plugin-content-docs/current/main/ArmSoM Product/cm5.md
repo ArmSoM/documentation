@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM5 产品简介
 
 让我们在 5 分钟内了解 ArmSoM-CM5
@@ -707,7 +709,7 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 * Ethernet 线（网线）
 * 摄像头模块
   * 4lan 摄像头推荐使用 [camera-module1](./armsom-camera-module1) 模组。
-  * 2lan 摄像头使用树莓派 [camera-module-v2](https://www.raspberrypi.com/products/camera-module-v2/) 
+  * 双通道 IMX219 摄像头可选用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。
 * LCD显示屏
   * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
 * 音频线, 0.8mm立式插座。
@@ -1057,7 +1059,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 
 1. 准备一个支持 UVC 协议的 USB 摄像头，然后将USB 摄像头插入到 CM5 Kit产品的 USB 接口中
 
-2. 通过 v4l2-ctl 命令可以看到 USB 摄像头的设备节点信息为/dev/video0
+2. 使用 `v4l2-ctl --list-devices` 查找 USB 摄像头的采集节点。本例使用 `/dev/video40`。
 
 ```
 root@armsom-cm5:/# v4l2-ctl --list-devices
@@ -1067,22 +1069,15 @@ root@armsom-cm5:/# v4l2-ctl --list-devices
         /dev/media4
 ```
 
-3. 在桌面系统中可以使用 Cheese/V4L2 test bench 直接打开 USB 摄像头
+3. 在桌面系统中可以使用 Cheese/guvcview 直接打开 USB 摄像头，使用方法可以参考[《ArmSoM 相机应用》](../Advanced%20Manual/2.armsom-camera.md)
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">sige-usb-cam</div>
 
-
-
-同时，您也可以使用终端命令打开相机预览:
-```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
-
 命令拍照:
 ```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 命令拍摄视频:
@@ -1090,9 +1085,24 @@ root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoco
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+查看采集节点支持的 MJPEG 分辨率和帧率。
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+```bash
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+桌面系统会话中，可使用如下命令硬解预览，以`/dev/video40`采集节点为例：
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 #### M.2 Key M {#cm5-io-m2-key-m}
@@ -1296,17 +1306,20 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 - 预览（需接显示器实时预览）
 ```bash
 # video31 或 video11
-root@armsom:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">armsom-w3-imx415-camera</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 
-##### 使用 Raspberry Pi Camera Module 2 {#cm5-io-使用-raspberry-pi-camera-module-2}
+##### IMX219 摄像头 {#cm5-io-使用-raspberry-pi-camera-module-2}
 
-摄像头采用[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)模组，摄像头模组连接并上电后可以查看启动日志。
+可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。连接摄像头模组并上电后，可查看启动日志。
 
 ```bash
 root@armsom:/# dmesg | grep imx219
@@ -1330,19 +1343,19 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 
 ![CM5 搭配 IMX219 拍摄的桌面和小黄鸭](/img/cm/cm5-imx219-sample.webp)
 
-<figcaption>CM5 搭配 IMX219 的实拍图</figcaption>
+<figcaption>armsom-camera-module-2</figcaption>
 </figure>
 
 - 拍摄视频
 ```bash
 # video22 或 video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video22 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=3280, height=2464, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video22 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=3280, height=2464, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
 ```
 
 - 预览（需接显示器实时预览）
 ```bash
 # video22 或 video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
 ```
 
 :::tip
@@ -1412,11 +1425,11 @@ ArmSoM-CM5 将至少生产到 2034 年 8 月。
 
 我们为 ArmSoM-CM5-IO 设计的官方配件旨在帮助您从计算机获得最佳性能。
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Display-10-hd</h2>
@@ -1428,11 +1441,35 @@ ArmSoM-CM5 将至少生产到 2034 年 8 月。
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Camera-module1</h2>
         <p>camera-module1适用OV13850，是低功耗相机模块</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 主动散热套件 · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 主动散热套件</h2>
+        <p>适用于 CM5 / CM7S 的散热器和风扇套件。</p>
     </div>
 </div>
 </a>

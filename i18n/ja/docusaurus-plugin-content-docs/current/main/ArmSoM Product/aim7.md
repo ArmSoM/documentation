@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # 製品紹介: AIM7 {#product-introduction-aim7}
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#overview">AIM7 概要</a><a href="#doc-section-2">ユーザーマニュアル</a><a href="#doc-section-3">AIM7 ハードウェア</a><a href="#aim-io">AIM-IOの概要</a><a href="#aim-io-doc-section-1">AIM-IO ハードウェア</a><a href="#doc-section-4">リソース</a></nav>
@@ -1625,11 +1627,20 @@ armsom@armsom:~$ v4l2-ctl --list-devices
 armsom@armsom:~$ v4l2-ctl -d /dev/videoX --list-formats-ext
 ```
 
-交換する `/dev/videoX` 実際の UVC ノードを使用します。デスクトップ画像は、Cheese でカメラをプレビューしたり、ローカル グラフィカル セッションで次のコマンドを実行したりできます。
+`/dev/videoX` を実際の UVC キャプチャ用デバイスノードに置き換えてください。デスクトップイメージでは Cheese でもプレビューできます。
+
+デスクトップセッションでは、次のコマンドでハードウェアデコードによるプレビューができます。ここではキャプチャノード `/dev/video40` を例にします。
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/videoX ! videoconvert ! autovideosink
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
 ```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 ##### USB Type-C 書き込み {#aim-io-usb-type-c-flashing}
 
@@ -1815,16 +1826,25 @@ gst-launch-1.0 -q v4l2src device=/dev/video71 num-buffers=45 ! \
 **ビデオを録画する:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 **プレビュー:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! autovideosink
+gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! autovideosink
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### IMX219 カメラ {#aim-io-imx219-camera}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。
 
 キャプチャ、録音、プレビューの使用 `3280×2464`。フル解像度モードは 15 FPS をサポートします。
 
@@ -1841,13 +1861,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **ビデオを録画する:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
 **プレビュー:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` 一部の SDK イメージのカメラ モードを選択します。画像がこの拡張子をサポートしていない場合は、接頭辞を省略し、サポートされている解像度とフレーム レートを使用してください。
@@ -1861,7 +1881,7 @@ AIM7 は、2 台の IMX219 カメラと 2 台の OV13850 カメラを同時に�
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 aim7-four-camera-preview.py
+python3 aim7-four-camera-preview.py
 ```
 
 スクリプトは、アスペクト比を維持しながら、1920×1080 画面上に 4 つの等しいウィンドウを配置し、上部に IMX219 カメラ、下部に OV13850 カメラを配置します。 ISP 出力は 640×480 にスケールされます。測定されたレートは、IMX219 で約 15 FPS、OV13850 で約 25 FPS でした。プレス `Ctrl+C` 終了します。
@@ -1953,6 +1973,70 @@ armsom@armsom:~$ sudo cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pin
 ## 供給明細書 {#supply-statement}
 
 ArmSoM～AIM7は少なくとも8月2034まで生産されます。
+
+## 付属品 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 7 HD</h2>
+        <p>7 インチの MIPI DSI タッチディスプレイ。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 インチの MIPI DSI タッチディスプレイ。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 センサーを搭載した MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#aim7" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="ArmSoM アクティブ冷却キット · AIM7" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM アクティブ冷却キット</h2>
+        <p>AIM7 用のヒートシンクとファンのセットです。</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## サンプルを購入する  {#purchase-samples}
 

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM7s 製品紹介 {#armsom-cm7s-product-introduction}
 
 ArmSoM-CM7s と ArmSoM-CM7s-IO を 5 分で理解しましょう
@@ -552,7 +554,7 @@ CM7s は、デスクトップを備えた対話型コンピューターとして
 * イーサネットケーブル
 * カメラモジュール
   * 4 レーン カメラの場合は、 [カメラモジュール1](./armsom-camera-module1) モジュール (OV13850)。
-  * 2 レーン カメラの場合は、 [カメラモジュールv2](https://www.raspberrypi.com/products/camera-module-v2/) モジュール（IMX219）。
+  * 2 レーンの IMX219 カメラには、[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。
 * 液晶ディスプレイ
   * お勧めします [ディスプレイ 10 HD](./armsom-display-10-hd).
 * 3.5mm 有線ヘッドフォン。
@@ -740,6 +742,29 @@ mount: /test: /dev/sda1 already mounted on /test.
 armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
+
+##### USB カメラ {#cm7s-usb-camera}
+
+1. UVC 対応の USB カメラを CM7s-IO の USB ホストポートに接続します。
+
+2. `v4l2-ctl --list-devices` で USB カメラのキャプチャ用デバイスノードを確認します。この例では `/dev/video40` を使用します。
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+デスクトップセッションでは、次のコマンドでハードウェアデコードによるプレビューができます。ここではキャプチャノード `/dev/video40` を例にします。
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 #### 3.6 M.2 キー M {#36-m2-key-m}
 
@@ -1004,7 +1029,7 @@ root@armsom:~# sudo hwclock -r -f /dev/rtc0
 
 以下の手順では、配線、オーバーレイの有効化、元のキャプチャおよびプレビュー コマンドの使用について説明します。これらのコマンドは、デフォルトでドライバーによって選択されたセンサー解像度を使用します。
 
-CM7s-IO は、CAM0 上の 2 レーン IMX219 (Raspberry Pi カメラ モジュール 2) と 4 レーン OV13850 ([ArmSoM カメラモジュール1](./armsom-camera-module1)) CAM1 上。リボンケーブルを接続する前に電源を切り、ケーブルの方向を確認してください。
+CM7s-IO は、CAM0 上の 2 レーン IMX219 と 4 レーン OV13850 ([ArmSoM カメラモジュール1](./armsom-camera-module1)) CAM1 上。リボンケーブルを接続する前に電源を切り、ケーブルの方向を確認してください。
 
 ##### カメラ設定を有効にする {#enable-camera-configuration}
 
@@ -1090,7 +1115,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 **ビデオを録画 (H.264 / MP4):**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 画像には、対応する Rockchip エンコーダ プラグインが含まれている必要があります。で確認してください `gst-inspect-1.0 mpph264enc`.
@@ -1098,10 +1123,19 @@ armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 !
 **プレビュー:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### IMX219 カメラ {#imx219-camera}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。
 
 キャプチャとプレビューの使用 `3280×2464 @ 15 FPS`。このフル解像度モードを 30 FPS に設定しないでください。
 
@@ -1119,13 +1153,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 この例では、MJPEG ソフトウェア エンコーディングを使用します。 `1920×1080 @ 15 FPS` ISP が出力し、AVI ファイルを保存します。
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
+gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
 **プレビュー:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` は、一部の SDK イメージのモード選択拡張機能です。サポートされていない場合は省略し、実際のノードがサポートするモードを使用してください。
@@ -1137,7 +1171,7 @@ armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src dev
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 cm7s-dual-camera-preview.py
+python3 cm7s-dual-camera-preview.py
 ```
 
 このスクリプトは、左側に IMX219、右側に OV13850 を備えた 1920×1080 画面をターゲットとしています。各 ISP 出力は640×480 で、クロップなしで960×720 に比例してスケーリングされます。ノード番号が異なる場合はカメラリストを更新します。プレス `Ctrl+C` 終了します。
@@ -1177,11 +1211,11 @@ ArmSoM～CM7sは少なくとも8月2034まで生産されます。
 
 ArmSoM-CM7s-IO 用に設計された公式アクセサリは、コンピュータから最高のパフォーマンスを引き出すことを目的としています。
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>ディスプレイ-10-hd</h2>
@@ -1193,11 +1227,35 @@ ArmSoM-CM7s-IO 用に設計された公式アクセサリは、コンピュー�
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>カメラモジュール1</h2>
         <p>カメラモジュール 1 は OV13850 と互換性があり、低電力カメラ モジュールです。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>カメラモジュール 2</h2>
+        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュールです。</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM アクティブ冷却キット · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM アクティブ冷却キット</h2>
+        <p>CM5 / CM7S 用のヒートシンクとファンのセットです。</p>
     </div>
 </div>
 </a>

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # Introduction du produit: Sige7s  {#product-introduction-sige7s}
 
@@ -999,6 +1001,29 @@ armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
+##### Caméra USB {#sige7s-usb-camera}
+
+1. Branchez une caméra USB compatible UVC sur un port USB hôte de Sige7s.
+
+2. Utilisez `v4l2-ctl --list-devices` pour trouver le nœud de capture de la caméra USB. Cet exemple utilise `/dev/video40`.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+Dans une session de bureau, utilisez la commande suivante pour afficher la prévisualisation avec le décodage matériel. Cet exemple utilise le nœud de capture `/dev/video40`.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
+
 #### 3.7 Micro emplacement de carte SD {#37-micro-sd-card-slot}
 
 Le Sige7s est livré avec un emplacement de carte microSD standard, principalement utilisé comme disque de démarrage du système ou pour élargir l'espace de stockage.
@@ -1229,8 +1254,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 Les instructions ci-dessous couvrent le câblage, permettant la superposition et utilisant les commandes de capture et d'aperçu originales. Ces commandes utilisent la résolution du capteur sélectionnée par défaut par le pilote.
 
-##### ArmSoM-Sige7s est compatible avec les deux caméras imx219 suivantes: {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
-- [Caméras de la série Raspberry Pi](https://e.tb.cn/h.8gE3ZXsWJRLW5La?tk=PwhpgBOlZBx)
+##### Caméra IMX219 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+
+Vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2). Ces deux modules utilisent le capteur Sony IMX219.
+
 - [Caméras de série Jeston](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
 
 Connectez la caméra imx219 à l'interface MIPI-CSI de la carte de développement, comme indiqué dans l'image :
@@ -1264,17 +1291,17 @@ root@armsom:~# dmesg | grep imx219
 3. Après confirmation du chargement du pilote, exécutez la commande suivante pour prendre une photo ou enregistrer une vidéo
 - prendre une photo
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
 ```         
 
 - enregistrer une vidéo
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
 ```           
 
 - Aperçu (exige un moniteur pour l'aperçu en temps réel)
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
 ```  
 
 :::tip
@@ -1463,6 +1490,46 @@ root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
 ## État des approvisionnements {#supply-statement}
 
 Le ArmSoM-Sige7s sera produit au moins jusqu'en janvier 2034.
+
+## Accessoires {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Module caméra MIPI CSI-2 de 8 mégapixels avec capteur Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Module eMMC amovible de 64 Go pour Sige7S.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>Câblage et configuration de l’écran DSI de 800 × 480.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Acheter des échantillons {#purchase-samples}
 ArmSoM boutique en ligne : [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # Введение продукта: Sige7s  {#product-introduction-sige7s}
 
@@ -1010,6 +1012,29 @@ armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
+##### USB Камера {#sige7s-usb-camera}
+
+1. Подключите USB-камеру с поддержкой UVC к порту USB Host на Sige7s.
+
+2. Команда `v4l2-ctl --list-devices` покажет узел захвата USB-камеры. В этом примере используется `/dev/video40`.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+В сеансе рабочего стола используйте следующую команду для предпросмотра с аппаратным декодированием. В примере используется узел захвата `/dev/video40`.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
+
 #### 3.7 Слот для карты Micro SD {#37-micro-sd-card-slot}
 
 Sige7s оснащен стандартным слотом для карт памяти microSD, который в основном используется в качестве загрузочного диска системы или для расширения места для хранения данных.
@@ -1240,8 +1265,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 Приведенные ниже инструкции описывают подключение, включение наложения и использование исходных команд захвата и предварительного просмотра. Эти команды используют разрешение сенсора, выбранное драйвером по умолчанию.
 
-##### ArmSoM-Sige7s совместим со следующими двумя камерами imx219: {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
-- [Камеры серии Raspberry Pi](https://e.tb.cn/h.8gE3ZXsWJRLW5La?tk=PwhpgBOlZBx)
+##### Камера IMX219 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+
+Можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). Оба модуля оснащены сенсором Sony IMX219.
+
 - [Камеры серии Jeston](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
 
 Подключите камеру imx219 к интерфейсу MIPI-CSI платы разработки, как показано на рисунке:
@@ -1275,17 +1302,17 @@ root@armsom:~# dmesg | grep imx219
 3. Убедившись, что драйвер загружен, выполните следующую команду, чтобы сделать фотографию или записать видео.
 - сфотографироваться
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
 ```         
 
 - записать видео
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
 ```           
 
 - Предварительный просмотр (для предварительного просмотра в реальном времени требуется монитор)
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
 ```  
 
 :::tip
@@ -1476,6 +1503,46 @@ root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
 ## Заявление о поставках {#supply-statement}
 
 ArmSoM-Sige7s будут производиться как минимум до 2034 января.
+
+## Аксессуары {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Съёмный модуль eMMC на 64 ГБ для Sige7S.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>Подключение и настройка дисплея DSI с разрешением 800 × 480.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Приобретение образцов {#purchase-samples}
 ArmSoM интернет-магазин: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

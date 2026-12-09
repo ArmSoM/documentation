@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM7s Знакомство с продуктом {#armsom-cm7s-product-introduction}
 
 Давайте познакомимся с ArmSoM-CM7s и ArmSoM-CM7s-IO за 5 минут.
@@ -552,7 +554,7 @@ ArmSoM предоставляет следующие официальные об
 * Ethernet-кабель
 * Модуль камеры
   * Для камеры с полосой 4 мы рекомендуем [камера-модуль1](./armsom-camera-module1) модуль (OV13850).
-  * Для камеры с полосой 2 мы рекомендуем [модуль камеры-v2](https://www.raspberrypi.com/products/camera-module-v2/) модуль (IMX219).
+  * Для двухлинейной камеры IMX219 можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2).
 * ЖК-дисплей
   * Мы рекомендуем [Дисплей 10 HD](./armsom-display-10-hd).
 * 3.5mm проводные наушники.
@@ -740,6 +742,29 @@ mount: /test: /dev/sda1 already mounted on /test.
 armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
+
+##### USB Камера {#cm7s-usb-camera}
+
+1. Подключите USB-камеру с поддержкой UVC к порту USB Host на CM7s-IO.
+
+2. Команда `v4l2-ctl --list-devices` покажет узел захвата USB-камеры. В этом примере используется `/dev/video40`.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+В сеансе рабочего стола используйте следующую команду для предпросмотра с аппаратным декодированием. В примере используется узел захвата `/dev/video40`.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 #### 3.6 М.2 Ключ М {#36-m2-key-m}
 
@@ -1004,7 +1029,7 @@ root@armsom:~# sudo hwclock -r -f /dev/rtc0
 
 Приведенные ниже инструкции описывают подключение, включение наложения и использование исходных команд захвата и предварительного просмотра. Эти команды используют разрешение сенсора, выбранное драйвером по умолчанию.
 
-CM7s-IO поддерживает двухканальный IMX219 (модуль камеры Raspberry Pi 2) на CAM0 и четырёхканальный OV13850 ([ArmSoM модуль камеры1](./armsom-camera-module1)) на CAM1. Перед подключением ленточных кабелей выключите питание и проверьте их ориентацию.
+CM7s-IO поддерживает двухканальный IMX219 на CAM0 и четырёхканальный OV13850 ([ArmSoM модуль камеры1](./armsom-camera-module1)) на CAM1. Перед подключением ленточных кабелей выключите питание и проверьте их ориентацию.
 
 ##### Включить конфигурацию камеры {#enable-camera-configuration}
 
@@ -1090,7 +1115,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 **Запись видео (H.264/MP4):**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 Изображение должно включать соответствующий плагин кодировщика Rockchip. Проверьте с `gst-inspect-1.0 mpph264enc`.
@@ -1098,10 +1123,19 @@ armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 !
 **Предварительный просмотр:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### Камера IMX219 {#imx219-camera}
+
+Можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). Оба модуля оснащены сенсором Sony IMX219.
 
 Захват и предварительный просмотр использования `3280×2464 @ 15 FPS`. Не настраивайте этот режим полного разрешения для 30 FPS.
 
@@ -1119,13 +1153,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 В этом примере используется программное кодирование MJPEG с `1920×1080 @ 15 FPS` Интернет-провайдер выводит и сохраняет файл AVI.
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
+gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
 **Предварительный просмотр:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` — это расширение выбора режима в некоторых образах SDK. Если он не поддерживается, опустите его и используйте режим, поддерживаемый реальным узлом.
@@ -1137,7 +1171,7 @@ armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src dev
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 cm7s-dual-camera-preview.py
+python3 cm7s-dual-camera-preview.py
 ```
 
 Скрипт нацелен на экран 1920×1080 с IMX219 слева и OV13850 справа. Выходные данные каждого ISP имеют размер 640×480, масштабированный пропорционально 960×720 без обрезки. Обновите список камер, если номера узлов различаются. Пресса `Ctrl+C` выйти.
@@ -1177,11 +1211,11 @@ ArmSoM-CM7s будут производиться как минимум до а�
 
 Официальные аксессуары, которые мы разработали для ArmSoM-CM7s-IO, призваны помочь вам добиться максимальной производительности вашего компьютера.
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Дисплей-10-hd</h2>
@@ -1193,11 +1227,35 @@ ArmSoM-CM7s будут производиться как минимум до а�
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Камера-модуль1</h2>
         <p>Модуль камеры1 совместим с OV13850 и представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 2</h2>
+        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения ArmSoM</h2>
+        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
     </div>
 </div>
 </a>

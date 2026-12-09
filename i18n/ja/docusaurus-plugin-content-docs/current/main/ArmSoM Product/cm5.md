@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # 製品紹介: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 概要</a><a href="#doc-section-2">ユーザーマニュアル</a><a href="#doc-section-3">CM5 ハードウェア</a><a href="#cm5-io">CM5-IO 概要</a><a href="#cm5-io-doc-section-1">CM5-IO ハードウェア</a><a href="#doc-section-4">リソース</a></nav>
@@ -727,7 +729,7 @@ CM5 キットは、対話型デスクトップ コンピューターとして、
 * イーサネットケーブル
 * カメラモジュール
   * 4 レーン カメラの場合は、 [カメラモジュール1](./armsom-camera-module1).
-  * 2 レーン カメラの場合は、Raspberry Pi を使用します [カメラモジュールv2](https://www.raspberrypi.com/products/camera-module-v2/).
+  * 2 レーンの IMX219 カメラには、[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。
 * 液晶ディスプレイ
   * を使用することをお勧めします [ディスプレイ 10 HD](./armsom-display-10-hd).
 * オーディオケーブル、0.8mm 垂直ソケット。
@@ -1069,7 +1071,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 
 1. UVC プロトコルをサポートする USB カメラを準備し、USB カメラを CM5 キットの USB ポートに挿入します。
 
-2. を使用します。 `v4l2-ctl` コマンドを使用して、USB カメラのデバイス ノード情報を確認します。 `/dev/video0`:
+2. `v4l2-ctl --list-devices` で USB カメラのキャプチャ用デバイスノードを確認します。この例では `/dev/video40` を使用します。
 
 ```bash
 root@armsom-cm5:/# v4l2-ctl --list-devices
@@ -1079,23 +1081,16 @@ Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/media4
 ```
 
-3. デスクトップ システムでは、Cheese/V4L2 テスト ベンチを使用して、USB カメラを直接開くことができます。
+3. デスクトップ環境では、Cheese/guvcview で USB カメラを直接開けます。使い方は [ArmSoM カメラアプリケーション](../Advanced%20Manual/2.armsom-camera.md) を参照してください。
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">sige-usb-cam</div>
-
-
-ターミナル コマンドを使用してカメラ プレビューを開くこともできます。
-
-```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
 
 写真を撮るコマンド:
 
 ```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 ビデオを録画するコマンド:
@@ -1104,9 +1099,24 @@ root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoco
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+キャプチャ用デバイスノードが対応する MJPEG の解像度とフレームレートを確認します。
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+```bash
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+デスクトップセッションでは、次のコマンドでハードウェアデコードによるプレビューができます。ここではキャプチャノード `/dev/video40` を例にします。
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 #### M.2 キー M {#cm5-io-m2-key-m}
@@ -1308,17 +1318,20 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 - プレビュー (リアルタイム プレビューにはモニターが必要)
 ```bash
 # video31 or video11
-root@armsom:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">armsom-w3-imx415-カメラ</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 
-##### Raspberry Piカメラモジュール2の使用 {#cm5-io-using-raspberry-pi-camera-module-2}
+##### IMX219 カメラ {#cm5-io-using-raspberry-pi-camera-module-2}
 
-このカメラが使用しているのは、 [Raspberry Pi カメラモジュール 2](https://www.raspberrypi.com/products/camera-module-v2/) モジュール。カメラモジュールを接続して電源を入れた後、ブートログを確認してください。
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。カメラモジュールを接続してボードの電源を入れたら、起動ログを確認してください。
 
 ```bash
 root@armsom:/# dmesg | grep imx219
@@ -1343,19 +1356,19 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 
 ![CM5 IMX219 sample photo of a desk and a rubber duck](/img/cm/cm5-imx219-sample.webp)
 
-<figcaption>CM5 · IMX219</figcaption>
+<figcaption>armsom-camera-module-2</figcaption>
 </figure>
 
 - ビデオを録画する
 ```bash
 # video22 or video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
 ```
 
 - プレビュー (リアルタイム プレビューにはモニターが必要)
 ```bash
 # video22 or video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
 ```
 
 :::tip
@@ -1422,12 +1435,12 @@ ArmSoM～CM5 は少なくとも2034 8 月まで生産されます。
 
 ArmSoM-CM5-IO 用に設計された公式アクセサリは、コンピュータから最適なパフォーマンスを実現できるようにすることを目的としています。
 
-<div class="cards">
+<div class="cards cards--two-column">
 
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>ディスプレイ-10-HD</h2>
@@ -1439,11 +1452,35 @@ ArmSoM-CM5-IO 用に設計された公式アクセサリは、コンピュータ
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>カメラモジュール 1</h2>
         <p>OV13850 センサーと互換性のあるカメラ モジュール 1 は、低電力カメラ モジュールです。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>カメラモジュール 2</h2>
+        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュールです。</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM アクティブ冷却キット · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM アクティブ冷却キット</h2>
+        <p>CM5 / CM7S 用のヒートシンクとファンのセットです。</p>
     </div>
 </div>
 </a>

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Product Introduction: Sige5
 
 Let's get to know Sige5 in 5 minutes.
@@ -596,11 +598,11 @@ The ArmSoM-Sige5 will be produced at least until July 2034.
 
 The official accessories designed for the ArmSoM-Sige are intended to help you achieve optimal performance from your computer.
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Camera Module 1</h2>
@@ -611,7 +613,7 @@ The official accessories designed for the ArmSoM-Sige are intended to help you a
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Display-10-HD</h2>
@@ -622,7 +624,7 @@ The official accessories designed for the ArmSoM-Sige are intended to help you a
 <a href="./sige-diy-case1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-diy-case.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Sige DIY Case 1</h2>
@@ -630,10 +632,10 @@ The official accessories designed for the ArmSoM-Sige are intended to help you a
     </div>
 </div>
 </a>
-<a href="./sige-active-cooling-kit" class="card-link">
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-active-cooling-fan-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Active Cooling Kit</h2>
@@ -1118,7 +1120,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 1. Prepare a USB camera that supports the UVC protocol and connect it to the ArmSoM-Sige product's USB port.
 
-2. Use the `v4l2-ctl` command to view the USB camera's device node information, which should be `/dev/video0`:
+2. Use `v4l2-ctl --list-devices` to find your USB camera's capture node. This example uses `/dev/video40`.
 ```
 armsom@armsom-sige7:/# v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
@@ -1127,21 +1129,15 @@ Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/media4
 ```
 
-3. On a desktop system, you can use Cheese/V4L2 test bench to open the USB camera directly.
+3. On a desktop system, you can open the USB camera directly with Cheese/guvcview. See [ArmSoM Camera Applications](../Advanced%20Manual/2.armsom-camera.md) for instructions.
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">sige-usb-cam</div>
 
-
-You can also use terminal commands to preview the camera:
-```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
-
 To capture a photo:
 ```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 To record a video:
@@ -1149,9 +1145,24 @@ To record a video:
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+Check the MJPEG resolutions and frame rates available on the capture node.
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+```bash
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+In a desktop session, use the following command to preview with hardware decoding. This example uses the `/dev/video40` capture node.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 #### M.2 Key M {#sige-manual-m2-key-m}
@@ -1349,24 +1360,27 @@ root@armsom-sige7:/# dmesg | grep ov13850
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 # MIPI-CSI0
-root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 ```
 
 ##### Record video using `gst-launch-1.0` {#sige-manual-record-video-using-gst-launch-10}
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 # MIPI-CSI0
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-root@armsom-sige3:/# gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
 
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">armsom-w3-imx415-camera</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 [ArmSoM Camera-Module1](./armsom-camera-module1)

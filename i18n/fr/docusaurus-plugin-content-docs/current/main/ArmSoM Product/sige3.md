@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Introduction du produit: Sige3 {#product-introduction-sige3}
 
 Voyons voir Sige3 en 5 minutes.
@@ -434,11 +436,11 @@ Le ArmSoM-Sige3 sera produit au moins jusqu'en septembre 2034.
 
 Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aider à atteindre des performances optimales sur votre ordinateur.
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Module caméra 1</h2>
@@ -449,7 +451,7 @@ Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aid
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Affichage-10-HD</h2>
@@ -460,7 +462,7 @@ Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aid
 <a href="./sige-diy-case1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-diy-case.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Sige Étui DIY 1</h2>
@@ -468,10 +470,10 @@ Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aid
     </div>
 </div>
 </a>
-<a href="./sige-active-cooling-kit" class="card-link">
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-active-cooling-fan-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Kit de refroidissement actif</h2>
@@ -959,26 +961,25 @@ Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/media4
 ```
 
-3. Sur un système de bureau, vous pouvez utiliser Cheese/V4L2 banc d'essai pour ouvrir directement la caméra USB.
+3. Dans une session de bureau, vous pouvez ouvrir directement la caméra USB avec Cheese/guvcview. Consultez [ArmSoM Applications de caméra](../Advanced%20Manual/2.armsom-camera.md) pour les instructions.
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">Sige-usb-cam</div>
 
-
-Vous pouvez également utiliser des commandes de terminal pour prévisualiser la caméra :
-```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
-
 Pour capturer une photo :
 ```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 Pour enregistrer une vidéo :
 ```bash
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
+```
+
+Vous pouvez également utiliser des commandes de terminal pour prévisualiser la caméra :
+```bash
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
 ```
 
 ![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
@@ -1173,24 +1174,27 @@ root@armsom-sige7:/# dmesg | grep ov13850
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 # MIPI-CSI0
-root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 ```
 
 ##### Enregistrez la vidéo en utilisant `gst-launch-1.0` {#sige-manual-record-video-using-gst-launch-10}
 
 ```bash
 # MIPI-CSI1
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 # MIPI-CSI0
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-root@armsom-sige3:/# gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
 
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">Armsom-w3-imx415-caméra</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 [ArmSoM Caméra-Module1](./armsom-camera-module1)

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM1 与 CM1-IO 开发套件
 
 <nav className="armsom-doc-shortcuts" aria-label="页面快捷导航"><a href="#硬件信息">硬件规格</a><a href="#开发资料">下载资料</a><a href="#使用手册">开始使用</a><a href="#接口使用">接口说明</a></nav>
@@ -635,7 +637,7 @@ ArmSoM-CM1 将至少生产到 2035 年 7 月。
 <a href="./armsom-display-7-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-7hd.png" alt="ArmSoM Display 7 HD"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
     </div>
     <div class="card-content">
         <h2>Display-7-hd</h2>

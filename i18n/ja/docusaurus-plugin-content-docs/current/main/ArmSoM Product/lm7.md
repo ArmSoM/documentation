@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # 製品紹介: LM7 {#product-introduction-lm7}
 
 <div className="armsom-design-preview" data-page="lm7" />
@@ -101,6 +103,15 @@ LM7 の従来仕様である 4.0V ±5%（3.8–4.2V）は推奨安定化目標�
         </div>
     </div>
 </a>
+
+LM7 では W3 キャリアボードを介して OV13850 カメラを使用できます。
+
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -547,6 +558,36 @@ ArmSoM-W3 の最初の公式リリース発表はここでご覧ください:  [
 ArmSoM～LM7 は少なくとも2035 1 月まで生産されます。
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+## 付属品 {#accessories}
+
+これらの付属品は W3 キャリアボードを介して LM7 に接続します。
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 インチの MIPI DSI タッチディスプレイ。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 センサーを搭載した MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## サンプルを購入する  {#purchase-samples}
 ArmSoMオンラインショップ: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)

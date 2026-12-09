@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # 제품소개: Sige6 {#product-introduction-sige6}
 
@@ -1434,8 +1436,17 @@ time cost 0.339447(s)
 
 <div className="armsom-image-caption">armsom-w3-imx415-카메라</div>
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 ##### 3.13.2 IMX219 카메라 사용 {#3132--using-the-imx219-camera}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다.
+
 테스트 방법은 위와 동일하며, 다음 명령어를 사용합니다.
 ```bash
 root@localhost:/# ./csi_test_mplane 0 0 1920 1080 ./ 5 5
@@ -1645,6 +1656,55 @@ ArmSoM~Sige6은 적어도 1월 2036까지 생산됩니다.
 
 ## 액세서리 {#accessories}
 
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#sige6" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · Sige6" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>Sige6용 방열판 및 팬 키트입니다.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## 샘플 구매  {#purchase-samples}
 ArmSoM 온라인 상점: 

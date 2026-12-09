@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # LM7 产品简介
 
 <div className="armsom-design-preview" data-page="lm7" />
@@ -93,6 +95,15 @@ LM7 原规格中的 4.0V ±5%（3.8–4.2V）作为推荐稳压目标保留；5.
         </div>
     </div>
 </a>
+
+LM7 搭配 W3 载板时可使用 OV13850 摄像头。
+
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -482,6 +493,36 @@ HDMI输出8K对layout走线要求很高，核心板+底板的设计方式基本�
 ## 供货声明
 
 ArmSoM-LM7 将至少生产到 2035 年 1 月。
+
+## 配件 {#accessories}
+
+以下配件通过 W3 载板连接 LM7。
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+</div>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

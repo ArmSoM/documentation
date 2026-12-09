@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Sige1 产品简介
 
 让我们在 5 分钟内了解 Sige1。
@@ -439,11 +441,11 @@ ArmSoM-Sige1 将至少生产到 2034 年 8 月。
 
 我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Camera-module1</h2>
@@ -454,7 +456,7 @@ ArmSoM-Sige1 将至少生产到 2034 年 8 月。
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Display-10-hd</h2>
@@ -465,7 +467,7 @@ ArmSoM-Sige1 将至少生产到 2034 年 8 月。
 <a href="./sige-diy-case1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-diy-case.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Sige Diy Case 1</h2>
@@ -473,10 +475,10 @@ ArmSoM-Sige1 将至少生产到 2034 年 8 月。
     </div>
 </div>
 </a>
-<a href="./sige-active-cooling-kit" class="card-link">
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/sige-active-cooling-fan-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Sige 主动散热套件</h2>
@@ -955,7 +957,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 1. 准备一个支持 UVC 协议的 USB 摄像头，然后将USB 摄像头插入到 ArmSoM-Sige产品的 USB 接口中
 
-2. 通过 v4l2-ctl 命令可以看到 USB 摄像头的设备节点信息为/dev/video0
+2. 使用 `v4l2-ctl --list-devices` 查找 USB 摄像头的采集节点。本例使用 `/dev/video40`。
 
 ```
 armsom@armsom-sige7:/# v4l2-ctl --list-devices
@@ -965,22 +967,15 @@ armsom@armsom-sige7:/# v4l2-ctl --list-devices
         /dev/media4
 ```
 
-3. 在桌面系统中可以使用 Cheese/V4L2 test bench 直接打开 USB 摄像头
+3. 在桌面系统中可以使用 Cheese/guvcview 直接打开 USB 摄像头，使用方法可以参考[《ArmSoM 相机应用》](../Advanced%20Manual/2.armsom-camera.md)
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">sige-usb-cam</div>
 
-
-
-同时，您也可以使用终端命令打开相机预览:
-```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
-
 命令拍照:
 ```bash
-armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 命令拍摄视频:
@@ -988,9 +983,24 @@ armsom@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! vid
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+查看采集节点支持的 MJPEG 分辨率和帧率。
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+```bash
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+桌面系统会话中，可使用如下命令硬解预览，以`/dev/video40`采集节点为例：
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 #### M.2 Key M {#sige-manual-m2-key-m}
@@ -1193,21 +1203,24 @@ root@armsom-sige7:/# dmesg | grep ov13850
 使用v4l2-ctl进行抓图
 ```
 // MIPI-CSI1
-root@armsom-sige7:/# v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll 
+v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 // MIPI-CSI0
-root@armsom-sige7:/# v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
 ```
 
 使用gst-launch-1.0可直接录像
 ```
 // MIPI-CSI1
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 // MIPI-CSI0
-root@armsom-sige7:/# gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">armsom-w3-imx415-camera</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 [ArmSoM camera-module1](./armsom-camera-module1)

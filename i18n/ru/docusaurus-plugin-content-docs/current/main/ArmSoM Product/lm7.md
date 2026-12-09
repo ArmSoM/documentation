@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Введение продукта: LM7 {#product-introduction-lm7}
 
 <div className="armsom-design-preview" data-page="lm7" />
@@ -101,6 +103,15 @@ toc_max_heading_level: 4
         </div>
     </div>
 </a>
+
+LM7 поддерживает камеру OV13850 при использовании платы-носителя W3.
+
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -545,6 +556,36 @@ ArmSoM предоставляет следующие официальные об
 ArmSoM-LM7 будут оставаться в производстве как минимум до 2035 января.
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+## Аксессуары {#accessories}
+
+Эти аксессуары подключаются к LM7 через плату-носитель W3.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Приобретение образцов  {#purchase-samples}
 ArmSoM интернет-магазин: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)

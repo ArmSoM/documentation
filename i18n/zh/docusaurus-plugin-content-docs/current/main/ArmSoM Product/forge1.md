@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Forge1 产品简介
 
 让我们在 5 分钟内了解 Forge1。
@@ -512,7 +514,7 @@ ArmSoM-Forge1 将至少生产到 2035 年 5 月。
 <a href="./armsom-display-7-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-7hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Display-7-hd</h2>

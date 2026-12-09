@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Introduction du produit: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Aperçu de CM5</a><a href="#doc-section-2">Manuel de l'utilisateur</a><a href="#doc-section-3">Matériel CM5</a><a href="#cm5-io">Aperçu de CM5-IO</a><a href="#cm5-io-doc-section-1">Matériel CM5-IO</a><a href="#doc-section-4">Ressources</a></nav>
@@ -717,7 +719,7 @@ Vous pouvez configurer le kit CM5 en tant qu'ordinateur de bureau interactif ou 
 * Câble Ethernet
 * Module caméra
   * Pour une caméra 4-lane, il est recommandé d'utiliser le [appareil photo-module1](./armsom-camera-module1).
-  * Pour une caméra 2-lane, utilisez le Raspberry Pi [caméra-module-v2](https://www.raspberrypi.com/products/camera-module-v2/).
+  * Pour une caméra IMX219 à deux voies, vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2).
 * Affichage LCD
   * Il est recommandé d'utiliser le [Afficher 10 HD](./armsom-display-10-hd).
 * Câble audio, prise verticale 0.8mm.
@@ -1053,7 +1055,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 
 1. Préparer une USB caméra qui prend en charge le protocole UVC, puis insérer le USB caméra dans le CM5 Kit's USB port.
 
-2. Utilisez le `v4l2-ctl` commande pour voir les informations du noeud de périphérique pour la caméra USB, qui sera `/dev/video0`:
+2. Utilisez `v4l2-ctl --list-devices` pour trouver le nœud de capture de la caméra USB. Cet exemple utilise `/dev/video40`.
 
 ```bash
 root@armsom-cm5:/# v4l2-ctl --list-devices
@@ -1063,23 +1065,16 @@ Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/media4
 ```
 
-3. Sur un système de bureau, vous pouvez utiliser Cheese/V4L2 Test Bench pour ouvrir directement la caméra USB :
+3. Dans une session de bureau, vous pouvez ouvrir directement la caméra USB avec Cheese/guvcview. Consultez [ArmSoM Applications de caméra](../Advanced%20Manual/2.armsom-camera.md) pour les instructions.
 
-![sige-usb-cam](/img/general-tutorial/sige-usb-cam.jpg)
+![sige-usb-cam](/img/general-tutorial/sige-usb-cam.webp)
 
 <div className="armsom-image-caption">Sige-usb-cam</div>
-
-
-Vous pouvez également utiliser des commandes de terminal pour ouvrir l'aperçu de la caméra :
-
-```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! xvimagesink;
-```
 
 Commandez de prendre une photo :
 
 ```bash
-root@armsom-cm5:/# gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
+gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080 ! jpegenc ! multifilesink location=/home/armsom/test.jpg;
 ```
 
 Commande d'enregistrer une vidéo :
@@ -1088,9 +1083,24 @@ Commande d'enregistrer une vidéo :
 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/home/armsom/test.mp4
 ```
 
-![armsom-sige7-gst](/img/sige/armsom-sige7-gst.png)
+Vérifiez les résolutions et les fréquences d'images MJPEG disponibles sur le nœud de capture.
 
-<div className="armsom-image-caption">armsom-sige7-gst</div>
+```bash
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+Dans une session de bureau, utilisez la commande suivante pour afficher la prévisualisation avec le décodage matériel. Cet exemple utilise le nœud de capture `/dev/video40`.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 
 #### Clé M.2 {#cm5-io-m2-key-m}
@@ -1292,17 +1302,20 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 - Aperçu (exige un moniteur pour l'aperçu en temps réel)
 ```bash
 # video31 or video11
-root@armsom:/# gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
 ```
-![armsom-w3-imx415-camera](/img/lm/armsom-w3-imx415-camera.jpeg)
+<figure className="armsom-doc-figure">
 
-<div className="armsom-image-caption">Armsom-w3-imx415-caméra</div>
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 
 
-##### Utilisation du module caméra Raspberry Pi 2 {#cm5-io-using-raspberry-pi-camera-module-2}
+##### Caméra IMX219 {#cm5-io-using-raspberry-pi-camera-module-2}
 
-Cette caméra utilise le [Module caméra Raspberry Pi 2](https://www.raspberrypi.com/products/camera-module-v2/) module. Après avoir connecté et alimenté le module de la caméra, vérifiez le journal de démarrage.
+Vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2). Ces deux modules utilisent le capteur Sony IMX219. Une fois le module connecté et la carte allumée, consultez le journal de démarrage.
 
 ```bash
 root@armsom:/# dmesg | grep imx219
@@ -1327,19 +1340,19 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 
 ![CM5 IMX219 sample photo of a desk and a rubber duck](/img/cm/cm5-imx219-sample.webp)
 
-<figcaption>CM5 · IMX219</figcaption>
+<figcaption>armsom-camera-module-2</figcaption>
 </figure>
 
 - enregistrer une vidéo
 ```bash
 # video22 or video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
 ```
 
 - Aperçu (exige un moniteur pour l'aperçu en temps réel)
 ```bash
 # video22 or video11
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
 ```
 
 :::tip
@@ -1404,12 +1417,12 @@ ArmSoM-CM5 restera en production jusqu'au mois d'août 2034.
 
 Les accessoires officiels conçus pour le ArmSoM-CM5-IO sont destinés à vous aider à atteindre des performances optimales à partir de votre ordinateur.
 
-<div class="cards">
+<div class="cards cards--two-column">
 
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Affichage-10-HD</h2>
@@ -1421,11 +1434,35 @@ Les accessoires officiels conçus pour le ArmSoM-CM5-IO sont destinés à vous a
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>Module caméra 1</h2>
         <p>Le module de caméra 1, compatible avec le capteur OV13850, est un module de caméra de faible puissance.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Module caméra 2</h2>
+        <p>Module caméra MIPI CSI-2 de 8 mégapixels équipé d’un capteur Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Kit de refroidissement actif ArmSoM · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de refroidissement actif ArmSoM</h2>
+        <p>Kit avec dissipateur thermique et ventilateur pour CM5 / CM7S.</p>
     </div>
 </div>
 </a>

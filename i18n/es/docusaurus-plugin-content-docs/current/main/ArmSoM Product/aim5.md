@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Introducción del producto: AIM5 {#product-introduction-aim5}
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Empezando</a><a href="#doc-section-3">Ferretería</a><a href="#doc-section-4">Recursos</a><a href="#doc-section-5">Certificaciones de productos</a><a href="#doc-section-6">Declaración de suministro</a></nav>
@@ -1012,11 +1014,20 @@ armsom@armsom:~$ v4l2-ctl --list-devices
 armsom@armsom:~$ v4l2-ctl -d /dev/videoX --list-formats-ext
 ```
 
-Reemplazar `/dev/videoX` con el nodo UVC real. Las imágenes de escritorio pueden obtener una vista previa de la cámara en Cheese o ejecutar el siguiente comando en una sesión gráfica local:
+Sustituye `/dev/videoX` por el nodo de captura UVC. En una imagen de escritorio también puedes previsualizar la cámara en Cheese.
+
+En una sesión de escritorio, usa el siguiente comando para obtener una vista previa con decodificación por hardware. El ejemplo usa el nodo de captura `/dev/video40`.
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/videoX ! videoconvert ! autovideosink
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
 ```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 ##### USB Intermitente tipo C {#aim-io-usb-type-c-flashing}
 
@@ -1196,16 +1207,25 @@ gst-launch-1.0 -q v4l2src device=/dev/video71 num-buffers=45 ! \
 **Grabar vídeo:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 **Vista previa:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! autovideosink
+gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! autovideosink
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### Cámara IMX219 {#aim-io-imx219-camera}
+
+Puedes usar [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) o [ArmSoM Camera Module 2](./armsom-camera-module2). Ambos módulos utilizan el sensor Sony IMX219.
 
 Uso de captura, grabación y vista previa `3280×2464`. El modo de resolución completa admite 15 FPS.
 
@@ -1222,13 +1242,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **Grabar vídeo:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
 **Vista previa:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` selecciona modos de cámara en algunas imágenes SDK. Si su imagen no admite esta extensión, omita el prefijo y use la resolución y velocidad de fotogramas admitidas.
@@ -1242,7 +1262,7 @@ Descarga el [secuencia de comandos de vista previa de cuatro ventanas](/files/ai
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 aim7-four-camera-preview.py
+python3 aim7-four-camera-preview.py
 ```
 
 El guión organiza cuatro ventanas iguales en una pantalla 1920×1080, con cámaras IMX219 en la parte superior y cámaras OV13850 debajo, preservando las relaciones de aspecto. La salida del ISP se escala a 640×480. Las tasas medidas fueron aproximadamente 15 FPS para IMX219 y 25 FPS para OV13850. prensa `Ctrl+C` para salir.
@@ -1335,6 +1355,46 @@ Ver [GPIO Uso](<../Interface Usage/2_gpio.md>), [UART Uso](<../Interface Usage/5
 
 ArmSoM-AIM5 permanecerá en producción al menos hasta agosto de 2034.
 
+
+## Accesorios {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>Pantalla táctil MIPI DSI de 10,1 pulgadas.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Módulo de cámara OV13850 con interfaz MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Módulo de cámara MIPI CSI-2 de 8 megapíxeles con sensor Sony IMX219.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Comprar muestras  {#purchase-samples}
 

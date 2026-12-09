@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM1 및 CM1-IO 개발 키트 {#armsom-cm1-and-cm1-io-development-kit}
 
 <nav className="armsom-doc-shortcuts" aria-label="Page shortcuts"><a href="#hardware-information">사양</a><a href="#development-resources">다운로드</a><a href="#user-manual">시작하기</a><a href="#interface-usage">인터페이스</a></nav>
@@ -608,7 +610,7 @@ ArmSoM-CM1 키트용으로 디자인된 공식 액세서리는 컴퓨터에서 �
 <a href="./armsom-display-7-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-7hd.png" alt="ArmSoM Display 7 HD"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
     </div>
     <div class="card-content">
         <h2>디스플레이-7-hd</h2>

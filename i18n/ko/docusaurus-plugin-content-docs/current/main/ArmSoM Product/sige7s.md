@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # 제품소개: Sige7s  {#product-introduction-sige7s}
 
@@ -1010,6 +1012,29 @@ armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
+##### USB 카메라 {#sige7s-usb-camera}
+
+1. UVC를 지원하는 USB 카메라를 Sige7s의 USB 호스트 포트에 연결합니다.
+
+2. `v4l2-ctl --list-devices`로 USB 카메라의 캡처 장치 노드를 확인합니다. 이 예에서는 `/dev/video40`을 사용합니다.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+데스크톱 세션에서 다음 명령으로 하드웨어 디코딩을 사용해 미리 볼 수 있습니다. 이 예에서는 캡처 노드 `/dev/video40`을 사용합니다.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
+
 #### 3.7 마이크로 SD 카드 슬롯 {#37-micro-sd-card-slot}
 
 Sige7s에는 표준 microSD 카드 슬롯이 함께 제공되며 주로 시스템 부팅 디스크로 사용되거나 저장 공간 확장에 사용됩니다.
@@ -1240,8 +1265,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 아래 지침에서는 배선, 오버레이 활성화, 원본 캡처 및 미리보기 명령 사용을 다룹니다. 이 명령은 기본적으로 드라이버가 선택한 센서 해상도를 사용합니다.
 
-##### ArmSoM-Sige7s는 다음 두 개의 imx219 카메라와 호환됩니다. {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
-- [Raspberry Pi 시리즈 카메라](https://e.tb.cn/h.8gE3ZXsWJRLW5La?tk=PwhpgBOlZBx)
+##### IMX219 카메라 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다.
+
 - [Jeston 시리즈 카메라](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
 
 그림과 같이 imx219 카메라를 개발 보드의 MIPI-CSI 인터페이스에 연결합니다.
@@ -1275,17 +1302,17 @@ root@armsom:~# dmesg | grep imx219
 3. 드라이버가 로드되었는지 확인한 후 다음 명령을 실행하여 사진을 찍거나 비디오를 녹화하십시오.
 - 사진을 찍다
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
 ```         
 
 - 영상을 녹화하다
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
 ```           
 
 - 미리보기(실시간 미리보기를 위해서는 모니터가 필요함)
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
 ```  
 
 :::tip
@@ -1476,6 +1503,46 @@ root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
 ## 공급 명세서 {#supply-statement}
 
 ArmSoM~Sige7s은 적어도 1월 2034까지 생산됩니다.
+
+## 액세서리 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Sige7S용 탈착식 64 GB eMMC 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>800 × 480 DSI 디스플레이 연결 및 설정 방법입니다.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## 샘플 구매 {#purchase-samples}
 ArmSoM 온라인 상점: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

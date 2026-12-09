@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 
 # 製品紹介: Sige7s  {#product-introduction-sige7s}
 
@@ -1010,6 +1012,29 @@ armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
+##### USB カメラ {#sige7s-usb-camera}
+
+1. UVC 対応の USB カメラを Sige7s の USB ホストポートに接続します。
+
+2. `v4l2-ctl --list-devices` で USB カメラのキャプチャ用デバイスノードを確認します。この例では `/dev/video40` を使用します。
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+デスクトップセッションでは、次のコマンドでハードウェアデコードによるプレビューができます。ここではキャプチャノード `/dev/video40` を例にします。
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
+
 #### 3.7 マイクロSDカードスロット {#37-micro-sd-card-slot}
 
 Sige7s には標準の microSD カード スロットが付属しており、主にシステム起動ディスクとして、またはストレージ領域の拡張に使用されます。
@@ -1240,8 +1265,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 以下の手順では、配線、オーバーレイの有効化、元のキャプチャおよびプレビュー コマンドの使用について説明します。これらのコマンドは、デフォルトでドライバーによって選択されたセンサー解像度を使用します。
 
-##### ArmSoM-Sige7s は、次の 2 台の imx219 カメラと互換性があります。 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
-- [Raspberry Piシリーズのカメラ](https://e.tb.cn/h.8gE3ZXsWJRLW5La?tk=PwhpgBOlZBx)
+##### IMX219 カメラ {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。
+
 - [Jeston シリーズのカメラ](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
 
 図に示すように、imx219 カメラを開発ボードの MIPI-CSI インターフェイスに接続します。
@@ -1275,17 +1302,17 @@ root@armsom:~# dmesg | grep imx219
 3. ドライバーがロードされていることを確認したら、次のコマンドを実行して写真を撮るかビデオを録画します。
 - 写真を撮る
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
 ```         
 
 - ビデオを録画する
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
 ```           
 
 - プレビュー (リアルタイム プレビューにはモニターが必要)
 ```bash
-root@armsom:~# GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
 ```  
 
 :::tip
@@ -1476,6 +1503,46 @@ root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
 ## 供給明細書 {#supply-statement}
 
 ArmSoM～Sige7sは少なくとも2034の1月まで生産されます。
+
+## 付属品 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Sige7S 用の着脱式 64 GB eMMC モジュール。</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>800 × 480 の DSI ディスプレイの接続と設定。</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## サンプルを購入する {#purchase-samples}
 ArmSoMオンラインショップ: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM7s 제품소개 {#armsom-cm7s-product-introduction}
 
 5분 안에 ArmSoM-CM7s 및 ArmSoM-CM7s-IO에 대해 알아봅시다.
@@ -552,7 +554,7 @@ CM7s을 데스크톱이 있는 대화형 컴퓨터 또는 네트워크를 통해
 * 이더넷 케이블
 * 카메라 모듈
   * 4 차선 카메라의 경우 다음을 권장합니다. [카메라 모듈1](./armsom-camera-module1) 모듈(OV13850).
-  * 2 차선 카메라의 경우 다음을 권장합니다. [카메라 모듈-v2](https://www.raspberrypi.com/products/camera-module-v2/) 모듈(IMX219).
+  * 2레인 IMX219 카메라로 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다.
 * LCD 디스플레이
   * 우리는 추천합니다 [디스플레이 10 HD](./armsom-display-10-hd).
 * 3.5mm 유선 헤드폰.
@@ -740,6 +742,29 @@ mount: /test: /dev/sda1 already mounted on /test.
 armsom@armsom:/$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
+
+##### USB 카메라 {#cm7s-usb-camera}
+
+1. UVC를 지원하는 USB 카메라를 CM7s-IO의 USB 호스트 포트에 연결합니다.
+
+2. `v4l2-ctl --list-devices`로 USB 카메라의 캡처 장치 노드를 확인합니다. 이 예에서는 `/dev/video40`을 사용합니다.
+```bash
+v4l2-ctl --list-devices
+v4l2-ctl -d /dev/video40 --list-formats-ext
+```
+
+데스크톱 세션에서 다음 명령으로 하드웨어 디코딩을 사용해 미리 볼 수 있습니다. 이 예에서는 캡처 노드 `/dev/video40`을 사용합니다.
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video40 \
+  ! 'image/jpeg,width=1920,height=1080,framerate=30/1' \
+  ! jpegparse ! mppjpegdec format=NV12 dma-feature=true \
+  ! glimagesink sync=false
+```
+
+![usb-camera](/img/general-tutorial/usb-camera.webp)
+
+<div className="armsom-image-caption">usb-camera</div>
 
 #### 3.6 M.2 키M {#36-m2-key-m}
 
@@ -1004,7 +1029,7 @@ root@armsom:~# sudo hwclock -r -f /dev/rtc0
 
 아래 지침에서는 배선, 오버레이 활성화, 원본 캡처 및 미리보기 명령 사용을 다룹니다. 이 명령은 기본적으로 드라이버가 선택한 센서 해상도를 사용합니다.
 
-CM7s-IO는 CAM0에서 2레인 IMX219(Raspberry Pi 카메라 모듈 2) 및 4레인 OV13850([ArmSoM 카메라 모듈1](./armsom-camera-module1)) CAM1에 있습니다. 리본 케이블을 연결하기 전에 전원을 끄고 방향을 확인하십시오.
+CM7s-IO는 CAM0에서 2레인 IMX219 및 4레인 OV13850([ArmSoM 카메라 모듈1](./armsom-camera-module1)) CAM1에 있습니다. 리본 케이블을 연결하기 전에 전원을 끄고 방향을 확인하십시오.
 
 ##### 카메라 구성 활성화 {#enable-camera-configuration}
 
@@ -1090,7 +1115,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
 **비디오 녹화(H.264 / MP4):**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
 이미지에는 일치하는 Rockchip 인코더 플러그인이 포함되어야 합니다. 확인해보세요 `gst-inspect-1.0 mpph264enc`.
@@ -1098,10 +1123,19 @@ armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video31 num-buffers=300 !
 **미리보기:**
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
+gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
 ##### IMX219 카메라 {#imx219-camera}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다.
 
 캡처 및 미리보기 사용 `3280×2464 @ 15 FPS`. 30 FPS에 대해 이 전체 해상도 모드를 구성하지 마십시오.
 
@@ -1119,13 +1153,13 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 이 예에서는 MJPEG 소프트웨어 인코딩을 사용합니다. `1920×1080 @ 15 FPS` ISP로 출력하고 AVI 파일로 저장합니다.
 
 ```bash
-armsom@armsom:~$ gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
+gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
 **미리보기:**
 
 ```bash
-armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
 ```
 
 `GST_V4L2SRC_MAX_RESOLUTION` 일부 SDK 이미지의 모드 선택 확장입니다. 지원하지 않는 경우 생략하고 실제 노드에서 지원하는 모드를 사용한다.
@@ -1137,7 +1171,7 @@ armsom@armsom:~$ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src dev
 ```bash
 armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
 armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-armsom@armsom:~$ python3 cm7s-dual-camera-preview.py
+python3 cm7s-dual-camera-preview.py
 ```
 
 스크립트는 왼쪽에 IMX219, 오른쪽에 OV13850이 있는 1920×1080 화면을 대상으로 합니다. 각 ISP 출력은 640×480이며, 자르지 않고 960×720에 비례하여 크기가 조정됩니다. 노드 번호가 다른 경우 카메라 목록을 업데이트하십시오. 언론 `Ctrl+C` 종료합니다.
@@ -1177,11 +1211,11 @@ ArmSoM-CM7s는 적어도 8월 2034까지는 생산됩니다.
 
 ArmSoM-CM7s-IO용으로 디자인한 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕기 위해 만들어졌습니다.
 
-<div class="cards">
+<div class="cards cards--two-column">
 <a href="./armsom-display-10-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-10hd.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>디스플레이-10-hd</h2>
@@ -1193,11 +1227,35 @@ ArmSoM-CM7s-IO용으로 디자인한 공식 액세서리는 컴퓨터에서 최�
 <a href="./armsom-camera-module1" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-camera-module1-real.png" alt="Card Image"/>
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
     </div>
     <div class="card-content">
         <h2>카메라 모듈1</h2>
         <p>카메라 모듈1은 OV13850과 호환되며 저전력 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>카메라 모듈 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>CM5 / CM7S용 방열판 및 팬 키트입니다.</p>
     </div>
 </div>
 </a>

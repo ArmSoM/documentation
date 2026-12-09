@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Forge1 製品紹介 {#forge1-product-introduction}
 
 5 分で Forge1 について知りましょう。
@@ -458,7 +460,7 @@ ip link set can0 up
   <a href="./armsom-display-7-hd" class="card-link">  
     <div class="card">  
       <div class="card-image">  
-        <img src="/img/accessories/armsom-display-7hd.png" alt="Card Image"/>  
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
       </div>  
       <div class="card-content">  
         <h2>ディスプレイ-7-HD</h2>  

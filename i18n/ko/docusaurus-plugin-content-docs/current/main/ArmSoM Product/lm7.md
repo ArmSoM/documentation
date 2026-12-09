@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # 제품소개: LM7 {#product-introduction-lm7}
 
 <div className="armsom-design-preview" data-page="lm7" />
@@ -101,6 +103,15 @@ LM7의 기존 4.0V ±5% (3.8–4.2V)는 권장 안정화 목표로 유지합니�
         </div>
     </div>
 </a>
+
+LM7은 W3 캐리어 보드를 통해 OV13850 카메라를 사용할 수 있습니다.
+
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -545,6 +556,36 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 ArmSoM-LM7는 적어도 1월 2035까지 생산됩니다.
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+## 액세서리 {#accessories}
+
+이 액세서리는 W3 캐리어 보드를 통해 LM7에 연결합니다.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## 샘플 구매  {#purchase-samples}
 ArmSoM 온라인 상점: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)

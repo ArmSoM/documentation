@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # ArmSoM-CM1 and CM1-IO Development Kit
 
 <nav className="armsom-doc-shortcuts" aria-label="Page shortcuts"><a href="#hardware-information">Specifications</a><a href="#development-resources">Downloads</a><a href="#user-manual">Get started</a><a href="#interface-usage">Interfaces</a></nav>
@@ -607,7 +609,7 @@ Our official accessories designed for the ArmSoM-CM1 Kit aim to help you achieve
 <a href="./armsom-display-7-hd" class="card-link">
 <div class="card">
     <div class="card-image">
-        <img src="/img/accessories/armsom-display-7hd.png" alt="ArmSoM Display 7 HD"/>
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
     </div>
     <div class="card-content">
         <h2>Display-7-hd</h2>

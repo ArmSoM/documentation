@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Forge1 Produkteinführung {#forge1-product-introduction}
 
 Lernen wir Forge1 in 5 Minuten kennen.
@@ -458,7 +460,7 @@ Wir haben das offizielle Zubehör ArmSoM-Sige​​ entwickelt, um Ihnen zu helf
   <a href="./armsom-display-7-hd" class="card-link">  
     <div class="card">  
       <div class="card-image">  
-        <img src="/img/accessories/armsom-display-7hd.png" alt="Card Image"/>  
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
       </div>  
       <div class="card-content">  
         <h2>Anzeige-7-HD</h2>  

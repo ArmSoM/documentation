@@ -11,6 +11,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Product Introduction: LM7
 
 <div className="armsom-design-preview" data-page="lm7" />
@@ -99,6 +101,15 @@ The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the reco
         </div>
     </div>
 </a>
+
+LM7 uses the OV13850 camera through the W3 carrier.
+
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -542,6 +553,36 @@ Here are some tips for your design reference:
 ArmSoM-LM7 will remain in production until at least January 2035.
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+## Accessories {#accessories}
+
+These accessories connect to the LM7 through the W3 carrier board.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1-inch MIPI DSI touch display.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 camera module with a MIPI CSI-2 interface.</p>
+    </div>
+</div>
+</a>
+</div>
 
 ## Purchase Samples 
 ArmSoM online shop: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
