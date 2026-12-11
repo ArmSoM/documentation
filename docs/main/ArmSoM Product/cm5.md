@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Product Introduction: ArmSoM-CM5
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Overview</a><a href="#doc-section-2">User Manual</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">CM5-IO Overview</a><a href="#cm5-io-doc-section-1">CM5-IO Hardware</a><a href="#doc-section-4">Resources</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Overview</a><a href="#doc-section-2">User Manual</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">CM5-IO Overview</a><a href="#cm5-io-doc-section-1">CM5-IO Hardware</a><a href="#doc-section-4">Resources</a><a href="#cm5-certificates">Product Certificates</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1390,6 +1390,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 Reboot the device to apply the Overlays settings and enable Display 10 HD support.
+
+## Product Certificates {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM5 CE certificate, FCC Supplier’s Declaration of Conformity and RoHS certificate](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

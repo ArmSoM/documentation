@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 5분 안에 ArmSoM-CM7s 및 ArmSoM-CM7s-IO에 대해 알아봅시다.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s 소개</a><a href="#doc-section-2">CM7s 하드웨어 정보</a><a href="#doc-section-3">CM7s-IO 소개</a><a href="#doc-section-4">CM7s-IO 하드웨어 정보</a><a href="#doc-section-5">시작하기</a><a href="#doc-section-6">개발 재료</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s 소개</a><a href="#doc-section-2">CM7s 하드웨어 정보</a><a href="#doc-section-3">CM7s-IO 소개</a><a href="#doc-section-4">CM7s-IO 하드웨어 정보</a><a href="#doc-section-5">시작하기</a><a href="#doc-section-6">개발 재료</a><a href="#cm7s-certificates">제품 인증서</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1188,9 +1188,15 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 이 줄의 주석을 해제하고 저장하고 종료한 후 재부팅하세요. LCD에 불이 들어와야 합니다.
 
+<span id="cm7s-certificates" className="armsom-section-anchor" />
+
 ## 제품 인증서 {#product-certificate}
 
 ### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM7S의 CE 인증서, FCC 공급자 적합성 선언서 및 RoHS 인증서](/img/cm/cm7s-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm7s-ce-fcc-rohs</div>
 
 ## 공급 명세서 {#supply-statement}
 

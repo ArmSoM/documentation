@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 让我们在 5 分钟内了解 ArmSoM-CM5
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">CM5 简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">CM5 硬件信息</a><a href="#cm5-io">CM5-IO 简介</a><a href="#cm5-io-doc-section-1">CM5-IO 硬件信息</a><a href="#doc-section-4">开发资料</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">CM5 简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">CM5 硬件信息</a><a href="#cm5-io">CM5-IO 简介</a><a href="#cm5-io-doc-section-1">CM5-IO 硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#cm5-certificates">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1398,9 +1398,15 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="cm5-certificates" className="armsom-section-anchor" />
+
 ## 产品证书
 
-### CE / FCC / RoHS
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM5 的 CE 证书、FCC 供应商符合性声明和 RoHS 证书](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

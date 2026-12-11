@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Lernen wir das ArmSoM-CM7s und ArmSoM-CM7s-IO in 5 Minuten kennen
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s Einführung</a><a href="#doc-section-2">CM7s Hardware-Info</a><a href="#doc-section-3">CM7s-IO Einführung</a><a href="#doc-section-4">CM7s-IO-Hardware-Info</a><a href="#doc-section-5">Erste Schritte</a><a href="#doc-section-6">Entwicklungsmaterialien</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s Einführung</a><a href="#doc-section-2">CM7s Hardware-Info</a><a href="#doc-section-3">CM7s-IO Einführung</a><a href="#doc-section-4">CM7s-IO-Hardware-Info</a><a href="#doc-section-5">Erste Schritte</a><a href="#doc-section-6">Entwicklungsmaterialien</a><a href="#cm7s-certificates">Produktzertifikat</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1188,9 +1188,15 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 Kommentieren Sie diese Zeile aus, speichern Sie sie, beenden Sie den Vorgang und starten Sie dann neu. Das LCD sollte aufleuchten.
 
+<span id="cm7s-certificates" className="armsom-section-anchor" />
+
 ## Produktzertifikat {#product-certificate}
 
-### CE/FCC/RoHS {#ce--fcc--rohs}
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM7S: CE-Zertifikat, FCC-Konformitätserklärung des Lieferanten und RoHS-Zertifikat](/img/cm/cm7s-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm7s-ce-fcc-rohs</div>
 
 ## Liefererklärung {#supply-statement}
 

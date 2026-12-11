@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Introducción del producto: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Descripción general</a><a href="#doc-section-2">Manual de usuario</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">CM5-IO Descripción general</a><a href="#cm5-io-doc-section-1">CM5-E/S Hardware</a><a href="#doc-section-4">Recursos</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Descripción general</a><a href="#doc-section-2">Manual de usuario</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">CM5-IO Descripción general</a><a href="#cm5-io-doc-section-1">CM5-E/S Hardware</a><a href="#doc-section-4">Recursos</a><a href="#cm5-certificates">Certificados de producto</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1409,6 +1409,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 Reinicie el dispositivo para aplicar la configuración de Superposiciones y habilitar la compatibilidad con Pantalla 10 HD.
+
+## Certificados de producto {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![Certificado CE, declaración de conformidad del proveedor para la FCC y certificado RoHS del ArmSoM-CM5](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

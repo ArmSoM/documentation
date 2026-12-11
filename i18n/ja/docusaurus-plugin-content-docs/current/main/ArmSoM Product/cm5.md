@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # 製品紹介: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 概要</a><a href="#doc-section-2">ユーザーマニュアル</a><a href="#doc-section-3">CM5 ハードウェア</a><a href="#cm5-io">CM5-IO 概要</a><a href="#cm5-io-doc-section-1">CM5-IO ハードウェア</a><a href="#doc-section-4">リソース</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 概要</a><a href="#doc-section-2">ユーザーマニュアル</a><a href="#doc-section-3">CM5 ハードウェア</a><a href="#cm5-io">CM5-IO 概要</a><a href="#cm5-io-doc-section-1">CM5-IO ハードウェア</a><a href="#doc-section-4">リソース</a><a href="#cm5-certificates">製品認証</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1409,6 +1409,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 デバイスを再起動してオーバーレイ設定を適用し、ディスプレイ 10 HD サポートを有効にします。
+
+## 製品認証 {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM5 の CE 証明書、FCC の供給者適合宣言書、RoHS 証明書](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

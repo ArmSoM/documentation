@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ArmSoM-CM7s と ArmSoM-CM7s-IO を 5 分で理解しましょう
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s はじめに</a><a href="#doc-section-2">CM7s ハードウェア情報</a><a href="#doc-section-3">CM7s-IO の紹介</a><a href="#doc-section-4">CM7s-IO ハードウェア情報</a><a href="#doc-section-5">はじめに</a><a href="#doc-section-6">開発資料</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s はじめに</a><a href="#doc-section-2">CM7s ハードウェア情報</a><a href="#doc-section-3">CM7s-IO の紹介</a><a href="#doc-section-4">CM7s-IO ハードウェア情報</a><a href="#doc-section-5">はじめに</a><a href="#doc-section-6">開発資料</a><a href="#cm7s-certificates">製品証明書</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1188,9 +1188,15 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 この行のコメントを解除し、保存して終了し、再起動します。 LCD が点灯するはずです。
 
+<span id="cm7s-certificates" className="armsom-section-anchor" />
+
 ## 製品証明書 {#product-certificate}
 
 ### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM7S の CE 証明書、FCC の供給者適合宣言書、RoHS 証明書](/img/cm/cm7s-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm7s-ce-fcc-rohs</div>
 
 ## 供給明細書 {#supply-statement}
 

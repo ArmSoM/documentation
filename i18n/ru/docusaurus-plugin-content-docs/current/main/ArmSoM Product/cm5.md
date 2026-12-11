@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Введение продукта: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Обзор</a><a href="#doc-section-2">Руководство пользователя</a><a href="#doc-section-3">CM5 Аппаратное обеспечение</a><a href="#cm5-io">Обзор CM5-IO</a><a href="#cm5-io-doc-section-1">CM5-IO Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Обзор</a><a href="#doc-section-2">Руководство пользователя</a><a href="#doc-section-3">CM5 Аппаратное обеспечение</a><a href="#cm5-io">Обзор CM5-IO</a><a href="#cm5-io-doc-section-1">CM5-IO Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#cm5-certificates">Сертификаты продукции</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1409,6 +1409,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 Перезагрузите устройство, чтобы применить настройки наложений и включить поддержку дисплея 10 HD.
+
+## Сертификаты продукции {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![Сертификат CE, декларация поставщика о соответствии требованиям FCC и сертификат RoHS для ArmSoM-CM5](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

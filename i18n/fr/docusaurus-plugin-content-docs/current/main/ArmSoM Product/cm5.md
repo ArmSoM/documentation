@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Introduction du produit: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Aperçu de CM5</a><a href="#doc-section-2">Manuel de l'utilisateur</a><a href="#doc-section-3">Matériel CM5</a><a href="#cm5-io">Aperçu de CM5-IO</a><a href="#cm5-io-doc-section-1">Matériel CM5-IO</a><a href="#doc-section-4">Ressources</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Aperçu de CM5</a><a href="#doc-section-2">Manuel de l'utilisateur</a><a href="#doc-section-3">Matériel CM5</a><a href="#cm5-io">Aperçu de CM5-IO</a><a href="#cm5-io-doc-section-1">Matériel CM5-IO</a><a href="#doc-section-4">Ressources</a><a href="#cm5-certificates">Certificats du produit</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1391,6 +1391,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 Redémarrez le périphérique pour appliquer les paramètres Overlays et activez le support HD de Display 10.
+
+## Certificats du produit {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM5 : certificat CE, déclaration de conformité du fournisseur pour la FCC et certificat RoHS](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

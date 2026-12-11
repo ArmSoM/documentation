@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # 제품 소개: ArmSoM-CM5 {#product-introduction-armsom-cm5}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 개요</a><a href="#doc-section-2">사용설명서</a><a href="#doc-section-3">CM5 하드웨어</a><a href="#cm5-io">CM5-IO 개요</a><a href="#cm5-io-doc-section-1">CM5-IO 하드웨어</a><a href="#doc-section-4">자원</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 개요</a><a href="#doc-section-2">사용설명서</a><a href="#doc-section-3">CM5 하드웨어</a><a href="#cm5-io">CM5-IO 개요</a><a href="#cm5-io-doc-section-1">CM5-IO 하드웨어</a><a href="#doc-section-4">자원</a><a href="#cm5-certificates">제품 인증서</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1409,6 +1409,14 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 ```
 
 오버레이 설정을 적용하고 디스플레이 10 HD 지원을 활성화하려면 기기를 재부팅하세요.
+
+## 제품 인증서 {#cm5-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![ArmSoM-CM5의 CE 인증서, FCC 공급자 적합성 선언서 및 RoHS 인증서](/img/cm/cm5-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm5-ce-fcc-rohs</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

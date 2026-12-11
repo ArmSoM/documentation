@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 让我们在 5 分钟内了解 ArmSoM-CM7s 和 ArmSoM-CM7s-IO
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">CM7s 简介</a><a href="#doc-section-2">CM7s 硬件信息</a><a href="#doc-section-3">CM7s-IO 简介</a><a href="#doc-section-4">CM7s-IO 硬件信息</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">开发资料</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">CM7s 简介</a><a href="#doc-section-2">CM7s 硬件信息</a><a href="#doc-section-3">CM7s-IO 简介</a><a href="#doc-section-4">CM7s-IO 硬件信息</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">开发资料</a><a href="#cm7s-certificates">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -1176,9 +1176,15 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 将此行注释解除后保存退出，随后重启，能看到lcd屏幕点亮即可
 
+<span id="cm7s-certificates" className="armsom-section-anchor" />
+
 ## 产品证书
 
 ### CE / FCC / RoHS
+
+![ArmSoM-CM7S 的 CE 证书、FCC 供应商符合性声明和 RoHS 证书](/img/cm/cm7s-ce-fcc-rohs.webp)
+
+<div className="armsom-image-caption">cm7s-ce-fcc-rohs</div>
 
 ## 供货声明
 
