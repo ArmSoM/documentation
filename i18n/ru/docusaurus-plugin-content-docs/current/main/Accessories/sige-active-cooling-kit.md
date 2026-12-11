@@ -10,6 +10,7 @@ toc_max_heading_level: 4
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import HeatsinkKit from '@site/src/components/HeatsinkKit';
 
 # ArmSoM Комплект активного охлаждения {#armsom-active-cooling-kit}
 
@@ -31,14 +32,22 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 Для [ArmSoM AIM7](/ru/armsom-aim7).
 
-<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
+<div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="aim7-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
+    </div>
     <figcaption>вариант AIM7 · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="aim7-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
+    </div>
     <figcaption>вариант AIM7 · Задний</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="aim7" label="AIM7 · Полный комплект" />
+    <figcaption>AIM7 · Полный комплект</figcaption>
   </figure>
 </div>
 
@@ -48,12 +57,20 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
+    </div>
     <figcaption>Вариант CM5/CM7S · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
+    </div>
     <figcaption>Вариант CM5/CM7S · Задний</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S · Полный комплект" />
+    <figcaption>CM5/CM7S · Полный комплект</figcaption>
   </figure>
 </div>
 
@@ -63,12 +80,20 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="sige6-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
+    </div>
     <figcaption>вариант Sige6 · Передний</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="sige6-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
+    </div>
     <figcaption>вариант Sige6 · Задний</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="sige6" label="Sige6 · Полный комплект" />
+    <figcaption>Sige6 · Полный комплект</figcaption>
   </figure>
 </div>
 

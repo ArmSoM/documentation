@@ -10,6 +10,7 @@ toc_max_heading_level: 4
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import HeatsinkKit from '@site/src/components/HeatsinkKit';
 
 # ArmSoM 활성 냉각 키트 {#armsom-active-cooling-kit}
 
@@ -31,14 +32,22 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 에 대한 [ArmSoM AIM7](/ko/armsom-aim7).
 
-<div className="armsom-heatsink-views armsom-heatsink-views--transparent">
+<div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="aim7-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
+    </div>
     <figcaption>AIM7 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="aim7-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
+    </div>
     <figcaption>AIM7 변형 · 후면</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="aim7" label="AIM7용 키트 구성품" />
+    <figcaption>AIM7용 키트 구성품</figcaption>
   </figure>
 </div>
 
@@ -48,12 +57,20 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
+    </div>
     <figcaption>CM5/CM7S 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
+    </div>
     <figcaption>CM5/CM7S 변형 · 후면</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S용 키트 구성품" />
+    <figcaption>CM5/CM7S용 키트 구성품</figcaption>
   </figure>
 </div>
 
@@ -63,12 +80,20 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 <div className="armsom-heatsink-views">
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="sige6-front">
+      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
+    </div>
     <figcaption>Sige6 변형 · 전면</figcaption>
   </figure>
   <figure className="armsom-doc-figure">
-    <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
+    <div className="armsom-heatsink-photo" data-view="sige6-back">
+      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
+    </div>
     <figcaption>Sige6 변형 · 후면</figcaption>
+  </figure>
+  <figure className="armsom-doc-figure armsom-heatsink-kit">
+    <HeatsinkKit model="sige6" label="Sige6용 키트 구성품" />
+    <figcaption>Sige6용 키트 구성품</figcaption>
   </figure>
 </div>
 
