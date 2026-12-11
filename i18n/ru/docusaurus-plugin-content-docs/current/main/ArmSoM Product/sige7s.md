@@ -446,32 +446,24 @@ V1.1
 ## Руководство пользователя {#user-manual}
 ### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
 
-Прежде чем начать использовать продукт ArmSoM-Sige7s, подготовьте следующие предметы.
+Если на плате уже установлена загрузочная система, подготовьте питание и выберите способ доступа. Для установки новой системы выберите eMMC или microSD и скачайте образ для своей модели.
 
 #### Инструменты готовы {#tools-ready}
-* Источник питания
-* Установка системы (выберите один)
-  * Встроенный запуск eMMC
-    * Кабель USB Type-C обеспечивает питание, а кабель с двойной вилкой USB используется для прошивки. Чтобы записать изображение с порта USB 3.0 на Sige7s, вам необходимо использовать двойной кабель USB для подключения серии Sige к ПК, а кабель USB Type-C для питания Sige7s через порт Type-C.
-  * Загрузка карты MicroSD/TF
-    * Карта MicroSD/TF, класс 10 или выше, минимум 8GB SDHC и устройство чтения карт
-    * Вот высокоскоростные TF-карты, протестированные и проверенные командой ArmSoM.
-      * Выделенная карта памяти SanDisk 32GB TF (MicroSD) для видеорегистратора и мониторинга безопасности (рекомендуется для долгосрочной эксплуатации)
-      * Карта памяти SanDisk 32GB TF (MicroSD) для видеорегистраторов и мониторинга безопасности (рекомендуется для длительного использования)
-      * SanDisk TF 8GB microSD класса 10 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Вы можете настроить Sige как настольный интерактивный компьютер или как автономный компьютер, доступ к которому возможен только через сеть. Чтобы настроить Sige в качестве автономного компьютера, вы настраиваете имя хоста, учетные записи пользователей, сетевые подключения и SSH во время первоначальной установки операционной системы. Если вы хотите использовать Sige напрямую, вам потребуются следующие дополнительные аксессуары:
+| Задача | Что потребуется |
+| --- | --- |
+| Запись на eMMC | Установленный модуль eMMC, компьютер и кабель передачи данных USB-A с двумя штекерами. Подключите компьютер к верхнему синему порту USB 3.0 (дальше от печатной платы), а питание подайте отдельно через USB-C. Для замыкания контактов прошивки подготовьте перемычку или один провод Dupont. |
+| Загрузка с microSD | Компьютер, картридер и карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше. |
+| Локальный рабочий стол | Монитор HDMI или DisplayPort с подходящим кабелем или переходником HDMI либо Mini DisplayPort, USB-клавиатура и мышь. |
+| Удалённый доступ по SSH | При первой настройке задайте имя хоста и учётную запись, настройте сеть и включите SSH. Для проводной сети понадобится кабель Ethernet. |
 
-**Дополнительные опции**
-* Клавиатура и мышь
-* Монитор HDMI, монитор DP, кабель HDMI и кабель DP
-* Кабель Ethernet (сетевой кабель)
-* Модуль камеры
-  * Рекомендуется использовать модуль imx219.
-* ЖК-дисплей
-  * Рекомендуется использовать ЖК-экран Waveshare размером 7-дюйма 800×480.
-* 3.5mm проводные наушники с микрофоном.
+**Карты SanDisk, проверенные ArmSoM**
+
+8 ГБ класса 10, 32 ГБ для разработки, 32 ГБ для видеорегистраторов и камер наблюдения при длительной работе, а также 128 ГБ microSDXC класса 10 (48 МБ/с).
+
+**Дополнительные устройства**
+
+- Можно подключить камеру IMX219, 7-дюймовый DSI-дисплей Waveshare (800 × 480) или проводную гарнитуру с микрофоном и штекером 3,5 мм.
 
 #### Источник питания {#power-supply}
 
@@ -482,7 +474,7 @@ V1.1
 | Sige7s | 5V/3A |  USB Тип-C |
 
 
-Подключите питание к порту с надписью «PWR IN» и убедитесь, что используете правильный порт!
+Подключите питание к порту с надписью «POWER IN» и убедитесь, что используете правильный порт!
 
 #### Аккаунт необходим для входа {#account-needed-to-log-in}
 | Имя пользователя | Пароль
@@ -496,36 +488,59 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
 #### 2.1 Прошить прошивку на eMMC {#21-flash-the-firmware-to-the-emmc}
-- Чтобы перевести ArmSoM-sige7s в режим прошивки, необходимо закоротить контакты, как показано на рисунке ниже. Чтобы войти в режим Maskrom, замкните контакт Maskrom на контакт GND, а для входа в режим загрузчика замкните контакт Recovery на контакт GND.                                      
-- ArmSoM-sige7s программируется с помощью двойного кабеля USB, один конец которого подключается к встроенному порту USB 3.0, а другой конец — к компьютеру, а также используется кабель USB Type-C для питания платы разработки.                
-![armsom-sige7s-burn_image](/img/sige/armsom-sige7s-burn-image.png)                                         
+- Для входа в режим Maskrom замкните контакты Maskrom и GND перемычкой или проводом Dupont с двумя гнездовыми разъёмами. Для режима Loader так же замкните Recovery и GND.
+- Кабелем передачи данных USB-A — USB-A соедините компьютер с **верхним из двух синих разъёмов USB 3.0** (тем, который дальше от платы). Подключите питание к разъёму USB-C с маркировкой POWER IN.
 
-<div className="armsom-image-caption">Armsom-sige7s-burn_image</div>
+<div className="sige7s-flash-figure">
+
+[![Подключение Sige7S для прошивки. Верхний порт USB 3.0 подключён к компьютеру, питание подаётся через USB-C. Контакты перемычки слева направо: Loader (Recovery), GND и Maskrom.](/img/sige/sige7s-flashing.webp)](/img/sige/sige7s-flashing.webp)
+
+</div>
 
                                                                                         
 1. После подключения всего, как описано выше, давайте сначала установим драйвер USB. Откройте RK Driver Assistant и выполните шаги ①②③:           
-![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)                                            
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)
 
 <div className="armsom-image-caption">Armsom-sige7s-USB-драйвер</div>
 
+</div>
+
 
 2. После установки драйвера откройте инструмент для прошивки RKDevTool и проверьте, какой режим распознан в ④. Если отображается режим Maskrom или режим загрузчика, вы можете нажать ①, чтобы выбрать прошивку, затем нажать ②, чтобы обновить, и продолжать, пока информационная панель справа не покажет, что обновление прошивки завершено.                                  
-![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)                                        
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)
 
 <div className="armsom-image-caption">Armom-sige7s-rkdevtool</div>
 
+</div>
+
 
 3. Если в месте, отмеченном ④ выше, отображается «Обнаружено устройство ADB», и вы хотите переключиться в режим мигания, нажимайте переключатель ③ на рисунке, пока не появится сообщение «Переключение на Rockusb выполнено успешно». Подождите немного, и вы увидите ④ на дисплее как режим Maskrom или режим загрузчика. На этом этапе вы можете вернуться ко второму шагу, чтобы обновить прошивку.             
-![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)                          
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)
 
 <div className="armsom-image-caption">Armsom-sige7s-returnmode</div>
+
+</div>
 
 
 #### 2.2 Перенесите прошивку на SD-карту. {#22-flash-the-firmware-to-the-sd-card}
 - Вставьте SD-карту в устройство чтения SD-карт, подключите ее к компьютеру, затем дважды щелкните, чтобы запустить SD_Firmware_Tool.exe, и выполните шаги ①②③:                                             
+
+<div className="sige7s-flash-figure">
+
 ![armsom-sige7s-sdflash](/img/general-tutorial/armsom-sige7s-sdflash_en.png)
 
 <div className="armsom-image-caption">Armsom-sige7s-sdflash</div>
+
+</div>
 
 
 #### 2.3 Стереть SPI Вспышка {#23-erase-spi-flash}
@@ -533,16 +548,24 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 
 1. ① Откройте инструмент записи RKDevTool, ② выберите «Дополнительные функции», ③ выберите прошивку MiniLoaderAll.bin, ④ нажмите «Загрузить» и дождитесь завершения.
 
-![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)                   
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)
 
 <div className="armsom-image-caption">Armsom-sige7s-loadbin</div>
+
+</div>
 
 
 2. ⑤ Выберите устройство хранения данных как SPINOR, ⑥ нажмите «Переключить хранилище», ⑦ нажмите «Стереть все» и подождите, пока удаление не завершится.         
 
-![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png) 
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png)
 
 <div className="armsom-image-caption">Armsom-sige7s-eraseflash</div>
+
+</div>
 
 
 
@@ -861,7 +884,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>Развернуть полный код/команды и вывод (полный оригинал)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1008,7 +1031,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. После монтирования вы можете использовать команду df -h, чтобы проверить использование емкости диска USB и точки монтирования.
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -1077,7 +1100,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -1129,14 +1152,14 @@ Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Ste
 
 - После загрузки кода WiringOP сначала скомпилируйте и установите его, затем выполните следующую команду:
 ```bash
-armsom@armsom:/$ cd wiring-armbian/
-armsom@armsom:/wiring-armbian$ ./build clean
-armsom@armsom:/wiring-armbian$ ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ ./build clean
+armsom@armsom:~$ ./build
 ```
 
 - После компиляции вывод команды test gpio readall выглядит следующим образом:
 ```bash
- armsom@armsom:/wiring-armbian$ gpio readall
+ armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1168,27 +1191,27 @@ armsom@armsom:/wiring-armbian$ ./build
 - Установите порт GPIO в качестве режима вывода, где третий параметр требует индекса WPI, соответствующего входному контакту.
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio mode 5 out
+armsom@armsom:~$ gpio mode 5 out
 ```
 
 - Прочтите текущий статус уровня соответствующего контакта.
 ```bash
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio read 5
 0
 ```
 
 - Установите выход порта GPIO на высокий уровень. После настройки можно мультиметром измерить напряжение на выводах. Если это 3.3V, это означает, что настройка высокого уровня прошла успешно.
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 1
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 1
+armsom@armsom:~$ gpio read 5
 1
 ```
 
 - Установите выход порта GPIO на низкий уровень. После настройки можно мультиметром измерить напряжение на выводах. Если это 0V, это означает, что низкий уровень был установлен успешно.
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 0
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 0
+armsom@armsom:~$ gpio read 5
 0
 ```                                 
 - Остальные настройки контактов аналогичны; просто измените серийный номер wPi, чтобы он соответствовал серийному номеру контакта.
@@ -1280,14 +1303,14 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 1. По умолчанию в системе функция камеры отключена. Если вы хотите включить его, вам необходимо выполнить следующие действия, чтобы включить наложение камеры MIPI-CSI.
 ```bash
-root@armsom:~# vi /boot/uEnv/uEnvarmsom-sige7s.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
 Find this part, and just uncomment the line below to enable the overlay:
 #dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-root@armsom:~#  # Save and restart after exiting
+armsom@armsom:~$ # Save and restart after exiting
 ```
 2. Открыв настройки камеры, давайте сначала проверим, правильно ли загружается драйвер.
 ```bash
-root@armsom:~# dmesg | grep imx219        
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
 [    2.333293] imx219 8-0010: module_facing == front
 [    2.333306] imx219 8-0010: module_name == GEIR180089
@@ -1401,11 +1424,11 @@ interactive conservative ondemand userspace powersave performance schedutil
 
 ###### Установите частоту вручную {#set-manual-frequency}
 ```bash
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 600000   # Check current frequency
-root@armsom:~$ echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  # Manual fixed-frequency mode:userspace
-root@armsom:~$ echo 1608000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  # Set the frequency to 1,608,000
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode:userspace
+armsom@armsom:~$ echo 1608000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1,608,000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
 1608000
 ```
 Две другие группы ЦП настраиваются аналогично; просто управляйте соответствующим узлом.
@@ -1413,85 +1436,85 @@ root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    #
 ###### Фиксированная частота графического процессора {#gpu-fixed-frequency}
 ###### Путь к узлу графического процессора {#gpu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
 available_frequencies  governor  name              target_freq
 available_governors    load      polling_interval  timer
 cur_freq               max_freq  power             trans_stat
 device                 min_freq  subsystem         uevent
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000  
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию используется общий режим масштабирования частоты по требованию: simple_ondemand (для восстановления просто установите этот режим).
 
 ###### Установите частоту вручную {#set-manual-frequency-1}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
 300000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fb000000.gpu/governor  # Manual fixed-frequency mode: userspace
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq  # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
 600000000
 ```
 
 ###### Фиксированная частота NPU {#npu-fixed-frequency}
 ###### Путь к узлу NPU {#npu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  device    max_freq  power        trans_stat
 available_governors    governor  min_freq  subsystem    uevent
 cur_freq               load      name      target_freq
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию установлен режим частоты по требованию: rknpu_ondemand (для восстановления просто установите этот режим).
 
 ###### Установите частоту вручную {#set-manual-frequency-2}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
 1000000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fdab0000.npu/governor # Manual Frequency Mode: userspace 
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual Frequency Mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
 600000000
-root@armsom:~$ cat /sys/kernel/debug/rknpu/load # Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ###### Фиксированная частота DDR {#ddr-fixed-frequency}
 ###### Путь к узлу DDR {#ddr-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/dmc/
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  downdifferential  min_freq   system_status  upthreshold
 available_governors    governor          name       target_freq
 cur_freq               load              power      trans_stat
 device                 max_freq          subsystem  uevent
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
 528000000 1068000000 1560000000 2112000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию установлен режим частоты по требованию: dmc_ondemand (чтобы восстановить его, просто установите его в этот режим).
 
 ###### Установите частоту вручную {#set-manual-frequency-3}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
 528000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/dmc/governor # Manual fixed frequency mode: userspace
-root@armsom:~$ echo 1560000000 > /sys/class/devfreq/dmc/userspace/set_freq  # Set the frequency to 1560000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1560000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set the frequency to 1560000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
 1560000000
 ```
 
 ##### Режим производительности {#performance-mode}
 ```bash
-root@armsom:~$ echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/dmc/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

@@ -78,8 +78,8 @@ Entfernen Sie die `#` Speichern Sie vor dtoverlay und nach der Bearbeitung die D
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip
@@ -93,7 +93,7 @@ armsom@armsom:/boot# sudo reboot
 Nachdem Sie das SPI-Gerätebaum-Plugin aktiviert haben, starten Sie das Board neu und verwenden Sie die SPI-Gerätedatei, um festzustellen, ob der SPI-Treiber erfolgreich geladen wurde.
 
 ```bash
-armsom@armsom-sige5:~$ ls /dev/spi*
+armsom@armsom:~$ ls /dev/spi*
 /dev/spidev4.1
 ```
 Die Gerätedateien, die SPI_0 entsprechen, sind spidev0.0 und spidev0.1. Der Unterschied zwischen spidev0.0 und spidev0.1 liegt im Chipauswahlsignal. spidev0.0 verwendet CS0, spidev0.1 verwendet CS1 und der Knoten von spid1 ist/dev/spidev1.0.
@@ -223,17 +223,17 @@ int main(int argc, char *argv[])
 
 ```
 # Compile
-armsom@armsom-sige5:~$ gcc spi_selftest.c -o spi_selftest
+armsom@armsom:~$ gcc spi_selftest.c -o spi_selftest
 
 # Run
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)
 TX Buffer: hello the world ! ArmSoM is awesome!
 RX Buffer: hello the world ! ArmSoM is awesome!
 
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)

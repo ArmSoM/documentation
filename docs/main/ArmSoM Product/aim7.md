@@ -1096,37 +1096,25 @@ The AIM-IO User Manual helps users understand the basic usage of AIM products an
 
 ### Getting Started {#aim-io-getting-started}
 
-Before using the ArmSoM-AIM product, please prepare the following items.
-
 #### Tools Preparation {#aim-io-tools-preparation}
-* Power Supply
-* System Installation (Choose one)
-  * Onboard eMMC Boot
-    * USB Type-C data cable to write the image from the Type-C port on the ArmSoM-AIM series. You need to connect the ArmSoM-AIM to your PC using a Type-C data cable.
-  * MicroSD/TF Card Boot
-    * MicroSD/TF card, Class 10 or above, at least 8GB SDHC, and a card reader.
-    * The following high-speed TF cards have been tested and validated by the ArmSoM team:
-      * SanDisk 32GB TF (MicroSD) (Developer Recommended)
-      * SanDisk 32GB TF (MicroSD) for Dash Cam & Security Monitoring (Recommended for Long-Term Use)
-      * SanDisk TF 8GB Class 10 microSD 
-      * SanDisk TF 128GB Class 10 microSD XC 48MB/S
 
-You can set up the ArmSoM-AIM as an interactive computer with a desktop interface or configure it as a headless computer accessible only via the network. To set up the ArmSoM-AIM as a headless computer, configure the hostname, user account, network connection, and SSH during the initial OS installation. If you want to use the ArmSoM-AIM directly, you will need the following additional accessories:
+Prepare the kit’s power supply, then choose either onboard eMMC or microSD for boot. Select the other items for the way you plan to use the kit.
 
-**Optional Items**
-* Keyboard & Mouse
-* HDMI Monitor and HDMI Cable
-* Ethernet Cable
-* Camera Module
-  * Recommended: [camera-module1](./armsom-camera-module1).
-* LCD Display
-  * Recommended: [Display 10 HD](./armsom-display-10-hd).
+| Use case | What to prepare |
+| --- | --- |
+| Power the kit | AIM7 + AIM-IO V1.1 and a 12 V DC (2–3 A) power adapter. Use a barrel plug with a 5.5 mm outer diameter and a 2.0 mm inner diameter. |
+| Flash onboard eMMC | Connect the USB-C port on AIM-IO to a computer with a USB-C data cable. Keep the board powered while flashing. |
+| Boot from microSD | A microSD (TF) card of at least 8 GB, rated Class 10 or faster, and a card reader. |
+| Local desktop | An HDMI or DisplayPort monitor, matching video cable, keyboard and mouse. |
+| Remote access over SSH | Configure the hostname, user account, network and SSH during initial setup. For a wired connection, add an Ethernet cable. |
+| Camera | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI display | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dashcam/surveillance cards for continuous use, 8 GB Class 10, and 128 GB Class 10 microSDXC (48 MB/s).
 
 #### Power Supply {#aim-io-power-supply}
 
-Use a high-quality 12V/2-3A supply for the AIM-IO carrier-board DC input, matching its connector and required power mode. This is the carrier input specification, not the module supply voltage; see [module power supply guidance](#module-power-supply).
-
-Plug the power supply into the DC barrel jack, ensuring you use the correct port!
+Connect the adapter to the DC barrel jack on AIM-IO. For the module’s own supply requirements, see the [module power supply guidance](#module-power-supply).
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -1388,7 +1376,7 @@ Configure the serial terminal, then power on the board to view boot logs and log
 3. To check the IP address in the ArmSoM-AIM Linux system, use the following command:
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1421,7 +1409,7 @@ It is important to note that the ArmSoM-AIM automatically assigns an IP address 
 
 The command to test network connectivity is as follows. You can interrupt the `ping` command by using the Ctrl+C shortcut:
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms

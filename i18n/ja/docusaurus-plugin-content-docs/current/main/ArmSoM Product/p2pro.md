@@ -263,34 +263,25 @@ P2pro ユーザーマニュアルは、P2pro の基本的な使用方法と必�
 
 ### はじめに {#getting-started}
 
-ArmSoM-P2pro を使用する前に、以下のものを準備してください。
+ArmSoM-P2pro 本体を用意し、電源を1種類選びます。起動に使うメディアに合わせて、下表の機材を準備してください。
 
 #### ツールの準備 {#tool-preparation}
 
-* P2proメインボード
-* 電源: USB Type-C
-  * サポート5V/2A
-* システムのインストール (1 つ選択) 
-  * microSDカード/TFカードブート
-    * MicroSD カード/TF カード、クラス 10 以上、少なくとも 8GB SDHC およびカードリーダー
-    * 以下は、ArmSoM チームによってテストおよび検証された高速 TF カードです。
-      * SanDisk 32GB TF (MicroSD) (開発者推奨)
-      * SanDisk 32GB TF (MicroSD) ドライブレコーダー&防犯監視専用ストレージカード(長期稼働推奨)
-      * サンディスク TF8G Class10 microSD
-      * サンディスク TF 128G クラス 10 microSD XC TF 128G 48MB/S:
-  * オンボード eMMC ブート  
-    * USB Type-C データケーブル、P2pro typec ポートをコンピューターに接続し、画像を書き込みます。
+| 用途 | 用意するもの |
+| --- | --- |
+| 電源 | 5 V / 2 A の USB-C 電源。Ethernet 経由で給電する場合は、別売の P2pro 用 PoE モジュールと PoE 給電機器を用意します。 |
+| microSD から起動 | システムイメージを書き込んだ 8 GB 以上、Class 10 以上の microSD（TF）カード。自分で書き込む場合は PC とカードリーダーも用意します。 |
+| eMMC から起動 | 別売の P2pro 用 eMMC モジュールを取り付けます。イメージを書き込むときは、USB-A–USB-C データケーブルで PC とボードを接続します。 |
 
-#### オプションオプション {#optional-options}
+ArmSoM で動作確認済みの SanDisk 製カードは、8 GB Class 10、開発用の 32 GB microSD、長時間運用向けのドライブレコーダー・監視カメラ用 32 GB、128 GB microSDXC（48 MB/s）です。
 
-* イーサネットケーブル
-  * P2pro は、最大 100M までのイーサネット アクセスをサポートします。
-  * ネットワークケーブルは、P2pro をローカルネットワークおよびインターネットに接続するために使用します。
-* ワイヤレスWIFI
-  * P2pro はワイヤレス インターネット アクセスをサポートし、802.11 a/b/g/n/ac および BT5.0 (AP6256) をサポートします。
-* オーディオケーブル
-  * 標準の 3.5 mm ジャックを使用して、スピーカーまたはヘッドフォンからオーディオを再生できます。
-* USB-A ～ USB-C データケーブル
+#### 用途別の周辺機器 {#optional-options}
+
+| 用途 | 用意するもの |
+| --- | --- |
+| 有線ネットワーク | Ethernet ケーブル。ポートの通信速度は最大 100 Mbit/s です。 |
+| Wi-Fi / Bluetooth | 内蔵の AP6256 が 802.11a/b/g/n/ac と Bluetooth 5.0 に対応します。 |
+| 音声出力 | 3.5 mm プラグのヘッドホン、またはアンプ内蔵スピーカーとオーディオケーブル。 |
 
 ### 画像の書き込み  {#image-flashing}
 
@@ -334,7 +325,7 @@ ping www.baidu.com
 - pingが通らない場合は試してみてください
 
 ```bash 
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### デバッグシリアルポート    {#debug-serial-port}
@@ -355,11 +346,11 @@ $ sudo dhclient eth0
 #### WIFI {#wifi}
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | P2プロ無線LAN       | 2.4G  | 5G |
@@ -371,15 +362,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. Activate Bluetooth
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following command to connect
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### オーディオ {#audio}
@@ -387,7 +378,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 **システム内のサウンド カードを表示します。 ** 
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -418,7 +409,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 **音楽を再生する**
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB インターフェース   {#usb-interface}

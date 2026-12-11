@@ -622,34 +622,24 @@ Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmS
 
 ### 시작하기 {#sige-manual-getting-started}
 
-ArmSoM-Sige 제품을 사용하기 전, 다음 사항을 준비해주세요.
+부팅 가능한 시스템이 이미 설치되어 있다면 전원과 접속 방식에 맞는 장비를 준비합니다. 새로 설치할 때는 eMMC 또는 microSD를 선택하고 보드 모델에 맞는 이미지를 내려받습니다.
 
 #### 필요한 도구 {#sige-manual-tools-required}
-* 전원공급장치
-* 시스템 설치(하나 선택):
-  * 온보드 eMMC 부팅
-    * USB Type-C 포트에서 Sige 시리즈에 이미지를 쓰기 위한 Type-C 케이블, Sige 시리즈와 PC를 연결하려면 Type-C 데이터 케이블이 필요합니다.
-  * MicroSD 카드/TF 카드 부팅
-    * MicroSD 카드/TF 카드, 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기 포함
-    * 다음 고속 TF 카드는 ArmSoM 팀에서 테스트하고 검증했습니다.
-      * SanDisk 32GB TF(MicroSD)(개발자에게 권장)
-      * SanDisk 32GB 대시캠 및 보안 모니터링 전용 저장 카드용 TF(MicroSD)(장기 작동 권장)
-      * SanDisk TF 8G 클래스 10 microSD
-      * SanDisk TF 128G 클래스 10 microSD XC TF 128G 48MB/S
 
-Sige를 데스크톱이 있는 대화형 컴퓨터 또는 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 구성할 수 있습니다. Sige를 헤드리스 컴퓨터로 설정하려면 초기 OS 설치 중에 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성하십시오. Sige를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+| 용도 | 준비물 |
+| --- | --- |
+| eMMC에 이미지 쓰기 | 컴퓨터와 데이터 전송용 USB-C 케이블. 컴퓨터를 보드의 USB-C OTG 포트에 연결합니다. eMMC가 장착된 모델에서 사용할 수 있습니다. eMMC가 없는 Sige1은 microSD를 사용합니다. |
+| microSD로 부팅 | 컴퓨터, 카드 리더기, 8 GB 이상 Class 10 이상의 microSD(TF) 카드. |
+| 로컬 데스크톱 | HDMI 모니터와 케이블, USB 키보드와 마우스. |
+| SSH 원격 접속 | 초기 설정에서 호스트 이름과 사용자 계정, 네트워크를 설정하고 SSH를 활성화합니다. 유선 연결에는 이더넷 케이블이 필요합니다. |
 
-**옵션 액세서리**
-* 키보드 및 마우스
-* HDMI 모니터 및 HDMI 케이블
-* 이더넷 케이블
-* 카메라 모듈
-  * 권장사항: [카메라 모듈1](./armsom-camera-module1) 모듈.
-* LCD 디스플레이
-  * 권장사항: [디스플레이 10 HD](./armsom-display-10-hd).
-* 오디오 케이블, 0.8mm 수직 소켓.
-* RTC 배터리, 0.8mm 수직 소켓.
-* 팬, 0.8mm 수직 소켓.
+**ArmSoM이 테스트한 SanDisk 카드**
+
+8 GB Class 10, 개발용 32 GB, 연속 사용을 위한 차량용 블랙박스·보안 카메라용 32 GB, 128 GB Class 10 microSDXC(48 MB/s).
+
+**선택 사항**
+
+- 오디오 케이블, RTC 배터리와 팬은 필요에 따라 해당 0.8 mm 수직 커넥터에 연결합니다.
 
 #### 전원공급장치 {#sige-manual-power-supply}
 
@@ -662,7 +652,7 @@ Sige를 데스크톱이 있는 대화형 컴퓨터 또는 네트워크를 통해
 | Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
 | Sige1    | 5V/2.5A, 12V/2A                    | 비 PD     |
 
-"DCIN"이라고 표시된 포트에 전원 공급 장치를 삽입합니다. 반드시 올바른 포트를 사용해주세요!
+"DC IN"이라고 표시된 포트에 전원 공급 장치를 삽입합니다. 반드시 올바른 포트를 사용해주세요!
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
@@ -712,7 +702,7 @@ ArmSoM-Sige 제품을 처음 사용하는 경우, 다음 내용을 더 잘 이�
 3. ArmSoM-SigeX Linux 시스템의 IP 주소를 확인하려면 다음 명령을 사용하세요.
 
 ```bash
-armsom@armsom-sige7:~$ ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -752,7 +742,7 @@ ArmSoM-SigeX에 IP 주소를 자동으로 할당하는 DHCP에는 추가 구성�
 네트워크 연결을 테스트하는 명령은 다음과 같습니다. 중지할 수 있습니다. `ping` Ctrl+C 단축키를 사용하여 명령을 실행합니다.
 
 ```bash
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -779,11 +769,11 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
    ```bash
    # 1. Enable WIFI
-   armsom@armsom-sige:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WIFI
-   armsom@armsom-sige:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WIFI network
-   armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -794,14 +784,14 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
    - 바꾸기 `wifi_password` WIFI 핫스팟 비밀번호를 입력하세요.
 
    ```bash
-   armsom@armsom-sige7:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
+   armsom@armsom:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. 사용 `ip addr show wlan0` WIFI IP 주소를 보는 명령:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -813,7 +803,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 5. 사용 `ping` WIFI 네트워크 연결을 테스트하는 명령입니다. 당신은 `ping` Ctrl+C 단축키를 사용하여 명령:
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -837,7 +827,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
    ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   armsom@armsom-sige7:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. "연결 활성화"를 선택하고 Enter를 누르십시오.
@@ -851,7 +841,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 5. 사용 `ip addr show wlan0` WIFI IP 주소를 보는 명령:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -863,7 +853,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 6. 사용 `ping` WIFI 네트워크 연결을 테스트하는 명령입니다. 당신은 `ping` Ctrl+C 단축키를 사용하여 명령:
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -921,15 +911,15 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
 ```
 # 1. Activate bluetooth  
-armsom@armsom-sige7:/# service bluetooth start
+armsom@armsom:~$ service bluetooth start
 # 2. Enter to bluetoothctl
-armsom@armsom-sige7:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Input the below commands to connect
-armsom@armsom-sige7:/# power on
-armsom@armsom-sige7:/# agent on
-armsom@armsom-sige7:/# default-agent
-armsom@armsom-sige7:/# scan on
-armsom@armsom-sige7:/# pair yourDeviceMAC
+armsom@armsom:~$ power on
+armsom@armsom:~$ agent on
+armsom@armsom:~$ default-agent
+armsom@armsom:~$ scan on
+armsom@armsom:~$ pair yourDeviceMAC
 ```
 #### HDMI {#sige-manual-hdmi}
 
@@ -984,17 +974,17 @@ USB 인터페이스는 USB 허브를 사용하여 확장할 수 있습니다.
 1. USB 플래시 드라이브 또는 USB 외장 하드 드라이브를 ArmSoM-Sige 제품의 USB 포트에 삽입하세요.
 2. 다음 명령을 실행하십시오. 당신이 본다면 `sdX` 출력하면 USB 드라이브가 성공적으로 인식됩니다.
 ```
-armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 사용 `mount` USB 드라이브를 마운트하는 명령 `/mnt` USB 드라이브에 있는 파일을 확인하세요.
 ```
-armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 4. 장착 후 사용하세요. `df -h` USB 드라이브의 용량 사용량과 마운트 지점을 확인하는 명령:
 ```
-armsom@armsom-sige7:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1004,7 +994,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 2. `v4l2-ctl --list-devices`로 USB 카메라의 캡처 장치 노드를 확인합니다. 이 예에서는 `/dev/video40`을 사용합니다.
 ```
-armsom@armsom-sige7:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1055,8 +1045,8 @@ ArmSoM-Sige7/5/3는 M.2 키 M 커넥터를 제공합니다.
   **<font color='red'>참고: 이 M.2 인터페이스는 M.2 SATA SSD를 지원하지 않습니다.</font>**
 
 ```
-armsom@armsom-sige:/# mkdir temp
-armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ mount /dev/nvme0n1 temp
 ```
 
 #### 오디오 {#sige-manual-audio}
@@ -1064,7 +1054,7 @@ armsom@armsom-sige:/# mount /dev/nvme0n1 temp
 시스템의 사운드 카드 보기:  
 
 ```bash 
-armsom@armsom-sige:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
  Subdevices: 1/1  
@@ -1094,7 +1084,7 @@ Sige 제품에는 0.8mm 커넥터를 사용하는 5V 팬이 장착되어 있습�
 
 ```
 // Check current fan speed
-armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 비밀번호 {#sige-manual-40-pin}
@@ -1152,19 +1142,19 @@ WiringOP 코드를 다음에서 다운로드하세요. [배선-암비안](https:
 - GPIO 핀을 출력 모드로 설정합니다. 세 번째 매개변수에는 핀에 해당하는 wPi 번호가 필요합니다.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+armsom@armsom:~$ sudo gpio mode 2 out
 ```
 
 - GPIO 핀을 로우 레벨로 출력하도록 설정하세요. 설정 후에는 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 0V로 표시되면 낮은 레벨이 성공적으로 설정된 것입니다.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+armsom@armsom:~$ sudo gpio write 2 0
 ```
 
 - 높은 레벨을 출력하려면 GPIO 핀을 설정하세요. 설정 후에는 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 3.3V로 표시되면 높은 레벨이 성공적으로 설정된 것입니다.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+armsom@armsom:~$ sudo gpio write 2 1
 ```
 
 - 다른 핀의 설정 방법도 비슷합니다. wPi 번호를 해당 핀 번호로 변경하면 됩니다.
@@ -1182,9 +1172,9 @@ Sige에는 녹색 LED와 빨간색 LED라는 두 개의 사용자 표시 LED가 
 사용자는 다음 명령으로 제어할 수 있습니다.   
 
 ```  
-armsom@armsom-sige:/# sudo su  
-armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger  
-armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+armsom@armsom:~$ sudo su
+armsom@armsom:~$ echo timer > /sys/class/leds/red/trigger
+armsom@armsom:~$ echo activity > /sys/class/leds/red/trigger
 ```
 
 #### RTC {#sige-manual-rtc}
@@ -1194,7 +1184,7 @@ armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
 - RTC 커넥터에 RTC 배터리를 보관하고 생성된 rtc hym8563 장치를 확인해야 합니다. 
 
 ```bash 
-armsom@armsom-sige:/# dmesg | grep rtc  
+armsom@armsom:~$ dmesg | grep rtc
 [ 6.407133] rtc-hym8563 6-0051: rtc information is valid  
 [ 6.412731] rtc-hym8563 6-0051: registered as rtc0  
 [ 6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)  
@@ -1203,21 +1193,21 @@ armsom@armsom-sige:/# dmesg | grep rtc
 - rtc0을 찾은 후 다음 명령을 사용하여 시스템 시간을 설정하고 rtc0에 동기화합니다.  
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:32:40.461910+00:00  
-armsom@armsom-sige7:/# date  
+armsom@armsom:~$ date
 Fri 3rd Nov 10:33:12 UTC 2023
-armsom@armsom-sige7:/# hwclock -w  
-armsom@armsom-sige7:/# hwclock -r  
-armsom@armsom-sige7:/# poweroff  
+armsom@armsom:~$ hwclock -w
+armsom@armsom:~$ hwclock -r
+armsom@armsom:~$ poweroff
 ```
 
 - 10+분 동안 RTC 배터리를 끄고 배터리를 다시 삽입한 후 Sige7를 부팅하고 RTC가 시스템 시계와 동기화되었는지 확인합니다.   
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-armsom@armsom-sige7:/# date
+armsom@armsom:~$ date
 Fri 3rd Nov 10:36:01 UTC 2023
 ```
 
@@ -1227,7 +1217,7 @@ Fri 3rd Nov 10:36:01 UTC 2023
 카메라는 [카메라 모듈1](./armsom-camera-module1). 카메라 모듈을 연결하고 전원을 켜면 부팅 로그를 볼 수 있습니다.
 
 ```bash
-root@armsom-sige7:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1326,9 +1316,9 @@ cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_availabl
 affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
 cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
 408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1336,10 +1326,9 @@ conservative ondemand userspace powersave performance schedutil
 
 ###### 수동 고정 주파수 설정 {#sige-manual-manual-fixed-frequency-settings}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // Set frequency to 2016000
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2016000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set frequency to 2016000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Verify if set successfully
 2016000
 ```
 다른 두 CPU 그룹도 해당 노드를 동작시켜 유사하게 설정할 수 있습니다.
@@ -1347,83 +1336,79 @@ root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_fr
 ##### GPU 고정 주파수 {#sige-manual-gpu-fixed-frequency}
 ###### GPU 노드 경로 {#sige-manual-gpu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 자동 주파수 스케일링 모드입니다: simple_ondemand(복원하려면 이 모드로 설정).
 
 ###### 수동 고정 주파수 설정 {#sige-manual-manual-fixed-frequency-settings-1}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
 28@300000000Hz
 ```
 
 ##### DDR 고정 주파수 {#sige-manual-ddr-fixed-frequency}
 ###### DDR 노드 경로 {#sige-manual-ddr-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
 available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
 528000000 1068000000 1560000000 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 자동 주파수 스케일링 모드입니다: dmc_ondemand(복원하려면 이 모드로 설정).
 
 ###### 수동 고정 주파수 설정 {#sige-manual-manual-fixed-frequency-settings-2}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // Set frequency to 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2112000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set frequency to 2112000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/load  // Check DDR load
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/load  // Check DDR load
 7@528000000Hz
 ```
 
 ##### NPU 고정 주파수 {#sige-manual-npu-fixed-frequency}
 ###### NPU 노드 경로 {#sige-manual-npu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies       
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies
 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 자동 주파수 스케일링 모드입니다: simple_ondemand(복원하려면 이 모드로 설정).
 
 ###### 수동 고정 주파수 설정 {#sige-manual-manual-fixed-frequency-settings-3}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/kernel/debug/rknpu/load // Check NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 #### 성능 모드 {#sige-manual-performance-modes}
 
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <!-- SIGE_MANUAL_END -->

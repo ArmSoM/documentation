@@ -332,6 +332,6 @@ There are four packages in total for the upgrade, but only two need to be instal
 
 Transfer these two upgrade packages to any directory in the development board's file system via ADB or SSH, and then run the following command to install them:
 ```
-armsom@armsom:/$ sudo dpkg -i linux-*.deb   
+armsom@armsom:~$ sudo dpkg -i linux-*.deb
 ```
 After installation, reboot.

@@ -125,7 +125,7 @@ dtoverlay=/dtb/overlay/rk3588-armsom-can1-m1.dtbo
 Supprimer `#` avant dtoverlay, après avoir édité, enregistrez le fichier et quittez l'éditeur pour redémarrer le système pour que la configuration prenne effet :
 
 ```bash
-armsom@armsom:/boot$ sudo vi /boot/uEnv/uEnvarmsom-sige7.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7.txt
 cmdline="earlyprintk console=ttyFIQ0 console=tty1 consoleblank=0 loglevel=7 roott
 wait rw rootfstype=ext4"
 
@@ -153,8 +153,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-can1-m1.dtbo
 
 Après avoir exécuté les modifications ci-dessus, redémarrez le système
 ```
-armsom@armsom:/boot$ sync
-armsom@armsom:/boot$ sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip

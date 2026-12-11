@@ -275,18 +275,21 @@ ArmSoM 官方系统镜像按产品型号存放。请在百度网盘的 Forge1 �
 Forge1 使用手册，帮助用户了解Forge1产品的基本使用和需要的准备工作，开始使用你的Forge1🚀
 
 ### 工具准备
-* 电源（二选一）
-  * DC IN 12V/1A
-  * Typec 5V/2A
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-C数据线，从 typec 端口在Forge系列上写入镜像，您需要Type-C数据线连接 Forge系列和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
 
-**可选选项**
-* 调试串口
-* Ethernet 线（网线）
+准备好 ArmSoM-Forge1 主板，选择一种供电方式，再按启动介质准备相应物品。
+
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 供电（任选一种） | 12 V 直流电源适配器（圆头插头外径 5.5 mm，J1 插座中心针直径 2.0 mm）或 USB-C 5 V / 2 A 电源。 |
+| 从 microSD 启动 | 准备一张已写入系统镜像的 microSD（TF）卡，容量至少 8 GB，速度等级 Class 10 或以上。自行写卡时还需电脑和读卡器。 |
+| 从板载存储启动 | 使用开发板上安装的存储器。需要写入镜像时，用 USB-C 数据线连接电脑和 Forge1 的 USB-C 烧录口。 |
+
+**按需准备的配件**
+
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 串口调试 | USB 转 TTL 串口线，用于查看启动日志或进入串口控制台。 |
+| 有线网络 | 以太网线，用于将 Forge1 连接到路由器或交换机。 |
 
 ### 烧录方式选择
 <div class="cards">
@@ -335,7 +338,7 @@ Forge1 使用手册，帮助用户了解Forge1产品的基本使用和需要的�
 3. 在ArmSoM-Forge1 的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -354,7 +357,7 @@ root@armsom:/# ip a
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms
 64 bytes from 183.2.172.17: seq=1 ttl=52 time=10.320 ms
@@ -378,20 +381,20 @@ round-trip min/avg/max = 10.320/14.538/24.736 ms
 1. 首先将 U 盘或者 USB 移动硬盘插入 Forge1 产品的 USB 接口中
 2. 执行下面的命令如果能看到 sdX 的输出说明 U 盘识别成功
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 使用 mount 命令可以将 U 盘挂载到/mnt 中，然后就能查看 U 盘中的文件了
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```
-root@armsom:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -400,7 +403,7 @@ root@armsom:/test# df -h | grep "sd"
 查看系统中的声卡。
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1
@@ -425,7 +428,7 @@ aplay t.wav
 - 请注意，我们应该将 RTC 电池保留在 RTC 连接器中，并确认 rtc LK8563S 设备已创建
 
 ```bash
-root@armsom:/#  dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: rtc information is valid
 [    6.412731] rtc-hym8563 6-0051: registered as rtc0
 [    6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)
@@ -434,21 +437,21 @@ root@armsom:/#  dmesg | grep rtc
 - 找到rtc0，然后使用以下命令设置系统时间并同步到rtc0。
 
 ```bash
-root@armsom:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:33:12 UTC
-root@armsom:/# hwclock -w
-root@armsom:/# hwclock -r
-root@armsom:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - 关闭RTC电池，10分钟或更长时间后，插入RTC电池并启动Forge1，检查RTC是否与系统时钟同步
 
 ```bash
-root@armsom:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:36:01 UTC
 ```
 
@@ -464,7 +467,7 @@ ArmSoM-Forge1最大输出分辨率为1280x1280@60fps
 ### CAN FD
 查询当前⽹络设备:
 ```bash
-root@armsom:/# ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           NOARP  MTU:16  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0

@@ -174,7 +174,7 @@ kernel\arch\arm64\boot\dts\rockchip\rk3588-armsom-aim7.dts
 ### 14.4.2 Connectivity Test
 
 ```bash
-armsom@armsom-sige7:/$ sudo ping -c 10 www.baidu.com
+armsom@armsom:~$ sudo ping -c 10 www.baidu.com
 PING www.a.shifen.com (183.2.172.42) 56(84) bytes of data.
 64 bytes from 183.2.172.42 (183.2.172.42): icmp_seq=1 ttl=52 time=8.40 ms
 64 bytes from 183.2.172.42 (183.2.172.42): icmp_seq=2 ttl=52 time=8.17 ms
@@ -199,7 +199,7 @@ iperf is a network performance testing tool that measures network bandwidth by t
 - Client:
 
 ```bash
-armsom@armsom-sige7:/$ sudo iperf -c 192.168.100.111 -t 10 -i 1
+armsom@armsom:~$ sudo iperf -c 192.168.100.111 -t 10 -i 1
 -------------------------------------------------------------
 Client connecting to 192.168.100.111, TCP port 5001
 TCP window size: 45.0 KByte (default)
@@ -223,7 +223,7 @@ TCP window size: 45.0 KByte (default)
 - Server:
 
 ```bash
-armsom@armsom-w3:/$ iperf -s
+armsom@armsom:~$ iperf -s
 -------------------------------------------------------------
 Server listening on TCP port 5001
 TCP window size: 128 KByte (default)

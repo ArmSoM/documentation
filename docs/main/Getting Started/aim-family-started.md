@@ -20,41 +20,25 @@ Here’s the translation:
 
 ## Getting Started
 
-Before you start using the AIM development kit, please prepare the following items:
-
 ### Tools Preparation
-* Power supply
-* System Installation (Choose one)
-  * Onboard eMMC boot
-    * USB Type-C data cable: Write the image to the AIM development kit from the Type-C port. You will need a Type-C data cable to connect the AIM development kit to a PC.
-  * MicroSD/TF card boot
-    * MicroSD/TF card: Class 10 or above, at least 8GB SDHC, and a card reader.
-    * The following are high-speed TF cards tested and verified by the ArmSoM team:
-      * SanDisk 32GB TF (MicroSD) (Recommended for developers)
-      * SanDisk 32GB TF (MicroSD) Dashcam & Security Surveillance Card (Recommended for long-term operation)
-      * SanDisk TF 8G Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S
 
-You can set up the AIM development kit as an interactive desktop computer or a headless computer that can only be accessed via the network. To set up the AIM development kit as a headless computer, configure the hostname, user account, network connection, and SSH when installing the OS for the first time. If you want to use the AIM development kit directly, you will need the following additional accessories:
+Prepare the kit’s power supply, then choose either onboard eMMC or microSD for boot. Select the other items for the way you plan to use the kit.
 
-**Optional Items**
-* Keyboard & Mouse
-* HDMI monitor and HDMI cable
-* DP monitor and DP cable
-* Ethernet cable
-* Camera module
-  * It is recommended to use the [camera-module1](./armsom-camera-module1).
-* LCD display
-  * It is recommended to use the [Display 10 HD](./armsom-display-10-hd).
+| Use case | What to prepare |
+| --- | --- |
+| Power the kit | (AIM5 / AIM7) + AIM-IO V1.1 and a 12 V DC (2–3 A) power adapter. Use a barrel plug with a 5.5 mm outer diameter and a 2.0 mm inner diameter. |
+| Flash onboard eMMC | Connect the USB-C port on AIM-IO to a computer with a USB-C data cable. Keep the board powered while flashing. |
+| Boot from microSD | A microSD (TF) card of at least 8 GB, rated Class 10 or faster, and a card reader. |
+| Local desktop | An HDMI or DisplayPort monitor, matching video cable, keyboard and mouse. |
+| Remote access over SSH | Configure the hostname, user account, network and SSH during initial setup. For a wired connection, add an Ethernet cable. |
+| Camera | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI display | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dashcam/surveillance cards for continuous use, 8 GB Class 10, and 128 GB Class 10 microSDXC (48 MB/s).
 
 ### Power Supply
 
-The table below shows the power specifications required to power the AIM development kit. You can use any high-quality power supply that provides the correct power mode.
-
-| Model        | Recommended Power (Voltage/Current) | Power Mode |
-| ------------ | ----------------------------------- | ---------- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC adapter, 2.5mm |
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC adapter, 2.5mm |
+For an AIM5 or AIM7 on AIM-IO, connect a 12 V DC, 2–3 A adapter to the carrier board’s barrel jack.
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -88,7 +72,7 @@ Connect a USB-to-TTL serial adapter as follows:
 3. Use the following command on the ArmSoM-AIM Linux system to view the IP address:
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 ```
 
 You can find the IP address by connecting an HDMI display and running `ip a`, using the [debug serial port](#1-debug-serial-port), or viewing the router's administration page. If the board does not appear in the router, verify that Linux has booted, check or replace the Ethernet cable, and try another router if possible.
@@ -100,7 +84,7 @@ DHCP address assignment on ArmSoM-AIM requires no additional setup.
 Use `ping` to check network connectivity. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.
 
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### 3. HDMI
@@ -147,13 +131,13 @@ You can connect a USB hub to expand the number of USB ports.
 2. The following command should display an `sdX` device when the drive is recognized:
 
 ```bash
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 ```
 
 3. Mount the drive to view its files:
 
 ```bash
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. Use `df -h` to check capacity and the mount point.

@@ -333,6 +333,6 @@ linux-image-6.1.118-rk3588_6.1.118-rk3588-203_arm64.deb    linux-libc-dev_6.1.11
 
 これら 2 つのアップグレード パッケージを ADB または SSH 経由で開発ボードのファイル システム内の任意のディレクトリに転送し、次のコマンドを実行してインストールします。
 ```
-armsom@armsom:/$ sudo dpkg -i linux-*.deb   
+armsom@armsom:~$ sudo dpkg -i linux-*.deb
 ```
 インストール後、再起動します。

@@ -1102,37 +1102,25 @@ AIM-IO ユーザーマニュアルは、AIM 製品の基本的な使用法と、
 
 ### はじめに {#aim-io-getting-started}
 
-ArmSoM-AIM 製品を使用する前に、以下のものを準備してください。
-
 #### ツールの準備 {#aim-io-tools-preparation}
-* 電源
-* システムのインストール (1 つ選択)
-  * オンボード eMMC ブーツ
-    * USB ArmSoM-AIM シリーズの Type-C ポートから画像を書き込むための Type-C データ ケーブル。 Type-C データケーブルを使用してArmSoM-AIM を PC に接続する必要があります。
-  * microSD/TFカードブート
-    * MicroSD/TF カード、クラス 10 以上、少なくとも 8GB SDHC、およびカード リーダー。
-    * 次の高速 TF カードは、ArmSoM チームによってテストおよび検証されています。
-      * SanDisk 32GB TF (MicroSD) (開発者推奨)
-      * SanDisk 32GB TF (MicroSD) ドライブレコーダー&セキュリティ監視用 (長期使用推奨)
-      * サンディスク TF 8GB クラス 10 microSD 
-      * サンディスク TF 128GB クラス 10 microSD XC 48MB/S
 
-ArmSoM-AIM は、デスクトップ インターフェイスを備えた対話型コンピューターとしてセットアップすることも、ネットワーク経由でのみアクセス可能なヘッドレス コンピューターとして構成することもできます。 ArmSoM-AIM をヘッドレス コンピューターとしてセットアップするには、OS の初期インストール時にホスト名、ユーザー アカウント、ネットワーク接続、および SSH を構成します。 ArmSoM-AIM を直接使用したい場合は、次の追加アクセサリが必要です。
+キット用の電源を用意し、起動先として内蔵 eMMC または microSD のいずれかを選びます。周辺機器は用途に合わせて用意してください。
 
-**オプション品**
-* キーボードとマウス
-* HDMI モニターとHDMI ケーブル
-* イーサネットケーブル
-* カメラモジュール
-  * 推奨: [カメラモジュール1](./armsom-camera-module1).
-* LCDディスプレイ
-  * 推奨: [ディスプレイ 10 HD](./armsom-display-10-hd).
+| 用途 | 用意するもの |
+| --- | --- |
+| キットの電源 | AIM7 + AIM-IO V1.1 と、DC 12 V / 2–3 A の電源アダプター。丸型プラグは外径 5.5 mm、内径 2.0 mm。 |
+| 内蔵 eMMC への書き込み | AIM-IO の USB-C ポートと PC をデータ転送対応の USB-C ケーブルで接続します。書き込み中は電源を接続したままにします。 |
+| microSD からの起動 | 8 GB 以上、Class 10 以上の microSD（TF）カードとカードリーダー。 |
+| ローカルデスクトップ | HDMI または DisplayPort 対応モニター、対応する映像ケーブル、キーボード、マウス。 |
+| SSH によるリモート接続 | 初期設定時にホスト名、ユーザーアカウント、ネットワーク、SSH を設定します。有線接続には Ethernet ケーブルを用意します。 |
+| カメラ | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI ディスプレイ | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microSD、連続運転用の 32 GB ドライブレコーダー・監視カメラ用カード、8 GB Class 10、128 GB Class 10 microSDXC（48 MB/s）です。
 
 #### 電源 {#aim-io-power-supply}
 
-AIM-IO キャリアボードの DC 入力には、指定コネクタと給電方式に適合する高品質の 12V/2-3A 電源を使用してください。これはキャリアの入力仕様であり、モジュールの供給電圧ではありません。[モジュールの電源設計](#module-power-supply)を参照してください。
-
-電源を DC バレル ジャックに差し込み、正しいポートを使用していることを確認してください。
+電源アダプターは AIM-IO の DC ジャックに接続します。モジュール自体の給電仕様は[モジュールの電源](#module-power-supply)を参照してください。
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -1406,7 +1394,7 @@ RKDevTool 書き込みツールを開き、製品が書き込みモードにな�
 3. ArmSoM-AIM Linux システムの IP アドレスを確認するには、次のコマンドを使用します。
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1441,7 +1429,7 @@ ArmSoM-AIM は設定を必要とせずに、DHCP 経由で IP アドレスを自
 
 ネットワーク接続をテストするコマンドは次のとおりです。中断できます `ping` Ctrl+C ショートカットを使用してコマンドを実行します。
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms

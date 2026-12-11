@@ -57,8 +57,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-sige7-display-1200x1900-10.1hd-overlay.dtbo
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 -Проверьте, включен ли ArmSoM Дисплей 10 HD**
@@ -594,28 +594,28 @@ cat /sys/kernel/debug/dri/0/summary
 В каталоге /sys/class/drm вы можете увидеть различные карты, зарегистрированные драйвером, где card0-DP-1 — устройства отображения DP.
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/
+armsom@armsom:~$  ls /sys/class/drm/
 card0  card0-DP-1  card0-HDMI-A-1  card0-Writeback-1  card1  renderD128  renderD129  version
 ```
 
 На примере card0-DP-1 записывается следующее содержимое:
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/card0-DP-1/
+armsom@armsom:~$  ls /sys/class/drm/card0-DP-1/
 device  dpms  edid  enabled  modes  power  status  subsystem  uevent
 ```
 
 **Включите, чтобы просмотреть включенный статус:**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/enabled
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/enabled
 disabled
 ```
 
 **Просмотр статуса Статус подключения:**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/status
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/status
 disconnected
 ```
 

@@ -569,34 +569,25 @@ Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备
 
 ### 入门准备 {#sige-manual-入门准备}
 
-在开始使用 ArmSoM-Sige 产品之前，请准备好以下物品
+如果板上已有可启动的系统，直接准备电源和访问设备即可。需要安装系统时，再选择 eMMC 或 microSD，并下载与板型匹配的镜像。
 
 #### 工具准备 {#sige-manual-工具准备}
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-C数据线，从 typec 端口在Sige系列上写入镜像，您需要Type-C数据线连接 Sige系列和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将 Sige 设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将 Sige 设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 Sige，则需要以下附加配件：
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 烧录 eMMC | 电脑和支持数据传输的 USB-C 线。用数据线连接电脑与开发板的 USB-C OTG 接口。 |
+| 从 microSD 启动 | 电脑、读卡器及容量至少 8 GB、Class 10 或更高等级的 microSD（TF）卡。 |
+| 本地桌面 | HDMI 显示器、HDMI 线、USB 键盘和鼠标。 |
+| 通过 SSH 远程访问 | 首次设置主机名、用户账号和网络连接，并启用 SSH。使用有线网络时准备网线。 |
 
-**可选选项**
-* 键盘 & 鼠标
-* HDMI显示器和HDMI线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 推荐使用 [camera-module1](./armsom-camera-module1) 模组。
-* LCD显示屏
-  * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
-* 音频线, 0.8mm立式插座。
-* RTC 电池, 0.8mm立式插座。
-* 风扇，0.8mm立式插座。
+**ArmSoM 已测试的 SanDisk 卡**
+
+8 GB Class 10、32 GB（开发用）、32 GB 行车记录仪/安防监控卡（长期运行用）、128 GB Class 10 microSDXC（48 MB/s）。
+
+**按需选配**
+
+- 使用 MIPI 摄像头或屏幕时，可选择 [Camera Module 1](./armsom-camera-module1) 或 [Display 10 HD](./armsom-display-10-hd)。
+- 音频线、RTC 电池和风扇按需配备，使用对应接口的 0.8 mm 立式连接器。
 
 #### 电源 {#sige-manual-电源}
 
@@ -609,7 +600,7 @@ Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备
 | Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
 | Sige1 | 5V/2.5A，12V/2A | Non-PD |
 
-将电源插入标有“DCIN”的端口, 请确保使用正确端口！
+将电源插入标有“DC IN”的端口, 请确保使用正确端口！
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
@@ -660,7 +651,7 @@ Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备
 3. 在ArmSoM-SigeX 的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```bash
-armsom@armsom-sige7:~$ ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -697,7 +688,7 @@ ArmSoM-SigeX 启动后查看 IP 地址有三种方法：
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -725,11 +716,11 @@ ArmSoM-Sige 系列产品都是onboard WIFI模块，不需要外接网口设备�
 
 ```
 # 1. Open the WIFI
-armsom@armsom-sige:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-armsom@armsom-sige:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -743,14 +734,14 @@ armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password
  - wifi_passwd 换成需要连接的 WIFI 热点的密码
 
 ```
-armsom@armsom-sige7:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f"。
 ```
 
 4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
 
 ```
-armsom@armsom-sige7:~$ ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
     link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
     inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -762,7 +753,7 @@ armsom@armsom-sige7:~$ ip addr show wlan0
 5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -789,7 +780,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 
 ```
-armsom@armsom-sige7:~$ nmtui
+armsom@armsom:~$ nmtui
 ```
 
 3. 选择 Activate a connect 后回车
@@ -809,7 +800,7 @@ armsom@armsom-sige7:~$ nmtui
 5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
 
 ```
-armsom@armsom-sige7:~$ ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
     link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
     inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -821,7 +812,7 @@ armsom@armsom-sige7:~$ ip addr show wlan0
 6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -883,15 +874,15 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ```
 # 1. 激活蓝牙
-armsom@armsom-sige:/# service bluetooth start
+armsom@armsom:~$ service bluetooth start
 # 2. 进入bluetoothctl
-armsom@armsom-sige:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. 输入以下命令即可连接
-armsom@armsom-sige:/# power on
-armsom@armsom-sige:/# agent on
-armsom@armsom-sige:/# default-agent
-armsom@armsom-sige:/# scan on
-armsom@armsom-sige:/# pair yourDeviceMAC
+armsom@armsom:~$ power on
+armsom@armsom:~$ agent on
+armsom@armsom:~$ default-agent
+armsom@armsom:~$ scan on
+armsom@armsom:~$ pair yourDeviceMAC
 ```
 
 #### HDMI {#sige-manual-hdmi}
@@ -944,20 +935,20 @@ USB 接口是可以接 USB hub 来扩展 USB 接口的数量的。
 1. 首先将 U 盘或者 USB 移动硬盘插入 ArmSoM-Sige产品的 USB 接口中
 2. 执行下面的命令如果能看到 sdX 的输出说明 U 盘识别成功
 ```
-armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 使用 mount 命令可以将 U 盘挂载到/mnt 中，然后就能查看 U 盘中的文件了
 
 ```
-armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```
-armsom@armsom-sige7:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -968,7 +959,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 2. 通过 v4l2-ctl 命令可以看到 USB 摄像头的设备节点信息为/dev/video0
 
 ```
-armsom@armsom-sige7:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 罗技高清网络摄像机 C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1009,8 +1000,8 @@ ArmSoM-Sige7/5/3 提供 M.2 Key M 连接器：
   **<font color='red'>注意：该 M.2 接口不支持 M.2 SATA SSD。</font>**
 
 ```
-armsom@armsom-sige:/# mkdir temp
-armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ mount /dev/nvme0n1 temp
 ```
 
 #### 音频 {#sige-manual-音频}
@@ -1018,7 +1009,7 @@ armsom@armsom-sige:/# mount /dev/nvme0n1 temp
 查看系统中的声卡。
 
 ```bash
-armsom@armsom-sige7:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]
  Subdevices: 1/1
@@ -1034,7 +1025,7 @@ card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [roc
 播放音乐
 
 ```bash
-armsom@armsom-sige7:/# aplay -D plughw:1,0 ./usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D plughw:1,0 ./usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#sige-manual-fan}
@@ -1054,7 +1045,7 @@ Sige 产品 配备一个 5V 的风扇，使用 0.8mm 的连接器
 
 ```
 // 查看当前转速 
-armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 PIN {#sige-manual-40-pin}
@@ -1103,19 +1094,19 @@ Sige 提供了一个40pin针脚的GPIO座子，兼容于市面上大部分传感
 - 设置 GPIO 口为输出模式，其中第三个参数需要输入引脚对应的 wPi 的序号
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+armsom@armsom:~$ sudo gpio mode 2 out
 ```
 
 - 设置 GPIO 口输出低电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 0v，说明设置低电平成功
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+armsom@armsom:~$ sudo gpio write 2 0
 ```
 
 - 设置 GPIO 口输出高电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 3.3v，说明设置高电平成功
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+armsom@armsom:~$ sudo gpio write 2 1
 ```
 - 其他引脚的设置方法类似，只需修改 wPi 的序号为引脚对应的序号即可
 
@@ -1132,9 +1123,9 @@ Sige 具有两个用户灯 LED 绿灯和红灯。
 用户可通过命令控制
 
 ```
-armsom@armsom-sige:/# sudo su
-armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger
-armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+armsom@armsom:~$ sudo su
+armsom@armsom:~$ echo timer > /sys/class/leds/red/trigger
+armsom@armsom:~$ echo activity > /sys/class/leds/red/trigger
 ```
 
 #### RTC {#sige-manual-rtc}
@@ -1144,7 +1135,7 @@ armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
 - 请注意，我们应该将 RTC 电池保留在 RTC 连接器中，并确认 rtc LK8563S 设备已创建
 
 ```bash
-armsom@armsom-sige:/#  dmesg | grep rtc
+armsom@armsom:~$  dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: rtc information is valid
 [    6.412731] rtc-hym8563 6-0051: registered as rtc0
 [    6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)
@@ -1153,21 +1144,21 @@ armsom@armsom-sige:/#  dmesg | grep rtc
 - 找到rtc0，然后使用以下命令设置系统时间并同步到rtc0。
 
 ```bash
-armsom@armsom-sige:/# hwclock -r
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:32:40.461910+00:00
-armsom@armsom-sige:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:33:12 UTC
-armsom@armsom-sige:/# hwclock -w
-armsom@armsom-sige:/# hwclock -r
-armsom@armsom-sige:/# poweroff
+armsom@armsom:~$ hwclock -w
+armsom@armsom:~$ hwclock -r
+armsom@armsom:~$ poweroff
 ```
 
 - 关闭RTC电池，10分钟或更长时间后，插入RTC电池并启动Sige7，检查RTC是否与系统时钟同步
 
 ```bash
-armsom@armsom-sige:/# hwclock -r
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:35:40.461910+00:00
-armsom@armsom-sige:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:36:01 UTC
 ```
 
@@ -1178,7 +1169,7 @@ armsom@armsom-sige:/# date
 摄像头采用[camera-module1](./armsom-camera-module1)模组，摄像头模组连接并上电后可以查看启动日志。
 
 ```bash
-root@armsom-sige7:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1273,9 +1264,9 @@ cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_availabl
 affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
 cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // 获取当前CPU支持的频点
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // 获取当前CPU支持的频点
 408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // 获取cpu运行的模式
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // 获取cpu运行的模式
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1283,10 +1274,9 @@ conservative ondemand userspace powersave performance schedutil
 
 ###### 设置手动定频 {#sige-manual-设置手动定频}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // 手动定频模式：userspace
-root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // 设置频率为2016000
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 2016000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # 设置频率为2016000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # 确认是否设置成功
 2016000
 ```
 其他两组CPU也是类似的方式进行设置，操作对应的节点即可。
@@ -1294,82 +1284,78 @@ root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_fr
 ##### GPU定频 {#sige-manual-gpu定频}
 ###### GPU的节点路径 {#sige-manual-gpu的节点路径}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // 获取GPU支持的频点                                                                        1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // 获取GPU运行的模式
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // 获取GPU支持的频点                                                                        1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors // 获取GPU运行的模式
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是自动变频模式：simple_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频 {#sige-manual-设置手动定频-1}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // 手动定频模式：userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // 设置频率为1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # 设置频率为1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  // 确认是否设置成功
 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // 查看GPU的负载
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/load   // 查看GPU的负载
 28@300000000Hz
 ```
 
 ##### DDR定频 {#sige-manual-ddr定频}
 ###### DDR的节点路径 {#sige-manual-ddr的节点路径}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
 available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // 获取DDR支持的频点
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies // 获取DDR支持的频点
 528000000 1068000000 1560000000 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // 获取DDR运行的模式
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors // 获取DDR运行的模式
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是自动变频模式：dmc_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频 {#sige-manual-设置手动定频-2}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // 手动定频模式：userspace
-root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // 设置频率为2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 2112000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # 设置频率为2112000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   // 确认是否设置成功
 2112000000
-root@armsom-sige7_evb7:/ # cat /sys/class/devfreq/dmc/load  // 查看DDR的负载
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/load  // 查看DDR的负载
 7@528000000Hz
 ```
 
 ##### NPU定频 {#sige-manual-npu定频}
 ###### NPU的节点路径 {#sige-manual-npu的节点路径}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // 获取NPU支持的频点       
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // 获取NPU支持的频点
 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/// 获取NPU运行的模式available_governors 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/// 获取NPU运行的模式available_governors
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是自动变频模式：simple_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频 {#sige-manual-设置手动定频-3}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // 手动定频模式：userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // 设置频率为1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # 设置频率为1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  // 确认是否设置成功
 1000000000
-root@armsom-sige7_evb7:/ # cat /sys/kernel/debug/rknpu/load // 查看NPU的负载
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # 查看NPU的负载
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 #### 性能模式 {#sige-manual-性能模式}
 
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom-sige7:/ # echo performance > sys/class/devfreq/fb000000.gpu/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <!-- SIGE_MANUAL_END -->

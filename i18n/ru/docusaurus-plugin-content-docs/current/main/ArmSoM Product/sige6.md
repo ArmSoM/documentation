@@ -443,7 +443,8 @@ Sige6 Технические характеристики оборудовани
 
 #### Как получить SDK: {#how-to-obtain-the-sdk}
 ```bash
-jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ cd ~/T527_AIOT_V1.4.8
 ```
 #### Метод построения SDK: {#sdk-construction-method}
 1. Перед компиляцией SDK вам необходимо настроить соответствующую информацию следующим образом.
@@ -451,7 +452,7 @@ jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
 <details className="armsom-long-code"><summary>Развернуть полный код/команды и вывод (полный оригинал)</summary>
 
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh config
+armsom@armsom:~$ ./build.sh config
 ========ACTION List: mk_config ;========
 options :
 All available platform: //Choose a Linux system
@@ -504,29 +505,29 @@ Setup BSP files
 
 2. После настройки соответствующей информации приступайте к компиляции SDK.
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh
+armsom@armsom:~$ ./build.sh
 ```
 3. После компиляции SDK упакуйте образ.
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh pack
+armsom@armsom:~$ ./build.sh pack
 ```
 Путь создания прошивки: ~/T527_AIOT_V1.4.8/out/a733_linux_armsom_sige6_uart0.img
 #### Как скомпилировать конкретный раздел самостоятельно {#how-to-compile-a-specific-partition-on-its-own}
 1.Компилировать U‑boot
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh bootloader
+armsom@armsom:~$ ./build.sh bootloader
 ```
 2.Компилировать ядро
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh kernel
+armsom@armsom:~$ ./build.sh kernel
 ```
 3.Компилировать Debian
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh debian_rootfs
+armsom@armsom:~$ ./build.sh debian_rootfs
 ```
 4.Компилировать Buildroot
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh buildroot_rootfs
+armsom@armsom:~$ ./build.sh buildroot_rootfs
 ```
 ### Ссылка на облачный диск {#cloud-drive-link}
 
@@ -569,34 +570,25 @@ jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh buildroot_rootfs
 
 ### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
 
-Прежде чем начать использовать продукты ArmSoM-Sige, подготовьте следующие предметы.
+Если на плате уже установлена загрузочная система, подготовьте питание и выберите способ доступа. Для установки новой системы выберите eMMC или microSD и скачайте образ для своей модели.
 
 #### Инструменты готовы {#tools-ready}
-* Источник питания
-* Установка системы (выберите один)
-  * Встроенный запуск eMMC
-    * USB Кабель для передачи данных Type-C. Для записи изображения с порта Type-C на серии Sige вам понадобится кабель для передачи данных Type-C для подключения серии Sige и ПК. Загрузка карты MicroSD/TF
-  * Загрузка карты MicroSD/TF
-    * Карта MicroSD/TF, класс 10 или выше, минимум 8GB SDHC и устройство чтения карт
-    * Вот высокоскоростные TF-карты, протестированные и проверенные командой ArmSoM.
-      * Выделенная карта памяти SanDisk 32GB TF (MicroSD) для видеорегистратора и мониторинга безопасности (рекомендуется для долгосрочной эксплуатации)
-      * Карта памяти SanDisk 32GB TF (MicroSD) для видеорегистраторов и мониторинга безопасности (рекомендуется для длительного использования)
-      * SanDisk TF 8GB microSD класса 10 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Вы можете настроить Sige как настольный интерактивный компьютер или как автономный компьютер, доступ к которому возможен только через сеть. Чтобы настроить Sige в качестве автономного компьютера, вы настраиваете имя хоста, учетные записи пользователей, сетевые подключения и SSH во время первоначальной установки операционной системы. Если вы хотите использовать Sige напрямую, вам потребуются следующие дополнительные аксессуары:
+| Задача | Что потребуется |
+| --- | --- |
+| Запись на eMMC | Компьютер и кабель USB-C с передачей данных для совмещённого порта OTG и питания платы. |
+| Загрузка с microSD | Компьютер, картридер и карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше. |
+| Локальный рабочий стол | Монитор HDMI с кабелем, USB-клавиатура и мышь. |
+| Удалённый доступ по SSH | При первой настройке задайте имя хоста и учётную запись, настройте сеть и включите SSH. Для проводной сети понадобится кабель Ethernet. |
 
-**Дополнительные опции**
-* Клавиатура и мышь
-* HDMI монитор и HDMI кабель
-* Кабель Ethernet (сетевой кабель)
-* Модуль камеры
-  * Рекомендуется использовать [камера-модуль1](./armsom-camera-module1) модуль.
-* ЖК-дисплей
-  * [Дисплей 10 HD](./armsom-display-10-hd)рекомендуется.
-* Аудиокабель, вертикальное гнездо 0.8mm.
-* Батарея RTC, вертикальное гнездо 0.8mm.
-* Вентилятор, 0.8mm вертикальная розетка.
+**Карты SanDisk, проверенные ArmSoM**
+
+8 ГБ класса 10, 32 ГБ для разработки, 32 ГБ для видеорегистраторов и камер наблюдения при длительной работе, а также 128 ГБ microSDXC класса 10 (48 МБ/с).
+
+**Дополнительные устройства**
+
+- Для подключения камеры или дисплея MIPI подойдут [Camera Module 1](./armsom-camera-module1) и [Display 10 HD](./armsom-display-10-hd).
+- При необходимости подключите аудиокабель, батарейку RTC или вентилятор к соответствующему вертикальному разъёму с шагом 0,8 мм.
 
 #### Источник питания {#power-supply}
 
@@ -708,7 +700,7 @@ jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh buildroot_rootfs
 3. Команда для просмотра IP-адресов в системе ArmSoM-Sige6 Linux выглядит следующим образом, где eth0 — имя устройства Ethernet-карты.
 
 ```bash
-root@localhost:~# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -749,7 +741,7 @@ root@localhost:~# ip a
 
 Команда для проверки сетевого подключения выглядит следующим образом. Выполнение команды ping можно прервать, нажав сочетание клавиш Ctrl+C.
 ```bash
-root@localhost:~# ping -I eth0 www.baidu.com
+armsom@armsom:~$ ping -I eth0 www.baidu.com
 PING www.a.shifen.com (103.235.46.115) from 192.168.1.181 eth0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=3 ttl=47 time=160 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=4 ttl=47 time=171 ms
@@ -776,11 +768,11 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 ```bash
 # 1. Open the WIFI
-root@localhost: nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@localhost: nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 ![wifi-nmcli-scan](/img/general-tutorial/sige6-wifi.png)
@@ -794,14 +786,14 @@ root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
 - wifi_passwd Измените пароль точки доступа Wi-Fi, к которой вы хотите подключиться.
 
 ```bash
-root@localhost:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
 4. Вы можете просмотреть IP-адрес WiFi с помощью команды ip addr show wlan0.
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -814,7 +806,7 @@ root@localhost:~# ip addr show wlan0
 
 5. Команда ping может проверить подключение к сети Wi-Fi, и вы можете прервать команду ping, нажав сочетание клавиш Ctrl+C.
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=3 ttl=47 time=167 ms
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=4 ttl=47 time=167 ms
@@ -828,7 +820,7 @@ rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 
 6. Если после использования Wi-Fi вы хотите отключиться, вы можете запустить следующую команду, где wifi_name — имя Wi-Fi, к которому вы подключились.
 ```bash
-root@localhost:~# nmcli con down "wifi_name"
+armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
@@ -848,7 +840,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 
 
 ```bash
-root@localhost:~# nmtui
+armsom@armsom:~$ nmtui
 ```
 
 3. Выберите «Активировать соединение» и нажмите Enter.
@@ -868,7 +860,7 @@ root@localhost:~# nmtui
 5. Вы можете просмотреть IP-адрес WiFi с помощью команды ip addr show wlan0.
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -882,7 +874,7 @@ root@localhost:~# ip addr show wlan0
 6. Команда ping может проверить подключение к сети Wi-Fi, и вы можете прервать команду ping, нажав сочетание клавиш Ctrl+C.
 
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.115) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=1 ttl=47 time=195 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=2 ttl=47 time=164 ms
@@ -944,7 +936,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 1. Прежде чем использовать функцию Bluetooth, давайте сначала проверим, существует ли узел устройства Bluetooth, чтобы 
 убедитесь, что Bluetooth инициализируется правильно.
 ```bash
-root@localhost:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: UART
         BD Address: 67:B8:13:D7:E7:A4  ACL MTU: 1021:9  SCO MTU: 255:4
         UP RUNNING
@@ -968,7 +960,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>Развернуть полный код/команды и вывод (полный оригинал)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1021,14 +1013,14 @@ Pairing successful    #When it shows that the pairing is successful here, we can
 Прежде чем обновлять индекс, проверьте системные часы и репозитории в [Обновите список источников пакетов APT.](/ru/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@localhost:/# apt update
-root@localhost:/# apt -y install pulseaudio-module-bluetooth
-root@localhost:/# pulseaudio --start --system=false --realtime=false --log-target=journal
+armsom@armsom:~$ sudo apt update
+armsom@armsom:~$ sudo apt -y install pulseaudio-module-bluetooth
+armsom@armsom:~$ pulseaudio --start --system=false --realtime=false --log-target=journal
 ```
 
 4. Далее мы можем запустить Bluetooth-соединение.
 ```bash
-root@localhost:~# bluetoothctl #Re-enter bluetoothctl
+armsom@armsom:~$ bluetoothctl #Re-enter bluetoothctl
 Agent registered
 1. View connected devices
 [bluetooth]# paired-devices
@@ -1118,7 +1110,7 @@ Device has been removed
 1. Сначала вставьте диск USB или внешний жесткий диск USB в порт USB продукта ArmSoM-Sige.
 2. Если вы видите выходные данные sdX, выполнив следующую команду, это означает, что диск USB успешно распознан.
 ```bash
-root@localhost:~# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0   30720000 sda
    8        1   30718976 sda1
@@ -1126,14 +1118,14 @@ major minor  #blocks  name
 3. Вы можете использовать команду mount для монтирования диска USB в /mnt, а затем просматривать файлы на диске USB.
 
 ```bash
-root@localhost:~# mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 mount: /test: /dev/sda1 already mounted on /test.
 ```
 
 4. После монтирования вы можете использовать команду df -h, чтобы проверить использование емкости диска USB и точки монтирования.
 
 ```bash
-root@localhost:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /mnt
 ```
 
@@ -1146,7 +1138,7 @@ ArmSoM-Sige6 обеспечивает разъем M.2 Ключ M:
 
 Вы можете использовать lsblk для проверки наших жестких дисков. В информации, указанной ниже, nvme0n1 — это наш диск NVMe.
 ```bash
-root@localhost:~# lsblk
+armsom@armsom:~$ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
 mtdblock0    31:0    0   16M  0 disk
 mmcblk1     179:0    0 29.1G  0 disk
@@ -1160,13 +1152,13 @@ nvme0n1     259:0    0 13.4G  0 disk
 ```
 Мы можем попробовать смонтировать диск NVMe в какой-нибудь пустой каталог.
 ```bash
-root@localhost:~# mkdir temp
-root@localhost:~# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 Если монтирование не работает, возможно, ваш диск NVMe совершенно пустой (без таблицы разделов) и не имеет файловой системы. Вы можете запустить следующую команду, чтобы отформатировать диск в файловую систему ext4, а затем попытаться смонтировать его снова.
 
 ```bash
-root@localhost:~# mkfs.ext4 /dev/nvme0n1
+armsom@armsom:~$ sudo mkfs.ext4 /dev/nvme0n1
 ```
 
 #### 3.8 Аудио {#38-audio}
@@ -1174,7 +1166,7 @@ root@localhost:~# mkfs.ext4 /dev/nvme0n1
 Проверьте звуковую карту в системе.
 
 ```bash
-root@localhost:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: allwinnerac101b [allwinner-ac101b], device 0: sunxi-snd-plat-i2s-ac101b-codec sunxi-ac101b.7-003e-0 []
   Subdevices: 1/1
@@ -1192,22 +1184,22 @@ card 1: allwinnerhdmi [allwinner-hdmi], device 0: sunxi-snd-plat-i2s-sunxi-snd-c
 Запишите с помощью встроенного микрофона и выполните следующую команду
 
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
 ```
 
 При записи с помощью микрофона наушников сначала выключите встроенный микрофон, затем включите микрофон наушников и следуйте команде.
 ```bash
-root@localhost:~# amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
-root@localhost:~# amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
+armsom@armsom:~$ amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
+armsom@armsom:~$ amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
 ```
 После включения микрофона гарнитуры вы можете выполнить следующую команду для тестирования (такую же, как команда записи выше).
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
 ```
 Воспроизведение аудиофайлов
 
 ```bash
-root@localhost:~# aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
+armsom@armsom:~$ aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
 ```
 
 #### 3.9 ВЕНТИЛЯТОР {#39-fan}
@@ -1218,24 +1210,24 @@ root@localhost:~# aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded
 - Поскольку в системе имеется контроль температуры, при включении вентилятора, если он достигнет определенной температуры, он автоматически перестанет работать. Поэтому во время следующего теста мы можем сначала отключить контроль температуры и выполнить следующую команду:
 
 ```bash
-root@localhost:~# cat /sys/class/thermal/thermal_zone0/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone0/mode
 enabled
-root@localhost:~# cat /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone1/mode
 enabled
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone0/mode
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone0/mode > /dev/null
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone1/mode > /dev/null
 ```
 
 - После выключения вы можете выполнить следующие действия, чтобы отрегулировать скорость вентилятора.
 ```bash
 // Check current speed 
-root@localhost:~# cat /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon0/pwm1
 
 //Set the fan to full speed
-root@localhost:~# echo 255 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 255 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 //Turn off the fan
-root@localhost:~# echo 0 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 ```
 
@@ -1249,14 +1241,14 @@ Sige6 предлагает разъем 40-контактный GPIO, совме
 
 - После загрузки кода WiringOP сначала скомпилируйте и установите его, затем выполните следующую команду:
 ```bash
-root@localhost:/# cd wiring-armbian/
-root@localhost:/wiring-armbian# ./build clean
-root@localhost:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ sudo ./build clean
+armsom@armsom:~$ sudo ./build
 ```
 
 - После компиляции вывод команды test gpio readall выглядит следующим образом:
 ```bash
- root@localhost:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1288,23 +1280,23 @@ root@localhost:/wiring-armbian# ./build
 - Установите порт GPIO в качестве режима вывода, где третий параметр требует индекса WPI, соответствующего входному контакту.
 
 ```bash
-root@localhost:/wiring-armbian# gpio mode 1 out
+armsom@armsom:~$ sudo gpio mode 1 out
 ```
 
 - Установите выход порта GPIO на высокий уровень. После настройки можно мультиметром измерить напряжение на выводах. Если это 3.3V, это означает, что настройка высокого уровня прошла успешно.
 
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 1
+armsom@armsom:~$ sudo gpio write 1 1
 ```
 
 - Установите выход порта GPIO на низкий уровень. После настройки можно мультиметром измерить напряжение на выводах. Если это 0V, это означает, что низкий уровень был установлен успешно.
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 0
+armsom@armsom:~$ sudo gpio write 1 0
 ```
 
 - Вы также можете прочитать текущий статус уровня соответствующего контакта.
 ```bash
-root@localhost:/wiring-armbian# gpio read 1
+armsom@armsom:~$ sudo gpio read 1
 0
 ```
 
@@ -1323,9 +1315,9 @@ Sige6 оснащен индикатором пользователя (красн
 Пользователи могут управлять им с помощью команды
 
 ```bash
-root@localhost:~# echo 0 > /sys/class/leds/armsom:red:user/brightness (Close)
-root@localhost:~# echo 1 > /sys/class/leds/armsom:red:user/brightness (Light up)
-root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (heartbeat light)
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Close)
+armsom@armsom:~$ echo 1 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Light up)
+armsom@armsom:~$ echo heartbeat | sudo tee /sys/class/leds/armsom:red:user/trigger > /dev/null  # (heartbeat light)
 ```
 
 #### 3.12 РТК {#312-rtc}
@@ -1335,7 +1327,7 @@ root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (hear
 - Обратите внимание, что мы должны оставить батарею RTC в разъеме RTC и подтвердить, что устройство RTC LK8563S создано.
 
 ```bash
-root@localhost:~# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.247864] axp8191-rtcldo: supplied by regulator-dummy
 [    9.306125] [drm] sunxi_de_bind crtc init for de 0 ok
 [    9.306154] [drm] sunxi_de_bind crtc init for de 1 ok
@@ -1356,23 +1348,23 @@ root@localhost:~# dmesg | grep rtc
 
 ```bash
 //Read the current time from the RTC chip; the first time you read it, there’s no clock
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //Check the system's current time
-root@localhost:~# date
+armsom@armsom:~$ date
 Thu Jun 26 01:00:52 UTC 2025
 
 //Set system time
-root@localhost:~# date -s "2026-06-16 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-06-16 10:30:00"
 Tue Jun 16 10:30:00 UTC 2026
 
 //Write the system's current time to the RTC
-root@localhost:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 //Then read the current time from the RTC chip
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-06-16 10:31:02.465724+00:00
 ```
 
@@ -1380,15 +1372,15 @@ root@localhost:~# hwclock -r -f /dev/rtc0
 
 ```bash
 //Because the RTC lost power and its data, using the hwclock command can't read the clock.
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //After resyncing the RTC with the system time, check the RTC clock again.
-root@localhost:~# date  //Check the current system clock
+armsom@armsom:~$ date  //Check the current system clock
 Thu Jun 26 00:52:28 UTC 2025
-root@localhost:~# hwclock -w -f /dev/rtc0  //Write
-root@localhost:~# hwclock -r -f /dev/rtc0  //Read the RTC clock
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0  # Write
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # Read the RTC clock
 2025-06-26 00:52:45.272526+00:00
 ```
 
@@ -1413,8 +1405,8 @@ root@localhost:~# hwclock -r -f /dev/rtc0  //Read the RTC clock
 Вы можете скачать тестовые файлы csi_test_mplane `Cloud drive path:ArmSoM-Sige6 → software → Camera testing program` и отправить его на панель разработки для выполнения.
 
 ```bash
-root@localhost:/# chmod +x csi_test_mplane
-root@localhost:/# ./csi_test_mplane 8 0 2112 1568 ./ 5 5
+armsom@armsom:~$ chmod +x csi_test_mplane
+armsom@armsom:~$ ./csi_test_mplane 8 0 2112 1568 ./ 5 5
 open /dev/video8 fd = 3
 resolution got from sensor = 2112*1568 num_planes = 1
 VIDIOC_STREAMON ok
@@ -1449,14 +1441,14 @@ time cost 0.339447(s)
 
 Метод тестирования тот же, что и выше, с использованием следующей команды
 ```bash
-root@localhost:/# ./csi_test_mplane 0 0 1920 1080 ./ 5 5
+armsom@armsom:~$ ./csi_test_mplane 0 0 1920 1080 ./ 5 5
 ```
 После выполнения вышеперечисленных тестов можно проверить узлы камеры.
 
 <details className="armsom-long-code"><summary>Развернуть полный код/команды и вывод (полный оригинал)</summary>
 
 ```bash
-root@localhost:/# cat /sys/kernel/debug/mpp/vi
+armsom@armsom:~$ sudo cat /sys/kernel/debug/mpp/vi
 *****************************************************
 VIN hardware feature list:
 mcsi 3, ncsi 2, parser 3, isp 1, vipp 4, dma 6
@@ -1512,7 +1504,7 @@ J15 на Sige6 предоставляет один канал DSI0 на 4. В т
 Процессоры ArmSoM–Sige6 состоят из процессоров 6 A55 + 2 A76, разделенных на группы 3, управляемые отдельно. Узлы:
 
 ```bash
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1522,7 +1514,7 @@ related_cpus                   scaling_setspeed
 scaling_available_frequencies  stats
 scaling_available_governors
 
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1533,9 +1525,9 @@ scaling_available_frequencies  stats
 scaling_available_governors
 
 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
 416000 780000 1014000 1196000 1404000 1508000 1612000 1716000 1794000 1898000 1950000 2002000 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1543,11 +1535,11 @@ conservative ondemand userspace powersave performance schedutil
 
 ###### Установите частоту вручную {#set-manual-frequency}
 ```bash
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 416000   //Check current frequency
-# echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  //Manual fixed-frequency mode: userspace
-# echo 1612000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  Set the frequency to 1612000 
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1612000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1612000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Check if it's set up successfully
 1612000
 #
 ```
@@ -1556,26 +1548,26 @@ conservative ondemand userspace powersave performance schedutil
 ###### Изменить частоту графического процессора {#change-gpu-frequency}
 ###### Путь к узлу графического процессора {#gpu-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/1800000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/1800000.gpu
 available_frequencies  max_freq               subsystem
 available_governors    min_freq               target_freq
 cur_freq               name                   timer
 device                 polling_interval       trans_stat
 governor               power                  uevent
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
 400000000 600000000 800000000 1008000000  
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 По умолчанию установлен режим автоматического преобразования частоты: simple_ondemand (чтобы восстановить его, просто установите его в этот режим).
 
 ###### Установите частоту вручную {#set-manual-frequency-1}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
 400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/1800000.gpu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 600000000 > /sys/class/devfreq/1800000.gpu/userspace/set_freq // Set the frequency to 600,000,000
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/1800000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
 600000000
 ```
   **<font color='red'>Примечание. При настройке частоты графического процессора вам необходимо продолжать нажимать или перемещать сенсорный экран (чтобы обновить графический процессор).</font>**
@@ -1583,65 +1575,65 @@ root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's 
 ###### Изменить частоту DDR {#change-ddr-frequency}
 ###### Путь к узлу DDR {#ddr-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/a020000.dmcfreq/  
+armsom@armsom:~$ ls /sys/class/devfreq/a020000.dmcfreq/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
 400000000 800000000 1200000000 2400000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 По умолчанию стоит автоматический режим частоты: производительность (если вы хотите его восстановить, просто установите этот режим)
 
 ###### Установите частоту вручную  {#set-manual-frequency-2}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
 2400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/a020000.dmcfreq/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 1200000000 > /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq  // Set the frequency to 1200000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1200000000 | sudo tee /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq > /dev/null  # Set the frequency to 1200000000
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
 1200000000
 ```
 
 ###### Изменить частоту NPU {#change-npu-frequency}
 ###### Путь к узлу NPU {#npus-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/3600000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/3600000.npu/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU       
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU
 492000000 852000000 1008000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
 sunxi_actmon userspace performance simple_ondemand
 ```
 По умолчанию стоит автоматический режим частоты: производительность (если вы хотите его восстановить, просто установите его в этот режим).
 
 ###### Установите частоту вручную  {#set-manual-frequency-3}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
 1008000000
-root@localhost:~# echo userspace > /sys/class/devfreq/3600000.npu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# mount -t debugfs none /sys/kernel/debug 
-root@localhost:~# echo 852000000 > /sys/kernel/debug/viplite/clk_freq // Set the frequency to 852000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ sudo mount -t debugfs none /sys/kernel/debug
+armsom@armsom:~$ echo 852000000 | sudo tee /sys/kernel/debug/viplite/clk_freq > /dev/null  # Set the frequency to 852000000
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
 852000000
-root@localhost:~# cat /sys/kernel/debug/rknpu/load // Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ##### Режим производительности {#performance-mode}
 
 ```bash
-root@localhost:~# echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-root@localhost:~# echo performance > /sys/class/devfreq/1800000.gpu/governor
-root@localhost:~# echo performance > /sys/class/devfreq/a020000.dmcfreq/governor
-root@localhost:~# echo performance > /sys/class/devfreq/3600000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

@@ -682,43 +682,30 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 
 ### 入门准备 {#cm5-io-使用手册}
 
-在开始使用 CM5-IO 之前，请准备好以下物品。
-
 :::tip
 下文用 CM5 Kit 表示 CM5 + CM5-IO
 :::
 
 #### 工具准备 {#cm5-io-工具准备}
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-C数据线，从 typec 端口在CM5 kit上写入镜像，您需要Type-C数据线连接 CM5 kit和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将 CM5 Kit 设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将 CM5 Kit 设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 CM5 Kit，则需要以下附加配件：
+先给套件准备电源，再从板载 eMMC 和 microSD 中选择一种启动方式。其余设备按用途准备。
 
-**可选选项**
-* 键盘 & 鼠标
-* HDMI显示器和HDMI线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 4lan 摄像头推荐使用 [camera-module1](./armsom-camera-module1) 模组。
-  * 双通道 IMX219 摄像头可选用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。
-* LCD显示屏
-  * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
-* 音频线, 0.8mm立式插座。
-* RTC 电池, 0.8mm立式插座。
-* 风扇，0.8mm立式插座。
+| 使用场景 | 需要准备什么 |
+| --- | --- |
+| 套件供电 | CM5 + CM5-IO V1.1，以及 12 V 直流电源适配器。圆头插头外径 5.5 mm，须与插座直径 2.0 mm 的中心针匹配。 |
+| 写入板载 eMMC | 用支持数据传输的 USB-C 线将 CM5-IO 的 USB-C 接口连接到电脑，烧录时保持供电。 |
+| 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
+| 本地桌面 | HDMI 显示器、配套视频线、键盘和鼠标。 |
+| 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
+| 摄像头 | 四通道 OV13850 可用 [ArmSoM Camera Module 1](./armsom-camera-module1)。双通道 IMX219 可用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。 |
+| MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
+| 按需连接 | 音频线、RTC 电池和风扇分别使用 0.8 mm 立式插座，按所需功能选配。 |
+
+ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
 #### 电源 {#cm5-io-电源}
 
-* 支持 DC 12V适配器，2.5mm
+整套使用时，将 12 V DC 电源接到 CM5-IO 的圆口，极性为内正外负。
 
 #### 烧录方式选择 {#cm5-io-烧录方式选择}
 <div class="cards">
@@ -764,7 +751,7 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 3. 在CM5 Kit的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```
-root@armsom-cm5:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -801,7 +788,7 @@ CM5 Kit 启动后查看 IP 地址有三种方法：
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -829,11 +816,11 @@ CM5 Kit是onboard WIFI模块，不需要外接网口设备，使用[标准4代�
 
 ```
 # 1. Open the WIFI
-root@armsom-cm5:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@armsom-cm5:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -847,14 +834,14 @@ root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
  - wifi_passwd 换成需要连接的 WIFI 热点的密码
 
 ```
-root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f"。
 ```
 
 4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
 
 ```
-root@armsom-cm5:~$ ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
     link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
     inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -866,7 +853,7 @@ root@armsom-cm5:~$ ip addr show wlan0
 5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -893,7 +880,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 
 ```
-root@armsom-cm5:~$ nmtui
+armsom@armsom:~$ nmtui
 ```
 
 3. 选择 Activate a connect 后回车
@@ -913,7 +900,7 @@ root@armsom-cm5:~$ nmtui
 5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
 
 ```
-root@armsom-cm5:~$ ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
     link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
     inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -925,7 +912,7 @@ root@armsom-cm5:~$ ip addr show wlan0
 6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -987,15 +974,15 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ```
 # 1. 激活蓝牙
-root@armsom-cm5:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. 进入bluetoothctl
-root@armsom-cm5:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. 输入以下命令即可连接
-root@armsom-cm5:/# power on
-root@armsom-cm5:/# agent on
-root@armsom-cm5:/# default-agent
-root@armsom-cm5:/# scan on
-root@armsom-cm5:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### HDMI {#cm5-io-hdmi}
@@ -1038,20 +1025,20 @@ CM5 Kit 最高支持hdmi 4Kp120
 1. 首先将 U 盘或者 USB 移动硬盘插入 CM5 Kit的 USB 接口中
 2. 执行下面的命令如果能看到 sdX 的输出说明 U 盘识别成功
 ```
-root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 使用 mount 命令可以将 U 盘挂载到/mnt 中，然后就能查看 U 盘中的文件了
 
 ```
-root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```
-root@armsom-cm5:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1062,7 +1049,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 2. 使用 `v4l2-ctl --list-devices` 查找 USB 摄像头的采集节点。本例使用 `/dev/video40`。
 
 ```
-root@armsom-cm5:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 罗技高清网络摄像机 C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1113,8 +1100,8 @@ CM5 Kit 提供 M.2 Key M 连接器：
   **<font color='red'>注意：该 M.2 接口不支持 M.2 SATA SSD。</font>**
 
 ```
-root@armsom-cm5:/# mkdir temp
-root@armsom-cm5:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 音频 {#cm5-io-音频}
@@ -1122,7 +1109,7 @@ root@armsom-cm5:/# mount /dev/nvme0n1 temp
 查看系统中的声卡。
 
 ```bash
-root@armsom-cm5:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
   Subdevices: 1/1
@@ -1137,14 +1124,14 @@ card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockch
 
 播放音频前，需要先将相关音频控件开关打开
 ```bash
-root@armsom-cm5:/# amixer -c 0 cset numid=72 on
-root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+armsom@armsom:~$ amixer -c 0 cset numid=72 on
+armsom@armsom:~$ amixer -c 0 cset numid=73 on
 ```
 
 播放音乐
 
 ```bash
-root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#cm5-io-fan}
@@ -1164,7 +1151,7 @@ CM5 Kit 配备一个 5V 的风扇，使用 0.8mm 的连接器
 
 ```
 // 查看当前转速 
-root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 PIN {#cm5-io-40-pin}
@@ -1186,7 +1173,7 @@ CM5 Kit 具有 LED 绿灯。
 - 请注意，我们应该将 RTC 电池保留在 RTC 连接器中，并确认 rtc LK8563S 设备已创建
 
 ```bash
-root@armsom-cm5:/# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.476710] rtc-hym8563 2-0051: rtc information is valid
 [    3.488534] rtc-hym8563 2-0051: registered as rtc0
 [    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
@@ -1195,21 +1182,21 @@ root@armsom-cm5:/# dmesg | grep rtc
 - 找到rtc0，然后使用以下命令设置系统时间并同步到rtc0。
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:33:12 UTC
-root@armsom-cm5:/# hwclock -w
-root@armsom-cm5:/# hwclock -r
-root@armsom-cm5:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - 关闭RTC电池，10分钟或更长时间后，插入RTC电池并启动Sige7，检查RTC是否与系统时钟同步
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 2023年 11月 03日 星期五 10:36:01 UTC
 ```
 
@@ -1230,7 +1217,7 @@ root@armsom-cm5:/# date
 ##### 开启摄像头配置 {#cm5-io-开启摄像头配置}
 要使用摄像头之前，需要先开启摄像头设备树overlay，分别找到如下两行：
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
 ```
@@ -1244,12 +1231,12 @@ root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 - 查看拓扑，同时打开两个摄像头时，一般imx219摄像头为media0，ov13850摄像头为media1
 
 ```bash
-root@armsom:/# media-ctl -d /dev/media1 -p
+armsom@armsom:~$ media-ctl -d /dev/media1 -p
 ```
 
 查看video节点支持的视频格式
 ```bash
-root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
 Format Video Capture Multiplanar:
         Width/Height      : 2112/1568
         Pixel Format      : 'NV12' (Y/UV 4:2:0)
@@ -1271,8 +1258,8 @@ Format Video Capture Multiplanar:
 更新索引前，请按[更新 APT 软件源](/getting-start/apt-update#fresh-image-apt)检查系统时间和软件源。
 
 ```bash
-root@armsom:/# apt-get update
-root@armsom:/# apt-get install gstreamer1.0*
+armsom@armsom:~$ sudo apt-get update
+armsom@armsom:~$ sudo apt-get install gstreamer1.0*
 ```
 
 ##### 使用 ArmSoM camera-module1 {#cm5-io-使用-armsom-camera-module1}
@@ -1280,7 +1267,7 @@ root@armsom:/# apt-get install gstreamer1.0*
 摄像头采用[camera-module1](./armsom-camera-module1)模组，摄像头模组连接并上电后可以查看启动日志。
 
 ```bash
-root@armsom:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1322,7 +1309,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。连接摄像头模组并上电后，可查看启动日志。
 
 ```bash
-root@armsom:/# dmesg | grep imx219
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    4.049680] imx219 4-0010: driver version: 00.01.02
 [    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
 [    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
@@ -1395,16 +1382,16 @@ overlays=armsom-cm5-rpi-cm4-io-display // cm5-rpi-cm4-io
 
 ```bash
 // 重新挂载文件系统
-root@armsom-cm5-io:/home/armsom# sudo mount -o remount /
+armsom@armsom:~$ sudo mount -o remount /
 // or
-root@armsom-cm5-io:/home/armsom# sync
+armsom@armsom:~$ sync
 ```
 
 如果您还需要使用触摸需要加载对应的驱动
 
 ```bash
 // 地址根据实际情况修改
-root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
 ```
 
 重启设备来更改Overlays设置以支持Display 10 HD。

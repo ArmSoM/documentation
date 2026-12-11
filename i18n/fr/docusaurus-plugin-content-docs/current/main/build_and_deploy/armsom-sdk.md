@@ -318,6 +318,6 @@ Il y a au total quatre paquets pour la mise à niveau, mais seulement deux doive
 
 Transférez ces deux paquets de mise à niveau dans n'importe quel répertoire du système de fichiers de la carte de développement via ADB ou SSH, puis exécutez la commande suivante pour les installer :
 ```
-armsom@armsom:/$ sudo dpkg -i linux-*.deb   
+armsom@armsom:~$ sudo dpkg -i linux-*.deb
 ```
 Après l'installation, redémarrez.

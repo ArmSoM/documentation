@@ -266,14 +266,21 @@ ArmSoM 공식 이미지를 보드별로 정리합니다. Google 드라이브에�
 ## 사용설명서   {#user-manual}
 
 ### 도구 준비 {#tools-preparation}
-* ​​전원 공급 장치(둘 중 하나 선택):​​
-  * DC 입력 12V/1A
-  * C형 5V/2A
-* ​시스템 설치(둘 중 하나 선택):​​
-  * ​​온보드에서 부팅 eMMC:​​
-  * USB Type-C 데이터 케이블(이미지 굽기를 위해 Type-C 포트를 통해 Forge 시리즈 장치와 PC를 연결하는 데 사용)
-* ​MicroSD/TF 카드에서 부팅:​​
-  * MicroSD/TF 카드(클래스 10 이상, 최소 8GB SDHC) 및 카드 리더기.
+
+ArmSoM-Forge1 보드를 준비하고 전원 공급 방법을 하나 선택합니다. 부팅에 사용할 저장 매체에 맞춰 아래 장비를 준비하세요.
+
+| 용도 | 준비물 |
+| --- | --- |
+| 전원 공급 (하나 선택) | 12 V DC 어댑터(원형 플러그 외경 5.5 mm, J1 잭 중심 핀 지름 2.0 mm) 또는 5 V / 2 A USB-C 전원 공급 장치. |
+| microSD로 부팅 | 시스템 이미지를 기록한 8 GB 이상, Class 10 이상의 microSD(TF) 카드. 직접 이미지를 기록하려면 PC와 카드 리더기도 필요합니다. |
+| 보드에 장착된 저장 장치로 부팅 | 보드에 장착된 저장 장치를 사용합니다. 이미지를 기록할 때는 USB-C 데이터 케이블로 PC와 Forge1의 USB-C 프로그래밍 포트를 연결합니다. |
+
+**용도별 주변 기기**
+
+| 용도 | 준비물 |
+| --- | --- |
+| 시리얼 디버깅 | 부팅 로그 확인과 콘솔 접속을 위한 USB–TTL 시리얼 케이블. |
+| 유선 네트워크 | Forge1을 라우터 또는 스위치에 연결할 이더넷 케이블. |
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -320,7 +327,7 @@ ArmSoM-Forge1 제품을 처음 사용하는 경우, 이후 콘텐츠를 더 잘 
 2. 시스템은 시작 시 DHCP를 통해 이더넷 인터페이스에 IP 주소를 자동으로 할당합니다.  
 3. Forge1의 Linux 시스템에서 IP 주소를 보려면:  
 ```bash  
-root@armsom:/# ip a  
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
     inet 127.0.0.1/8 scope host lo  
@@ -337,7 +344,7 @@ root@armsom:/# ip a
 
 4. 사용 `ping` 네트워크 연결을 확인하는 명령(누름 `Ctrl+C` 종료하려면):  
 ```bash  
-root@armsom:/# ping www.baidu.com  
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes  
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms  
 ...  
@@ -355,24 +362,24 @@ PING www.baidu.com (183.2.172.17): 56 data bytes
 1. USB 플래시 드라이브 또는 외장 HDD를 Forge1의 USB 포트에 삽입하세요.  
 2. 다음을 사용하여 감지를 확인합니다.  
 ```bash  
-root@armsom:/# cat /proc/partitions | grep "sd*"  
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name  
    8        0  122880000 sda  
 ```  
 3. USB 드라이브를 마운트합니다:  
 ```bash  
-root@armsom:/# sudo mount /dev/sda1 /test/  
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```  
 4. 사용법과 마운트 지점을 확인하세요.  
 ```bash  
-root@armsom:/test# df -h | grep "sd"  
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test  
 ```  
 
 ### 오디오   {#audio}
 **오디오 장치 나열**  
 ```bash  
-root@armsom:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0  
 ```  
@@ -393,23 +400,23 @@ aplay t.wav
 
 **RTC 장치 확인**  
 ```bash  
-root@armsom:/# dmesg | grep rtc  
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: registered as rtc0  
 ```  
 
 **시스템 시간을 RTC에 동기화**  
 ```bash  
-root@armsom:/# hwclock -r                # Read RTC time  
-root@armsom:/# hwclock -w                # Write system time to RTC  
-root@armsom:/# poweroff  
+armsom@armsom:~$ sudo hwclock -r                # Read RTC time
+armsom@armsom:~$ sudo hwclock -w                # Write system time to RTC
+armsom@armsom:~$ sudo poweroff
 ```  
 
 **재접속 후 확인**  
 RTC 배터리를 다시 연결한 후:  
 ```bash  
-root@armsom:/# hwclock -r  
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-root@armsom:/# date  
+armsom@armsom:~$ date
 Fri Nov 3 10:36:01 UTC 2023  
 ```  
 
@@ -424,7 +431,7 @@ Fri Nov 3 10:36:01 UTC 2023
 ### CAN FD   {#can-fd}
 **네트워크 인터페이스 나열**  
 ```bash  
-root@armsom:/# ifconfig -a  
+armsom@armsom:~$ ifconfig -a
 can0: <NOARP,MTU=16> ...  
 ```  
 

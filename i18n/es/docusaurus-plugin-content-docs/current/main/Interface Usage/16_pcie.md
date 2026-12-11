@@ -184,7 +184,7 @@ La interfaz PCIe se usa comúnmente para conectar unidades de estado sólido (SS
   - Ejecute el siguiente comando para comprobar si el sistema reconoce correctamente el dispositivo NVMe:
 
 ```bash
-armsom@armsom:/$  lspci | grep NVMe
+armsom@armsom:~$  lspci | grep NVMe
 0000:01:00.0 Non-Volatile memory controller: Intel Corporation NVMe Optane Memory Series
 ```
 
@@ -200,7 +200,7 @@ ls /dev/nvme*
 3. Ver la información de la partición del dispositivo:
 
 ```bash
-armsom@armsom:/$ lsblk
+armsom@armsom:~$ lsblk
 NAME         MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 mmcblk0      179:0    0 58.3G  0 disk
 ├─mmcblk0p1  179:1    0    4M  0 part

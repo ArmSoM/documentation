@@ -57,7 +57,7 @@ Le champ ExecutStart définit le script de démarrage automatique pour le servic
 ## 1.3 active hello-armsom.service {#13-enable-hello-armsomservice}
 Saisissez la commande 'sudo systemctl list unit files - type=service | grep hello' pour vérifier si hello.service a été ajouté à la liste de services
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 Vous pouvez voir que le service Hello. est dans un état handicapé. S'il n'y a pas d'affichage après avoir entré la commande ci-dessus, le service que vous avez créé a un problème et doit être soigneusement étudié. Rechargez systemd et activez les services :

@@ -57,7 +57,7 @@ ExecutStart 필드는 hello armsom에 대한 자체 시작 스크립트를 정�
 ## 1.3 hello-armsom.service 활성화 {#13-enable-hello-armsomservice}
 'sudo systemctl list unit files - type=service | grep hello'를 사용하여 hello.service가 서비스 목록에 추가되었는지 확인합니다.
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 보시면 아시겠지만 안녕하세요. 서비스가 비활성화된 상태입니다. 위 명령어를 입력한 후에도 화면이 나오지 않는다면, 생성한 서비스에 문제가 있는 것이므로 면밀히 조사해야 합니다.

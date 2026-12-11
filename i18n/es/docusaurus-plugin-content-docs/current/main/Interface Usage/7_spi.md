@@ -78,8 +78,8 @@ Retire el `#` antes de dtoverlay, después de editar, guarde el archivo y salga 
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip
@@ -93,7 +93,7 @@ armsom@armsom:/boot# sudo reboot
 Después de habilitar el complemento del árbol de dispositivos SPI, reinicie la placa y use el archivo del dispositivo SPI para determinar si el controlador SPI se ha cargado correctamente.
 
 ```bash
-armsom@armsom-sige5:~$ ls /dev/spi*
+armsom@armsom:~$ ls /dev/spi*
 /dev/spidev4.1
 ```
 Los archivos de dispositivo correspondientes a SPI_0 son spidev0.0 y spidev0.1. La diferencia entre spidev0.0 y spidev0.1 radica en la señal de selección de chip. spidev0.0 usa CS0, spidev0.1 usa CS1 y el nodo de spid1 es/dev/spidev1.0.
@@ -223,17 +223,17 @@ int main(int argc, char *argv[])
 
 ```
 # Compile
-armsom@armsom-sige5:~$ gcc spi_selftest.c -o spi_selftest
+armsom@armsom:~$ gcc spi_selftest.c -o spi_selftest
 
 # Run
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)
 TX Buffer: hello the world ! ArmSoM is awesome!
 RX Buffer: hello the world ! ArmSoM is awesome!
 
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)

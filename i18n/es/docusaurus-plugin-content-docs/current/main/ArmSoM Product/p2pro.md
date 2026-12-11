@@ -263,34 +263,25 @@ Este artículo le ofrece una descripción general de la información del product
 
 ### Empezando {#getting-started}
 
-Antes de comenzar a utilizar ArmSoM-P2pro, prepare los siguientes elementos
+Prepara la placa ArmSoM-P2pro, elige una fuente de alimentación y reúne el material para el medio de arranque que vas a utilizar.
 
 #### Preparación de herramientas {#tool-preparation}
 
-* placa principal p2pro
-* Fuente de alimentación: USB Tipo-C
-  * Soporte 5V/2A
-* Instalación del sistema (elija uno) 
-  * Arranque de tarjeta MicroSD/tarjeta TF
-    * Tarjeta MicroSD/tarjeta TF, clase 10 o superior, al menos 8GB SDHC y lector de tarjetas
-    * Las siguientes son tarjetas TF de alta velocidad probadas y verificadas por el equipo ArmSoM
-      * SanDisk 32GB TF (MicroSD) (recomendado por el desarrollador)
-      * SanDisk 32GB TF (MicroSD) Grabadora de conducción y tarjeta de almacenamiento dedicada para vigilancia de seguridad (se recomienda funcionamiento a largo plazo)
-      * Sandisk TF 8G Clase 10 microSD
-      * Sandisk TF 128G Class10 microSD XC TF 128G 48MB/S:
-  * Arranque eMMC integrado  
-    * USB Cable de datos tipo C, puerto tipo P2pro conectado a la computadora, escribir imagen.
+| Uso | Material necesario |
+| --- | --- |
+| Alimentación | Fuente USB-C de 5 V / 2 A. Para alimentar la placa por Ethernet, utiliza el módulo PoE opcional de P2pro y una fuente PoE. |
+| Arranque desde microSD | Tarjeta microSD (TF) con una imagen del sistema, de al menos 8 GB y clase 10 o superior. Para grabar la imagen, necesitas un ordenador y un lector de tarjetas. |
+| Arranque desde eMMC | Instala el módulo eMMC opcional de P2pro. Para grabar una imagen, conecta la placa al ordenador con un cable de datos USB-A a USB-C. |
 
-#### Opciones opcionales {#optional-options}
+ArmSoM ha probado las siguientes tarjetas SanDisk: 8 GB clase 10, microSD de 32 GB para desarrollo, tarjetas de 32 GB para cámaras de vehículos y videovigilancia de uso continuo, y microSDXC de 128 GB (48 MB/s).
 
-* cable ethernet
-  * P2pro admite acceso Ethernet, hasta 100M.
-  * El cable de red se utiliza para conectar P2pro a la red local e Internet.
-* Wi-Fi inalámbrico
-  * P2pro admite acceso inalámbrico a Internet y admite 802.11 a/b/g/n/ac y BT5.0 (AP6256)
-* cables de audio
-  * Puedes reproducir audio a través de parlantes o auriculares usando un conector 3.5 mm estándar.
-* Cable de datos USB-A a USB-C
+#### Accesorios opcionales {#optional-options}
+
+| Uso | Material necesario |
+| --- | --- |
+| Red cableada | Cable Ethernet. El puerto admite hasta 100 Mbit/s. |
+| Wi-Fi / Bluetooth | El AP6256 integrado admite 802.11a/b/g/n/ac y Bluetooth 5.0. |
+| Salida de audio | Auriculares de 3,5 mm o altavoces activos con cable de audio. |
 
 ### Imagen parpadeante  {#image-flashing}
 
@@ -334,7 +325,7 @@ ping www.baidu.com
 - Si no puede hacer ping, intente
 
 ```bash 
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### Puerto serie de depuración    {#debug-serial-port}
@@ -355,11 +346,11 @@ La ubicación del puerto serie de depuración es el pin 9 y 11 del encabezado de
 #### WIFI {#wifi}
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | wifi p2pro       | 2.4G  | 5G |
@@ -371,15 +362,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. Activate Bluetooth
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following command to connect
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### Audio {#audio}
@@ -387,7 +378,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 **Ver tarjetas de sonido en el sistema: ** 
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -418,7 +409,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 **reproducir musica**
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB Interfaz   {#usb-interface}

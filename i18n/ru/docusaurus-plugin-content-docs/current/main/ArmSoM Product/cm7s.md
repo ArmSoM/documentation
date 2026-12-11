@@ -531,37 +531,26 @@ ArmSoM предоставляет следующие официальные об
 ## Руководство пользователя {#user-manual}
 ### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
 
-Прежде чем начать использовать продукт ArmSoM-CM7s-IO, подготовьте следующие предметы.
-
 #### Подготовка инструмента {#tool-preparation}
-* Источник питания
-* Установка системы (выберите один)
-  * Встроенный запуск eMMC
-    * Прошив кабель USB Type-C, используйте адаптер питания 12V для подачи питания на материнскую плату; Чтобы записать изображение с порта CM7s-IO Type-C на CM7s, необходимо соединить CM7s-IO и ПК кабелем USB Type-C и одновременно использовать адаптер питания 12V для питания CM7s-IO через его порт постоянного тока.
-  * Загрузка карты MicroSD/TF
-    * Карта MicroSD/TF, класс 10 или выше, минимум 8GB SDHC и устройство чтения карт
-    * Вот высокоскоростные TF-карты, протестированные и проверенные командой ArmSoM.
-      * Выделенная карта памяти SanDisk 32GB TF (MicroSD) для видеорегистратора и мониторинга безопасности (рекомендуется для долгосрочной эксплуатации)
-      * Карта памяти SanDisk 32GB TF (MicroSD) для видеорегистраторов и мониторинга безопасности (рекомендуется для длительного использования)
-      * SanDisk TF 8GB microSD класса 10 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Вы можете настроить CM7s как интерактивный компьютер с рабочим столом или как автономный компьютер, доступ к которому возможен только через сеть. Чтобы настроить CM7s в качестве автономного компьютера, вы настроите имя хоста, учетную запись пользователя, сетевое соединение и SSH во время первоначальной установки ОС. Если вы хотите использовать CM7s напрямую, вам потребуются следующие дополнительные аксессуары:
+Подготовьте блок питания. Для загрузки выберите встроенную память eMMC или карту microSD. Остальное оборудование зависит от способа работы.
 
-**Дополнительные опции**
-* Клавиатура и мышь
-* HDMI монитор и HDMI кабель
-* Ethernet-кабель
-* Модуль камеры
-  * Для камеры с полосой 4 мы рекомендуем [камера-модуль1](./armsom-camera-module1) модуль (OV13850).
-  * Для двухлинейной камеры IMX219 можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2).
-* ЖК-дисплей
-  * Мы рекомендуем [Дисплей 10 HD](./armsom-display-10-hd).
-* 3.5mm проводные наушники.
+| Сценарий | Что подготовить |
+| --- | --- |
+| Питание комплекта | CM7s + CM7s-IO V1.0 и блок питания (12 V DC). Нужен цилиндрический штекер с наружным диаметром 5,5 мм, подходящий к центральному штырю гнезда диаметром 2,0 мм. |
+| Запись во встроенную память eMMC | Подключите порт USB-C на CM7s-IO к компьютеру кабелем USB-C с передачей данных. Оставьте питание включённым во время записи. |
+| Загрузка с microSD | Карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше, и картридер. |
+| Работа за монитором | Монитор с входом HDMI, подходящий видеокабель, клавиатура и мышь. |
+| Удалённый доступ по SSH | При первой установке задайте имя узла, создайте учётную запись, настройте сеть и SSH. Для проводного подключения понадобится кабель Ethernet. |
+| Камера | Для OV13850 с четырьмя линиями подойдёт [ArmSoM Camera Module 1](./armsom-camera-module1). Для IMX219 с двумя линиями используйте [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). |
+| Дисплей MIPI | [Display 10 HD](./armsom-display-10-hd) |
+| Дополнительное оборудование | Проводная гарнитура с микрофоном и штекером 3,5 мм. |
+
+ArmSoM проверила карты SanDisk: microSD на 32 ГБ для разработки, карты на 32 ГБ для видеорегистраторов и систем наблюдения для непрерывной работы, 8 ГБ Class 10 и 128 ГБ Class 10 microSDXC (48 МБ/с).
 
 #### Источник питания {#power-supply}
 
-* Поддерживает адаптер питания постоянного тока 12V, 2.5mm
+Подключите блок питания 12 В постоянного тока к круглому разъёму на CM7s-IO. Центральный контакт — положительный.
 
 #### Аккаунт необходим для входа {#account-needed-to-log-in}
 | Имя пользователя | Пароль
@@ -739,7 +728,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. После установки используйте `df -h` для просмотра использования емкости диска USB и точки монтирования.
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -775,8 +764,8 @@ CM7s-IO имеет разъем M.2 Key M:
 
 После подключения устройства NVMe попробуйте смонтировать его во вновь созданный каталог. Успешное монтирование означает, что оно работает.
 ```
-root@armsom:/# mkdir temp
-root@armsom:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 3.7 Слот для карты Micro SD {#37-micro-sd-card-slot}
@@ -822,7 +811,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -832,7 +821,7 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ##### 1. Просмотрите звуковые карты системы. {#1-view-the-systems-sound-cards}
 
 ```bash
-root@armsom:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
   Subdevices: 1/1
@@ -884,20 +873,20 @@ CM7s имеет разъем 40 и GPIO, который совместим с н
 
 - После загрузки исходного кода WiringOP соберите и установите его, выполнив следующие команды:
 ```bash
-root@armsom:~# cd wiring-armbian/
-root@armsom:/wiring-armbian# chmod +x build
-root@armsom:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ chmod +x build
+armsom@armsom:~$ sudo ./build
 ```
 
 - После завершения сборки отредактируйте `/etc/armbian-release`, измените имя доски на `'armsom-cm7s'`, затем сохраните и выйдите.
 ```bash
-root@armsom:~# vi /etc/armbian-release
+armsom@armsom:~$ sudo vi /etc/armbian-release
 BOARD=armsom-cm7s
 ```
 
 - Результат `gpio readall` тестовая команда показана ниже.
 ```bash
- root@armsom:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+----------+--------+---+  ArmSoM-CM7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -929,27 +918,27 @@ BOARD=armsom-cm7s
 - Установите вывод GPIO в режим вывода. Аргументом является номер wPi, соответствующий выводу.
 
 ```bash
-root@armsom:/wiring-armbian# gpio mode 5 out
+armsom@armsom:~$ sudo gpio mode 5 out
 ```
 
 - Считайте текущий логический уровень соответствующего вывода.
 ```bash
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
 - Установите вывод GPIO для вывода высокого уровня. Затем измерьте напряжение на выводе мультиметром; значение 3.3 V указывает на успех.
 
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 1
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 1
+armsom@armsom:~$ sudo gpio read 5
 1
 ```
 
 - Установите вывод GPIO для вывода низкого уровня. Затем измерьте напряжение на выводе мультиметром; значение 0 V указывает на успех.
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 0
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 0
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
@@ -978,7 +967,7 @@ armsom@armsom:~$ echo heartbeat > /sys/class/leds/led-green-usr/trigger (restore
 - CM7s объединяет **LK8563S** РТК-чип. CM7s-IO также имеет встроенный разъем VRTC для батареи RTC.
 
 ```bash
-root@armsom:~# dmesg | grep -w rtc
+armsom@armsom:~$ sudo dmesg | grep -w rtc
 [    2.024480] rtc-hym8563 6-0051: rtc information is invalid
 [    2.032951] rtc-hym8563 6-0051: registered as rtc0
 [    2.033959] rtc-hym8563 6-0051: setting system clock to 2021-01-01T12:00:00 UTC (1609502400)
@@ -988,22 +977,22 @@ root@armsom:~# dmesg | grep -w rtc
 
 ```bash
 // Read the current time from the RTC chip
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 
 // View the current system time
-root@armsom:~# date
+armsom@armsom:~$ date
 Tue Apr 28 07:26:38 AM CST 2026
 
 // Set the system time
-root@armsom:~# date -s "2026-10-12 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-10-12 10:30:00"
 Mon Oct 12 10:30:00 AM CST 2026
 
 // Write the current system time to the RTC
-root@armsom:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 // Read the RTC chip's time again
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-10-12 10:30:45.494092+08:00
 ```
 
@@ -1011,7 +1000,7 @@ root@armsom:~# hwclock -r -f /dev/rtc0
 - Если батарея RTC не подключена, следующая команда покажет, что время сброшено, поскольку RTC потерял питание и данные.
 
 ```bash
-root@armsom:~# sudo hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 ```
 
@@ -1194,7 +1183,7 @@ python3 cm7s-dual-camera-preview.py
 2. Изображение Linux по умолчанию не включает конфигурацию ЖК-дисплея MIPI. Чтобы использовать ЖК-дисплей MIPI, включите его вручную.
 
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 #dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-display-1200x1900-10.1hd-overlay.dtbo
 ```
 Раскомментируйте эту строку, сохраните и выйдите, затем перезагрузитесь. ЖК-дисплей должен загореться.

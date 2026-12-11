@@ -57,8 +57,8 @@ Retire el `#` antes de dtoverlay, después de editar, guarde el archivo y salga 
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 -Verifique si ArmSoM Pantalla 10 HD está habilitado**
@@ -594,28 +594,28 @@ Actualmente, no utilice el logotipo de inicio de DP con interfaz tipo C.
 En el directorio/sys/class/drm, puede ver las distintas tarjetas registradas por el controlador, donde card0-DP-1 son dispositivos de visualización DP
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/
+armsom@armsom:~$  ls /sys/class/drm/
 card0  card0-DP-1  card0-HDMI-A-1  card0-Writeback-1  card1  renderD128  renderD129  version
 ```
 
 Tomando card0-DP-1 como ejemplo, se registra el siguiente contenido:
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/card0-DP-1/
+armsom@armsom:~$  ls /sys/class/drm/card0-DP-1/
 device  dpms  edid  enabled  modes  power  status  subsystem  uevent
 ```
 
 **Habilitar para ver el estado habilitado:**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/enabled
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/enabled
 disabled
 ```
 
 **Estado Ver estado de conexión:**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/status
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/status
 disconnected
 ```
 

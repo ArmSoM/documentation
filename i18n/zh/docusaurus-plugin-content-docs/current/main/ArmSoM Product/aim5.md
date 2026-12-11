@@ -486,37 +486,25 @@ AIM-IO使用手册，帮助用户了解 AIM 产品的基本使用和需要的准
 
 ### 入门准备 {#aim-io-入门准备}
 
-在开始使用 ArmSoM-AIM 产品之前，请准备好以下物品
-
 #### 工具准备 {#aim-io-工具准备}
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-C数据线，从 typec 端口在ArmSoM-AIM系列上写入镜像，您需要Type-C数据线连接 ArmSoM-AIM 和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将 ArmSoM-AIM 设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将 ArmSoM-AIM 设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 ArmSoM-AIM，则需要以下附加配件：
+先给套件准备电源，再从板载 eMMC 和 microSD 中选择一种启动方式。其余设备按用途准备。
 
-**可选选项**
-* 键盘 & 鼠标
-* HDMI显示器和HDMI线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 推荐使用 [camera-module1](./armsom-camera-module1) 模组。
-* LCD显示屏
-  * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
+| 使用场景 | 需要准备什么 |
+| --- | --- |
+| 套件供电 | AIM5 + AIM-IO V1.1，以及 12 V / 2–3 A 直流电源适配器。圆头插头外径 5.5 mm、内径 2.0 mm。 |
+| 写入板载 eMMC | 用支持数据传输的 USB-C 线将 AIM-IO 的 USB-C 接口连接到电脑，烧录时保持供电。 |
+| 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
+| 本地桌面 | HDMI 或 DisplayPort 显示器、配套视频线、键盘和鼠标。 |
+| 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
+| 摄像头 | [ArmSoM Camera Module 1](./armsom-camera-module1)（OV13850） |
+| MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
 #### 电源 {#aim-io-电源}
 
-AIM-IO 载板的 DC 输入使用 12V/2-3A 高质量电源，并需满足载板规定的接口与供电模式。这是载板输入规格，不是核心板供电电压；核心板供电请参阅[核心板供电建议](#module-power-supply)。
-
-将电源插入DC Barrel插孔, 请确保使用正确端口！
+将电源接到 AIM-IO 载板的 DC 圆口。单独设计核心板供电时，请参阅[核心板供电建议](#module-power-supply)。
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -785,7 +773,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 3. 在ArmSoM-AIM 的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -819,7 +807,7 @@ ArmSoM-AIM 启动后查看 IP 地址有三种方法：
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms

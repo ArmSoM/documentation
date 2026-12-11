@@ -20,41 +20,25 @@ slug: /aim-family-started
 
 ## はじめに {#getting-started}
 
-AIM 開発キットの使用を開始する前に、以下のものを準備してください。
-
 ### ツールの準備 {#tools-preparation}
-* 電源
-* システムのインストール (1 つ選択)
-  * オンボード eMMC ブート
-    * USB Type-C データ ケーブル: Type-C ポートから AIM 開発キットにイメージを書き込みます。 AIM 開発キットを PC に接続するには、Type-C データ ケーブルが必要です。
-  * microSD/TFカードブート
-    * MicroSD/TF カード: クラス 10 以上、少なくとも 8GB SDHC、およびカード リーダー。
-    * 以下は、ArmSoM チームによってテストおよび検証された高速 TF カードです。
-      * SanDisk 32GB TF (MicroSD) (開発者向けに推奨)
-      * SanDisk 32GB TF (MicroSD) ドライブレコーダー & セキュリティ監視カード (長期稼働に推奨)
-      * サンディスク TF8G クラス10 microSD 
-      * サンディスク TF128G クラス10 microSD XC TF128G 48MB/S
 
-AIM 開発キットは、対話型デスクトップ コンピューターまたはネットワーク経由でのみアクセスできるヘッドレス コンピューターとしてセットアップできます。 AIM 開発キットをヘッドレス コンピューターとしてセットアップするには、OS を初めてインストールするときにホスト名、ユーザー アカウント、ネットワーク接続、および SSH を構成します。 AIM 開発キットを直接使用する場合は、次の追加アクセサリが必要になります。
+キット用の電源を用意し、起動先として内蔵 eMMC または microSD のいずれかを選びます。周辺機器は用途に合わせて用意してください。
 
-**オプション品**
-* キーボードとマウス
-* HDMIモニターとHDMIケーブル
-* DPモニターとDPケーブル
-* イーサネットケーブル
-* カメラモジュール
-  * を使用することをお勧めします。 [カメラモジュール1](./armsom-camera-module1).
-* 液晶ディスプレイ
-  * を使用することをお勧めします。 [ディスプレイ 10 HD](./armsom-display-10-hd).
+| 用途 | 用意するもの |
+| --- | --- |
+| キットの電源 | (AIM5 / AIM7) + AIM-IO V1.1 と、DC 12 V / 2–3 A の電源アダプター。丸型プラグは外径 5.5 mm、内径 2.0 mm。 |
+| 内蔵 eMMC への書き込み | AIM-IO の USB-C ポートと PC をデータ転送対応の USB-C ケーブルで接続します。書き込み中は電源を接続したままにします。 |
+| microSD からの起動 | 8 GB 以上、Class 10 以上の microSD（TF）カードとカードリーダー。 |
+| ローカルデスクトップ | HDMI または DisplayPort 対応モニター、対応する映像ケーブル、キーボード、マウス。 |
+| SSH によるリモート接続 | 初期設定時にホスト名、ユーザーアカウント、ネットワーク、SSH を設定します。有線接続には Ethernet ケーブルを用意します。 |
+| カメラ | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI ディスプレイ | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microSD、連続運転用の 32 GB ドライブレコーダー・監視カメラ用カード、8 GB Class 10、128 GB Class 10 microSDXC（48 MB/s）です。
 
 ### 電源 {#power-supply}
 
-以下の表は、AIM 開発キットに電力を供給するために必要な電力仕様を示しています。正しい電力モードを提供する高品質の電源を使用できます。
-
-| モデル        | 推奨電力（電圧/電流） | パワーモード |
-| ------------ | ----------------------------------- | ---------- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DCアダプター、2.5mm |
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DCアダプター、2.5mm |
+AIM5 または AIM7 を AIM-IO に装着する場合は、キャリアボードの DC ジャックに DC 12 V、2～3 A のアダプターを接続します。
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -90,7 +74,7 @@ AIM 開発キットは複数のシステム イメージをサポートしてお
 3. IP アドレスを表示するには、ArmSoM-AIM Linux システムで次のコマンドを使用します。
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 ```
 
 HDMI ディスプレイを接続して実行すると、IP アドレスを見つけることができます。 `ip a`を使用して、 [デバッグシリアルポート](#1-debug-serial-port)、またはルーターの管理ページを表示します。ボードがルーターに表示されない場合は、Linux が起動していることを確認し、イーサネット ケーブルを確認または交換して、可能であれば別のルーターを試してください。
@@ -104,7 +88,7 @@ ArmSoM-AIM での DHCP アドレスの割り当てには追加の設定は必要
 使用する `ping` ネットワーク接続を確認します。プレス <kbd>Ctrl</kbd>+<kbd>C</kbd> それを止めるために。
 
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### 3. HDMI {#3-hdmi}
@@ -155,13 +139,13 @@ USB ハブを接続して、USB ポートの数を拡張できます。
 2. 次のコマンドを実行すると、 `sdX` ドライブが認識されたときのデバイス:
 
 ```bash
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 ```
 
 3. ドライブをマウントしてそのファイルを表示します。
 
 ```bash
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 使用する `df -h` 容量とマウントポイントを確認します。

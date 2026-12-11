@@ -266,14 +266,21 @@ ArmSoM organizes its official images by board. On Google Drive, open `ArmSoM-For
 ## User Manual  
 
 ### Tools Preparation
-* ​​Power Supply (Choose either):​​
-  * DC IN 12V/1A
-  * Type-C 5V/2A
-* ​System Installation (Choose either):​​
-  * ​​Boot from onboard eMMC:​​
-  * USB Type-C data cable (to connect the Forge series device and a PC via the Type-C port for image burning).
-* ​Boot from MicroSD/TF card:​​
-  * MicroSD/TF card (Class 10 or higher, at least 8GB SDHC) and a card reader.
+
+Start with the ArmSoM-Forge1 board. Choose one power source, then prepare the items for your boot medium.
+
+| Use | What to prepare |
+| --- | --- |
+| Power (choose one) | A 12 V DC adapter (5.5 mm plug outer diameter, 2.0 mm center pin on jack J1) or a 5 V / 2 A USB-C supply. |
+| Boot from microSD | A microSD (TF) card with a system image, at least 8 GB and Class 10 or faster. To write the card yourself, use a computer and a card reader. |
+| Boot from onboard storage | Use the storage fitted to the board. To flash an image, connect a computer to the Forge1 USB-C programming port with a USB-C data cable. |
+
+**Optional accessories**
+
+| Use | What to prepare |
+| --- | --- |
+| Serial debugging | A USB-to-TTL serial cable for boot logs and console access. |
+| Wired network | An Ethernet cable to connect the Forge1 to a router or switch. |
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -320,7 +327,7 @@ Connect the USB-to-TTL serial cable as shown below:
 2. The system will automatically assign an IP address to the Ethernet interface via DHCP on startup.  
 3. To view the IP address in Forge1’s Linux system:  
 ```bash  
-root@armsom:/# ip a  
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
     inet 127.0.0.1/8 scope host lo  
@@ -337,7 +344,7 @@ root@armsom:/# ip a
 
 4. Use the `ping` command to verify network connectivity (press `Ctrl+C` to exit):  
 ```bash  
-root@armsom:/# ping www.baidu.com  
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes  
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms  
 ...  
@@ -355,24 +362,24 @@ PING www.baidu.com (183.2.172.17): 56 data bytes
 1. Insert a USB flash drive or external HDD into the Forge1’s USB port.  
 2. Verify detection with:  
 ```bash  
-root@armsom:/# cat /proc/partitions | grep "sd*"  
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name  
    8        0  122880000 sda  
 ```  
 3. Mount the USB drive:  
 ```bash  
-root@armsom:/# sudo mount /dev/sda1 /test/  
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```  
 4. Check usage and mount point:  
 ```bash  
-root@armsom:/test# df -h | grep "sd"  
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test  
 ```  
 
 ### Audio  
 **List Audio Devices**  
 ```bash  
-root@armsom:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0  
 ```  
@@ -393,23 +400,23 @@ aplay t.wav
 
 **Verify RTC Device**  
 ```bash  
-root@armsom:/# dmesg | grep rtc  
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: registered as rtc0  
 ```  
 
 **Sync System Time to RTC**  
 ```bash  
-root@armsom:/# hwclock -r                # Read RTC time  
-root@armsom:/# hwclock -w                # Write system time to RTC  
-root@armsom:/# poweroff  
+armsom@armsom:~$ sudo hwclock -r                # Read RTC time
+armsom@armsom:~$ sudo hwclock -w                # Write system time to RTC
+armsom@armsom:~$ sudo poweroff
 ```  
 
 **Post-Reconnection Check**  
 After reconnecting the RTC battery:  
 ```bash  
-root@armsom:/# hwclock -r  
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-root@armsom:/# date  
+armsom@armsom:~$ date
 Fri Nov 3 10:36:01 UTC 2023  
 ```  
 
@@ -424,7 +431,7 @@ Fri Nov 3 10:36:01 UTC 2023
 ### CAN FD  
 **List Network Interfaces**  
 ```bash  
-root@armsom:/# ifconfig -a  
+armsom@armsom:~$ ifconfig -a
 can0: <NOARP,MTU=16> ...  
 ```  
 

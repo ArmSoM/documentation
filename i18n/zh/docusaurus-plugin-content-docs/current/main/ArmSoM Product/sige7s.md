@@ -424,32 +424,24 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 ## 使用手册
 ### 1. 入门准备
 
-在开始使用 ArmSoM-Sige 产品之前，请准备好以下物品
+如果板上已有可启动的系统，直接准备电源和访问设备即可。需要安装系统时，再选择 eMMC 或 microSD，并下载与板型匹配的镜像。
 
 #### 工具准备
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-c线供电、USB 双公头线烧录，从 USB3.0 端口在Sige7s上写入镜像，您需要使用USB 双公线连接 Sige系列和 PC，同时使用USB Type-c线连接Sige7s的type-c口供电。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将 Sige 设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将 Sige 设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 Sige，则需要以下附加配件：
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 烧录 eMMC | 已安装的 eMMC 模块、电脑和 USB-A 双公头数据线。电脑接蓝色 USB 3.0 双层接口的上层（离电路板较远的一层），USB-C 单独接电源。准备一个跳线帽或一根杜邦线，用于短接烧录引脚。 |
+| 从 microSD 启动 | 电脑、读卡器及容量至少 8 GB、Class 10 或更高等级的 microSD（TF）卡。 |
+| 本地桌面 | HDMI 或 DisplayPort 显示器、配套的 HDMI 或 Mini DP 转接线，以及 USB 键盘和鼠标。 |
+| 通过 SSH 远程访问 | 首次设置主机名、用户账号和网络连接，并启用 SSH。使用有线网络时准备网线。 |
 
-**可选配件**
-* 键盘 & 鼠标
-* HDMI显示器、DP 显示器、 HDMI线和 DP 线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 推荐使用 imx219 模组。
-* LCD显示屏
-  * 推荐使用微雪7寸 800×480 LCD 屏。
-* 3.5mm带麦克风功能有线耳机。
+**ArmSoM 已测试的 SanDisk 卡**
+
+8 GB Class 10、32 GB（开发用）、32 GB 行车记录仪/安防监控卡（长期运行用）、128 GB Class 10 microSDXC（48 MB/s）。
+
+**按需选配**
+
+- 摄像可选 IMX219 模组，DSI 显示可选微雪 7 英寸 800 × 480 屏幕，音频可选带麦克风的 3.5 mm 有线耳机。
 
 #### 电源
 
@@ -460,7 +452,7 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 | Sige7s | 5V/3A |  USB Type-C |
 
 
-将电源插入标有“PWR IN”的端口, 请确保使用正确端口！
+将电源插入标有“POWER IN”的端口, 请确保使用正确端口！
 
 #### 登录系统所需账号
 | 用户名 | 密码
@@ -474,50 +466,83 @@ ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到em
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
 #### 2.1 将固件烧录到emmc
-- ArmSoM-sige7s进入烧录模式需要按如下图方式短接，若要进入Maskrom模式则将Maskrom引脚与GND引脚短接，若要进入Loader模式则将Recovery引脚与GND引脚短接。                                      
-- ArmSoM-sige7s烧录使用USB双公线，一端接板载USB3.0接口，另一端接电脑端，同时接USB Type-C线给开发板供电。                            
-![armsom-sige7s-burn_image](/img/sige/armsom-sige7s-burn-image.png)   
+- 要进入 Maskrom 模式，用跳线帽或一根杜邦线短接 Maskrom 和 GND。要进入 Loader 模式，则短接 Recovery 和 GND。
+- 烧录时，用 USB-A 双公头数据线将电脑连接到蓝色 **USB 3.0 上层接口**（双层插座中离电路板较远的一层）。将电源接到标有 POWER IN 的 USB-C 供电口。
 
-<div className="armsom-image-caption">armsom-sige7s-burn_image</div>
+<div className="sige7s-flash-figure">
+
+[![Sige7S 烧录接线图。USB 3.0 上层接口连接电脑，USB-C 供电。跳线排针从左到右为 Loader（Recovery）、GND、Maskrom。](/img/sige/sige7s-flashing.webp)](/img/sige/sige7s-flashing.webp)
+
+</div>
 
 
 1. 按上述操作连接好以后，我们先安装USB驱动，打开RK驱动助手(DriverAssitant)，执行①②③操作：                      
-![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver.png)         
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver.png)
 
 <div className="armsom-image-caption">armsom-sige7s-usb-driver</div>
 
+</div>
+
 2. 安装完驱动后，打开烧录工具RKDevTool，观察④处识别为哪种模式，若显示为Maskrom模式或Loader模式，则可以点击①处选择固件，然后点击②处升级，直到右边信息栏显示固件升级完成即可                                                   
-![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool.png)                            
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool.png)
 
 <div className="armsom-image-caption">armsom-sige7s-rkdevtool</div>
 
+</div>
+
 3. 若上面④处显示“发现一个ADB设备”，想要切换为烧录模式，点击图中的③切换，直到显示“切换Rockusb成功”后，
 等待一会，即可看到④处显示为Maskrom模式或Loader模式，此时即可回到第二步升级固件操作                  
+
+<div className="sige7s-flash-figure">
+
 ![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode.png)
 
 <div className="armsom-image-caption">armsom-sige7s-returnmode</div>
 
+</div>
+
 
 #### 2.2 将固件烧录到SD卡
 - 将SD卡插入SD读卡器，接入电脑后，双击运行SD_Firmware_Tool.exe，执行①②③操作：               
+
+<div className="sige7s-flash-figure">
+
 ![armsom-sige7s-sdflash](/img/general-tutorial/armsom-sige7s-sdflash.png)
 
 <div className="armsom-image-caption">armsom-sige7s-sdflash</div>
+
+</div>
 
 
 #### 2.3 擦除SPIFlash
 - 有时可能会遇到固件升级失败或异常、eMMC或SPI Nor Flash中残留的引导数据干扰了新系统的启动时，我们可以尝试先擦除Flash数据来强制设备进入Maskrom模式，然后重新烧录固件，可以按照如下方式操作：                                         
 
 1. ①打开烧录工具RKDevTool，②选择高级功能，③选择MiniLoaderAll.bin固件，④点击下载，等待下载完成即可
-![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin.png)                   
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin.png)
 
 <div className="armsom-image-caption">armsom-sige7s-loadbin</div>
 
+</div>
+
 
 2. ⑤选择存储设备为 SPINOR，⑥点击切换存储，⑦点击擦除所有，等待擦除完毕即可
-![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash.png) 
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash.png)
 
 <div className="armsom-image-caption">armsom-sige7s-eraseflash</div>
+
+</div>
 
 
 
@@ -832,7 +857,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>展开完整代码 / 命令与输出（原文保留）</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. 使能蓝牙控制器
 [bluetooth]# power on    
@@ -976,7 +1001,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -1046,7 +1071,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -1098,14 +1123,14 @@ Sige 提供了一个40pin针脚的GPIO座子，兼容于市面上大部分传感
 
 - 下载好 wiringOP 代码后，先编译安装，执行如下命令：
 ```bash
-armsom@armsom:/$ cd wiring-armbian/
-armsom@armsom:/wiring-armbian$ ./build clean
-armsom@armsom:/wiring-armbian$ ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ ./build clean
+armsom@armsom:~$ ./build
 ```
 
 - 编译完成后，测试 gpio readall 命令的输出如下
 ```bash
- armsom@armsom:/wiring-armbian$ gpio readall
+ armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1137,27 +1162,27 @@ armsom@armsom:/wiring-armbian$ ./build
 - 设置 GPIO 口为输出模式，其中第三个参数需要输入引脚对应的 wPi 的序号
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio mode 5 out
+armsom@armsom:~$ gpio mode 5 out
 ```
 
 - 读取对应引脚当前的电平状态
 ```bash
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio read 5
 0
 ```
 
 - 设置 GPIO 口输出高电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 3.3v，说明设置高电平成功
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 1
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 1
+armsom@armsom:~$ gpio read 5
 1
 ```
 
 - 设置 GPIO 口输出低电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 0v，说明设置低电平成功
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 0
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 0
+armsom@armsom:~$ gpio read 5
 0
 ```
 
@@ -1254,15 +1279,15 @@ imx219摄像头接开发板的MIPI-CSI接口，如图所示：
 
 1. 系统默认关闭摄像头功能，若要打开，需要按如下操作打开MIPI-CSI摄像头overlay
 ```bash
-root@armsom:~# vi /boot/uEnv/uEnvarmsom-sige7s.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
 找到这部分，将下面这行解除注释即可启用overlay:
 #dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-root@armsom:~# reboot    #保存退出后重启
+armsom@armsom:~$ sudo reboot    #保存退出后重启
 ```
 
 2. 打开摄像头配置后，我们先查看驱动是否正常加载
 ```bash
-root@armsom:~# dmesg | grep imx219        
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
 [    2.333293] imx219 8-0010: module_facing == front
 [    2.333306] imx219 8-0010: module_name == GEIR180089
@@ -1373,11 +1398,11 @@ interactive conservative ondemand userspace powersave performance schedutil
 
 ###### 设置手动定频
 ```bash
-root@armsom:~# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 600000   //查看当前频率
-root@armsom:~# echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  //手动定频模式：userspace
-root@armsom:~# echo 1608000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  设置频率为1608000 
-root@armsom:~# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 1608000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # 设置频率为1608000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # 确认是否设置成功
 1608000
 ```
 其他两组CPU也是类似的方式进行设置，操作对应的节点即可。
@@ -1385,85 +1410,85 @@ root@armsom:~# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  // 
 ###### GPU定频
 ###### GPU的节点路径
 ```bash
-root@armsom:~# ls /sys/class/devfreq/fb000000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
 available_frequencies  governor  name              target_freq
 available_governors    load      polling_interval  timer
 cur_freq               max_freq  power             trans_stat
 device                 min_freq  subsystem         uevent
-root@armsom:~# cat /sys/class/devfreq/fb000000.gpu/available_frequencies // 获取GPU支持的频点
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies // 获取GPU支持的频点
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000  
-root@armsom:~# cat /sys/class/devfreq/fb000000.gpu/available_governors // 获取GPU运行的模式
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors // 获取GPU运行的模式
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是通用按需调频模式：simple_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频
 ```bash
-root@armsom:~# cat /sys/class/devfreq/fb000000.gpu/cur_freq //查看当前频率
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq //查看当前频率
 300000000
-root@armsom:~# echo userspace > /sys/class/devfreq/fb000000.gpu/governor  // 手动定频模式：userspace
-root@armsom:~# echo 600000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq  // 设置频率为600000000
-root@armsom:~# cat /sys/class/devfreq/fb000000.gpu/cur_freq  // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # 设置频率为600000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  // 确认是否设置成功
 600000000
 ```
 
 ###### NPU定频
 ###### NPU的节点路径
 ```bash
-root@armsom:~# ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  device    max_freq  power        trans_stat
 available_governors    governor  min_freq  subsystem    uevent
 cur_freq               load      name      target_freq
-root@armsom:~# cat /sys/class/devfreq/fdab0000.npu/available_frequencies  // 获取NPU支持的频点
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  // 获取NPU支持的频点
 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom:~# cat /sys/class/devfreq/fdab0000.npu/available_governors // 获取NPU运行的模式 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors // 获取NPU运行的模式
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是按需调频模式：rknpu_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频
 ```bash
-root@armsom:~# cat /sys/class/devfreq/fdab0000.npu/cur_freq //查看当前npu频率
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq //查看当前npu频率
 1000000000
-root@armsom:~# echo userspace > /sys/class/devfreq/fdab0000.npu/governor // 手动定频模式：userspace 
-root@armsom:~# echo 600000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // 设置频率为600000000
-root@armsom:~# cat /sys/class/devfreq/fdab0000.npu/cur_freq  // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # 设置频率为600000000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  // 确认是否设置成功
 600000000
-root@armsom:~# cat /sys/kernel/debug/rknpu/load // 查看NPU的负载
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # 查看NPU的负载
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ###### DDR定频
 ###### DDR的节点路径
 ```bash
-root@armsom:~# ls /sys/class/devfreq/dmc/
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  downdifferential  min_freq   system_status  upthreshold
 available_governors    governor          name       target_freq
 cur_freq               load              power      trans_stat
 device                 max_freq          subsystem  uevent
-root@armsom:~# cat /sys/class/devfreq/dmc/available_frequencies // 获取DDR支持的频点
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies // 获取DDR支持的频点
 528000000 1068000000 1560000000 2112000000
-root@armsom:~# cat /sys/class/devfreq/dmc/available_governors // 获取DDR运行的模式
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors // 获取DDR运行的模式
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 默认是按需频模式：dmc_ondemand（恢复的话设置为该模式即可）
 
 ###### 设置手动定频
 ```bash
-root@armsom:~# cat /sys/class/devfreq/dmc/cur_freq // 查看当前频率
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq // 查看当前频率
 528000000
-root@armsom:~# echo userspace > /sys/class/devfreq/dmc/governor // 手动定频模式：userspace
-root@armsom:~# echo 1560000000 > /sys/class/devfreq/dmc/userspace/set_freq  // 设置频率为1560000000
-root@armsom:~# cat /sys/class/devfreq/dmc/cur_freq   // 确认是否设置成功
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # 手动定频模式：userspace
+armsom@armsom:~$ echo 1560000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # 设置频率为1560000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   // 确认是否设置成功
 1560000000
 ```
 
 ##### 性能模式
 ```bash
-root@armsom:~# echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom:~# echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom:~# echo performance > /sys/class/devfreq/dmc/governor
-root@armsom:~# echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

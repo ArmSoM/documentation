@@ -316,8 +316,6 @@ CM1 회로도, DXF 파일 및 기타 하드웨어 리소스를 받으세요.
 
 ## 사용설명서 {#user-manual}
 
-CM1-IO 사용을 시작하기 전, 다음 사항을 준비해주세요.
-
 :::tip
 
 다음 텍스트는 CM1 키트를 사용하여 CM1+CM1-IO를 나타냅니다.
@@ -325,18 +323,19 @@ CM1-IO 사용을 시작하기 전, 다음 사항을 준비해주세요.
 :::
 
 ### 도구 준비 {#tool-preparation}
-* 5/12v 전원 공급 장치
-* 시스템 설치
-  * 온보드 NAND 시작
-    * USB Type-C 데이터 케이블, Type-C 포트의 이미지를 CM1 키트에 쓰려면 CM1 키트와 PC를 연결하려면 Type-C 데이터 케이블이 필요합니다.
-  * MicroSD 카드/TF 카드 시작
 
+키트 전원을 준비한 뒤 내장 NAND 또는 microSD 중 하나를 부팅 매체로 선택합니다. 나머지 장비는 사용 목적에 따라 준비하세요.
 
-**선택적 옵션**
-* USB 직렬 포트로 변환
-* 이더넷
-* LCD 디스플레이 화면
-* 오디오 케이블
+| 사용 목적 | 준비물 |
+| --- | --- |
+| 키트 전원 | CM1 + CM1-IO V1.1 및 12 V DC / 2 A 전원 어댑터. 외경이 5.5 mm이고 잭의 중심 핀(직경 2.0 mm)에 맞는 원형 플러그를 사용합니다. |
+| 내장 NAND에 이미지 쓰기 | 데이터 전송을 지원하는 USB-C 케이블로 CM1의 USB-C 포트와 PC를 연결합니다. 이미지를 쓰는 동안 전원을 유지하세요. |
+| microSD로 부팅 | 용량 8 GB 이상, Class 10 이상인 microSD(TF) 카드와 카드 리더기. |
+| 선택 주변기기 | 직렬 콘솔에는 USB-TTL 어댑터를 사용합니다. 필요에 따라 이더넷 케이블, LCD, 0.8 mm 단자용 오디오 케이블 또는 3.5 mm 헤드폰을 준비합니다. |
+
+ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
+
+CM1 모듈만 사용하는 경우에는 모듈의 USB-C 포트에 5 V를 공급할 수 있습니다.
 
 ### 연소방식 선택 {#selection-of-burning-method}
 <div class="cards">
@@ -356,6 +355,8 @@ CM1-IO 사용을 시작하기 전, 다음 사항을 준비해주세요.
 ## 인터페이스 사용법 {#interface-usage}
 
 CM1 키트를 처음 사용하시는 경우, 각 제품의 사용법을 숙지하시기 바랍니다. [하드웨어 인터페이스](#cm1-io-hardware-interface).
+
+Buildroot에서 `root`로 로그인한 경우 아래 명령에서 `sudo`를 생략하세요.
 
 ### 디버그 포트 {#debug-port}
 
@@ -378,7 +379,7 @@ PC는 또한 adb 디버깅을 위해 Type-C 인터페이스에 연결할 수 있
 2. 시스템이 시작되면 다른 구성이 필요하지 않고 DHCP를 통해 이더넷 카드에 IP 주소가 자동으로 할당됩니다.
 3. CM1 Kit의 Linux 시스템에서 IP 주소를 보는 명령어는 다음과 같습니다.
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -397,7 +398,7 @@ root@armsom:/# ip a
 
 네트워크 연결을 테스트하는 명령은 다음과 같습니다. Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -419,9 +420,9 @@ Wi-Fi 스테이션 모드는 Wi-Fi 장치가 Wi-Fi 네트워크에 연결되어 
 <summary>전체 명령 및 터미널 출력 보기</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -459,7 +460,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -513,7 +514,7 @@ connmanctl> exit #Exit the terminal.
 성공적으로 연결한 후 ifconfig 명령을 사용하여 wlan0에서 얻은 IP 주소를 확인합니다.
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT {#bt}
@@ -521,7 +522,7 @@ root@armsom:/# ping www.baidu.com
 **1. 블루투스 보기**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -541,15 +542,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **블루투스ctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **연결하려면 다음 명령을 입력하십시오.**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB {#usb}
@@ -558,20 +559,20 @@ root@armsom:/# pair yourDeviceMAC
 1. 먼저 USB 플래시 드라이브 또는 USB 휴대용 하드 드라이브를 CM1 키트의 USB 인터페이스에 삽입합니다.
 2. 다음 명령어를 실행하여 sdX 출력이 보이면 USB 드라이브 인식이 성공한 것입니다.
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. mount 명령을 사용하여 USB 드라이브를 /mnt에 마운트한 후 USB 드라이브에 있는 파일을 볼 수 있습니다.
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. 장착 후 다음을 사용할 수 있습니다. `df - h` USB 플래시 드라이브의 용량 사용량 및 장착 지점을 보는 명령
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -581,7 +582,7 @@ root@armsom:/mnt# df -h | grep "sd"
 시스템의 사운드 카드를 확인하십시오.
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

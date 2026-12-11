@@ -266,14 +266,21 @@ ArmSoM では公式画像をボードごとに整理しています。 Googleド
 ## ユーザーマニュアル   {#user-manual}
 
 ### ツールの準備 {#tools-preparation}
-* 電源 (いずれかを選択):
-  * DC IN 12V/1A
-  * タイプ-C 5V/2A
-* システムのインストール (いずれかを選択):
-  * オンボード eMMC から起動:
-  * USB Type-C データ ケーブル (イメージ書き込みのために Type-C ポート経由で Forge シリーズ デバイスと PC を接続するため)。
-* MicroSD/TF カードから起動します:
-  * MicroSD/TF カード (クラス 10 以上、少なくとも 8GB SDHC) およびカード リーダー。
+
+ArmSoM-Forge1 本体を用意し、電源を1種類選びます。起動に使うメディアに合わせて、下表の機材を準備してください。
+
+| 用途 | 用意するもの |
+| --- | --- |
+| 電源（いずれか1つ） | 12 V の DC アダプター（丸型プラグの外径 5.5 mm、ジャック J1 のセンターピン径 2.0 mm）、または 5 V / 2 A の USB-C 電源。 |
+| microSD から起動 | システムイメージを書き込んだ 8 GB 以上、Class 10 以上の microSD（TF）カード。自分で書き込む場合は PC とカードリーダーも用意します。 |
+| 基板上のストレージから起動 | 基板に搭載されているストレージを使用します。イメージを書き込むときは、USB-C データケーブルで PC と Forge1 の書き込み用 USB-C 端子を接続します。 |
+
+**用途別の周辺機器**
+
+| 用途 | 用意するもの |
+| --- | --- |
+| シリアルデバッグ | 起動ログの確認やコンソール接続に使う USB–TTL シリアルケーブル。 |
+| 有線ネットワーク | Forge1 をルーターやスイッチに接続する Ethernet ケーブル。 |
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -320,7 +327,7 @@ ArmSoM-Forge1 製品を初めて使用する場合は、以降のコンテンツ
 2. システムは起動時に DHCP 経由でイーサネット インターフェイスに IP アドレスを自動的に割り当てます。  
 3. Forge1 の Linux システムの IP アドレスを表示するには:  
 ```bash  
-root@armsom:/# ip a  
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
     inet 127.0.0.1/8 scope host lo  
@@ -337,7 +344,7 @@ root@armsom:/# ip a
 
 4. を使用します。 `ping` ネットワーク接続を確認するコマンド ( `Ctrl+C` 終了します):  
 ```bash  
-root@armsom:/# ping www.baidu.com  
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes  
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms  
 ...  
@@ -355,24 +362,24 @@ PING www.baidu.com (183.2.172.17): 56 data bytes
 1. USB フラッシュ ドライブまたは外付け HDD を Forge1 の USB ポートに挿入します。  
 2. 次の方法で検出を確認します。  
 ```bash  
-root@armsom:/# cat /proc/partitions | grep "sd*"  
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name  
    8        0  122880000 sda  
 ```  
 3. USB ドライブをマウントします。  
 ```bash  
-root@armsom:/# sudo mount /dev/sda1 /test/  
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```  
 4. 使用状況とマウント ポイントを確認します。  
 ```bash  
-root@armsom:/test# df -h | grep "sd"  
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test  
 ```  
 
 ### オーディオ   {#audio}
 **オーディオデバイスのリストを表示する**  
 ```bash  
-root@armsom:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0  
 ```  
@@ -393,23 +400,23 @@ aplay t.wav
 
 **RTC デバイスの検証**  
 ```bash  
-root@armsom:/# dmesg | grep rtc  
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: registered as rtc0  
 ```  
 
 **システム時刻を RTC に同期する**  
 ```bash  
-root@armsom:/# hwclock -r                # Read RTC time  
-root@armsom:/# hwclock -w                # Write system time to RTC  
-root@armsom:/# poweroff  
+armsom@armsom:~$ sudo hwclock -r                # Read RTC time
+armsom@armsom:~$ sudo hwclock -w                # Write system time to RTC
+armsom@armsom:~$ sudo poweroff
 ```  
 
 **再接続後のチェック**  
 RTC バッテリーを再接続した後:  
 ```bash  
-root@armsom:/# hwclock -r  
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-root@armsom:/# date  
+armsom@armsom:~$ date
 Fri Nov 3 10:36:01 UTC 2023  
 ```  
 
@@ -424,7 +431,7 @@ Fri Nov 3 10:36:01 UTC 2023
 ### CANFD   {#can-fd}
 **ネットワークインターフェースのリスト**  
 ```bash  
-root@armsom:/# ifconfig -a  
+armsom@armsom:~$ ifconfig -a
 can0: <NOARP,MTU=16> ...  
 ```  
 

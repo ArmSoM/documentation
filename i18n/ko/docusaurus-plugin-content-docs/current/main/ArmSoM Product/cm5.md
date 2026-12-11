@@ -700,8 +700,6 @@ cm5-io 개발 키트에 대한 회로도, PCB, DXF 및 기타 하드웨어 문�
 
 ### 시작하기 {#cm5-io-getting-started}
 
-CM5-IO 사용 준비
-
 :::tip
 
 다음 텍스트에서 "CM5 키트"는 CM5 + CM5-IO를 의미합니다.
@@ -709,36 +707,25 @@ CM5-IO 사용 준비
 :::
 
 #### 도구 준비 {#cm5-io-tools-preparation}
-* 전원공급장치
-* 시스템 설치 (하나 선택)
-  * **eMMC 부팅**
-    * USB Type-C 케이블: Type-C 케이블을 사용하여 Type-C 포트를 통해 CM5 키트에 이미지를 씁니다. CM5 키트를 PC에 연결하려면 Type-C 케이블이 필요합니다.
-  * **MicroSD/TF 카드 부팅**
-    * MicroSD/TF 카드: 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기.
-    * 다음은 ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드입니다.
-      * SanDisk 32GB TF(MicroSD)(개발자에게 권장)
-      * SanDisk 32GB TF(MicroSD) Dashcam 및 감시 전용 저장 카드(장기 작동 권장)
-      * SanDisk TF 8G Class10 microSD
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S
 
-CM5 키트를 대화형 데스크톱 컴퓨터 또는 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 설정할 수 있습니다. CM5 키트를 헤드리스 컴퓨터로 설정하려면 초기 OS 설치 중에 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성하십시오. CM5 키트를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+키트 전원을 준비한 뒤 내장 eMMC 또는 microSD 중 하나를 부팅 매체로 선택합니다. 나머지 장비는 사용 목적에 따라 준비하세요.
 
-**옵션 액세서리**
-* 키보드 및 마우스
-* HDMI 모니터 및 HDMI 케이블
-* 이더넷 케이블
-* 카메라 모듈
-  * 4 차선 카메라의 경우 다음을 사용하는 것이 좋습니다. [카메라 모듈1](./armsom-camera-module1).
-  * 2레인 IMX219 카메라로 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다.
-* LCD 디스플레이
-  * 다음을 사용하는 것이 좋습니다. [디스플레이 10 HD](./armsom-display-10-hd).
-* 오디오 케이블, 0.8mm 수직 소켓.
-* RTC 배터리, 0.8mm 수직 소켓.
-* 팬, 0.8mm 수직 소켓.
+| 사용 목적 | 준비물 |
+| --- | --- |
+| 키트 전원 | CM5 + CM5-IO V1.1 및 12 V DC 전원 어댑터. 외경이 5.5 mm이고 잭의 중심 핀(직경 2.0 mm)에 맞는 원형 플러그를 사용합니다. |
+| 내장 eMMC에 이미지 쓰기 | 데이터 전송을 지원하는 USB-C 케이블로 CM5-IO의 USB-C 포트와 PC를 연결합니다. 이미지를 쓰는 동안 전원을 유지하세요. |
+| microSD로 부팅 | 용량 8 GB 이상, Class 10 이상인 microSD(TF) 카드와 카드 리더기. |
+| 로컬 데스크톱 | HDMI 모니터, 해당 영상 케이블, 키보드, 마우스. |
+| SSH 원격 접속 | 초기 설치 시 호스트 이름, 사용자 계정, 네트워크와 SSH를 설정합니다. 유선 접속에는 이더넷 케이블을 준비하세요. |
+| 카메라 | 4레인 OV13850은 [ArmSoM Camera Module 1](./armsom-camera-module1), 2레인 IMX219는 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. |
+| MIPI 디스플레이 | [Display 10 HD](./armsom-display-10-hd) |
+| 선택 주변기기 | 오디오 케이블, RTC 배터리, 팬은 각각 0.8 mm 수직 커넥터에 연결합니다. 필요한 주변기기만 준비하세요. |
+
+ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
 
 #### 전원공급장치 {#cm5-io-power-supply}
 
-* DC 12V 어댑터, 2.5mm 지원
+CM5-IO의 DC 배럴 잭에 중앙이 양극인 12 V DC 어댑터를 연결하세요.
 
 #### 깜박이는 방법 선택 {#cm5-io-choosing-a-flashing-method}
 <div class="cards">
@@ -782,7 +769,7 @@ CM5 키트를 처음 사용하시는 경우, [하드웨어 인터페이스](#cm5
 3. CM5 키트의 Linux 시스템에서 IP 주소를 보려면 다음 명령을 사용하십시오.
 
 ```
-root@armsom-cm5:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -822,7 +809,7 @@ CM5 키트의 DHCP 자동 IP 할당에는 구성이 필요하지 않습니다.
 네트워크 연결을 테스트하는 명령은 다음과 같습니다. 당신은 `ping` 눌러서 명령 `Ctrl+C`.
 
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -849,11 +836,11 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 
    ```bash
    # 1. Enable WiFi
-   root@armsom-cm5:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WiFi
-   root@armsom-cm5:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WiFi network
-   root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -864,14 +851,14 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
    - 바꾸기 `wifi_password` 해당 WiFi 핫스팟의 비밀번호를 입력하세요.
 
    ```bash
-   root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. 사용 `ip addr show wlan0` WiFi 연결의 IP 주소를 보는 명령입니다.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -883,7 +870,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 5. 사용 `ping` WiFi를 통한 네트워크 연결을 테스트하는 명령입니다. 다음을 사용하여 ping 명령을 중단할 수 있습니다. `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -907,7 +894,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
    ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   root@armsom-cm5:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. "연결 활성화"를 선택하고 Enter를 누르십시오.
@@ -921,7 +908,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 5. 사용 `ip addr show wlan0` WiFi 연결의 IP 주소를 보는 명령입니다.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -933,7 +920,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 6. 사용 `ping` WiFi 네트워크 연결을 테스트하는 명령입니다. 다음을 사용하여 ping 명령을 중단할 수 있습니다. `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -992,15 +979,15 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 
 ```bash
 # 1. Activate Bluetooth
-root@armsom-cm5:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@armsom-cm5:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following commands to connect
-root@armsom-cm5:/# power on
-root@armsom-cm5:/# agent on
-root@armsom-cm5:/# default-agent
-root@armsom-cm5:/# scan on
-root@armsom-cm5:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### HDMI {#cm5-io-hdmi}
@@ -1049,7 +1036,7 @@ HDMI를 VGA 디스플레이로 사용하는 경우 CM5 키트 또는 Linux 시�
 2. 다음 명령을 실행하십시오. 다음에 대한 출력이 표시되면 `sdX`, 이는 USB 드라이브가 성공적으로 인식되었음을 나타냅니다.
 
 ```bash
-root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
@@ -1057,13 +1044,13 @@ major minor  #blocks  name
 3. 사용 `mount` USB 드라이브를 마운트하는 명령 `/mnt/`, 그러면 USB 드라이브에 있는 파일을 볼 수 있습니다.
 
 ```bash
-root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 장착 후 사용하세요. `df -h` USB 드라이브의 용량과 마운트 지점을 확인하는 명령:
 
 ```bash
-root@armsom-cm5:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1074,7 +1061,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 2. `v4l2-ctl --list-devices`로 USB 카메라의 캡처 장치 노드를 확인합니다. 이 예에서는 `/dev/video40`을 사용합니다.
 
 ```bash
-root@armsom-cm5:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1127,8 +1114,8 @@ CM5 키트에는 M.2 키 M 커넥터가 있습니다.
   **<font color='red'>참고: 이 M.2 인터페이스는 M.2 SATA SSD를 지원하지 않습니다.</font>**
 
 ```
-root@armsom-cm5:/# mkdir temp
-root@armsom-cm5:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 오디오 {#cm5-io-audio}
@@ -1136,7 +1123,7 @@ root@armsom-cm5:/# mount /dev/nvme0n1 temp
 시스템의 사운드 카드를 확인하십시오.
 
 ```bash
-root@armsom-cm5:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
   Subdevices: 1/1
@@ -1151,14 +1138,14 @@ card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockch
 
 오디오를 재생하기 전에 먼저 관련 오디오 컨트롤을 켜야 합니다.
 ```bash
-root@armsom-cm5:/# amixer -c 0 cset numid=72 on
-root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+armsom@armsom:~$ amixer -c 0 cset numid=72 on
+armsom@armsom:~$ amixer -c 0 cset numid=73 on
 ```
 
 오디오 재생
 
 ```bash
-root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#cm5-io-fan}
@@ -1178,7 +1165,7 @@ CM5 키트에는 0.8mm 커넥터를 사용하는 5V 팬이 함께 제공됩니�
 
 ```bash
 // Check the current speed 
-root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 비밀번호 {#cm5-io-40-pin}
@@ -1198,7 +1185,7 @@ CM5 키트에는 녹색 LED가 있습니다.
 - 참고: RTC 배터리는 RTC 커넥터에 남아 있어야 하며 rtc LK8563S 장치가 생성되었는지 확인하세요.
 
 ```bash
-root@armsom-cm5:/# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.476710] rtc-hym8563 2-0051: rtc information is valid
 [    3.488534] rtc-hym8563 2-0051: registered as rtc0
 [    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
@@ -1207,21 +1194,21 @@ root@armsom-cm5:/# dmesg | grep rtc
 - rtc0을 찾은 후 다음 명령을 사용하여 시스템 시간을 설정하고 이를 rtc0과 동기화합니다.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:33:12 UTC
-root@armsom-cm5:/# hwclock -w
-root@armsom-cm5:/# hwclock -r
-root@armsom-cm5:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - RTC 배터리를 제거하고 10분 이상 기다린 후 RTC 배터리를 다시 삽입하고 전원을 Sige7 켜세요. RTC가 시스템 시계와 동기화되어 있는지 확인하십시오.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:36:01 UTC
 ```
 
@@ -1242,7 +1229,7 @@ Fri Nov 03 2023 10:36:01 UTC
 ##### 카메라 구성 활성화 {#cm5-io-enable-camera-configuration}
 카메라를 사용하기 전에 다음 두 줄을 찾아 카메라 장치 트리 오버레이를 활성화하십시오.
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
 ```
@@ -1256,12 +1243,12 @@ root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 - 미디어 토폴로지를 봅니다. 두 카메라가 모두 활성화되면 IMX219 카메라는 일반적으로 `media0` OV13850 카메라는 일반적으로 `media1`.
 
 ```bash
-root@armsom:/# media-ctl -d /dev/media1 -p
+armsom@armsom:~$ media-ctl -d /dev/media1 -p
 ```
 
 비디오 노드에서 지원하는 비디오 형식을 봅니다.
 ```bash
-root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
 Format Video Capture Multiplanar:
         Width/Height      : 2112/1568
         Pixel Format      : 'NV12' (Y/UV 4:2:0)
@@ -1283,8 +1270,8 @@ Format Video Capture Multiplanar:
 인덱스를 새로 고치기 전에 시스템 시계와 저장소를 확인하세요. [APT 패키지 소스 목록 업데이트](/ko/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@armsom:/# apt-get update
-root@armsom:/# apt-get install gstreamer1.0*
+armsom@armsom:~$ sudo apt-get update
+armsom@armsom:~$ sudo apt-get install gstreamer1.0*
 ```
 
 ##### ArmSoM 카메라 모듈1 사용 {#cm5-io-using-the-armsom-camera-module1}
@@ -1292,7 +1279,7 @@ root@armsom:/# apt-get install gstreamer1.0*
 이 카메라는 [카메라 모듈1](./armsom-camera-module1) 모듈. 카메라 모듈을 연결하고 전원을 켠 후, 부트 로그를 확인하세요.
 
 ```bash
-root@armsom:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1334,7 +1321,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다. 카메라 모듈을 연결하고 보드 전원을 켠 다음 부팅 로그를 확인하세요.
 
 ```bash
-root@armsom:/# dmesg | grep imx219
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    4.049680] imx219 4-0010: driver version: 00.01.02
 [    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
 [    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
@@ -1410,15 +1397,15 @@ overlays=armsom-cm5-rpi-cm4-io-display // cm5-rpi-cm4-io
 
 ```bash
 // Remount the file system
-root@armsom-cm5-io:/home/armsom# sudo mount -o remount 
+armsom@armsom:~$ sudo mount -o remount
 // or
-root@armsom-cm5-io:/home/armsom# sync
+armsom@armsom:~$ sync
 ```
 
 터치 기능도 사용해야 하는 경우 해당 드라이버를 로드해야 합니다.
 
 ```bash
-root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
 ```
 
 오버레이 설정을 적용하고 디스플레이 10 HD 지원을 활성화하려면 기기를 재부팅하세요.

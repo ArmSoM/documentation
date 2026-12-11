@@ -531,37 +531,26 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 ## 사용설명서 {#user-manual}
 ### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
 
-ArmSoM-CM7s-IO 제품을 사용하기 전, 다음 사항을 준비해주세요.
-
 #### 도구 준비 {#tool-preparation}
-* 전원공급장치
-* 시스템 설치(하나 선택)
-  * 온보드 eMMC 시작
-    * USB Type-C 케이블을 플래싱하고 12V 전원 어댑터를 사용하여 마더보드에 전원을 공급합니다. CM7s-IO Type-C 포트의 이미지를 CM7s에 쓰려면 CM7s-IO와 PC를 USB Type-C 케이블로 연결하고 동시에 12V 전원 어댑터를 사용하여 DC 포트를 통해 CM7s-IO에 전원을 공급해야 합니다.
-  * MicroSD 카드/TF 카드 부츠
-    * MicroSD 카드/TF 카드, 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기
-    * ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드는 다음과 같습니다.
-      * SanDisk 32GB TF(MicroSD) Dashcam 및 보안 모니터링 전용 스토리지 카드(장기 사용 권장)
-      * SanDisk 32GB 대시캠 및 보안 모니터링용 TF(MicroSD) 스토리지 카드(장기 사용 권장)
-      * SanDisk TF 8GB Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-CM7s을 데스크톱이 있는 대화형 컴퓨터 또는 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 설정할 수 있습니다. CM7s을 헤드리스 컴퓨터로 설정하려면 초기 OS 설치 중에 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성해야 합니다. CM7s를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+키트 전원을 준비한 뒤 내장 eMMC 또는 microSD 중 하나를 부팅 매체로 선택합니다. 나머지 장비는 사용 목적에 따라 준비하세요.
 
-**선택적 옵션**
-* 키보드 및 마우스
-* HDMI 모니터 및 HDMI 케이블
-* 이더넷 케이블
-* 카메라 모듈
-  * 4 차선 카메라의 경우 다음을 권장합니다. [카메라 모듈1](./armsom-camera-module1) 모듈(OV13850).
-  * 2레인 IMX219 카메라로 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다.
-* LCD 디스플레이
-  * 우리는 추천합니다 [디스플레이 10 HD](./armsom-display-10-hd).
-* 3.5mm 유선 헤드폰.
+| 사용 목적 | 준비물 |
+| --- | --- |
+| 키트 전원 | CM7s + CM7s-IO V1.0 및 12 V DC 전원 어댑터. 외경이 5.5 mm이고 잭의 중심 핀(직경 2.0 mm)에 맞는 원형 플러그를 사용합니다. |
+| 내장 eMMC에 이미지 쓰기 | 데이터 전송을 지원하는 USB-C 케이블로 CM7s-IO의 USB-C 포트와 PC를 연결합니다. 이미지를 쓰는 동안 전원을 유지하세요. |
+| microSD로 부팅 | 용량 8 GB 이상, Class 10 이상인 microSD(TF) 카드와 카드 리더기. |
+| 로컬 데스크톱 | HDMI 모니터, 해당 영상 케이블, 키보드, 마우스. |
+| SSH 원격 접속 | 초기 설치 시 호스트 이름, 사용자 계정, 네트워크와 SSH를 설정합니다. 유선 접속에는 이더넷 케이블을 준비하세요. |
+| 카메라 | 4레인 OV13850은 [ArmSoM Camera Module 1](./armsom-camera-module1), 2레인 IMX219는 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. |
+| MIPI 디스플레이 | [Display 10 HD](./armsom-display-10-hd) |
+| 선택 주변기기 | 마이크가 달린 3.5 mm 유선 헤드셋. |
+
+ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
 
 #### 전원공급장치 {#power-supply}
 
-* DC 12V 전원 어댑터, 2.5mm 지원
+CM7s-IO의 DC 배럴 잭에 중앙이 양극인 12 V DC 어댑터를 연결하세요.
 
 #### 로그인하려면 계정이 필요합니다 {#account-needed-to-log-in}
 | 사용자 이름 | 비밀번호
@@ -739,7 +728,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. 장착 후 사용 `df -h` USB 드라이브의 용량 사용량과 마운트 지점을 확인하세요.
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -775,8 +764,8 @@ CM7s-IO는 M.2 키 M 커넥터를 제공합니다.
 
 NVMe 장치를 연결한 후 새로 생성된 디렉터리에 마운트해 보세요. 성공적인 마운트는 작동 중임을 나타냅니다.
 ```
-root@armsom:/# mkdir temp
-root@armsom:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 3.7 마이크로 SD 카드 슬롯 {#37-micro-sd-card-slot}
@@ -822,7 +811,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -832,7 +821,7 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ##### 1. 시스템의 사운드 카드를 봅니다. {#1-view-the-systems-sound-cards}
 
 ```bash
-root@armsom:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
   Subdevices: 1/1
@@ -884,20 +873,20 @@ WiringOP 소스 코드를 개발 보드에 다운로드합니다. [배선-암비
 
 - wiringOP 소스 코드를 다운로드한 후 다음 명령을 실행하여 빌드하고 설치합니다.
 ```bash
-root@armsom:~# cd wiring-armbian/
-root@armsom:/wiring-armbian# chmod +x build
-root@armsom:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ chmod +x build
+armsom@armsom:~$ sudo ./build
 ```
 
 - 빌드가 완료된 후 편집 `/etc/armbian-release`, 보드 이름을 다음으로 변경하세요. `'armsom-cm7s'`을 누른 다음 저장하고 종료하세요.
 ```bash
-root@armsom:~# vi /etc/armbian-release
+armsom@armsom:~$ sudo vi /etc/armbian-release
 BOARD=armsom-cm7s
 ```
 
 - 의 출력 `gpio readall` 테스트 명령은 아래와 같습니다.
 ```bash
- root@armsom:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+----------+--------+---+  ArmSoM-CM7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -929,27 +918,27 @@ BOARD=armsom-cm7s
 - GPIO 핀을 출력 모드로 설정합니다. 인수는 핀에 해당하는 wPi 번호입니다.
 
 ```bash
-root@armsom:/wiring-armbian# gpio mode 5 out
+armsom@armsom:~$ sudo gpio mode 5 out
 ```
 
 - 해당 핀의 현재 로직 레벨을 읽습니다.
 ```bash
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
 - 높은 레벨을 출력하려면 GPIO 핀을 설정하세요. 그런 다음 멀티미터로 핀 전압을 측정합니다. 3.3 V 판독값은 성공을 나타냅니다.
 
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 1
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 1
+armsom@armsom:~$ sudo gpio read 5
 1
 ```
 
 - GPIO 핀을 로우 레벨로 출력하도록 설정하세요. 그런 다음 멀티미터로 핀 전압을 측정합니다. 0 V 판독값은 성공을 나타냅니다.
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 0
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 0
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
@@ -978,7 +967,7 @@ armsom@armsom:~$ echo heartbeat > /sys/class/leds/led-green-usr/trigger (restore
 - CM7s는 **LK8563S** RTC 칩. CM7s-IO에는 RTC 배터리용 온보드 VRTC 커넥터도 있습니다.
 
 ```bash
-root@armsom:~# dmesg | grep -w rtc
+armsom@armsom:~$ sudo dmesg | grep -w rtc
 [    2.024480] rtc-hym8563 6-0051: rtc information is invalid
 [    2.032951] rtc-hym8563 6-0051: registered as rtc0
 [    2.033959] rtc-hym8563 6-0051: setting system clock to 2021-01-01T12:00:00 UTC (1609502400)
@@ -988,22 +977,22 @@ root@armsom:~# dmesg | grep -w rtc
 
 ```bash
 // Read the current time from the RTC chip
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 
 // View the current system time
-root@armsom:~# date
+armsom@armsom:~$ date
 Tue Apr 28 07:26:38 AM CST 2026
 
 // Set the system time
-root@armsom:~# date -s "2026-10-12 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-10-12 10:30:00"
 Mon Oct 12 10:30:00 AM CST 2026
 
 // Write the current system time to the RTC
-root@armsom:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 // Read the RTC chip's time again
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-10-12 10:30:45.494092+08:00
 ```
 
@@ -1011,7 +1000,7 @@ root@armsom:~# hwclock -r -f /dev/rtc0
 - RTC 배터리가 연결되지 않은 경우 다음 명령은 RTC의 전원과 데이터가 손실되어 시간이 재설정되었음을 표시합니다.
 
 ```bash
-root@armsom:~# sudo hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 ```
 
@@ -1194,7 +1183,7 @@ CM7s MIPI-DSI 인터페이스는 최대 2K@60Hz. 해상도를 지원합니다.
 2. Linux 이미지는 기본적으로 MIPI LCD 구성을 활성화하지 않습니다. MIPI LCD를 사용하려면 수동으로 활성화하세요.
 
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 #dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-display-1200x1900-10.1hd-overlay.dtbo
 ```
 이 줄의 주석을 해제하고 저장하고 종료한 후 재부팅하세요. LCD에 불이 들어와야 합니다.

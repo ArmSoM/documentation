@@ -78,8 +78,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-spi1-m1-cs0-spidev.dtbo
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip
@@ -93,7 +93,7 @@ armsom@armsom:/boot# sudo reboot
 SPI 장치 트리 플러그인을 활성화한 후 보드를 다시 시작하고 SPI 장치 파일을 사용하여 SPI 드라이버가 성공적으로 로드되었는지 확인합니다.
 
 ```bash
-armsom@armsom-sige5:~$ ls /dev/spi*
+armsom@armsom:~$ ls /dev/spi*
 /dev/spidev4.1
 ```
 SPI_0에 해당하는 장치 파일은 spidev0.0 및 spidev0.1입니다. spidev0.0과 spidev0.1의 차이점은 칩 선택 신호에 있습니다. spidev0.0는 CS0을 사용하고, spidev0.1은 CS1을 사용하며, spid1의 노드는/dev/spidev1.0입니다.
@@ -223,17 +223,17 @@ int main(int argc, char *argv[])
 
 ```
 # Compile
-armsom@armsom-sige5:~$ gcc spi_selftest.c -o spi_selftest
+armsom@armsom:~$ gcc spi_selftest.c -o spi_selftest
 
 # Run
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)
 TX Buffer: hello the world ! ArmSoM is awesome!
 RX Buffer: hello the world ! ArmSoM is awesome!
 
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)

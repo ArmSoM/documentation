@@ -17,41 +17,25 @@ AIM 使用手册，帮助用户了解AIM开发套件的基本使用和需要的�
 
 ## 入门准备
 
-在开始使用AIM开发套件之前，请准备好以下物品
-
 ### 工具准备
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-C数据线，从 typec 端口在AIM开发套件上写入镜像，您需要Type-C数据线连接AIM开发套件和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将AIM开发套件设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将AIM开发套件设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 AIM开发套件，则需要以下附加配件：
+先给套件准备电源，再从板载 eMMC 和 microSD 中选择一种启动方式。其余设备按用途准备。
 
-**可选选项**
-* 键盘 & 鼠标
-* HDMI显示器和HDMI线
-* DP显示器和DP线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 推荐使用 [camera-module1](./armsom-camera-module1) 模组。
-* LCD显示屏
-  * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
+| 使用场景 | 需要准备什么 |
+| --- | --- |
+| 套件供电 | AIM5 或 AIM7 核心板、AIM-IO V1.1 载板，以及 12 V / 2–3 A 直流电源适配器。圆头插头外径 5.5 mm、内径 2.0 mm。 |
+| 写入板载 eMMC | 用支持数据传输的 USB-C 线将 AIM-IO 的 USB-C 接口连接到电脑，烧录时保持供电。 |
+| 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
+| 本地桌面 | HDMI 或 DisplayPort 显示器、配套视频线、键盘和鼠标。 |
+| 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
+| 摄像头 | [ArmSoM Camera Module 1](./armsom-camera-module1)（OV13850） |
+| MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
 ### 电源
 
-下表显示了为AIM开发套件供电所需的电源规格。您可以使用任何提供正确电源模式的高质量电源。
-
-| 型号       | 推荐电源（电压/电流）  | 供电模式
-| --------- | ----- | --- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A |  DC适配器，2.5mm|
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A |  DC适配器，2.5mm|
+AIM5、AIM7 搭配 AIM-IO 时，将 12 V、2–3 A 直流电源接入载板的 DC 圆口。
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -300,7 +284,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 3. 在ArmSoM-AIM 的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -334,7 +318,7 @@ ArmSoM-AIM 启动后查看 IP 地址有三种方法：
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -389,20 +373,20 @@ USB 接口是可以接 USB hub 来扩展 USB 接口的数量的。
 1. 首先将 U 盘或者 USB 移动硬盘插入 ArmSoM-AIM产品的 USB 接口中
 2. 执行下面的命令如果能看到 sdX 的输出说明 U 盘识别成功
 ```
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 使用 mount 命令可以将 U 盘挂载到/mnt 中，然后就能查看 U 盘中的文件了
 
 ```
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```
-armsom@armsom-aim7:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -413,7 +397,7 @@ armsom@armsom-aim7:/test# df -h | grep "sd"
 2. 通过 v4l2-ctl 命令可以看到 USB 摄像头的设备节点信息为/dev/video0
 
 ```
-armsom@armsom-aim7:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 罗技高清网络摄像机 C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41

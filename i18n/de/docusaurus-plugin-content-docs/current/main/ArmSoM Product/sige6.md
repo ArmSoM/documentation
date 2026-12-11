@@ -443,7 +443,8 @@ Die Richtungen beziehen sich auf die Platine/SoC: I = Eingang, O = Ausgang, P = 
 
 #### So erhalten Sie das SDK: {#how-to-obtain-the-sdk}
 ```bash
-jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ cd ~/T527_AIOT_V1.4.8
 ```
 #### SDK-Konstruktionsmethode: {#sdk-construction-method}
 1. Bevor Sie das SDK kompilieren, müssen Sie die relevanten Informationen wie folgt konfigurieren
@@ -451,7 +452,7 @@ jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
 <details className="armsom-long-code"><summary>Vollständigen Code/Befehle und Ausgabe erweitern (vollständiges Original)</summary>
 
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh config
+armsom@armsom:~$ ./build.sh config
 ========ACTION List: mk_config ;========
 options :
 All available platform: //Choose a Linux system
@@ -504,29 +505,29 @@ Setup BSP files
 
 2. Nachdem Sie die relevanten Informationen konfiguriert haben, beginnen Sie mit der Kompilierung des SDK
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh
+armsom@armsom:~$ ./build.sh
 ```
 3. Packen Sie das Image nach dem Kompilieren des SDK
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh pack
+armsom@armsom:~$ ./build.sh pack
 ```
 Pfad zur Firmware-Generierung: ~/T527_AIOT_V1.4.8/out/a733_linux_armsom_sige6_uart0.img
 #### So kompilieren Sie eine bestimmte Partition selbst {#how-to-compile-a-specific-partition-on-its-own}
 1.U-Boot kompilieren
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh bootloader
+armsom@armsom:~$ ./build.sh bootloader
 ```
 2.Kernel kompilieren
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh kernel
+armsom@armsom:~$ ./build.sh kernel
 ```
 3.Kompilieren Debian
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh debian_rootfs
+armsom@armsom:~$ ./build.sh debian_rootfs
 ```
 4.Kompilieren Buildroot
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh buildroot_rootfs
+armsom@armsom:~$ ./build.sh buildroot_rootfs
 ```
 ### Link zum Cloud-Laufwerk {#cloud-drive-link}
 
@@ -569,34 +570,25 @@ Holen Sie sich Tools für ADB-Debugging, Flashen, serielle Anschlüsse und SD-Ka
 
 ### 1. Vorbereitung für den Einstieg {#1-preparation-for-getting-started}
 
-Bevor Sie mit der Verwendung von ArmSoM-Sige-Produkten beginnen, bereiten Sie bitte die folgenden Dinge vor
+Ist bereits ein startfähiges System installiert, benötigen Sie ein Netzteil und das Zubehör für den gewünschten Zugriff. Für eine Neuinstallation wählen Sie eMMC oder microSD und laden das Image für Ihr Board herunter.
 
 #### Werkzeuge bereit {#tools-ready}
-* Stromversorgung
-* Systeminstallation (Wählen Sie eine aus)
-  * Onboard-eMMC-Start
-    * USB Typ-C-Datenkabel, um ein Bild vom Typ-C-Anschluss der Sige-Serie zu schreiben, benötigen Sie ein Typ-C-Datenkabel, um die Sige-Serie und den PC zu verbinden. MicroSD-Karte/TF-Karte booten
-  * MicroSD-Karte/TF-Karte startet
-    * MicroSD-Karte/TF-Karte, Klasse 10 oder höher, mindestens 8GB SDHC und Kartenleser
-    * Hier sind die Hochgeschwindigkeits-TF-Karten, die vom ArmSoM-Team getestet und verifiziert wurden
-      * SanDisk 32GB TF (MicroSD) Dashcam- und Sicherheitsüberwachungs-Speicherkarte (empfohlen für Langzeitbetrieb)
-      * SanDisk 32GB TF (MicroSD) Speicherkarte für Dashcams und Sicherheitsüberwachung (empfohlen für den Langzeitgebrauch)
-      * SanDisk TF 8GB Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Sie können Sige als interaktiven Desktop-Computer oder als Headless-Computer einrichten, auf den nur über das Netzwerk zugegriffen werden kann. Um Sige als Headless-Computer einzurichten, konfigurieren Sie den Hostnamen, Benutzerkonten, Netzwerkverbindungen und SSH während der Erstinstallation des Betriebssystems. Wenn Sie Sige direkt nutzen möchten, benötigen Sie folgendes zusätzliches Zubehör:
+| Einsatz | Benötigte Ausstattung |
+| --- | --- |
+| eMMC beschreiben | Computer und USB-C-Datenkabel für den kombinierten USB-C-OTG- und Stromanschluss. |
+| Von microSD starten | Computer, Kartenleser und microSD-Karte (TF) ab 8 GB, mindestens Class 10. |
+| Lokaler Desktop | HDMI-Monitor und -Kabel, USB-Tastatur und Maus. |
+| Fernzugriff per SSH | Richten Sie bei der Ersteinrichtung Hostnamen, Benutzerkonto und Netzwerk ein und aktivieren Sie SSH. Für eine kabelgebundene Verbindung benötigen Sie ein Ethernetkabel. |
 
-**Optionale Optionen**
-* Tastatur und Maus
-* HDMI Monitor und HDMI Kabel
-* Ethernet-Kabel (Netzwerkkabel)
-* Kameramodul
-  * Es wird empfohlen, es zu verwenden [Kameramodul1](./armsom-camera-module1) Modul.
-* LCD-Display
-  * [Anzeige 10 HD](./armsom-display-10-hd)wird empfohlen.
-* Audiokabel, 0.8mm vertikale Buchse.
-* RTC-Batterie, 0.8mm vertikale Buchse.
-* Ventilator, 0.8mm vertikale Steckdose.
+**Von ArmSoM getestete SanDisk-Karten**
+
+8 GB Class 10, 32 GB für die Entwicklung, 32 GB für Dashcams und Überwachungskameras im Dauerbetrieb sowie 128 GB Class 10 microSDXC (48 MB/s).
+
+**Optionales Zubehör**
+
+- Als MIPI-Kamera oder -Display eignen sich [Camera Module 1](./armsom-camera-module1) und [Display 10 HD](./armsom-display-10-hd).
+- Audiokabel, RTC-Batterie und Lüfter bei Bedarf an die passenden senkrechten 0,8-mm-Anschlüsse anschließen.
 
 #### Stromversorgung {#power-supply}
 
@@ -708,7 +700,7 @@ Parameter der seriellen Kommunikation
 3. Der Befehl zum Anzeigen von IP-Adressen im System ArmSoM-Sige6 Linux lautet wie folgt, wobei eth0 der Name des Ethernet-Kartengeräts ist
 
 ```bash
-root@localhost:~# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -749,7 +741,7 @@ Beachten Sie außerdem, dass ArmSoM-Sige6 DHCP automatisch IP-Adressen zuweist, 
 
 Der Befehl zum Testen der Netzwerkkonnektivität lautet wie folgt. Der Ping-Befehl kann durch Drücken der Tastenkombination Strg+C unterbrochen werden
 ```bash
-root@localhost:~# ping -I eth0 www.baidu.com
+armsom@armsom:~$ ping -I eth0 www.baidu.com
 PING www.a.shifen.com (103.235.46.115) from 192.168.1.181 eth0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=3 ttl=47 time=160 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=4 ttl=47 time=171 ms
@@ -776,11 +768,11 @@ Alle Produkte der ArmSoM-Sige-Serie sind Onboard-WIFI-Module, erfordern keine ex
 
 ```bash
 # 1. Open the WIFI
-root@localhost: nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@localhost: nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 ![wifi-nmcli-scan](/img/general-tutorial/sige6-wifi.png)
@@ -794,14 +786,14 @@ root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
 - wifi_passwd Ändern Sie das Passwort des WLAN-Hotspots, mit dem Sie eine Verbindung herstellen möchten
 
 ```bash
-root@localhost:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
 4. Sie können die WLAN-IP-Adresse mit dem Befehl ip addr show wlan0 anzeigen
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -814,7 +806,7 @@ root@localhost:~# ip addr show wlan0
 
 5. Der Ping-Befehl kann die Konnektivität des WLAN-Netzwerks testen, und Sie können den Ping-Befehl durch Drücken der Tastenkombination Strg+C unterbrechen
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=3 ttl=47 time=167 ms
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=4 ttl=47 time=167 ms
@@ -828,7 +820,7 @@ rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 
 6. Wenn Sie nach der Verwendung von WLAN die Verbindung trennen möchten, können Sie den folgenden Befehl ausführen, wobei wifi_name der Name des WLANs ist, mit dem Sie eine Verbindung hergestellt haben
 ```bash
-root@localhost:~# nmcli con down "wifi_name"
+armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
@@ -848,7 +840,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 
 
 ```bash
-root@localhost:~# nmtui
+armsom@armsom:~$ nmtui
 ```
 
 3. Wählen Sie „Verbindung aktivieren“ und drücken Sie die Eingabetaste
@@ -868,7 +860,7 @@ root@localhost:~# nmtui
 5. Sie können die WLAN-IP-Adresse mit dem Befehl ip addr show wlan0 anzeigen
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -882,7 +874,7 @@ root@localhost:~# ip addr show wlan0
 6. Der Ping-Befehl kann die Konnektivität des WLAN-Netzwerks testen, und Sie können den Ping-Befehl durch Drücken der Tastenkombination Strg+C unterbrechen
 
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.115) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=1 ttl=47 time=195 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=2 ttl=47 time=164 ms
@@ -944,7 +936,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 1. Bevor Sie die Bluetooth-Funktion verwenden, prüfen Sie zunächst, ob der Bluetooth-Geräteknoten vorhanden ist 
 Stellen Sie sicher, dass Bluetooth ordnungsgemäß initialisiert wird.
 ```bash
-root@localhost:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: UART
         BD Address: 67:B8:13:D7:E7:A4  ACL MTU: 1021:9  SCO MTU: 255:4
         UP RUNNING
@@ -968,7 +960,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>Vollständigen Code/Befehle und Ausgabe erweitern (vollständiges Original)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1021,14 +1013,14 @@ Pairing successful    #When it shows that the pairing is successful here, we can
 Überprüfen Sie vor dem Aktualisieren des Index die Systemuhr und die Repositorys [Aktualisieren Sie die APT-Paketquellenliste](/de/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@localhost:/# apt update
-root@localhost:/# apt -y install pulseaudio-module-bluetooth
-root@localhost:/# pulseaudio --start --system=false --realtime=false --log-target=journal
+armsom@armsom:~$ sudo apt update
+armsom@armsom:~$ sudo apt -y install pulseaudio-module-bluetooth
+armsom@armsom:~$ pulseaudio --start --system=false --realtime=false --log-target=journal
 ```
 
 4. Als nächstes können wir die Bluetooth-Verbindung starten.
 ```bash
-root@localhost:~# bluetoothctl #Re-enter bluetoothctl
+armsom@armsom:~$ bluetoothctl #Re-enter bluetoothctl
 Agent registered
 1. View connected devices
 [bluetooth]# paired-devices
@@ -1118,7 +1110,7 @@ Hinweis: Beim Anschluss einer Maus oder Tastatur sind nur USB 2.0-Ports zulässi
 1. Stecken Sie zunächst ein USB-Laufwerk oder eine USB externe Festplatte in den USB-Anschluss des ArmSoM-Sige-Produkts
 2. Wenn Sie die Ausgabe von sdX sehen, indem Sie den folgenden Befehl ausführen, bedeutet dies, dass das Laufwerk USB erfolgreich erkannt wurde
 ```bash
-root@localhost:~# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0   30720000 sda
    8        1   30718976 sda1
@@ -1126,14 +1118,14 @@ major minor  #blocks  name
 3. Mit dem Befehl mount können Sie das Laufwerk USB in /mnt mounten und dann die Dateien auf dem Laufwerk USB anzeigen
 
 ```bash
-root@localhost:~# mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 mount: /test: /dev/sda1 already mounted on /test.
 ```
 
 4. Nach der Bereitstellung können Sie den Befehl df -h verwenden, um die Kapazitätsauslastung und die Bereitstellungspunkte des Laufwerks USB zu überprüfen
 
 ```bash
-root@localhost:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /mnt
 ```
 
@@ -1146,7 +1138,7 @@ ArmSoM-Sige6 bietet einen M.2 Key M-Anschluss:
 
 Mit lsblk können Sie unsere Festplattengeräte überprüfen. In den unten aufgeführten Informationen ist nvme0n1 unser NVMe-Datenträger.
 ```bash
-root@localhost:~# lsblk
+armsom@armsom:~$ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
 mtdblock0    31:0    0   16M  0 disk
 mmcblk1     179:0    0 29.1G  0 disk
@@ -1160,13 +1152,13 @@ nvme0n1     259:0    0 13.4G  0 disk
 ```
 Wir können versuchen, die Festplatte NVMe in einem leeren Verzeichnis bereitzustellen.
 ```bash
-root@localhost:~# mkdir temp
-root@localhost:~# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 Wenn das Mounten nicht funktioniert, kann es daran liegen, dass Ihr NVMe-Laufwerk völlig leer ist (keine Partitionstabelle) und über kein Dateisystem verfügt. Sie können den folgenden Befehl ausführen, um das Laufwerk mit einem ext4-Dateisystem zu formatieren, und dann erneut versuchen, es zu mounten.
 
 ```bash
-root@localhost:~# mkfs.ext4 /dev/nvme0n1
+armsom@armsom:~$ sudo mkfs.ext4 /dev/nvme0n1
 ```
 
 #### 3.8 Audio {#38-audio}
@@ -1174,7 +1166,7 @@ root@localhost:~# mkfs.ext4 /dev/nvme0n1
 Überprüfen Sie die Soundkarte im System.
 
 ```bash
-root@localhost:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: allwinnerac101b [allwinner-ac101b], device 0: sunxi-snd-plat-i2s-ac101b-codec sunxi-ac101b.7-003e-0 []
   Subdevices: 1/1
@@ -1192,22 +1184,22 @@ Standardmäßig ist die Aufnahme über das integrierte Mikrofon aktiviert, die K
 Nehmen Sie mit dem integrierten Mikrofon auf und führen Sie den folgenden Befehl aus
 
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
 ```
 
 Wenn Sie mit einem Kopfhörermikrofon aufnehmen, schalten Sie zuerst das integrierte Mikrofon aus, schalten Sie dann das Kopfhörermikrofon ein und befolgen Sie den Befehl
 ```bash
-root@localhost:~# amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
-root@localhost:~# amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
+armsom@armsom:~$ amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
+armsom@armsom:~$ amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
 ```
 Nachdem Sie das Headset-Mikrofon eingeschaltet haben, können Sie zum Testen den folgenden Befehl ausführen (identisch mit dem Aufnahmebefehl oben).
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
 ```
 Audiodateien abspielen
 
 ```bash
-root@localhost:~# aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
+armsom@armsom:~$ aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
 ```
 
 #### 3.9 FAN {#39-fan}
@@ -1218,24 +1210,24 @@ Verwenden Sie den Echo-Befehl, um die Lüftergeschwindigkeit einzustellen: PWM R
 - Da das System über eine Temperaturregelung verfügt, stoppt der Lüfter beim Einschalten automatisch, wenn er eine bestimmte Temperatur erreicht. Daher können wir beim folgenden Test zunächst die Temperaturregelung ausschalten und den folgenden Befehl ausführen
 
 ```bash
-root@localhost:~# cat /sys/class/thermal/thermal_zone0/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone0/mode
 enabled
-root@localhost:~# cat /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone1/mode
 enabled
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone0/mode
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone0/mode > /dev/null
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone1/mode > /dev/null
 ```
 
 - Nach dem Ausschalten können Sie die folgenden Schritte ausführen, um die Lüftergeschwindigkeit anzupassen
 ```bash
 // Check current speed 
-root@localhost:~# cat /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon0/pwm1
 
 //Set the fan to full speed
-root@localhost:~# echo 255 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 255 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 //Turn off the fan
-root@localhost:~# echo 0 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 ```
 
@@ -1249,14 +1241,14 @@ Laden Sie den wiringOP-Code auf das Entwicklungsboard herunter [Verkabelung-Armb
 
 - Nachdem Sie den wiringOP-Code heruntergeladen haben, kompilieren und installieren Sie ihn zunächst und führen Sie dann den folgenden Befehl aus:
 ```bash
-root@localhost:/# cd wiring-armbian/
-root@localhost:/wiring-armbian# ./build clean
-root@localhost:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ sudo ./build clean
+armsom@armsom:~$ sudo ./build
 ```
 
 - Nach der Kompilierung lautet die Ausgabe des Befehls test gpio readall wie folgt
 ```bash
- root@localhost:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1288,23 +1280,23 @@ root@localhost:/wiring-armbian# ./build
 - Stellen Sie den GPIO-Port als Ausgabemodus ein, wobei der dritte Parameter den WPI-Index erfordert, der dem Pin-Eingang entspricht
 
 ```bash
-root@localhost:/wiring-armbian# gpio mode 1 out
+armsom@armsom:~$ sudo gpio mode 1 out
 ```
 
 - Stellen Sie den Port-Ausgang GPIO auf einen hohen Pegel ein. Nach der Einstellung können Sie mit einem Multimeter die Spannung an den Pins messen. Wenn es 3.3V ist, bedeutet dies, dass die Einstellung auf hohes Niveau erfolgreich war
 
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 1
+armsom@armsom:~$ sudo gpio write 1 1
 ```
 
 - Stellen Sie den Port-Ausgang GPIO auf Low ein. Nach der Einstellung können Sie mit einem Multimeter die Spannung an den Pins messen. Wenn es 0V ist, bedeutet dies, dass der niedrige Pegel erfolgreich eingestellt wurde
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 0
+armsom@armsom:~$ sudo gpio write 1 0
 ```
 
 - Sie können auch den aktuellen Pegelstatus des entsprechenden Pins ablesen
 ```bash
-root@localhost:/wiring-armbian# gpio read 1
+armsom@armsom:~$ sudo gpio read 1
 0
 ```
 
@@ -1323,9 +1315,9 @@ Der Sige6 verfügt über eine Benutzerleuchte (rotes Licht) und eine Betriebsanz
 Benutzer können es per Befehl steuern
 
 ```bash
-root@localhost:~# echo 0 > /sys/class/leds/armsom:red:user/brightness (Close)
-root@localhost:~# echo 1 > /sys/class/leds/armsom:red:user/brightness (Light up)
-root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (heartbeat light)
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Close)
+armsom@armsom:~$ echo 1 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Light up)
+armsom@armsom:~$ echo heartbeat | sudo tee /sys/class/leds/armsom:red:user/trigger > /dev/null  # (heartbeat light)
 ```
 
 #### 3.12 RTC {#312-rtc}
@@ -1335,7 +1327,7 @@ root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (hear
 - Beachten Sie, dass wir die RTC-Batterie im RTC-Anschluss belassen und bestätigen sollten, dass das RTC LK8563S-Gerät erstellt wurde
 
 ```bash
-root@localhost:~# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.247864] axp8191-rtcldo: supplied by regulator-dummy
 [    9.306125] [drm] sunxi_de_bind crtc init for de 0 ok
 [    9.306154] [drm] sunxi_de_bind crtc init for de 1 ok
@@ -1356,23 +1348,23 @@ root@localhost:~# dmesg | grep rtc
 
 ```bash
 //Read the current time from the RTC chip; the first time you read it, there’s no clock
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //Check the system's current time
-root@localhost:~# date
+armsom@armsom:~$ date
 Thu Jun 26 01:00:52 UTC 2025
 
 //Set system time
-root@localhost:~# date -s "2026-06-16 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-06-16 10:30:00"
 Tue Jun 16 10:30:00 UTC 2026
 
 //Write the system's current time to the RTC
-root@localhost:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 //Then read the current time from the RTC chip
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-06-16 10:31:02.465724+00:00
 ```
 
@@ -1380,15 +1372,15 @@ root@localhost:~# hwclock -r -f /dev/rtc0
 
 ```bash
 //Because the RTC lost power and its data, using the hwclock command can't read the clock.
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //After resyncing the RTC with the system time, check the RTC clock again.
-root@localhost:~# date  //Check the current system clock
+armsom@armsom:~$ date  //Check the current system clock
 Thu Jun 26 00:52:28 UTC 2025
-root@localhost:~# hwclock -w -f /dev/rtc0  //Write
-root@localhost:~# hwclock -r -f /dev/rtc0  //Read the RTC clock
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0  # Write
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # Read the RTC clock
 2025-06-26 00:52:45.272526+00:00
 ```
 
@@ -1413,8 +1405,8 @@ Die MIPI-CSI-Schnittstelle unterstützt 0v13850 [Kameramodul1](./armsom-camera-m
 Sie können Testdateien csi_test_mplane herunterladen `Cloud drive path:ArmSoM-Sige6 → software → Camera testing program` und schieben Sie es zur Ausführung an die Entwicklungsplatine.
 
 ```bash
-root@localhost:/# chmod +x csi_test_mplane
-root@localhost:/# ./csi_test_mplane 8 0 2112 1568 ./ 5 5
+armsom@armsom:~$ chmod +x csi_test_mplane
+armsom@armsom:~$ ./csi_test_mplane 8 0 2112 1568 ./ 5 5
 open /dev/video8 fd = 3
 resolution got from sensor = 2112*1568 num_planes = 1
 VIDIOC_STREAMON ok
@@ -1449,14 +1441,14 @@ Sie können [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/
 
 Die Testmethode ist die gleiche wie oben, mit dem folgenden Befehl
 ```bash
-root@localhost:/# ./csi_test_mplane 0 0 1920 1080 ./ 5 5
+armsom@armsom:~$ ./csi_test_mplane 0 0 1920 1080 ./ 5 5
 ```
 Nachdem Sie die oben genannten Tests abgeschlossen haben, können Sie die Kameraknoten überprüfen
 
 <details className="armsom-long-code"><summary>Vollständigen Code/Befehle und Ausgabe erweitern (vollständiges Original)</summary>
 
 ```bash
-root@localhost:/# cat /sys/kernel/debug/mpp/vi
+armsom@armsom:~$ sudo cat /sys/kernel/debug/mpp/vi
 *****************************************************
 VIN hardware feature list:
 mcsi 3, ncsi 2, parser 3, isp 1, vipp 4, dma 6
@@ -1512,7 +1504,7 @@ Nachfolgend finden Sie die Methoden zum Festlegen von CPU-, GPU-, NPU-, DDR-, Fr
 Die ArmSoM-Sige6 CPUs bestehen aus 6 A55 + 2 A76 CPUs, unterteilt in 3 Gruppen, die separat verwaltet werden. Die Knoten sind:
 
 ```bash
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1522,7 +1514,7 @@ related_cpus                   scaling_setspeed
 scaling_available_frequencies  stats
 scaling_available_governors
 
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1533,9 +1525,9 @@ scaling_available_frequencies  stats
 scaling_available_governors
 
 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
 416000 780000 1014000 1196000 1404000 1508000 1612000 1716000 1794000 1898000 1950000 2002000 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1543,11 +1535,11 @@ Der Standardwert ist der automatische Frequenzmodus: schedutil (wenn Sie ihn wie
 
 ###### Manuelle Frequenz einstellen {#set-manual-frequency}
 ```bash
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 416000   //Check current frequency
-# echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  //Manual fixed-frequency mode: userspace
-# echo 1612000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  Set the frequency to 1612000 
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1612000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1612000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Check if it's set up successfully
 1612000
 #
 ```
@@ -1556,26 +1548,26 @@ Die anderen beiden CPU-Sätze sind auf ähnliche Weise eingerichtet, sie bediene
 ###### GPU-Frequenz ändern {#change-gpu-frequency}
 ###### GPU-Knotenpfad {#gpu-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/1800000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/1800000.gpu
 available_frequencies  max_freq               subsystem
 available_governors    min_freq               target_freq
 cur_freq               name                   timer
 device                 polling_interval       trans_stat
 governor               power                  uevent
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
 400000000 600000000 800000000 1008000000  
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 Die Standardeinstellung ist der automatische Frequenzumwandlungsmodus: simple_ondemand (um ihn wiederherzustellen, stellen Sie ihn einfach auf diesen Modus ein).
 
 ###### Manuelle Frequenz einstellen {#set-manual-frequency-1}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
 400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/1800000.gpu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 600000000 > /sys/class/devfreq/1800000.gpu/userspace/set_freq // Set the frequency to 600,000,000
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/1800000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
 600000000
 ```
   **<font color='red'>Hinweis: Beim Einstellen der GPU-Frequenz müssen Sie weiterhin auf den Touchscreen klicken oder ihn verschieben (um die GPU zu aktualisieren).</font>**
@@ -1583,65 +1575,65 @@ root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's 
 ###### DDR-Frequenz ändern {#change-ddr-frequency}
 ###### DDR-Knotenpfad {#ddr-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/a020000.dmcfreq/  
+armsom@armsom:~$ ls /sys/class/devfreq/a020000.dmcfreq/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
 400000000 800000000 1200000000 2400000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 Der Standardwert ist der automatische Frequenzmodus: Leistung (wenn Sie ihn wiederherstellen möchten, stellen Sie ihn einfach auf diesen Modus ein)
 
 ###### Manuelle Frequenz einstellen  {#set-manual-frequency-2}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
 2400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/a020000.dmcfreq/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 1200000000 > /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq  // Set the frequency to 1200000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1200000000 | sudo tee /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq > /dev/null  # Set the frequency to 1200000000
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
 1200000000
 ```
 
 ###### NPU-Frequenz ändern {#change-npu-frequency}
 ###### Knotenpfad der NPU {#npus-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/3600000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/3600000.npu/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU       
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU
 492000000 852000000 1008000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
 sunxi_actmon userspace performance simple_ondemand
 ```
 Der Standardwert ist der automatische Frequenzmodus: Leistung (wenn Sie ihn wiederherstellen möchten, stellen Sie ihn einfach auf diesen Modus ein).
 
 ###### Manuelle Frequenz einstellen  {#set-manual-frequency-3}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
 1008000000
-root@localhost:~# echo userspace > /sys/class/devfreq/3600000.npu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# mount -t debugfs none /sys/kernel/debug 
-root@localhost:~# echo 852000000 > /sys/kernel/debug/viplite/clk_freq // Set the frequency to 852000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ sudo mount -t debugfs none /sys/kernel/debug
+armsom@armsom:~$ echo 852000000 | sudo tee /sys/kernel/debug/viplite/clk_freq > /dev/null  # Set the frequency to 852000000
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
 852000000
-root@localhost:~# cat /sys/kernel/debug/rknpu/load // Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ##### Leistungsmodus {#performance-mode}
 
 ```bash
-root@localhost:~# echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-root@localhost:~# echo performance > /sys/class/devfreq/1800000.gpu/governor
-root@localhost:~# echo performance > /sys/class/devfreq/a020000.dmcfreq/governor
-root@localhost:~# echo performance > /sys/class/devfreq/3600000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

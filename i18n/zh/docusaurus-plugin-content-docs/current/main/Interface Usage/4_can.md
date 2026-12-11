@@ -135,7 +135,7 @@ dtoverlay=/dtb/overlay/rk3588-armsom-can1-m1.dtbo
 将dtoverlay前的`#`去掉，编辑完成后，保存文件并退出编辑器 重启系统使配置生效：
 
 ```
-armsom@armsom:/boot$ sudo vi /boot/uEnv/uEnvarmsom-sige7.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7.txt
 cmdline="earlyprintk console=ttyFIQ0 console=tty1 consoleblank=0 loglevel=7 roott
 wait rw rootfstype=ext4"
 
@@ -163,8 +163,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-can1-m1.dtbo
 
 执行完上面修改后重启系统
 ```
-armsom@armsom:/boot$ sync
-armsom@armsom:/boot$ sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip

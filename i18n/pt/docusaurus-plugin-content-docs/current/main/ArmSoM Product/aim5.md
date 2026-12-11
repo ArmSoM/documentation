@@ -489,37 +489,25 @@ O Manual do Usuário AIM-IO ajuda os usuários a entender o uso básico dos prod
 
 ### Primeiros passos {#aim-io-getting-started}
 
-Antes de usar o produto ArmSoM-AIM, prepare os seguintes itens.
-
 #### Preparação de ferramentas {#aim-io-tools-preparation}
-* Fonte de alimentação
-* Instalação do sistema (escolha uma)
-  * Inicialização eMMC integrada
-    * USB Cabo de dados Tipo C para gravar a imagem da porta Tipo C na série ArmSoM-AIM. Você precisa conectar o ArmSoM-AIM ao seu PC usando um cabo de dados Tipo C.
-  * Inicialização do cartão MicroSD/TF
-    * Cartão MicroSD/TF, Classe 10 ou superior, pelo menos 8GB SDHC e um leitor de cartão.
-    * Os seguintes cartões TF de alta velocidade foram testados e validados pela equipe ArmSoM:
-      * SanDisk 32GB TF (MicroSD) (recomendado pelo desenvolvedor)
-      * SanDisk 32GB TF (MicroSD) para Dash Cam e monitoramento de segurança (recomendado para uso de longo prazo)
-      * SanDisk TF 8GB Classe 10 microSD
-      * SanDisk TF 128GB Classe 10 microSD XC 48MB/S
 
-Você pode configurar o ArmSoM-AIM como um computador interativo com interface de desktop ou configurá-lo como um computador headless acessível apenas através da rede. Para configurar o ArmSoM-AIM como um computador headless, configure o nome do host, a conta do usuário, a conexão de rede e o SSH durante a instalação inicial do sistema operacional. Se quiser usar o ArmSoM-AIM diretamente, você precisará dos seguintes acessórios adicionais:
+Prepare a fonte de alimentação do kit e escolha a memória eMMC integrada ou um cartão microSD para a inicialização. Os demais itens dependem do uso.
 
-**Itens opcionais**
-* Teclado e mouse
-* HDMI Monitor e HDMI Cabo
-* Cabo Ethernet
-* Módulo de câmera
-  * Recomendado: [módulo de câmera1](./armsom-camera-module1).
-* Visor LCD
-  * Recomendado: [Tela 10 HD](./armsom-display-10-hd).
+| Uso | O que preparar |
+| --- | --- |
+| Alimentar o kit | AIM5 + AIM-IO V1.1 e uma fonte (12 V DC, 2–3 A) com plugue cilíndrico com diâmetro externo de 5,5 mm e interno de 2,0 mm. |
+| Gravar na memória eMMC integrada | Conecte a porta USB-C de AIM-IO ao computador com um cabo USB-C de dados. Mantenha a placa alimentada durante a gravação. |
+| Inicializar pelo microSD | Um cartão microSD (TF) de pelo menos 8 GB, classe 10 ou superior, e um leitor de cartões. |
+| Área de trabalho local | Monitor com HDMI ou DisplayPort, cabo de vídeo compatível, teclado e mouse. |
+| Acesso remoto por SSH | Configure o nome da máquina, a conta de usuário, a rede e o SSH durante a instalação inicial. Para a conexão com fio, prepare um cabo Ethernet. |
+| Câmera | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| Tela MIPI | [Display 10 HD](./armsom-display-10-hd) |
+
+A ArmSoM testou estes cartões SanDisk: microSD de 32 GB para desenvolvimento, cartões de 32 GB para câmeras veiculares ou de vigilância para uso contínuo, 8 GB classe 10 e microSDXC de 128 GB classe 10 (48 MB/s).
 
 #### Fonte de alimentação {#aim-io-power-supply}
 
-Use uma fonte de qualidade de 12V/2-3A na entrada DC da placa portadora AIM-IO, com o conector e o modo de alimentação adequados. Esta especificação refere-se à portadora, não à tensão do módulo; consulte [alimentação do módulo](#module-power-supply).
-
-Conecte a fonte de alimentação ao conector DC, certificando-se de usar a porta correta!
+Conecte a fonte ao conector cilíndrico da AIM-IO. Para alimentar o módulo separadamente, consulte a [alimentação do módulo](#module-power-supply).
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -793,7 +781,7 @@ Configure o terminal serial e ligue a placa para visualizar os logs de inicializ
 3. Para verificar o endereço IP no sistema ArmSoM-AIM Linux, use o seguinte comando:
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -828,7 +816,7 @@ Após a inicialização do ArmSoM-AIM, existem três maneiras de verificar o end
 
 O comando para testar a conectividade de rede é o seguinte. Você pode interromper o `ping` comando usando o atalho Ctrl+C:
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms

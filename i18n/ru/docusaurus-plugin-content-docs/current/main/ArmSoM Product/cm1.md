@@ -316,8 +316,6 @@ RK3506J находит широкое применение в различных
 
 ## Руководство пользователя {#user-manual}
 
-Прежде чем начать использовать CM1-IO, подготовьте следующие предметы.
-
 :::tip
 
 В следующем тексте используется комплект CM1 для обозначения CM1+CM1-IO.
@@ -325,18 +323,19 @@ RK3506J находит широкое применение в различных
 :::
 
 ### Подготовка инструмента {#tool-preparation}
-* 5/12в источник питания
-* установка системы
-  * Встроенный запуск NAND
-    * USB Кабель для передачи данных Type-C, запишите изображение с порта Type-C на комплект CM1, вам понадобится кабель передачи данных Type-C для подключения комплекта CM1 и ПК.
-  * Запуск карты MicroSD/TF
 
+Подготовьте блок питания. Для загрузки выберите встроенную память NAND или карту microSD. Остальное оборудование зависит от способа работы.
 
-**Дополнительные опции**
-* Преобразование USB в последовательный порт
-* Ethernet
-* ЖК-экран
-* аудиокабель
+| Сценарий | Что подготовить |
+| --- | --- |
+| Питание комплекта | CM1 + CM1-IO V1.1 и блок питания (12 V DC, 2 A). Нужен цилиндрический штекер с наружным диаметром 5,5 мм, подходящий к центральному штырю гнезда диаметром 2,0 мм. |
+| Запись во встроенную память NAND | Подключите порт USB-C на CM1 к компьютеру кабелем USB-C с передачей данных. Оставьте питание включённым во время записи. |
+| Загрузка с microSD | Карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше, и картридер. |
+| Дополнительное оборудование | Для последовательной консоли нужен адаптер USB–TTL. По необходимости подготовьте кабель Ethernet, ЖК-дисплей, аудиокабель для разъёма 0,8 мм или наушники со штекером 3,5 мм. |
+
+ArmSoM проверила карты SanDisk: microSD на 32 ГБ для разработки, карты на 32 ГБ для видеорегистраторов и систем наблюдения для непрерывной работы, 8 ГБ Class 10 и 128 ГБ Class 10 microSDXC (48 МБ/с).
+
+При отдельном использовании модуля CM1 на его разъём USB-C можно подать 5 В.
 
 ### Выбор метода сжигания {#selection-of-burning-method}
 <div class="cards">
@@ -356,6 +355,8 @@ RK3506J находит широкое применение в различных
 ## Использование интерфейса {#interface-usage}
 
 Если вы используете комплект CM1 впервые, ознакомьтесь с описанием каждого продукта. [аппаратный интерфейс](#cm1-io-hardware-interface).
+
+Если вы вошли в Buildroot как `root`, вводите приведённые ниже команды без `sudo`.
 
 ### Отладочный порт {#debug-port}
 
@@ -378,7 +379,7 @@ RK3506J находит широкое применение в различных
 2. После запуска системы она автоматически назначит IP-адрес карте Ethernet через DHCP, без необходимости какой-либо другой настройки.
 3. Команда для просмотра IP-адресов в системе Linux комплекта CM1 выглядит следующим образом.
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -397,7 +398,7 @@ root@armsom:/# ip a
 
 Команда для проверки сетевого подключения выглядит следующим образом. Команду ping можно прервать, нажав сочетание клавиш Ctrl+C.
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -419,9 +420,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 <summary>Просмотр полных команд и вывода терминала</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -459,7 +460,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -513,7 +514,7 @@ connmanctl> exit #Exit the terminal.
 После успешного подключения используйте команду ifconfig, чтобы просмотреть IP-адрес, полученный wlan0.
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT {#bt}
@@ -521,7 +522,7 @@ root@armsom:/# ping www.baidu.com
 **1. Посмотреть Bluetooth**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -541,15 +542,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **Bluetoothctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **Введите следующую команду для подключения**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB {#usb}
@@ -558,20 +559,20 @@ root@armsom:/# pair yourDeviceMAC
 1. Сначала вставьте флэш-накопитель USB или портативный жесткий диск USB в интерфейс USB комплекта CM1.
 2. Если вы можете увидеть выходные данные sdX, выполнив следующую команду, это означает, что распознавание диска USB прошло успешно.
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. Команду mount можно использовать для монтирования диска USB в /mnt, а затем можно просмотреть файлы на диске USB.
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. После установки можно использовать `df - h` команда для просмотра использования емкости и точек подключения флэш-накопителя USB
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -581,7 +582,7 @@ root@armsom:/mnt# df -h | grep "sd"
 Проверьте звуковую карту в системе.
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

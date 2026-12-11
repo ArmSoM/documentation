@@ -663,3 +663,21 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
  body:has(.theme-doc-markdown) .theme-doc-markdown > header h1 {font-size:1.9rem;}
  body:has(.theme-doc-markdown) .theme-doc-markdown:has(.armsom-design-preview[data-page="home"]) > header h1 {font-size:1rem;}
 }
+
+.sige7s-flash-figure {
+  max-width: 48rem;
+  margin: 1.25rem auto 1.75rem;
+  text-align: center;
+}
+.sige7s-flash-figure p { margin: 0; }
+.sige7s-flash-figure img {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
+.sige7s-flash-figure .armsom-image-caption { margin: 0.6rem auto 0; }
+
+.sige5-dsi-wiring { max-width: 720px; margin: 1.25rem auto; }
+.sige5-dsi-wiring img { display: block; width: 100%; height: auto; border-radius: 6px; }

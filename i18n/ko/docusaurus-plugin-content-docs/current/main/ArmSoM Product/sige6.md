@@ -443,7 +443,8 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
 
 #### SDK를 구하는 방법: {#how-to-obtain-the-sdk}
 ```bash
-jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
+armsom@armsom:~$ cd ~/T527_AIOT_V1.4.8
 ```
 #### SDK 구축 방법: {#sdk-construction-method}
 1. SDK를 컴파일하기 전에 다음과 같이 관련 정보를 구성해야 합니다.
@@ -451,7 +452,7 @@ jackson@armsom:~$ git clone https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8
 <details className="armsom-long-code"><summary>전체 코드/명령 및 출력 확장(완전 원본)</summary>
 
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh config
+armsom@armsom:~$ ./build.sh config
 ========ACTION List: mk_config ;========
 options :
 All available platform: //Choose a Linux system
@@ -504,29 +505,29 @@ Setup BSP files
 
 2. 관련 정보를 구성한 후 SDK 컴파일을 시작합니다.
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh
+armsom@armsom:~$ ./build.sh
 ```
 3. SDK를 컴파일한 후 이미지를 패키징합니다.
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh pack
+armsom@armsom:~$ ./build.sh pack
 ```
 펌웨어 생성 경로: ~/T527_AIOT_V1.4.8/out/a733_linux_armsom_sige6_uart0.img
 #### 특정 파티션을 자체적으로 컴파일하는 방법 {#how-to-compile-a-specific-partition-on-its-own}
 1.U-boot 컴파일
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh bootloader
+armsom@armsom:~$ ./build.sh bootloader
 ```
 2.컴파일 커널
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh kernel
+armsom@armsom:~$ ./build.sh kernel
 ```
 3.컴파일 Debian
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh debian_rootfs
+armsom@armsom:~$ ./build.sh debian_rootfs
 ```
 4.컴파일 Buildroot
 ```bash
-jackson@armsom:~/T527_AIOT_V1.4.8$ ./build.sh buildroot_rootfs
+armsom@armsom:~$ ./build.sh buildroot_rootfs
 ```
 ### 클라우드 드라이브 링크 {#cloud-drive-link}
 
@@ -569,34 +570,25 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 
 ### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
 
-ArmSoM-시게 제품 사용 전, 아래 사항을 준비해주세요.
+부팅 가능한 시스템이 이미 설치되어 있다면 전원과 접속 방식에 맞는 장비를 준비합니다. 새로 설치할 때는 eMMC 또는 microSD를 선택하고 보드 모델에 맞는 이미지를 내려받습니다.
 
 #### 도구 준비 {#tools-ready}
-* 전원공급장치
-* 시스템 설치(하나 선택)
-  * 온보드 eMMC 시작
-    * USB Type-C 데이터 케이블, Sige 시리즈의 Type-C 포트에서 이미지를 쓰려면 Sige 시리즈와 PC를 연결하기 위한 Type-C 데이터 케이블이 필요합니다. MicroSD 카드/TF 카드 부팅
-  * MicroSD 카드/TF 카드 부츠
-    * MicroSD 카드/TF 카드, 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기
-    * ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드는 다음과 같습니다.
-      * SanDisk 32GB TF(MicroSD) Dashcam 및 보안 모니터링 전용 스토리지 카드(장기 사용 권장)
-      * SanDisk 32GB 대시캠 및 보안 모니터링용 TF(MicroSD) 스토리지 카드(장기 사용 권장)
-      * SanDisk TF 8GB Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Sige를 데스크톱 대화형 컴퓨터로 설정할 수도 있고, 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 설정할 수도 있습니다. Sige를 헤드리스 컴퓨터로 설정하려면 운영 체제 초기 설치 중에 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성합니다. Sige를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+| 용도 | 준비물 |
+| --- | --- |
+| eMMC에 이미지 쓰기 | 컴퓨터와 데이터 전송용 USB-C 케이블. 보드의 OTG 및 전원 겸용 USB-C 포트에 연결합니다. |
+| microSD로 부팅 | 컴퓨터, 카드 리더기, 8 GB 이상 Class 10 이상의 microSD(TF) 카드. |
+| 로컬 데스크톱 | HDMI 모니터와 케이블, USB 키보드와 마우스. |
+| SSH 원격 접속 | 초기 설정에서 호스트 이름과 사용자 계정, 네트워크를 설정하고 SSH를 활성화합니다. 유선 연결에는 이더넷 케이블이 필요합니다. |
 
-**선택적 옵션**
-* 키보드 및 마우스
-* HDMI 모니터 및 HDMI 케이블
-* 이더넷 케이블(네트워크 케이블)
-* 카메라 모듈
-  * 사용하는 것이 좋습니다 [카메라 모듈1](./armsom-camera-module1) 모듈.
-* LCD 디스플레이
-  * [디스플레이 10 HD](./armsom-display-10-hd)권장됩니다.
-* 오디오 케이블, 0.8mm 수직 소켓.
-* RTC 배터리, 0.8mm 수직 소켓.
-* 팬, 0.8mm 수직 소켓.
+**ArmSoM이 테스트한 SanDisk 카드**
+
+8 GB Class 10, 개발용 32 GB, 연속 사용을 위한 차량용 블랙박스·보안 카메라용 32 GB, 128 GB Class 10 microSDXC(48 MB/s).
+
+**선택 사항**
+
+- MIPI 카메라나 화면이 필요하면 [Camera Module 1](./armsom-camera-module1) 또는 [Display 10 HD](./armsom-display-10-hd)를 사용할 수 있습니다.
+- 오디오 케이블, RTC 배터리와 팬은 필요에 따라 해당 0.8 mm 수직 커넥터에 연결합니다.
 
 #### 전원공급장치 {#power-supply}
 
@@ -708,7 +700,7 @@ ArmSoM-Sige6 제품을 처음 사용하는 경우, 다음 내용을 더 잘 이�
 3. ArmSoM-Sige6 Linux 시스템에서 IP 주소를 보는 명령은 다음과 같습니다. 여기서 eth0은 이더넷 카드 장치의 이름입니다.
 
 ```bash
-root@localhost:~# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -749,7 +741,7 @@ ArmSoM-Sige6가 시작된 후 IP 주소를 확인하는 방법에는 세 가지�
 
 네트워크 연결을 테스트하는 명령은 다음과 같습니다. ping 명령은 Ctrl+C 단축키를 눌러 중단할 수 있습니다.
 ```bash
-root@localhost:~# ping -I eth0 www.baidu.com
+armsom@armsom:~$ ping -I eth0 www.baidu.com
 PING www.a.shifen.com (103.235.46.115) from 192.168.1.181 eth0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=3 ttl=47 time=160 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=4 ttl=47 time=171 ms
@@ -776,11 +768,11 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 ```bash
 # 1. Open the WIFI
-root@localhost: nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@localhost: nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 ![wifi-nmcli-scan](/img/general-tutorial/sige6-wifi.png)
@@ -794,14 +786,14 @@ root@localhost: nmcli dev wifi connect "wifi_name" password "wifi_password"
 - wifi_passwd 연결하려는 Wi-Fi 핫스팟의 비밀번호를 변경하세요.
 
 ```bash
-root@localhost:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
 4. ip addr show wlan0 명령을 사용하여 WiFi IP 주소를 볼 수 있습니다.
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -814,7 +806,7 @@ root@localhost:~# ip addr show wlan0
 
 5. ping 명령은 WiFi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=3 ttl=47 time=167 ms
 64 bytes from 103.235.46.102 (103.235.46.102): icmp_seq=4 ttl=47 time=167 ms
@@ -828,7 +820,7 @@ rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 
 6.Wi-Fi를 사용한 후 연결을 끊고 싶다면 다음 명령을 실행하면 됩니다. 여기서 wifi_name은 연결한 Wi-Fi의 이름입니다.
 ```bash
-root@localhost:~# nmcli con down "wifi_name"
+armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
@@ -848,7 +840,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 
 
 ```bash
-root@localhost:~# nmtui
+armsom@armsom:~$ nmtui
 ```
 
 3. '연결 활성화'를 선택하고 Enter를 누르세요.
@@ -868,7 +860,7 @@ root@localhost:~# nmtui
 5. ip addr show wlan0 명령을 사용하여 WiFi IP 주소를 볼 수 있습니다.
 
 ```bash
-root@localhost:~# ip addr show wlan0
+armsom@armsom:~$ ip addr show wlan0
 4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether f0:bf:bc:f6:3a:8e brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.239/24 brd 192.168.1.255 scope global dynamic noprefixroute wlan0
@@ -882,7 +874,7 @@ root@localhost:~# ip addr show wlan0
 6. ping 명령은 WiFi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
 
 ```bash
-root@localhost:~# ping -I wlan0 www.baidu.com
+armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.115) from 192.168.1.239 wlan0: 56(84) bytes of data.
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=1 ttl=47 time=195 ms
 64 bytes from 103.235.46.115 (103.235.46.115): icmp_seq=2 ttl=47 time=164 ms
@@ -944,7 +936,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 1. 블루투스 기능을 사용하기 전에 먼저 블루투스 장치 노드가 존재하는지 확인해보자. 
 Bluetooth가 제대로 초기화되는지 확인하세요.
 ```bash
-root@localhost:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: UART
         BD Address: 67:B8:13:D7:E7:A4  ACL MTU: 1021:9  SCO MTU: 255:4
         UP RUNNING
@@ -968,7 +960,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>전체 코드/명령 및 출력 확장(완전 원본)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1021,14 +1013,14 @@ Pairing successful    #When it shows that the pairing is successful here, we can
 인덱스를 새로 고치기 전에 시스템 시계와 저장소를 확인하세요. [APT 패키지 소스 목록 업데이트](/ko/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@localhost:/# apt update
-root@localhost:/# apt -y install pulseaudio-module-bluetooth
-root@localhost:/# pulseaudio --start --system=false --realtime=false --log-target=journal
+armsom@armsom:~$ sudo apt update
+armsom@armsom:~$ sudo apt -y install pulseaudio-module-bluetooth
+armsom@armsom:~$ pulseaudio --start --system=false --realtime=false --log-target=journal
 ```
 
 4. 다음으로 Bluetooth 연결을 시작할 수 있습니다.
 ```bash
-root@localhost:~# bluetoothctl #Re-enter bluetoothctl
+armsom@armsom:~$ bluetoothctl #Re-enter bluetoothctl
 Agent registered
 1. View connected devices
 [bluetooth]# paired-devices
@@ -1118,7 +1110,7 @@ USB 포트를 사용하면 USB 허브를 연결하여 USB 포트 수를 확장�
 1. 먼저 USB 드라이브 또는 USB 외장하드를 ArmSoM-Sige 제품의 USB 포트에 삽입하세요.
 2. 다음 명령을 실행하여 sdX 출력이 표시되면 USB 드라이브가 성공적으로 인식되었음을 의미합니다.
 ```bash
-root@localhost:~# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0   30720000 sda
    8        1   30718976 sda1
@@ -1126,14 +1118,14 @@ major minor  #blocks  name
 3. mount 명령을 사용하여 USB 드라이브를 /mnt에 마운트하면 USB 드라이브에 있는 파일을 볼 수 있습니다.
 
 ```bash
-root@localhost:~# mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 mount: /test: /dev/sda1 already mounted on /test.
 ```
 
 4. 마운트 후 df -h 명령을 사용하여 USB 드라이브의 용량 사용량 및 마운트 지점을 확인할 수 있습니다.
 
 ```bash
-root@localhost:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /mnt
 ```
 
@@ -1146,7 +1138,7 @@ ArmSoM-Sige6는 M.2 키 M 커넥터를 제공합니다.
 
 lsblk를 사용하여 하드 드라이브 장치를 확인할 수 있습니다. 아래 나열된 정보에서 nvme0n1은 NVMe 디스크입니다.
 ```bash
-root@localhost:~# lsblk
+armsom@armsom:~$ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
 mtdblock0    31:0    0   16M  0 disk
 mmcblk1     179:0    0 29.1G  0 disk
@@ -1160,13 +1152,13 @@ nvme0n1     259:0    0 13.4G  0 disk
 ```
 NVMe 디스크를 빈 디렉토리에 마운트해 볼 수 있습니다.
 ```bash
-root@localhost:~# mkdir temp
-root@localhost:~# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 마운트가 작동하지 않으면 NVMe 드라이브가 완전히 비어 있고(파티션 테이블 없음) 파일 시스템이 없기 때문일 수 있습니다. 다음 명령을 실행하여 드라이브를 ext4 파일 시스템으로 포맷한 후 다시 마운트해 보세요.
 
 ```bash
-root@localhost:~# mkfs.ext4 /dev/nvme0n1
+armsom@armsom:~$ sudo mkfs.ext4 /dev/nvme0n1
 ```
 
 #### 3.8 오디오 {#38-audio}
@@ -1174,7 +1166,7 @@ root@localhost:~# mkfs.ext4 /dev/nvme0n1
 시스템의 사운드 카드를 확인하십시오.
 
 ```bash
-root@localhost:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: allwinnerac101b [allwinner-ac101b], device 0: sunxi-snd-plat-i2s-ac101b-codec sunxi-ac101b.7-003e-0 []
   Subdevices: 1/1
@@ -1192,22 +1184,22 @@ card 1: allwinnerhdmi [allwinner-hdmi], device 0: sunxi-snd-plat-i2s-sunxi-snd-c
 온보드 마이크를 사용하여 녹음하고 다음 명령을 실행하십시오.
 
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic1.wav
 ```
 
 헤드폰 마이크로 녹음하는 경우 먼저 온보드 마이크를 끈 다음 헤드폰 마이크를 켜고 명령을 따르십시오.
 ```bash
-root@localhost:~# amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
-root@localhost:~# amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
+armsom@armsom:~$ amixer -c 0 cset name='MIC1 Switch' off  //The onboard microphone is mic1
+armsom@armsom:~$ amixer -c 0 cset name='MIC4 Switch' on  //The headset microphone is mic4
 ```
 헤드셋 마이크를 켠 후 테스트를 위해 다음 명령을 수행할 수 있습니다(위 녹음 명령과 동일).
 ```bash
-root@localhost:~# arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
+armsom@armsom:~$ arecord -D hw:0,0 -f S16_LE -r 44100 -c 2 -d 10 /tmp/test_mic2.wav
 ```
 오디오 파일 재생
 
 ```bash
-root@localhost:~# aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
+armsom@armsom:~$ aplay -D hw:0,0 /tmp/test_mic1.wav (Playing the audio recorded with the headphones is replaced with test_mic2.wav)
 ```
 
 #### 3.9 팬 {#39-fan}
@@ -1218,24 +1210,24 @@ Sige 제품은 5V 팬이 장착되어 있으며 0.8mm 커넥터를 사용합니�
 - 시스템에는 온도 제어 기능이 있으므로 팬을 켤 때 특정 온도에 도달하면 자동으로 작동이 중지됩니다. 따라서 다음 테스트 중에는 먼저 온도 제어를 끄고 다음 명령을 실행할 수 있습니다.
 
 ```bash
-root@localhost:~# cat /sys/class/thermal/thermal_zone0/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone0/mode
 enabled
-root@localhost:~# cat /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ cat /sys/class/thermal/thermal_zone1/mode
 enabled
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone0/mode
-root@localhost:~# echo disabled > /sys/class/thermal/thermal_zone1/mode
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone0/mode > /dev/null
+armsom@armsom:~$ echo disabled | sudo tee /sys/class/thermal/thermal_zone1/mode > /dev/null
 ```
 
 - 전원을 끈 후 다음 단계에 따라 팬 속도를 조정할 수 있습니다.
 ```bash
 // Check current speed 
-root@localhost:~# cat /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon0/pwm1
 
 //Set the fan to full speed
-root@localhost:~# echo 255 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 255 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 //Turn off the fan
-root@localhost:~# echo 0 > /sys/class/hwmon/hwmon0/pwm1
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/hwmon/hwmon0/pwm1 > /dev/null
 
 ```
 
@@ -1249,14 +1241,14 @@ WiringOP 코드를 개발 보드에 다운로드하세요. [배선-암비안](ht
 
 - wiringOP 코드를 다운로드한 후 먼저 컴파일하고 설치한 후 다음 명령을 실행합니다.
 ```bash
-root@localhost:/# cd wiring-armbian/
-root@localhost:/wiring-armbian# ./build clean
-root@localhost:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ sudo ./build clean
+armsom@armsom:~$ sudo ./build
 ```
 
 - 컴파일 후 test gpio readall 명령의 출력은 다음과 같습니다.
 ```bash
- root@localhost:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1288,23 +1280,23 @@ root@localhost:/wiring-armbian# ./build
 - GPIO 포트를 출력 모드로 설정합니다. 여기서 세 번째 매개변수에는 핀 입력에 해당하는 WPI 인덱스가 필요합니다.
 
 ```bash
-root@localhost:/wiring-armbian# gpio mode 1 out
+armsom@armsom:~$ sudo gpio mode 1 out
 ```
 
 - GPIO 포트 출력을 높은 레벨로 설정하세요. 설정 후 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 3.3V이면 상위레벨 설정이 성공한 것입니다.
 
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 1
+armsom@armsom:~$ sudo gpio write 1 1
 ```
 
 - GPIO 포트 출력을 Low로 설정하세요. 설정 후 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 0V이면 낮은 레벨이 성공적으로 설정되었음을 의미합니다.
 ```bash
-root@localhost:/wiring-armbian# gpio write 1 0
+armsom@armsom:~$ sudo gpio write 1 0
 ```
 
 - 해당 핀의 현재 레벨 상태도 읽을 수 있습니다.
 ```bash
-root@localhost:/wiring-armbian# gpio read 1
+armsom@armsom:~$ sudo gpio read 1
 0
 ```
 
@@ -1323,9 +1315,9 @@ Sige6에는 사용자 표시등(빨간색 표시등)과 전원 표시등(녹색 
 사용자는 명령을 통해 제어할 수 있습니다.
 
 ```bash
-root@localhost:~# echo 0 > /sys/class/leds/armsom:red:user/brightness (Close)
-root@localhost:~# echo 1 > /sys/class/leds/armsom:red:user/brightness (Light up)
-root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (heartbeat light)
+armsom@armsom:~$ echo 0 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Close)
+armsom@armsom:~$ echo 1 | sudo tee /sys/class/leds/armsom:red:user/brightness > /dev/null  # (Light up)
+armsom@armsom:~$ echo heartbeat | sudo tee /sys/class/leds/armsom:red:user/trigger > /dev/null  # (heartbeat light)
 ```
 
 #### 3.12 RTC {#312-rtc}
@@ -1335,7 +1327,7 @@ root@localhost:~# echo heartbeat > /sys/class/leds/armsom:red:user/trigger (hear
 - RTC 배터리를 RTC 커넥터에 유지하고 RTC LK8563S 장치가 생성되었는지 확인해야 합니다.
 
 ```bash
-root@localhost:~# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.247864] axp8191-rtcldo: supplied by regulator-dummy
 [    9.306125] [drm] sunxi_de_bind crtc init for de 0 ok
 [    9.306154] [drm] sunxi_de_bind crtc init for de 1 ok
@@ -1356,23 +1348,23 @@ root@localhost:~# dmesg | grep rtc
 
 ```bash
 //Read the current time from the RTC chip; the first time you read it, there’s no clock
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //Check the system's current time
-root@localhost:~# date
+armsom@armsom:~$ date
 Thu Jun 26 01:00:52 UTC 2025
 
 //Set system time
-root@localhost:~# date -s "2026-06-16 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-06-16 10:30:00"
 Tue Jun 16 10:30:00 UTC 2026
 
 //Write the system's current time to the RTC
-root@localhost:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 //Then read the current time from the RTC chip
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-06-16 10:31:02.465724+00:00
 ```
 
@@ -1380,15 +1372,15 @@ root@localhost:~# hwclock -r -f /dev/rtc0
 
 ```bash
 //Because the RTC lost power and its data, using the hwclock command can't read the clock.
-root@localhost:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 [  164.582991][ T2179] rtc-hym8563 14-0051: no valid clock/calendar values available
 hwclock: ioctl(RTC_RD_TIME) to /dev/rtc0 to read the time failed: Invalid argument
 
 //After resyncing the RTC with the system time, check the RTC clock again.
-root@localhost:~# date  //Check the current system clock
+armsom@armsom:~$ date  //Check the current system clock
 Thu Jun 26 00:52:28 UTC 2025
-root@localhost:~# hwclock -w -f /dev/rtc0  //Write
-root@localhost:~# hwclock -r -f /dev/rtc0  //Read the RTC clock
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0  # Write
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # Read the RTC clock
 2025-06-26 00:52:45.272526+00:00
 ```
 
@@ -1413,8 +1405,8 @@ MIPI-CSI 인터페이스는 0v13850을 지원합니다. [카메라 모듈1](./ar
 테스트 파일을 다운로드할 수 있습니다 csi_test_mplane `Cloud drive path:ArmSoM-Sige6 → software → Camera testing program` 실행을 위해 개발 보드에 푸시합니다.
 
 ```bash
-root@localhost:/# chmod +x csi_test_mplane
-root@localhost:/# ./csi_test_mplane 8 0 2112 1568 ./ 5 5
+armsom@armsom:~$ chmod +x csi_test_mplane
+armsom@armsom:~$ ./csi_test_mplane 8 0 2112 1568 ./ 5 5
 open /dev/video8 fd = 3
 resolution got from sensor = 2112*1568 num_planes = 1
 VIDIOC_STREAMON ok
@@ -1449,14 +1441,14 @@ time cost 0.339447(s)
 
 테스트 방법은 위와 동일하며, 다음 명령어를 사용합니다.
 ```bash
-root@localhost:/# ./csi_test_mplane 0 0 1920 1080 ./ 5 5
+armsom@armsom:~$ ./csi_test_mplane 0 0 1920 1080 ./ 5 5
 ```
 위의 테스트를 완료한 후 카메라 노드를 확인할 수 있습니다.
 
 <details className="armsom-long-code"><summary>전체 코드/명령 및 출력 확장(완전 원본)</summary>
 
 ```bash
-root@localhost:/# cat /sys/kernel/debug/mpp/vi
+armsom@armsom:~$ sudo cat /sys/kernel/debug/mpp/vi
 *****************************************************
 VIN hardware feature list:
 mcsi 3, ncsi 2, parser 3, isp 1, vipp 4, dma 6
@@ -1512,7 +1504,7 @@ Sige6의 J15는 하나의 4레인 DSI0 링크를 노출합니다. A733 데이터
 ArmSoM-Sige6 CPU는 6 A55 + 2 A76 CPU로 구성되며, 3 그룹으로 나누어 별도로 관리됩니다. 노드는 다음과 같습니다.
 
 ```bash
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy0:(Corresponding to 6 A55: CPU0-5)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1522,7 +1514,7 @@ related_cpus                   scaling_setspeed
 scaling_available_frequencies  stats
 scaling_available_governors
 
-root@localhost:~# ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
+armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy6:(Corresponding to 2 A76: CPU6-7)
 affected_cpus                  scaling_cur_freq
 cpuinfo_cur_freq               scaling_driver
 cpuinfo_max_freq               scaling_governor
@@ -1533,9 +1525,9 @@ scaling_available_frequencies  stats
 scaling_available_governors
 
 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies //Get the current CPU-supported frequency points
 416000 780000 1014000 1196000 1404000 1508000 1612000 1716000 1794000 1898000 1950000 2002000 
-root@localhost:~# cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get the CPU running mode
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1543,11 +1535,11 @@ conservative ondemand userspace powersave performance schedutil
 
 ###### 수동 빈도 설정 {#set-manual-frequency}
 ```bash
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 416000   //Check current frequency
-# echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  //Manual fixed-frequency mode: userspace
-# echo 1612000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  Set the frequency to 1612000 
-# cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1612000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1612000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Check if it's set up successfully
 1612000
 #
 ```
@@ -1556,26 +1548,26 @@ conservative ondemand userspace powersave performance schedutil
 ###### GPU 주파수 변경 {#change-gpu-frequency}
 ###### GPU 노드 경로 {#gpu-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/1800000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/1800000.gpu
 available_frequencies  max_freq               subsystem
 available_governors    min_freq               target_freq
 cur_freq               name                   timer
 device                 polling_interval       trans_stat
 governor               power                  uevent
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_frequencies // Get GPU-supported frequency bands
 400000000 600000000 800000000 1008000000  
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/available_governors // Get the GPU running mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 기본값은 자동 주파수 변환 모드입니다: simple_ondemand (복원하려면 이 모드로 설정하면 됩니다).
 
 ###### 수동 빈도 설정 {#set-manual-frequency-1}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq //Check current frequency
 400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/1800000.gpu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 600000000 > /sys/class/devfreq/1800000.gpu/userspace/set_freq // Set the frequency to 600,000,000
-root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/1800000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's set up successfully
 600000000
 ```
   **<font color='red'>참고: GPU 주파수를 설정할 때 터치스크린을 계속 클릭하거나 밀어야 합니다(GPU를 새로 고치려면).</font>**
@@ -1583,65 +1575,65 @@ root@localhost:~# cat /sys/class/devfreq/1800000.gpu/cur_freq  // Check if it's 
 ###### DDR 주파수 변경 {#change-ddr-frequency}
 ###### DDR 노드 경로 {#ddr-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/a020000.dmcfreq/  
+armsom@armsom:~$ ls /sys/class/devfreq/a020000.dmcfreq/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_frequencies // Get DDR-supported frequency points
 400000000 800000000 1200000000 2400000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/available_governors // Get the DDR operating mode
 sunxi_actmon userspace performance simple_ondemand
 ```
 기본값은 자동 주파수 모드: 성능입니다(복원하려면 이 모드로 설정하면 됩니다).
 
 ###### 수동 빈도 설정  {#set-manual-frequency-2}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq // Check current frequency
 2400000000
-root@localhost:~# echo userspace > /sys/class/devfreq/a020000.dmcfreq/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# echo 1200000000 > /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq  // Set the frequency to 1200000000
-root@localhost:~# cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 1200000000 | sudo tee /sys/class/devfreq/a020000.dmcfreq/userspace/set_freq > /dev/null  # Set the frequency to 1200000000
+armsom@armsom:~$ cat /sys/class/devfreq/a020000.dmcfreq/cur_freq   // Check if the setup was successful
 1200000000
 ```
 
 ###### NPU 주파수 변경 {#change-npu-frequency}
 ###### NPU의 노드 경로 {#npus-node-path}
 ```bash
-root@localhost:~# ls /sys/class/devfreq/3600000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/3600000.npu/
 available_frequencies  max_freq               target_freq
 available_governors    min_freq               trans_stat
 cur_freq               name                   uevent
 device                 power
 governor               subsystem
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU       
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_frequencies     // Get the frequency bands supported by the NPU
 492000000 852000000 1008000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/available_governors // Get the mode in which the NPU is running
 sunxi_actmon userspace performance simple_ondemand
 ```
 기본값은 자동 주파수 모드: 성능입니다(복원하려면 이 모드로 설정하면 됩니다).
 
 ###### 수동 빈도 설정  {#set-manual-frequency-3}
 ```bash
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq //Check current NPU frequency
 1008000000
-root@localhost:~# echo userspace > /sys/class/devfreq/3600000.npu/governor // Manual fixed-frequency mode: userspace
-root@localhost:~# mount -t debugfs none /sys/kernel/debug 
-root@localhost:~# echo 852000000 > /sys/kernel/debug/viplite/clk_freq // Set the frequency to 852000000
-root@localhost:~# cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ sudo mount -t debugfs none /sys/kernel/debug
+armsom@armsom:~$ echo 852000000 | sudo tee /sys/kernel/debug/viplite/clk_freq > /dev/null  # Set the frequency to 852000000
+armsom@armsom:~$ cat /sys/class/devfreq/3600000.npu/cur_freq  // Check if the setup was successful
 852000000
-root@localhost:~# cat /sys/kernel/debug/rknpu/load // Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ##### 성능 모드 {#performance-mode}
 
 ```bash
-root@localhost:~# echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-root@localhost:~# echo performance > /sys/class/devfreq/1800000.gpu/governor
-root@localhost:~# echo performance > /sys/class/devfreq/a020000.dmcfreq/governor
-root@localhost:~# echo performance > /sys/class/devfreq/3600000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/1800000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/a020000.dmcfreq/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

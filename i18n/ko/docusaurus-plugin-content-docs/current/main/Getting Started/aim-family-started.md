@@ -20,41 +20,25 @@ Description: "AIM Family 사용자 매뉴얼에 대한 공식 ArmSoM 기술 문�
 
 ## 시작하기 {#getting-started}
 
-AIM 개발 키트를 사용하기 전에 다음 항목을 준비하십시오.
-
 ### 도구 준비 {#tools-preparation}
-* 전원공급장치
-* 시스템 설치 (하나 선택)
-  * 온보드 eMMC 부팅
-    * USB Type-C 데이터 케이블: Type-C 포트에서 AIM 개발 키트에 이미지를 씁니다. AIM 개발 키트를 PC에 연결하려면 Type-C 데이터 케이블이 필요합니다.
-  * MicroSD/TF 카드 부팅
-    * MicroSD/TF 카드: 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기.
-    * 다음은 ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드입니다.
-      * SanDisk 32GB TF(MicroSD)(개발자에게 권장)
-      * SanDisk 32GB TF(MicroSD) Dashcam 및 보안 감시 카드(장기 작동 권장)
-      * SanDisk TF 8G Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S
 
-AIM 개발 키트를 대화형 데스크톱 컴퓨터 또는 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 설정할 수 있습니다. AIM 개발 키트를 헤드리스 컴퓨터로 설정하려면 OS를 처음 설치할 때 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성하십시오. AIM 개발 키트를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+키트 전원을 준비한 뒤 내장 eMMC 또는 microSD 중 하나를 부팅 매체로 선택합니다. 나머지 장비는 사용 목적에 따라 준비하세요.
 
-**선택항목**
-* 키보드 및 마우스
-* HDMI 모니터 및 HDMI 케이블
-* DP 모니터 및 DP 케이블
-* 이더넷 케이블
-* 카메라 모듈
-  * 다음을 사용하는 것이 좋습니다. [카메라 모듈1](./armsom-camera-module1).
-* LCD 디스플레이
-  * 다음을 사용하는 것이 좋습니다. [디스플레이 10 HD](./armsom-display-10-hd).
+| 사용 목적 | 준비물 |
+| --- | --- |
+| 키트 전원 | (AIM5 / AIM7) + AIM-IO V1.1 및 12 V DC / 2–3 A 전원 어댑터. 원형 플러그의 외경은 5.5 mm, 내경은 2.0 mm입니다. |
+| 내장 eMMC에 이미지 쓰기 | 데이터 전송을 지원하는 USB-C 케이블로 AIM-IO의 USB-C 포트와 PC를 연결합니다. 이미지를 쓰는 동안 전원을 유지하세요. |
+| microSD로 부팅 | 용량 8 GB 이상, Class 10 이상인 microSD(TF) 카드와 카드 리더기. |
+| 로컬 데스크톱 | HDMI 또는 DisplayPort 모니터, 해당 영상 케이블, 키보드, 마우스. |
+| SSH 원격 접속 | 초기 설치 시 호스트 이름, 사용자 계정, 네트워크와 SSH를 설정합니다. 유선 접속에는 이더넷 케이블을 준비하세요. |
+| 카메라 | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI 디스플레이 | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
 
 ### 전원공급장치 {#power-supply}
 
-아래 표에는 AIM 개발 키트에 전원을 공급하는 데 필요한 전원 사양이 나와 있습니다. 올바른 전원 모드를 제공하는 모든 고품질 전원 공급 장치를 사용할 수 있습니다.
-
-| 모델        | 권장 전력(전압/전류) | 전원 모드 |
-| ------------ | ----------------------------------- | ---------- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC 어댑터, 2.5mm |
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC 어댑터, 2.5mm |
+AIM5 또는 AIM7을 AIM-IO에 장착한 경우 캐리어 보드의 DC 배럴 잭에 12 V DC, 2~3 A 어댑터를 연결하세요.
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -90,7 +74,7 @@ AIM 개발 키트는 여러 시스템 이미지를 지원하며 필요에 따라
 3. ArmSoM-AIM Linux 시스템에서 다음 명령을 사용하여 IP 주소를 확인하세요.
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 ```
 
 HDMI 디스플레이를 연결하고 실행하면 IP 주소를 찾을 수 있습니다. `ip a`, 사용하여 [디버그 직렬 포트](#1-debug-serial-port), 또는 라우터의 관리 페이지를 보는 중입니다. 보드가 라우터에 나타나지 않으면 Linux이 부팅되었는지 확인하고 이더넷 케이블을 확인 또는 교체한 후 가능하면 다른 라우터를 사용해 보십시오.
@@ -104,7 +88,7 @@ ArmSoM-AIM의 DHCP 주소 할당에는 추가 설정이 필요하지 않습니�
 사용 `ping` 네트워크 연결을 확인합니다. 언론 <kbd>Ctrl</kbd>+<kbd>C</kbd> 그것을 멈추기 위해.
 
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### 3. HDMI {#3-hdmi}
@@ -155,13 +139,13 @@ USB 허브를 연결하여 USB 포트 수를 확장할 수 있습니다.
 2. 다음 명령은 `sdX` 드라이브가 인식되면 장치:
 
 ```bash
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 ```
 
 3. 파일을 보려면 드라이브를 마운트하세요.
 
 ```bash
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 사용 `df -h` 용량과 마운트 지점을 확인하세요.

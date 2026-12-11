@@ -531,37 +531,26 @@ Los siguientes sistemas han sido probados y verificados oficialmente por ArmSoM:
 ## Manual de usuario {#user-manual}
 ### 1. Preparación para empezar {#1-preparation-for-getting-started}
 
-Antes de comenzar a utilizar el producto ArmSoM-CM7s-IO, prepare los siguientes elementos
-
 #### Preparación de herramientas {#tool-preparation}
-* Fuente de alimentación
-* Instalación del sistema (elija uno)
-  * A bordo eMMC inicio
-    * Al flashear el cable USB tipo C, use un adaptador de corriente 12V para suministrar energía a la placa base; Para escribir una imagen desde el puerto CM7s-IO Type-C al CM7s, debe conectar el CM7s-IO y la PC con un cable USB Type-C y, al mismo tiempo, usar el adaptador de corriente 12V para alimentar el CM7s-IO a través de su puerto DC.
-  * Arrancadores de tarjeta MicroSD/tarjeta TF
-    * Tarjeta MicroSD/tarjeta TF, Clase 10 o superior, al menos 8GB SDHC y lector de tarjetas
-    * Aquí están las tarjetas TF de alta velocidad probadas y verificadas por el equipo ArmSoM
-      * Tarjeta de almacenamiento dedicada para monitoreo de seguridad y cámara de salpicadero SanDisk 32GB TF (MicroSD) (recomendada para operación a largo plazo)
-      * Tarjeta de almacenamiento SanDisk 32GB TF (MicroSD) para cámaras de tablero y monitoreo de seguridad (recomendada para uso a largo plazo)
-      * SanDisk TF 8GB microSD Clase 10 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Puede configurar el CM7s como una computadora interactiva con un escritorio o como una computadora sin cabeza a la que solo se puede acceder a través de la red. Para configurar el CM7s como una computadora sin cabeza, configurará el nombre de host, la cuenta de usuario, la conexión de red y SSH durante la instalación inicial del sistema operativo. Si desea utilizar el CM7s directamente, necesitará los siguientes accesorios adicionales:
+Prepare la fuente de alimentación y elija la memoria eMMC integrada o una microSD para el arranque. El resto del equipo depende del uso previsto.
 
-**Opciones opcionales**
-* Teclado y ratón
-* HDMI monitor y HDMI cable
-* cable ethernet
-* Módulo de cámara
-  * Para la cámara de 4, recomendamos la [módulo de cámara 1](./armsom-camera-module1) módulo (OV13850).
-  * Para una cámara IMX219 de dos carriles, puedes usar [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) o [ArmSoM Camera Module 2](./armsom-camera-module2).
-* pantalla LCD
-  * recomendamos [Pantalla 10 HD](./armsom-display-10-hd).
-* 3.5mm auriculares con cable.
+| Uso | Qué preparar |
+| --- | --- |
+| Alimentar el kit | CM7s + CM7s-IO V1.0 y una fuente de alimentación (12 V DC) con clavija cilíndrica de 5,5 mm de diámetro exterior, compatible con el pin central de 2,0 mm de la toma. |
+| Grabar la memoria eMMC integrada | Conecte el puerto USB-C de CM7s-IO al ordenador con un cable USB-C de datos. Mantenga la placa alimentada durante la grabación. |
+| Arrancar desde microSD | Una tarjeta microSD (TF) de al menos 8 GB, de clase 10 o superior, y un lector de tarjetas. |
+| Escritorio local | Monitor con HDMI, cable de vídeo compatible, teclado y ratón. |
+| Acceso remoto por SSH | Configure el nombre del equipo, la cuenta de usuario, la red y SSH durante la instalación inicial. Para la conexión por cable, prepare un cable Ethernet. |
+| Cámara | Para OV13850 de cuatro carriles, use [ArmSoM Camera Module 1](./armsom-camera-module1). Para IMX219 de dos carriles, use [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) o [ArmSoM Camera Module 2](./armsom-camera-module2). |
+| Pantalla MIPI | [Display 10 HD](./armsom-display-10-hd) |
+| Accesorios opcionales | Auriculares con micrófono y conector de 3,5 mm. |
+
+ArmSoM ha probado estas tarjetas SanDisk: microSD de 32 GB para desarrollo, tarjetas de 32 GB para cámaras de salpicadero o vigilancia para uso continuo, 8 GB de clase 10 y microSDXC de 128 GB de clase 10 (48 MB/s).
 
 #### Fuente de alimentación {#power-supply}
 
-* Admite adaptador de corriente CC 12V, 2.5mm
+Conecte la fuente de 12 V CC al conector cilíndrico de CM7s-IO, con el polo positivo en el centro.
 
 #### Cuenta necesaria para iniciar sesión {#account-needed-to-log-in}
 | Nombre de usuario | Contraseña
@@ -739,7 +728,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. Después del montaje, utilice `df -h` para ver el uso de capacidad y el punto de montaje de la unidad USB.
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -775,8 +764,8 @@ El CM7s-IO proporciona un conector M.2 Key M:
 
 Después de conectar el dispositivo NVMe, intente montarlo en un directorio recién creado. Un montaje exitoso indica que está funcionando.
 ```
-root@armsom:/# mkdir temp
-root@armsom:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 3.7 Ranura para tarjeta micro SD {#37-micro-sd-card-slot}
@@ -822,7 +811,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -832,7 +821,7 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ##### 1. Ver las tarjetas de sonido del sistema. {#1-view-the-systems-sound-cards}
 
 ```bash
-root@armsom:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
   Subdevices: 1/1
@@ -884,20 +873,20 @@ Descargue el código fuente de cableadoOP a la placa de desarrollo: [cableado-ar
 
 - Después de descargar el código fuente de cableadoOP, compílelo e instálelo ejecutando los siguientes comandos:
 ```bash
-root@armsom:~# cd wiring-armbian/
-root@armsom:/wiring-armbian# chmod +x build
-root@armsom:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ chmod +x build
+armsom@armsom:~$ sudo ./build
 ```
 
 - Una vez completada la compilación, edite `/etc/armbian-release`, cambia el nombre del tablero a `'armsom-cm7s'`, luego guarde y salga.
 ```bash
-root@armsom:~# vi /etc/armbian-release
+armsom@armsom:~$ sudo vi /etc/armbian-release
 BOARD=armsom-cm7s
 ```
 
 - La salida del `gpio readall` El comando de prueba se muestra a continuación.
 ```bash
- root@armsom:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+----------+--------+---+  ArmSoM-CM7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -929,27 +918,27 @@ BOARD=armsom-cm7s
 - Configure el pin GPIO en modo de salida. El argumento es el número wPi correspondiente al pin.
 
 ```bash
-root@armsom:/wiring-armbian# gpio mode 5 out
+armsom@armsom:~$ sudo gpio mode 5 out
 ```
 
 - Lea el nivel lógico actual del pin correspondiente.
 ```bash
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
 - Configure el pin GPIO para generar un nivel alto. Luego mida el voltaje del pin con un multímetro; una lectura de 3.3 V indica éxito.
 
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 1
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 1
+armsom@armsom:~$ sudo gpio read 5
 1
 ```
 
 - Configure el pin GPIO para generar un nivel bajo. Luego mida el voltaje del pin con un multímetro; una lectura de 0 V indica éxito.
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 0
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 0
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
@@ -978,7 +967,7 @@ armsom@armsom:~$ echo heartbeat > /sys/class/leds/led-green-usr/trigger (restore
 - El CM7s integra un **LK8563S** Chip RTC. El CM7s-IO también tiene un conector VRTC integrado para una batería RTC.
 
 ```bash
-root@armsom:~# dmesg | grep -w rtc
+armsom@armsom:~$ sudo dmesg | grep -w rtc
 [    2.024480] rtc-hym8563 6-0051: rtc information is invalid
 [    2.032951] rtc-hym8563 6-0051: registered as rtc0
 [    2.033959] rtc-hym8563 6-0051: setting system clock to 2021-01-01T12:00:00 UTC (1609502400)
@@ -988,22 +977,22 @@ root@armsom:~# dmesg | grep -w rtc
 
 ```bash
 // Read the current time from the RTC chip
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 
 // View the current system time
-root@armsom:~# date
+armsom@armsom:~$ date
 Tue Apr 28 07:26:38 AM CST 2026
 
 // Set the system time
-root@armsom:~# date -s "2026-10-12 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-10-12 10:30:00"
 Mon Oct 12 10:30:00 AM CST 2026
 
 // Write the current system time to the RTC
-root@armsom:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 // Read the RTC chip's time again
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-10-12 10:30:45.494092+08:00
 ```
 
@@ -1011,7 +1000,7 @@ root@armsom:~# hwclock -r -f /dev/rtc0
 - Si no hay ninguna batería del RTC conectada, el siguiente comando mostrará que la hora se ha reiniciado porque el RTC perdió energía y sus datos.
 
 ```bash
-root@armsom:~# sudo hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 ```
 
@@ -1194,7 +1183,7 @@ La interfaz CM7s MIPI-DSI admite resoluciones de hasta 2K@60Hz.
 2. La imagen Linux no habilita la configuración LCD MIPI de forma predeterminada. Para utilizar una pantalla LCD MIPI, habilítela manualmente.
 
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 #dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-display-1200x1900-10.1hd-overlay.dtbo
 ```
 Descomente esta línea, guarde y salga, luego reinicie. La pantalla LCD debería iluminarse.

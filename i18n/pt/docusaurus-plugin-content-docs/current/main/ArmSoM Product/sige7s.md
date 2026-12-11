@@ -446,32 +446,24 @@ V1.1
 ## Manual do usuário {#user-manual}
 ### 1. Preparação para começar {#1-preparation-for-getting-started}
 
-Antes de começar a usar o produto ArmSoM-Sige7s, prepare os seguintes itens
+Se já houver um sistema inicializável instalado, prepare a fonte de alimentação e os acessórios para o acesso pretendido. Para instalar um novo sistema, escolha eMMC ou microSD e descarregue a imagem para o seu modelo.
 
 #### Ferramentas prontas {#tools-ready}
-* Fonte de alimentação
-* Instalação do sistema (escolha um)
-  * Inicialização eMMC integrada
-    * O cabo USB Tipo C fornece energia e o cabo macho duplo USB é usado para piscar. Para gravar a imagem de uma porta USB 3.0 para Sige7s, você precisa usar o cabo macho duplo USB para conectar a série Sige ao PC, enquanto usa o cabo USB Tipo C para alimentar o Sige7s através de sua porta Tipo C.
-  * Inicialização de cartão MicroSD/cartão TF
-    * Cartão MicroSD/cartão TF, Classe 10 ou superior, pelo menos 8GB SDHC e leitor de cartão
-    * Aqui estão os cartões TF de alta velocidade testados e verificados pela equipe ArmSoM
-      * SanDisk 32GB TF (MicroSD) Dashcam e cartão de armazenamento dedicado para monitoramento de segurança (recomendado para operação de longo prazo)
-      * Cartão de armazenamento SanDisk 32GB TF (MicroSD) para Dashcams e monitoramento de segurança (recomendado para uso de longo prazo)
-      * SanDisk TF 8GB MicroSD classe 10 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Você pode definir o Sige como um computador desktop interativo ou como um computador sem cabeça que só pode ser acessado pela rede. Para definir o Sige como um computador headless, você configura o nome do host, as contas de usuário, as conexões de rede e o SSH durante a instalação inicial do sistema operacional. Se quiser usar o Sige diretamente, você precisará dos seguintes acessórios adicionais:
+| Utilização | Material necessário |
+| --- | --- |
+| Gravar a eMMC | Um módulo eMMC instalado, um computador e um cabo de dados USB-A macho para USB-A macho. Ligue o computador à porta USB 3.0 azul superior (a mais afastada da placa) e ligue a alimentação USB-C em separado. Separe um jumper ou um fio Dupont para unir os pinos de gravação. |
+| Arrancar por microSD | Um computador, um leitor de cartões e um cartão microSD (TF) de pelo menos 8 GB, classe 10 ou superior. |
+| Ambiente de trabalho local | Um monitor HDMI ou DisplayPort com cabo ou adaptador HDMI ou Mini DisplayPort adequado, um teclado USB e um rato. |
+| Acesso remoto por SSH | Na configuração inicial, defina o nome do sistema e a conta de utilizador, configure a rede e ative o SSH. Para uma ligação com fios, prepare um cabo Ethernet. |
 
-**Opções opcionais**
-* Teclado e mouse
-* Monitor HDMI, monitor DP, cabo HDMI e cabo DP
-* Cabo Ethernet (cabo de rede)
-* Módulo de câmera
-  * Recomenda-se usar o módulo imx219.
-* Visor LCD
-  * Recomenda-se usar a tela LCD Waveshare 7 polegadas 800×480.
-* 3.5mm fones de ouvido com fio e microfone.
+**Cartões SanDisk testados pela ArmSoM**
+
+8 GB classe 10, 32 GB para desenvolvimento, 32 GB para câmaras de bordo ou de vigilância em funcionamento contínuo e 128 GB microSDXC classe 10 (48 MB/s).
+
+**Acessórios opcionais**
+
+- Pode utilizar um módulo de câmara IMX219, um ecrã DSI Waveshare de 7 polegadas (800 × 480) ou auscultadores com microfone e ficha de 3,5 mm.
 
 #### Fonte de alimentação {#power-supply}
 
@@ -482,7 +474,7 @@ A tabela abaixo mostra as especificações de energia necessárias para alimenta
 | Sige7s | 5V/3A |  USB Tipo-C |
 
 
-Conecte a alimentação na porta identificada como "PWR IN" e certifique-se de usar a porta correta!
+Conecte a alimentação na porta identificada como "POWER IN" e certifique-se de usar a porta correta!
 
 #### Conta necessária para fazer login {#account-needed-to-log-in}
 | Nome de usuário | Senha
@@ -496,36 +488,59 @@ ArmSoM-sige7s suporta inicialização a partir de eMMC ou cartão SD. Abaixo, ap
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
 #### 2.1 Atualize o firmware para eMMC {#21-flash-the-firmware-to-the-emmc}
-- Para colocar o ArmSoM-sige7s no modo intermitente, você precisa encurtar os pinos conforme mostrado na imagem abaixo. Para entrar no modo Maskrom, coloque o pino Maskrom em curto com o pino GND e, para entrar no modo Loader, coloque o pino de recuperação em curto com o pino GND.                                      
-- O ArmSoM-sige7s é programado usando um cabo macho duplo USB, com uma extremidade conectada à porta USB 3.0 integrada e a outra extremidade ao computador, enquanto também usa um cabo USB Tipo-C para alimentar a placa de desenvolvimento.                
-![armsom-sige7s-burn_image](/img/sige/armsom-sige7s-burn-image.png)                                         
+- Para entrar no modo Maskrom, conecte Maskrom a GND com um jumper ou um cabo Dupont fêmea-fêmea. Para o modo Loader, conecte Recovery a GND da mesma forma.
+- Conecte o computador à **porta superior do conector duplo USB 3.0 azul** (a mais distante da placa) com um cabo de dados USB-A para USB-A. Conecte a fonte de alimentação à porta USB-C marcada como POWER IN.
 
-<div className="armsom-image-caption">armsom-sige7s-burn_image</div>
+<div className="sige7s-flash-figure">
+
+[![Conexões da Sige7S para gravação. A porta USB 3.0 superior conecta-se ao computador e a USB-C fornece alimentação. Da esquerda para a direita, os pinos do jumper são Loader (Recovery), GND e Maskrom.](/img/sige/sige7s-flashing.webp)](/img/sige/sige7s-flashing.webp)
+
+</div>
 
                                                                                         
 1. Depois de conectar tudo conforme descrito acima, vamos primeiro instalar o driver USB. Abra o RK Driver Assistant e siga as etapas ①②③:           
-![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)                                            
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-usb-driver</div>
 
+</div>
+
 
 2. Após instalar o driver, abra a ferramenta de flashing RKDevTool e verifique qual modo é reconhecido em ④. Se mostrar o modo Maskrom ou o modo Loader, você pode clicar em ① para selecionar o firmware, depois clicar em ② para atualizar e continuar até que a barra de informações à direita mostre que a atualização do firmware foi concluída.                                  
-![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)                                        
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-rkdevtool</div>
 
+</div>
+
 
 3. Se o local marcado ④ acima mostrar 'Dispositivo ADB encontrado' e você quiser mudar para o modo intermitente, clique no botão ③ na imagem até mostrar 'Mudar para Rockusb com sucesso'. Espere um momento e você verá ④ exibido como modo Maskrom ou modo Loader. Neste ponto, você pode voltar à etapa dois para atualizar o firmware.             
-![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)                          
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-returnmode</div>
+
+</div>
 
 
 #### 2.2 Atualize o firmware para o cartão SD {#22-flash-the-firmware-to-the-sd-card}
 - Insira o cartão SD no leitor de cartão SD, conecte-o ao computador e clique duas vezes para executar SD_Firmware_Tool.exe e siga as etapas ①②③:                                             
+
+<div className="sige7s-flash-figure">
+
 ![armsom-sige7s-sdflash](/img/general-tutorial/armsom-sige7s-sdflash_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-sdflash</div>
+
+</div>
 
 
 #### 2.3 Apagar SPI Flash {#23-erase-spi-flash}
@@ -533,16 +548,24 @@ ArmSoM-sige7s suporta inicialização a partir de eMMC ou cartão SD. Abaixo, ap
 
 1. ① Abra a ferramenta de gravação RKDevTool, ② selecione Recursos Avançados, ③ escolha o firmware MiniLoaderAll.bin, ④ clique em Download e espere que termine.
 
-![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)                   
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-loadbin</div>
+
+</div>
 
 
 2. ⑤ Selecione o dispositivo de armazenamento como SPINOR, ⑥ clique em alternar armazenamento, ⑦ clique em apagar tudo e espere até que o apagamento seja concluído         
 
-![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png) 
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-eraseflash</div>
+
+</div>
 
 
 
@@ -861,7 +884,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>Expanda o código/comandos completos e a saída (original completo)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1008,7 +1031,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. Após a montagem, você pode usar o comando df -h para verificar o uso da capacidade da unidade USB e os pontos de montagem
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -1077,7 +1100,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -1129,14 +1152,14 @@ Baixe o código wireOP para a placa de desenvolvimento. [fiação-armbian](https
 
 - Depois de baixar o código wireOP, primeiro compile e instale-o e, em seguida, execute o seguinte comando:
 ```bash
-armsom@armsom:/$ cd wiring-armbian/
-armsom@armsom:/wiring-armbian$ ./build clean
-armsom@armsom:/wiring-armbian$ ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ ./build clean
+armsom@armsom:~$ ./build
 ```
 
 - Após a compilação, a saída do comando test gpio readall é a seguinte
 ```bash
- armsom@armsom:/wiring-armbian$ gpio readall
+ armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1168,27 +1191,27 @@ armsom@armsom:/wiring-armbian$ ./build
 - Defina a porta GPIO como modo de saída, onde o terceiro parâmetro requer o índice WPI correspondente ao pino de entrada
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio mode 5 out
+armsom@armsom:~$ gpio mode 5 out
 ```
 
 - Leia o status do nível atual do pino correspondente
 ```bash
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio read 5
 0
 ```
 
 - Defina a saída da porta GPIO para um nível alto. Após a configuração, você pode usar um multímetro para medir a tensão nos pinos. Se for 3.3V, significa que a configuração de alto nível foi bem-sucedida
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 1
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 1
+armsom@armsom:~$ gpio read 5
 1
 ```
 
 - Defina a saída da porta GPIO como baixa. Após a configuração, você pode usar um multímetro para medir a tensão nos pinos. Se for 0V, significa que o nível baixo foi definido com sucesso
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 0
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 0
+armsom@armsom:~$ gpio read 5
 0
 ```                                 
 - As outras configurações de pinos são semelhantes; basta alterar o número de série do wPi para corresponder ao número de série do pino
@@ -1280,14 +1303,14 @@ Conecte a câmera imx219 à interface MIPI-CSI da placa de desenvolvimento, conf
 
 1. O sistema tem a função de câmera desativada por padrão. Se quiser ativá-lo, você precisa seguir as etapas abaixo para ativar a sobreposição de câmera MIPI-CSI.
 ```bash
-root@armsom:~# vi /boot/uEnv/uEnvarmsom-sige7s.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
 Find this part, and just uncomment the line below to enable the overlay:
 #dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-root@armsom:~#  # Save and restart after exiting
+armsom@armsom:~$ # Save and restart after exiting
 ```
 2. Após abrir as configurações da câmera, vamos primeiro verificar se o driver está carregando corretamente.
 ```bash
-root@armsom:~# dmesg | grep imx219        
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
 [    2.333293] imx219 8-0010: module_facing == front
 [    2.333306] imx219 8-0010: module_name == GEIR180089
@@ -1401,11 +1424,11 @@ interactive conservative ondemand userspace powersave performance schedutil
 
 ###### Definir frequência manual {#set-manual-frequency}
 ```bash
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 600000   # Check current frequency
-root@armsom:~$ echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  # Manual fixed-frequency mode:userspace
-root@armsom:~$ echo 1608000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  # Set the frequency to 1,608,000
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode:userspace
+armsom@armsom:~$ echo 1608000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1,608,000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
 1608000
 ```
 Os outros dois grupos de CPU são configurados de forma semelhante; basta operar o nó correspondente.
@@ -1413,85 +1436,85 @@ Os outros dois grupos de CPU são configurados de forma semelhante; basta operar
 ###### Frequência fixa da GPU {#gpu-fixed-frequency}
 ###### Caminho do nó GPU {#gpu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
 available_frequencies  governor  name              target_freq
 available_governors    load      polling_interval  timer
 cur_freq               max_freq  power             trans_stat
 device                 min_freq  subsystem         uevent
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000  
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 O padrão é o modo geral de escala de frequência sob demanda: simple_ondemand (para restaurar, basta configurá-lo para este modo).
 
 ###### Definir frequência manual {#set-manual-frequency-1}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
 300000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fb000000.gpu/governor  # Manual fixed-frequency mode: userspace
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq  # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
 600000000
 ```
 
 ###### Frequência fixa NPU {#npu-fixed-frequency}
 ###### Caminho do nó NPU {#npu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  device    max_freq  power        trans_stat
 available_governors    governor  min_freq  subsystem    uevent
 cur_freq               load      name      target_freq
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 O padrão é o modo de frequência sob demanda: rknpu_ondemand (para restaurar, basta configurá-lo para este modo).
 
 ###### Definir frequência manual {#set-manual-frequency-2}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
 1000000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fdab0000.npu/governor # Manual Frequency Mode: userspace 
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual Frequency Mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
 600000000
-root@armsom:~$ cat /sys/kernel/debug/rknpu/load # Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ###### Frequência fixa DDR {#ddr-fixed-frequency}
 ###### Caminho do nó DDR {#ddr-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/dmc/
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  downdifferential  min_freq   system_status  upthreshold
 available_governors    governor          name       target_freq
 cur_freq               load              power      trans_stat
 device                 max_freq          subsystem  uevent
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
 528000000 1068000000 1560000000 2112000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 O padrão é o modo de frequência sob demanda: dmc_ondemand (para restaurá-lo, basta configurá-lo para este modo).
 
 ###### Definir frequência manual {#set-manual-frequency-3}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
 528000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/dmc/governor # Manual fixed frequency mode: userspace
-root@armsom:~$ echo 1560000000 > /sys/class/devfreq/dmc/userspace/set_freq  # Set the frequency to 1560000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1560000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set the frequency to 1560000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
 1560000000
 ```
 
 ##### Modo de desempenho {#performance-mode}
 ```bash
-root@armsom:~$ echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/dmc/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

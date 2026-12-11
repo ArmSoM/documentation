@@ -19,41 +19,25 @@ Voici la traduction:
 
 ## Commencer {#getting-started}
 
-Avant de commencer à utiliser le kit de développement AIM, veuillez préparer les éléments suivants :
-
 ### Préparation des outils {#tools-preparation}
-* Alimentation électrique
-* Installation du système (choisir une)
-  * Démarrer eMMC à bord
-    * Câble de données de type C USB : Écrivez l'image au kit de développement AIM depuis le port Type-C. Vous aurez besoin d'un câble de données de type C pour connecter le kit de développement AIM à un PC.
-  * Démarrement de carte MicroSD/TF
-    * Carte MicroSD/TF : classe 10 ou plus, au moins 8GB SDHC, et lecteur de carte.
-    * Les cartes TF à grande vitesse suivantes sont testées et vérifiées par l'équipe ArmSoM :
-      * SanDisk 32GB TF (MicroSD) (Recommandé pour les développeurs)
-      * SanDisk 32GB TF (MicroSD) Dashcam & Security Surveillance Card (Recommandé pour une exploitation à long terme)
-      * SanDisk TF 8G Classe10 microSD 
-      * SanDisk TF 128G Classe10 microSD XC TF 128G 48MB/S
 
-Vous pouvez configurer le kit de développement AIM comme un ordinateur de bureau interactif ou un ordinateur sans tête qui ne peut être consulté que par le réseau. Pour configurer le kit de développement AIM comme un ordinateur sans tête, configurer le nom d'hôte, le compte utilisateur, la connexion réseau et SSH lors de l'installation du système d'exploitation pour la première fois. Si vous souhaitez utiliser le kit de développement AIM directement, vous aurez besoin des accessoires supplémentaires suivants:
+Préparez l’alimentation du kit, puis choisissez la mémoire eMMC intégrée ou une carte microSD comme support de démarrage. Le reste du matériel dépend de votre utilisation.
 
-**Éléments facultatifs**
-* Clavier & Souris
-* moniteur HDMI et câble HDMI
-* Moniteur DP et câble DP
-* Câble Ethernet
-* Module caméra
-  * Il est recommandé d'utiliser le [appareil photo-module1](./armsom-camera-module1).
-* Affichage LCD
-  * Il est recommandé d'utiliser le [Afficher 10 HD](./armsom-display-10-hd).
+| Utilisation | Matériel à prévoir |
+| --- | --- |
+| Alimenter le kit | (AIM5 / AIM7) + AIM-IO V1.1 et un adaptateur secteur (12 V DC, 2–3 A) avec une fiche cylindrique de 5,5 mm de diamètre extérieur et de 2,0 mm de diamètre intérieur. |
+| Écrire sur la mémoire eMMC intégrée | Reliez le port USB-C de AIM-IO à un ordinateur avec un câble USB-C de données. Laissez la carte sous tension pendant l’écriture. |
+| Démarrer sur microSD | Une carte microSD (TF) d’au moins 8 Go, de classe 10 ou supérieure, et un lecteur de cartes. |
+| Bureau local | Un écran avec entrée HDMI ou DisplayPort, le câble vidéo correspondant, un clavier et une souris. |
+| Accès distant par SSH | Lors de l’installation initiale, configurez le nom d’hôte, le compte utilisateur, le réseau et SSH. Pour une connexion filaire, prévoyez un câble Ethernet. |
+| Caméra | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| Écran MIPI | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, cartes de 32 Go pour caméras embarquées ou de surveillance en fonctionnement continu, 8 Go de classe 10, et microSDXC de 128 Go de classe 10 (48 Mo/s).
 
 ### Alimentation électrique {#power-supply}
 
-Le tableau ci-dessous montre les spécifications de puissance nécessaires pour alimenter le kit de développement AIM. Vous pouvez utiliser toute alimentation de haute qualité qui fournit le mode de puissance correct.
-
-| Modèle        | Puissance recommandée (Voltage/current) | Mode de puissance |
-| ------------ | ----------------------------------- | ---------- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | Adaptateur DC, 2.5mm |
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | Adaptateur DC, 2.5mm |
+Pour un AIM5 ou AIM7 monté sur AIM-IO, branchez une alimentation 12 V CC de 2 à 3 A sur la prise cylindrique de la carte porteuse.
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -87,7 +71,7 @@ Connectez un adaptateur série USB-à-TTL comme suit:
 3. Utilisez la commande suivante sur le système ArmSoM-AIM Linux pour afficher l'adresse IP :
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 ```
 
 Vous pouvez trouver l'adresse IP en connectant un écran HDMI et en exécutant `ip a`, en utilisant [debug port série](#1-debug-serial-port), ou de voir la page d'administration du routeur. Si le tableau n'apparaît pas dans le routeur, vérifiez que Linux a démarré, vérifiez ou remplacez le câble Ethernet et essayez un autre routeur si possible.
@@ -99,7 +83,7 @@ l ' attribution d ' adresse DHCP sur ArmSoM-AIM ne nécessite aucune configurati
 Utiliser `ping` pour vérifier la connectivité réseau. Appuyez sur <kbd>Ctrl</kbd>+<kbd>C</kbd> pour arrêter.
 
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### 3. HDMI {#3-hdmi}
@@ -146,13 +130,13 @@ armsom@armsom-aim7:~$ ping www.baidu.com
 2. La commande suivante doit afficher un `sdX` dispositif lorsque le lecteur est reconnu:
 
 ```bash
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 ```
 
 3. Montez le lecteur pour afficher ses fichiers :
 
 ```bash
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. Utiliser `df -h` vérifier la capacité et le point de montage.

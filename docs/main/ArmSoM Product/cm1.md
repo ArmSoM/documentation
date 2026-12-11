@@ -316,26 +316,24 @@ Get CM1 Schematics, DXF files, and other hardware resources.
 
 ## User Manual
 
-Before starting to use CM1-IO, please prepare the following items.
-
 :::tip
 The following text uses CM1 Kit to represent CM1+CM1-IO
 :::
 
 ### Tool preparation
-* 5/12v power supply
-  * Power the CM1-IO carrier board through its 12 V DC jack. When using the CM1 module on its own, you can power it through its 5 V USB Type-C port.
-* system installation
-  * Onboard NAND startup
-    * USB Type-C data cable, write the image from the Type-C port to the CM1 kit, you need a Type-C data cable to connect the CM1 kit and PC.
-  * MicroSD card/TF card startup
 
+Prepare the kit’s power supply, then choose either onboard NAND or microSD for boot. Select the other items for the way you plan to use the kit.
 
-**Optional Options**
-* USB to serial port conversion
-* Ethernet
-* LCD display screen
-* audio cable
+| Use case | What to prepare |
+| --- | --- |
+| Power the kit | CM1 + CM1-IO V1.1 and a 12 V DC (2 A) power adapter. Use a barrel plug with a 5.5 mm outer diameter that fits the jack’s 2.0 mm center pin. |
+| Flash onboard NAND | Connect the USB-C port on CM1 to a computer with a USB-C data cable. Keep the board powered while flashing. |
+| Boot from microSD | A microSD (TF) card of at least 8 GB, rated Class 10 or faster, and a card reader. |
+| Optional peripherals | For a serial console, use a USB-to-TTL adapter. Other options include an Ethernet cable, LCD, audio cable for the 0.8 mm connector, or 3.5 mm headphones. |
+
+ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dashcam/surveillance cards for continuous use, 8 GB Class 10, and 128 GB Class 10 microSDXC (48 MB/s).
+
+When using the CM1 module on its own, its USB-C port accepts 5 V.
 
 ### Selection of burning method
 <div class="cards">
@@ -355,6 +353,8 @@ The following text uses CM1 Kit to represent CM1+CM1-IO
 ## Interface usage
 
 If you are using the CM1 Kit for the first time, please familiarize yourself with each product's [hardware interface](#cm1-io-hardware-interface).
+
+When logged in as `root` on Buildroot, omit `sudo` from the commands below.
 
 ### Debug port
 
@@ -377,7 +377,7 @@ PC can also connect to Type-C interface for adb debugging
 2. After the system is started, it will automatically assign an IP address to the Ethernet card through DHCP, without any other configuration required
 3. The command to view IP addresses in the Linux system of CM1 Kit is as follows
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -396,7 +396,7 @@ root@armsom:/# ip a
 
 The command to test network connectivity is as follows. The ping command can be interrupted by pressing Ctrl+C shortcut key
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -418,9 +418,9 @@ Wi-Fi Station mode is an operating mode that enables a Wi-Fi device to connect t
 <summary>View full commands and terminal output</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -458,7 +458,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -512,7 +512,7 @@ connmanctl> exit #Exit the terminal.
 After successfully connecting, use the ifconfig command to view the IP address obtained by wlan0.
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT
@@ -520,7 +520,7 @@ root@armsom:/# ping www.baidu.com
 **1. View Bluetooth**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -540,15 +540,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **bluetoothctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **Enter the following command to connect**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB
@@ -557,20 +557,20 @@ root@armsom:/# pair yourDeviceMAC
 1. First, insert the USB flash drive or USB portable hard drive into the USB interface of the CM1 Kit
 2. If you can see the output of sdX by executing the following command, it indicates that the USB drive recognition is successful
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. The mount command can be used to mount a USB drive to/mnt, and then the files on the USB drive can be viewed
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. After mounting, you can use the `df - h` command to view the capacity usage and mounting points of the USB flash drive
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -580,7 +580,7 @@ root@armsom:/mnt# df -h | grep "sd"
 Check the sound card in the system.
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

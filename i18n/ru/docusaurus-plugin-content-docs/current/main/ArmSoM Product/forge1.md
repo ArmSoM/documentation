@@ -266,14 +266,21 @@ ArmSoM упорядочивает свои официальные изображ
 ## Руководство пользователя   {#user-manual}
 
 ### Подготовка инструментов {#tools-preparation}
-* Источник питания (выберите любой):​​
-  * Вход постоянного тока 12V/1A
-  * Тип-C 5V/2A
-* ​Установка системы (выберите любой вариант):​​
-  * Загрузка со встроенного eMMC:​​
-  * USB Кабель для передачи данных Type-C (для подключения устройства серии Forge и ПК через порт Type-C для записи изображений).
-* Загрузка с карты MicroSD/TF:​​
-  * Карта MicroSD/TF (класс 10 или выше, минимум 8GB SDHC) и устройство чтения карт.
+
+Подготовьте плату ArmSoM-Forge1, выберите один способ питания и носитель для загрузки системы.
+
+| Задача | Что понадобится |
+| --- | --- |
+| Питание (один вариант) | Адаптер постоянного тока 12 В (наружный диаметр штекера 5,5 мм, диаметр центрального штырька гнезда J1 — 2,0 мм) или блок питания USB-C 5 В / 2 А. |
+| Загрузка с microSD | Карта microSD (TF) с образом системы, объёмом не менее 8 ГБ и классом скорости не ниже Class 10. Для самостоятельной записи образа понадобятся компьютер и кардридер. |
+| Загрузка со встроенного накопителя | Используйте накопитель, установленный на плате. Для записи образа соедините компьютер с портом программирования USB-C на Forge1 кабелем USB-C с поддержкой передачи данных. |
+
+**Дополнительное оборудование**
+
+| Задача | Что понадобится |
+| --- | --- |
+| Последовательная консоль | Кабель USB–TTL для просмотра журнала загрузки и доступа к консоли. |
+| Проводная сеть | Кабель Ethernet для подключения Forge1 к маршрутизатору или коммутатору. |
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -320,7 +327,7 @@ ArmSoM упорядочивает свои официальные изображ
 2. Система автоматически назначит IP-адрес интерфейсу Ethernet через DHCP при запуске.  
 3. Чтобы просмотреть IP-адрес в системе Forge1 Linux:  
 ```bash  
-root@armsom:/# ip a  
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
     inet 127.0.0.1/8 scope host lo  
@@ -337,7 +344,7 @@ root@armsom:/# ip a
 
 4. Используйте `ping` команда для проверки сетевого подключения (нажмите `Ctrl+C` для выхода):  
 ```bash  
-root@armsom:/# ping www.baidu.com  
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes  
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms  
 ...  
@@ -355,24 +362,24 @@ PING www.baidu.com (183.2.172.17): 56 data bytes
 1. Вставьте флэш-накопитель USB или внешний жесткий диск в порт USB устройства Forge1.  
 2. Проверьте обнаружение с помощью:  
 ```bash  
-root@armsom:/# cat /proc/partitions | grep "sd*"  
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name  
    8        0  122880000 sda  
 ```  
 3. Подключите диск USB:  
 ```bash  
-root@armsom:/# sudo mount /dev/sda1 /test/  
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```  
 4. Проверьте использование и точку монтирования:  
 ```bash  
-root@armsom:/test# df -h | grep "sd"  
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test  
 ```  
 
 ### Аудио   {#audio}
 **Получение списка аудиоустройств**  
 ```bash  
-root@armsom:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0  
 ```  
@@ -393,23 +400,23 @@ aplay t.wav
 
 **Проверьте устройство RTC**  
 ```bash  
-root@armsom:/# dmesg | grep rtc  
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: registered as rtc0  
 ```  
 
 **Синхронизировать системное время с RTC**  
 ```bash  
-root@armsom:/# hwclock -r                # Read RTC time  
-root@armsom:/# hwclock -w                # Write system time to RTC  
-root@armsom:/# poweroff  
+armsom@armsom:~$ sudo hwclock -r                # Read RTC time
+armsom@armsom:~$ sudo hwclock -w                # Write system time to RTC
+armsom@armsom:~$ sudo poweroff
 ```  
 
 **Проверка после повторного подключения**  
 После повторного подключения батареи RTC:  
 ```bash  
-root@armsom:/# hwclock -r  
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-root@armsom:/# date  
+armsom@armsom:~$ date
 Fri Nov 3 10:36:01 UTC 2023  
 ```  
 
@@ -424,7 +431,7 @@ Fri Nov 3 10:36:01 UTC 2023
 ### CAN ФД   {#can-fd}
 **Получение списка сетевых интерфейсов**  
 ```bash  
-root@armsom:/# ifconfig -a  
+armsom@armsom:~$ ifconfig -a
 can0: <NOARP,MTU=16> ...  
 ```  
 

@@ -57,7 +57,7 @@ WantedBy=multi-user.target
 ## 1.3 включить hello-armsom.service {#13-enable-hello-armsomservice}
 Введите команду 'sudo systemctl list unit files - type=service | grep hello', чтобы проверить, добавлен ли hello.service в список служб.
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 Вы можете видеть это Привет. служба находится в отключенном состоянии. Если после ввода приведенной выше команды дисплей не отображается, значит, в созданной вами службе возникла проблема, и ее необходимо тщательно изучить.

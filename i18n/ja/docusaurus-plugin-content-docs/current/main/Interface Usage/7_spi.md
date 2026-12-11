@@ -78,8 +78,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-spi1-m1-cs0-spidev.dtbo
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip
@@ -93,7 +93,7 @@ armsom@armsom:/boot# sudo reboot
 SPI デバイス ツリー プラグインを有効にした後、ボードを再起動し、SPI デバイス ファイルを使用して、SPI ドライバーが正常にロードされたかどうかを確認します。
 
 ```bash
-armsom@armsom-sige5:~$ ls /dev/spi*
+armsom@armsom:~$ ls /dev/spi*
 /dev/spidev4.1
 ```
 SPI_0に対応するデバイスファイルはspidev0.0とspidev0.1です。 spidev0.0 と spidev0.1 の違いはチップ選択信号にあります。 spidev0.0はCS0を使用し、spidev0.1はCS1を使用し、spidev1のノードは/dev/spidev1.0です。
@@ -223,17 +223,17 @@ int main(int argc, char *argv[])
 
 ```
 # Compile
-armsom@armsom-sige5:~$ gcc spi_selftest.c -o spi_selftest
+armsom@armsom:~$ gcc spi_selftest.c -o spi_selftest
 
 # Run
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)
 TX Buffer: hello the world ! ArmSoM is awesome!
 RX Buffer: hello the world ! ArmSoM is awesome!
 
-armsom@armsom-sige5:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
+armsom@armsom:~$ sudo ./spi_selftest /dev/spidev4.1 // Not shorted
 SPI Mode: 0x2
 Bits per word: 8
 Max speed: 10000000 Hz (10000 KHz)

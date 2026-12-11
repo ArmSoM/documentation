@@ -184,7 +184,7 @@ PCIe 인터페이스는 일반적으로 고속 SSD(Solid-State Drive)를 연결�
   - 다음 명령을 실행하여 시스템이 NVMe 장치를 올바르게 인식하는지 확인하세요.
 
 ```bash
-armsom@armsom:/$  lspci | grep NVMe
+armsom@armsom:~$  lspci | grep NVMe
 0000:01:00.0 Non-Volatile memory controller: Intel Corporation NVMe Optane Memory Series
 ```
 
@@ -200,7 +200,7 @@ ls /dev/nvme*
 3. 장치의 파티션 정보를 봅니다.
 
 ```bash
-armsom@armsom:/$ lsblk
+armsom@armsom:~$ lsblk
 NAME         MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 mmcblk0      179:0    0 58.3G  0 disk
 ├─mmcblk0p1  179:1    0    4M  0 part

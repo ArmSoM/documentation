@@ -755,34 +755,25 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 
 ### Начало работы {#sige-manual-getting-started}
 
-Прежде чем начать использовать продукт ArmSoM-Sige, подготовьте следующие предметы:
+Если на плате уже установлена загрузочная система, подготовьте питание и выберите способ доступа. Для установки новой системы выберите eMMC или microSD и скачайте образ для своей модели.
 
 #### Необходимые инструменты {#sige-manual-tools-required}
-* Источник питания
-* Установка системы (выберите один):
-  * Встроенная загрузка eMMC
-    * USB Кабель Type-C для записи изображений на серию Sige из порта typec, для подключения серии Sige к ПК необходим кабель передачи данных Type-C.
-  * Загрузка карты MicroSD/TF
-    * Карта MicroSD/TF-карта класса 10 или выше, с SDHC не менее 8GB и устройством для чтения карт
-    * Следующие высокоскоростные TF-карты были протестированы и проверены командой ArmSoM:
-      * SanDisk 32GB TF (MicroSD) (рекомендуется для разработчиков)
-      * Выделенная карта памяти SanDisk 32GB TF (MicroSD) для видеорегистраторов и мониторинга безопасности (рекомендуется для долгосрочной эксплуатации)
-      * SanDisk TF 8G Класс 10 microSD
-      * SanDisk TF 128G Класс 10 microSD XC TF 128G 48MB/S
 
-Вы можете настроить Sige как интерактивный компьютер с рабочим столом или как автономный компьютер, доступный только через сеть. Чтобы настроить Sige в качестве автономного компьютера, настройте имя хоста, учетную запись пользователя, сетевое подключение и SSH во время первоначальной установки ОС. Если вы хотите использовать Sige напрямую, вам потребуются следующие дополнительные аксессуары:
+| Задача | Что потребуется |
+| --- | --- |
+| Запись на eMMC | Компьютер и кабель USB-C с передачей данных. Подключите компьютер к порту USB-C OTG платы. |
+| Загрузка с microSD | Компьютер, картридер и карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше. |
+| Локальный рабочий стол | Монитор HDMI с кабелем, USB-клавиатура и мышь. |
+| Удалённый доступ по SSH | При первой настройке задайте имя хоста и учётную запись, настройте сеть и включите SSH. Для проводной сети понадобится кабель Ethernet. |
 
-**Дополнительные аксессуары**
-* Клавиатура и мышь
-* HDMI Монитор и HDMI Кабель
-* Ethernet-кабель
-* Модуль камеры
-  * Рекомендуется: [камера-модуль1](./armsom-camera-module1) модуль.
-* ЖК-дисплей
-  * Рекомендуется: [Дисплей 10 HD](./armsom-display-10-hd).
-* Аудиокабель, вертикальное гнездо 0.8mm.
-* Батарея RTC, вертикальное гнездо 0.8mm.
-* Вентилятор, 0.8mm вертикальная розетка.
+**Карты SanDisk, проверенные ArmSoM**
+
+8 ГБ класса 10, 32 ГБ для разработки, 32 ГБ для видеорегистраторов и камер наблюдения при длительной работе, а также 128 ГБ microSDXC класса 10 (48 МБ/с).
+
+**Дополнительные устройства**
+
+- Для подключения камеры или дисплея MIPI подойдут [Camera Module 1](./armsom-camera-module1) и [Display 10 HD](./armsom-display-10-hd).
+- При необходимости подключите аудиокабель, батарейку RTC или вентилятор к соответствующему вертикальному разъёму с шагом 0,8 мм.
 
 #### Источник питания {#sige-manual-power-supply}
 
@@ -795,7 +786,7 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 | Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-ПД     |
 | Sige1    | 5V/2.5A, 12V/2A                    | Не-ПД     |
 
-Вставьте источник питания в порт с надписью «DCIN». Пожалуйста, убедитесь, что используете правильный порт!
+Вставьте источник питания в порт с надписью «PD Only». Пожалуйста, убедитесь, что используете правильный порт!
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
@@ -845,7 +836,7 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 3. Чтобы проверить IP-адрес в системе ArmSoM-SigeX Linux, используйте следующую команду:
 
 ```bash
-armsom@armsom-sige7:~$ ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -885,7 +876,7 @@ armsom@armsom-sige7:~$ ip a
 Команда для проверки сетевого подключения показана ниже. Вы можете остановить `ping` команду с помощью сочетания клавиш Ctrl+C.
 
 ```bash
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -912,11 +903,11 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
    ```bash
    # 1. Enable WIFI
-   armsom@armsom-sige:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WIFI
-   armsom@armsom-sige:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WIFI network
-   armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -927,14 +918,14 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    - Заменить `wifi_password` с паролем для точки доступа WIFI.
 
    ```bash
-   armsom@armsom-sige7:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
+   armsom@armsom:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WIFI:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -946,7 +937,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 5. Используйте `ping` команда для проверки подключения к сети WIFI. Вы можете прервать `ping` команда с помощью сочетания клавиш Ctrl+C:
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -970,7 +961,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   armsom@armsom-sige7:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. Выберите «Активировать соединение» и нажмите Enter:
@@ -984,7 +975,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 5. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WIFI:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -996,7 +987,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 6. Используйте `ping` команда для проверки подключения к сети WIFI. Вы можете прервать `ping` команда с помощью сочетания клавиш Ctrl+C:
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -1054,15 +1045,15 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ```
 # 1. Activate bluetooth  
-armsom@armsom-sige7:/# service bluetooth start
+armsom@armsom:~$ service bluetooth start
 # 2. Enter to bluetoothctl
-armsom@armsom-sige7:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Input the below commands to connect
-armsom@armsom-sige7:/# power on
-armsom@armsom-sige7:/# agent on
-armsom@armsom-sige7:/# default-agent
-armsom@armsom-sige7:/# scan on
-armsom@armsom-sige7:/# pair yourDeviceMAC
+armsom@armsom:~$ power on
+armsom@armsom:~$ agent on
+armsom@armsom:~$ default-agent
+armsom@armsom:~$ scan on
+armsom@armsom:~$ pair yourDeviceMAC
 ```
 #### HDMI {#sige-manual-hdmi}
 
@@ -1117,17 +1108,17 @@ armsom@armsom-sige7:/# pair yourDeviceMAC
 1. Вставьте флэш-накопитель USB или внешний жесткий диск USB в порт USB продукта ArmSoM-Sige.
 2. Выполните следующую команду; если ты видишь `sdX` вывод, диск USB распознан успешно:
 ```
-armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. Используйте `mount` команда для подключения диска USB к `/mnt` и просмотрите файлы на диске USB:
 ```
-armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 4. После установки используйте `df -h` Команда для проверки использования емкости диска USB и точки монтирования:
 ```
-armsom@armsom-sige7:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1137,7 +1128,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 2. Команда `v4l2-ctl --list-devices` покажет узел захвата USB-камеры. В этом примере используется `/dev/video40`.
 ```
-armsom@armsom-sige7:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1188,46 +1179,73 @@ ArmSoM-Sige7/5/3 имеет разъем M.2 Key M:
   **<font color='red'>Примечание. Этот интерфейс M.2 не поддерживает твердотельные накопители M.2 SATA.</font>**
 
 ```
-armsom@armsom-sige:/# mkdir temp
-armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ mount /dev/nvme0n1 temp
 ```
 
 #### Аудио {#sige-manual-audio}
 
-Просмотр звуковых карт в системе:  
+Посмотрите, какие звуковые карты обнаружила система.
 
-```bash 
-armsom@armsom-sige:/# aplay -l  
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
+```bash
+armsom@armsom:~$ aplay -l
+**** List of PLAYBACK Hardware Devices ****
+card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
+  Subdevices: 1/1
   Subdevice #0: subdevice #0
+card 1: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 2: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+```
+
+Воспроизведите встроенные тестовые звуки, чтобы проверить по одному разу левый и правый каналы. Параметр `CARD=rockchipes8388c` выбирает встроенную звуковую карту.
+
+```bash
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+```
+
+Можно также воспроизвести свой WAV-файл. Замените `/path/to/youraudio.wav` путём к файлу.
+
+```bash
+# plughw:2,0 выбирает звуковую карту rockchipes8388c с индексом 2.
+aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
 #### FAN {#sige-manual-fan}
 
-Изделия Sige оснащены вентилятором 5V с разъемом 0.8mm.
+На Sige5 есть разъём 0,8 мм для вентилятора с питанием 5 В. По умолчанию система управляет вентилятором в зависимости от температуры.
 
-В настоящее время вентилятор работает в пяти состояниях по умолчанию:
+В таблице указаны температурные пороги и значения ШИМ из SDK. Они могут отличаться в зависимости от ядра и дерева устройств.
 
-| Температурный диапазон | Государство | PWM Скорость |
-| ----------------- | ----- | --------- |
-| Менее 50°C    | 0     | 0         |
-| 50°C - 55°C       | 1     | 50        |
-| 55°C - 60°C       | 2     | 100       |
-| 60°C - 65°C       | 3     | 150       |
-| 65°C - 70°C       | 4     | 200       |
-| Выше 70°C        | 5     | 250       |
+| Температура | Ступень охлаждения | ШИМ |
+| --- | --- | --- |
+| Ниже 50 °C | 0 | 0 |
+| 50–55 °C | 1 | 50 |
+| 55–60 °C | 2 | 100 |
+| 60–65 °C | 3 | 150 |
+| 65–70 °C | 4 | 200 |
+| От 70 °C | 5 | 255 |
 
+Проверьте текущее значение ШИМ (0–255).
+
+```bash
+cd /sys/devices/platform/pwm-fan/hwmon/hwmon*
+cat pwm1
 ```
-// Check current fan speed
-armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+
+Установите значение ШИМ 255, чтобы проверить вентилятор на полной скорости.
+
+```bash
+echo 255 | sudo tee pwm1
+```
+
+После проверки верните исходное значение ШИМ. Например, если до проверки оно было равно `0`, выполните следующую команду.
+
+```bash
+echo 0 | sudo tee pwm1
 ```
 
 #### 40 ПИН-код {#sige-manual-40-pin}
@@ -1285,19 +1303,19 @@ armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
 - Установите вывод GPIO в режим вывода. Третий параметр требует номера wPi, соответствующего выводу.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+armsom@armsom:~$ sudo gpio mode 2 out
 ```
 
 - Установите вывод GPIO для вывода низкого уровня. После настройки можно измерить напряжение на выводе мультиметром; если отображается 0V, низкий уровень установлен успешно.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+armsom@armsom:~$ sudo gpio write 2 0
 ```
 
 - Установите вывод GPIO для вывода высокого уровня. После настройки можно измерить напряжение на выводе мультиметром; если отображается 3.3V, высокий уровень установлен успешно.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+armsom@armsom:~$ sudo gpio write 2 1
 ```
 
 - Метод настройки для других контактов аналогичен; просто измените номер wPi на номер соответствующего контакта.
@@ -1315,9 +1333,9 @@ Sige оснащен двумя светодиодными индикаторам
 Пользователи могут управлять с помощью команд:   
 
 ```  
-armsom@armsom-sige:/# sudo su  
-armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger  
-armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+armsom@armsom:~$ sudo su
+armsom@armsom:~$ echo timer > /sys/class/leds/red/trigger
+armsom@armsom:~$ echo activity > /sys/class/leds/red/trigger
 ```
 
 #### RTC {#sige-manual-rtc}
@@ -1327,7 +1345,7 @@ armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
 - Обратите внимание, что мы должны оставить батарею RTC в разъеме RTC и подтвердить создание устройства rtc hym8563. 
 
 ```bash 
-armsom@armsom-sige:/# dmesg | grep rtc  
+armsom@armsom:~$ dmesg | grep rtc
 [ 6.407133] rtc-hym8563 6-0051: rtc information is valid  
 [ 6.412731] rtc-hym8563 6-0051: registered as rtc0  
 [ 6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)  
@@ -1336,21 +1354,21 @@ armsom@armsom-sige:/# dmesg | grep rtc
 - Найдите rtc0, затем используйте следующие команды для установки системного времени и синхронизации с rtc0:  
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:32:40.461910+00:00  
-armsom@armsom-sige7:/# date  
+armsom@armsom:~$ date
 Fri 3rd Nov 10:33:12 UTC 2023
-armsom@armsom-sige7:/# hwclock -w  
-armsom@armsom-sige7:/# hwclock -r  
-armsom@armsom-sige7:/# poweroff  
+armsom@armsom:~$ hwclock -w
+armsom@armsom:~$ hwclock -r
+armsom@armsom:~$ poweroff
 ```
 
 - Выключите батарею RTC на 10+ минут, вставьте батарею снова, загрузите Sige7 и проверьте, синхронизированы ли RTC с системными часами:   
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-armsom@armsom-sige7:/# date
+armsom@armsom:~$ date
 Fri 3rd Nov 10:36:01 UTC 2023
 ```
 
@@ -1360,7 +1378,7 @@ Fri 3rd Nov 10:36:01 UTC 2023
 В камере используется [камера-модуль1](./armsom-camera-module1). После подключения и включения модуля камеры вы можете просмотреть журнал загрузки.
 
 ```bash
-root@armsom-sige7:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1408,7 +1426,11 @@ ArmSoM-Sige7/5/3 поддерживает максимальное разреш�
 
 1. Подключите кабели, как показано на рисунке ниже.
 
-![sige7-display-10-hd](/img/general-tutorial/display-10-hd.png)
+<div className="sige5-dsi-wiring">
+
+[![sige7-display-10-hd](/img/general-tutorial/display-10-hd.png)](/img/general-tutorial/display-10-hd.png)
+
+</div>
 
 <div className="armsom-image-caption">sige7-display-10-hd</div>
 
@@ -1459,9 +1481,9 @@ cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_availabl
 affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
 cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
 408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -1469,10 +1491,9 @@ conservative ondemand userspace powersave performance schedutil
 
 ###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // Set frequency to 2016000
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2016000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set frequency to 2016000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Verify if set successfully
 2016000
 ```
 Две другие группы ЦП можно настроить аналогичным образом, управляя соответствующими узлами.
@@ -1480,83 +1501,79 @@ root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_fr
 ##### Фиксированная частота графического процессора {#sige-manual-gpu-fixed-frequency}
 ###### Путь к узлу графического процессора {#sige-manual-gpu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию установлен режим автоматического масштабирования частоты: simple_ondemand (для восстановления установите этот режим).
 
 ###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-1}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
 28@300000000Hz
 ```
 
 ##### Фиксированная частота DDR {#sige-manual-ddr-fixed-frequency}
 ###### Путь к узлу DDR {#sige-manual-ddr-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
 available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
 528000000 1068000000 1560000000 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию установлен режим автоматического масштабирования частоты: dmc_ondemand (для восстановления установите этот режим).
 
 ###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-2}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // Set frequency to 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2112000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set frequency to 2112000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/load  // Check DDR load
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/load  // Check DDR load
 7@528000000Hz
 ```
 
 ##### Фиксированная частота NPU {#sige-manual-npu-fixed-frequency}
 ###### Путь к узлу NPU {#sige-manual-npu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies       
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies
 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 По умолчанию установлен режим автоматического масштабирования частоты: simple_ondemand (для восстановления установите этот режим).
 
 ###### Ручные настройки фиксированной частоты {#sige-manual-manual-fixed-frequency-settings-3}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/kernel/debug/rknpu/load // Check NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 #### Режимы производительности {#sige-manual-performance-modes}
 
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <!-- SIGE_MANUAL_END -->

@@ -58,7 +58,7 @@ WantedBy=multi-user.target
 ## 1.3 使能hello-armsom.service
 输入命令“sudo systemctl list-unit-files –type=service | grep hello” 查看hello.service是否被添加到了服务列表
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 可以看到hello.service处于disable状态，如果你输入上面命令后没有任何显示， 那你创建的服务就有问题，需要仔细排查。

@@ -333,6 +333,6 @@ Für das Upgrade gibt es insgesamt vier Pakete, es müssen aber nur zwei install
 
 Übertragen Sie diese beiden Upgrade-Pakete über ADB oder SSH in ein beliebiges Verzeichnis im Dateisystem des Entwicklungsboards und führen Sie dann den folgenden Befehl aus, um sie zu installieren:
 ```
-armsom@armsom:/$ sudo dpkg -i linux-*.deb   
+armsom@armsom:~$ sudo dpkg -i linux-*.deb
 ```
 Starten Sie nach der Installation neu.

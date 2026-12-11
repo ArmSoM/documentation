@@ -71,8 +71,8 @@ Remove the `#` before dtoverlay, after editing, save the file and exit the edito
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip

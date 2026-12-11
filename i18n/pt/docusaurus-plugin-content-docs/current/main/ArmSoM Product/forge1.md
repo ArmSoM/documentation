@@ -266,14 +266,21 @@ ArmSoM organiza suas imagens oficiais por quadro. No Google Drive, abra `ArmSoM-
 ## Manual do usuário   {#user-manual}
 
 ### Preparação de ferramentas {#tools-preparation}
-* Fonte de alimentação (escolha uma):​​
-  * ENTRADA DC 12V/1A
-  * Tipo-C 5V/2A
-* ​Instalação do sistema (escolha uma):​​
-  * ​​Inicializar a bordo eMMC:​​
-  * USB Cabo de dados Tipo C (para conectar o dispositivo da série Forge e um PC através da porta Tipo C para gravação de imagem).
-* ​Inicialização a partir do cartão MicroSD/TF:​​
-  * Cartão MicroSD/TF (Classe 10 ou superior, pelo menos 8GB SDHC) e um leitor de cartão.
+
+Prepare a placa ArmSoM-Forge1, escolha uma fonte de alimentação e reúna o material para o dispositivo de arranque que vai utilizar.
+
+| Utilização | Material necessário |
+| --- | --- |
+| Alimentação (escolha uma opção) | Adaptador CC de 12 V (plugue com diâmetro externo de 5,5 mm e pino central de 2,0 mm na tomada J1) ou fonte USB-C de 5 V / 2 A. |
+| Arranque por microSD | Cartão microSD (TF) com uma imagem do sistema, com pelo menos 8 GB e classe 10 ou superior. Para gravar a imagem, precisa de um computador e de um leitor de cartões. |
+| Arranque pelo armazenamento integrado | Utilize o armazenamento instalado na placa. Para gravar uma imagem, ligue o computador à porta USB-C de programação da Forge1 com um cabo de dados USB-C. |
+
+**Acessórios opcionais**
+
+| Utilização | Material necessário |
+| --- | --- |
+| Depuração por porta série | Cabo série USB–TTL para consultar o registo de arranque e aceder à consola. |
+| Rede com fios | Cabo Ethernet para ligar a Forge1 a um router ou switch. |
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -320,7 +327,7 @@ Conecte o cabo serial USB para TTL conforme mostrado abaixo:
 2. O sistema atribuirá automaticamente um endereço IP à interface Ethernet via DHCP na inicialização.  
 3. Para visualizar o endereço IP no sistema Linux de Forge1:  
 ```bash  
-root@armsom:/# ip a  
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
     inet 127.0.0.1/8 scope host lo  
@@ -337,7 +344,7 @@ root@armsom:/# ip a
 
 4. Use o `ping` comando para verificar a conectividade da rede (pressione `Ctrl+C` para sair):  
 ```bash  
-root@armsom:/# ping www.baidu.com  
+armsom@armsom:~$ ping www.baidu.com
 PING www.baidu.com (183.2.172.17): 56 data bytes  
 64 bytes from 183.2.172.17: seq=0 ttl=52 time=10.838 ms  
 ...  
@@ -355,24 +362,24 @@ PING www.baidu.com (183.2.172.17): 56 data bytes
 1. Insira uma unidade flash USB ou HDD externo na porta USB do Forge1.  
 2. Verifique a detecção com:  
 ```bash  
-root@armsom:/# cat /proc/partitions | grep "sd*"  
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name  
    8        0  122880000 sda  
 ```  
 3. Monte a unidade USB:  
 ```bash  
-root@armsom:/# sudo mount /dev/sda1 /test/  
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```  
 4. Verifique o uso e o ponto de montagem:  
 ```bash  
-root@armsom:/test# df -h | grep "sd"  
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test  
 ```  
 
 ### Áudio   {#audio}
 **Listar dispositivos de áudio**  
 ```bash  
-root@armsom:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0  
 ```  
@@ -393,23 +400,23 @@ aplay t.wav
 
 **Verifique o dispositivo RTC**  
 ```bash  
-root@armsom:/# dmesg | grep rtc  
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    6.407133] rtc-hym8563 6-0051: registered as rtc0  
 ```  
 
 **Sincronizar a hora do sistema com o RTC**  
 ```bash  
-root@armsom:/# hwclock -r                # Read RTC time  
-root@armsom:/# hwclock -w                # Write system time to RTC  
-root@armsom:/# poweroff  
+armsom@armsom:~$ sudo hwclock -r                # Read RTC time
+armsom@armsom:~$ sudo hwclock -w                # Write system time to RTC
+armsom@armsom:~$ sudo poweroff
 ```  
 
 **Verificação pós-reconexão**  
 Depois de reconectar a bateria RTC:  
 ```bash  
-root@armsom:/# hwclock -r  
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-root@armsom:/# date  
+armsom@armsom:~$ date
 Fri Nov 3 10:36:01 UTC 2023  
 ```  
 
@@ -424,7 +431,7 @@ Fri Nov 3 10:36:01 UTC 2023
 ### CANFD   {#can-fd}
 **Listar interfaces de rede**  
 ```bash  
-root@armsom:/# ifconfig -a  
+armsom@armsom:~$ ifconfig -a
 can0: <NOARP,MTU=16> ...  
 ```  
 

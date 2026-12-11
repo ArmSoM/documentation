@@ -319,37 +319,26 @@ ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录�
 
 ## 使用手册
 
-在开始使用 CM1-IO 之前，请准备好以下物品。
-
 :::tip
 下文用 CM1 Kit 表示 CM1 + CM1-IO
 :::
 
 ### 工具准备
-* 电源
-* 系统安装（二选一）
-  * 板载 NAND 启动
-    * USB Type-C数据线，从 typec 端口在CM1 kit上写入镜像，您需要Type-C数据线连接 CM1 kit和 PC。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
+先给套件准备电源，再从板载 NAND 和 microSD 中选择一种启动方式。其余设备按用途准备。
 
-**可选选项**
-* USB 转串口
-* Ethernet 线（网线）
-* LCD显示屏
-* 音频线, 0.8mm立式插座。
-    3.5mm 耳机
+| 使用场景 | 需要准备什么 |
+| --- | --- |
+| 套件供电 | CM1 + CM1-IO V1.1，以及 12 V / 2 A 直流电源适配器。圆头插头外径 5.5 mm，须与插座直径 2.0 mm 的中心针匹配。 |
+| 写入板载 NAND | 用支持数据传输的 USB-C 线将 CM1 的 USB-C 接口连接到电脑，烧录时保持供电。 |
+| 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
+| 按需连接 | 连接串口用 USB 转 TTL 串口适配器。还可按需选配网线、LCD 显示屏、0.8 mm 接口音频线或 3.5 mm 耳机。 |
+
+ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
 ### 电源
 
-* 支持 DC 12V适配器，2.5mm
-* CM1-IO 底板通过 12 V DC 接口供电。单独使用 CM1 核心板时，可通过核心板上的 USB Type-C 接口接入 5 V 电源。
+整套使用时，将 12 V 直流电源接到 CM1-IO 底板的 DC 圆口。单独使用 CM1 核心板时，其 USB-C 接口支持 5 V 供电。
 
 ### 烧录方式选择
 <div class="cards">
@@ -369,6 +358,8 @@ ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录�
 ## 接口使用
 
 如果您是首次使用 CM1 Kit，请先熟悉下各产品[硬件接口](#cm1-io-硬件接口)，以便于您更好的理解后续的内容。
+
+使用 Buildroot 镜像时，如果已以 `root` 登录，可直接执行以下示例中 `sudo` 后面的命令。
 
 ### 调试口
 
@@ -394,7 +385,7 @@ PC端也可以连接Type-C接口进行adb调试
 3. 在CM1 Kit的 Linux 系统中查看 IP 地址的命令如下所示
 
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -427,7 +418,7 @@ CM1 Kit 启动后查看 IP 地址有三种方法：
 
 测试网络连通性的命令如下，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -449,9 +440,9 @@ WiFi 的 Station 模式是一种工作模式，它使 WiFi 设备能够连接到
 <summary>查看完整命令与终端输出</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #打开 wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #打开 wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           NOARP  MTU:16  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -490,7 +481,7 @@ wlan0     Link encap:Ethernet  HWaddr CC:64:1A:61:E8:19
           TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000
           RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
-root@armsom:/# connmanctl #进入 WIFI 操作终端
+armsom@armsom:~$ connmanctl #进入 WIFI 操作终端
 connmanctl> enable wifi #使能 WIFI，默认已经使能
 connmanctl> agent on #开启代理
 connmanctl> scan wifi #开启 WIFI 扫描，可以多次扫描
@@ -544,7 +535,7 @@ connmanctl> exit #退出终端
 连接成功后，可以使用 ifconfig 指令来查看 wlan0 所获取的 IP 地址。
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 
@@ -553,7 +544,7 @@ root@armsom:/# ping www.baidu.com
 **1. 查看蓝牙**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -573,15 +564,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **进入bluetoothctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **输入以下命令即可连接**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB
@@ -590,20 +581,20 @@ root@armsom:/# pair yourDeviceMAC
 1. 首先将 U 盘或者 USB 移动硬盘插入 CM1 Kit的 USB 接口中
 2. 执行下面的命令如果能看到 sdX 的输出说明 U 盘识别成功
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. 使用 mount 命令可以将 U 盘挂载到/mnt 中，然后就能查看 U 盘中的文件了
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -613,7 +604,7 @@ root@armsom:/mnt# df -h | grep "sd"
 查看系统中的声卡。
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

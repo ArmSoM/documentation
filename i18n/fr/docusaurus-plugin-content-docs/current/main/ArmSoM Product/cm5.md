@@ -692,43 +692,30 @@ Obtenez des schémas, des PCB, des DXF et d'autres documents matériels pour le 
 
 ### Commencer {#cm5-io-getting-started}
 
-Préparation pour l'utilisation de CM5-IO
-
 :::tip
  Dans le texte suivant, "CM5 Kit" désigne CM5 + CM5-IO. 
 :::
 
 #### Préparation des outils {#cm5-io-tools-preparation}
-* Alimentation électrique
-* Installation du système (choisir une)
-  * **eMMC démarrage**
-    * Câble de type C USB : Utilisez un câble de type C pour écrire l'image dans le kit CM5 via le port Type-C. Vous aurez besoin d'un câble Type-C pour connecter le kit CM5 à votre PC.
-  * **MicroSD/FT Carte de démarrage**
-    * Carte MicroSD/TF : classe 10 ou plus, au moins 8GB SDHC, et lecteur de carte.
-    * Voici les cartes TF à grande vitesse testées et vérifiées par l'équipe ArmSoM :
-      * SanDisk 32GB TF (MicroSD) (Recommandé pour les développeurs)
-      * SanDisk 32GB TF (MicroSD) Carte de stockage spécifique à la caméra de Dashcam et à la surveillance (Recommandé pour une exploitation à long terme)
-      * SanDisk TF 8G Classe10 microSD
-      * SanDisk TF 128G Classe10 microSD XC TF 128G 48MB/S
 
-Vous pouvez configurer le kit CM5 en tant qu'ordinateur de bureau interactif ou en tant qu'ordinateur sans tête qui ne peut être consulté que sur le réseau. Pour configurer le kit CM5 comme un ordinateur sans tête, configurer le nom d'hôte, le compte utilisateur, la connexion réseau et SSH lors de l'installation initiale de l'OS. Si vous prévoyez d'utiliser directement le kit CM5, vous aurez besoin des accessoires supplémentaires suivants:
+Préparez l’alimentation du kit, puis choisissez la mémoire eMMC intégrée ou une carte microSD comme support de démarrage. Le reste du matériel dépend de votre utilisation.
 
-**Accessoires en option**
-* Clavier & Souris
-* moniteur HDMI et câble HDMI
-* Câble Ethernet
-* Module caméra
-  * Pour une caméra 4-lane, il est recommandé d'utiliser le [appareil photo-module1](./armsom-camera-module1).
-  * Pour une caméra IMX219 à deux voies, vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2).
-* Affichage LCD
-  * Il est recommandé d'utiliser le [Afficher 10 HD](./armsom-display-10-hd).
-* Câble audio, prise verticale 0.8mm.
-* Batterie RTC, prise verticale 0.8mm.
-* Ventilateur, prise verticale 0.8mm.
+| Utilisation | Matériel à prévoir |
+| --- | --- |
+| Alimenter le kit | CM5 + CM5-IO V1.1 et un adaptateur secteur (12 V DC) avec une fiche cylindrique de 5,5 mm de diamètre extérieur, adaptée à la broche centrale de 2,0 mm de la prise. |
+| Écrire sur la mémoire eMMC intégrée | Reliez le port USB-C de CM5-IO à un ordinateur avec un câble USB-C de données. Laissez la carte sous tension pendant l’écriture. |
+| Démarrer sur microSD | Une carte microSD (TF) d’au moins 8 Go, de classe 10 ou supérieure, et un lecteur de cartes. |
+| Bureau local | Un écran avec entrée HDMI, le câble vidéo correspondant, un clavier et une souris. |
+| Accès distant par SSH | Lors de l’installation initiale, configurez le nom d’hôte, le compte utilisateur, le réseau et SSH. Pour une connexion filaire, prévoyez un câble Ethernet. |
+| Caméra | Pour l’OV13850 à quatre voies, utilisez [ArmSoM Camera Module 1](./armsom-camera-module1). Pour l’IMX219 à deux voies, choisissez [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou [ArmSoM Camera Module 2](./armsom-camera-module2). |
+| Écran MIPI | [Display 10 HD](./armsom-display-10-hd) |
+| Périphériques en option | Le câble audio, la pile RTC et le ventilateur se branchent chacun sur un connecteur vertical au pas de 0,8 mm. Choisissez les accessoires utiles. |
+
+ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, cartes de 32 Go pour caméras embarquées ou de surveillance en fonctionnement continu, 8 Go de classe 10, et microSDXC de 128 Go de classe 10 (48 Mo/s).
 
 #### Alimentation électrique {#cm5-io-power-supply}
 
-* Prise en charge de l'adaptateur DC 12V, 2.5mm
+Branchez l’adaptateur 12 V CC sur la prise cylindrique de CM5-IO. Le contact central est positif.
 
 #### Choisir une méthode de flashagee {#cm5-io-choosing-a-flashing-method}
 <div class="cards">
@@ -772,7 +759,7 @@ Connectez le câble série USB au câble série TTL comme indiqué ci-dessous:
 3. Pour afficher l'adresse IP du système Linux sur le kit CM5, utilisez la commande suivante :
 
 ```
-root@armsom-cm5:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -810,7 +797,7 @@ Après le démarrage du kit CM5, il y a trois façons de vérifier l'adresse IP 
 La commande de tester la connectivité réseau est montrée ci-dessous. Vous pouvez interrompre le `ping` commande en appuyant sur `Ctrl+C`.
 
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -837,11 +824,11 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
 
    ```bash
    # 1. Enable WiFi
-   root@armsom-cm5:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WiFi
-   root@armsom-cm5:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WiFi network
-   root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -852,14 +839,14 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
    - Remplacer `wifi_password` avec le mot de passe pour ce hotspot WiFi.
 
    ```bash
-   root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. Utilisez le `ip addr show wlan0` commande pour afficher l'adresse IP de la connexion WiFi.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -871,7 +858,7 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
 5. Utilisez le `ping` commande pour tester la connectivité réseau sur WiFi. Vous pouvez interrompre la commande ping en utilisant `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -895,7 +882,7 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
    ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   root@armsom-cm5:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. Sélectionnez « Activer une connexion » et appuyez sur Entrée.
@@ -909,7 +896,7 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
 5. Utilisez le `ip addr show wlan0` commande pour afficher l'adresse IP de la connexion WiFi.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -921,7 +908,7 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
 6. Utilisez le `ping` commande pour tester la connectivité réseau WiFi. Vous pouvez interrompre la commande ping en utilisant `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -980,15 +967,15 @@ Le kit CM5 comprend un module WiFi embarqué, donc aucun périphérique réseau 
 
 ```bash
 # 1. Activate Bluetooth
-root@armsom-cm5:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@armsom-cm5:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following commands to connect
-root@armsom-cm5:/# power on
-root@armsom-cm5:/# agent on
-root@armsom-cm5:/# default-agent
-root@armsom-cm5:/# scan on
-root@armsom-cm5:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### HDMI {#cm5-io-hdmi}
@@ -1033,7 +1020,7 @@ Le kit CM5 prend en charge HDMI jusqu'à 4Kp120.
 2. Exécutez la commande suivante. Si vous voyez une sortie pour `sdX`, il indique que le lecteur USB est reconnu avec succès:
 
 ```bash
-root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
@@ -1041,13 +1028,13 @@ major minor  #blocks  name
 3. Utilisez le `mount` commande pour monter le lecteur USB vers `/mnt/`, et puis vous pouvez afficher les fichiers sur le lecteur USB:
 
 ```bash
-root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. Après le montage, utiliser le `df -h` commande pour vérifier la capacité et le point de montage du lecteur USB:
 
 ```bash
-root@armsom-cm5:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1058,7 +1045,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 2. Utilisez `v4l2-ctl --list-devices` pour trouver le nœud de capture de la caméra USB. Cet exemple utilise `/dev/video40`.
 
 ```bash
-root@armsom-cm5:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1111,8 +1098,8 @@ Le kit CM5 est équipé d'un connecteur M.2 Key M:
   **<font color='red'>Note : Cette interface M.2 ne supporte pas les SSD M.2 SATA.</font>**
 
 ```
-root@armsom-cm5:/# mkdir temp
-root@armsom-cm5:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### Audio {#cm5-io-audio}
@@ -1120,7 +1107,7 @@ root@armsom-cm5:/# mount /dev/nvme0n1 temp
 Vérifiez les cartes sonores du système.
 
 ```bash
-root@armsom-cm5:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
   Subdevices: 1/1
@@ -1135,14 +1122,14 @@ card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockch
 
 Avant de lire l'audio, vous devez d'abord activer les contrôles audio pertinents.
 ```bash
-root@armsom-cm5:/# amixer -c 0 cset numid=72 on
-root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+armsom@armsom:~$ amixer -c 0 cset numid=72 on
+armsom@armsom:~$ amixer -c 0 cset numid=73 on
 ```
 
 Lecture audio
 
 ```bash
-root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#cm5-io-fan}
@@ -1162,7 +1149,7 @@ Le ventilateur a cinq états par défaut:
 
 ```bash
 // Check the current speed 
-root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### PIN 40 {#cm5-io-40-pin}
@@ -1182,7 +1169,7 @@ Le kit CM5 est doté d'une LED verte.
 - Remarque : La batterie du CCF doit rester dans le connecteur du CCF et confirmer que le dispositif RTC LK8563S a été créé.
 
 ```bash
-root@armsom-cm5:/# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.476710] rtc-hym8563 2-0051: rtc information is valid
 [    3.488534] rtc-hym8563 2-0051: registered as rtc0
 [    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
@@ -1191,21 +1178,21 @@ root@armsom-cm5:/# dmesg | grep rtc
 - Localisez rtc0, puis utilisez les commandes suivantes pour définir le temps du système et synchroniser avec rtc0.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:33:12 UTC
-root@armsom-cm5:/# hwclock -w
-root@armsom-cm5:/# hwclock -r
-root@armsom-cm5:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - Enlever la batterie RTC, attendre les minutes 10 ou plus, réinsérer la batterie RTC et alimenter la Sige7. Vérifiez si le CCF est synchronisé avec l'horloge du système.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:36:01 UTC
 ```
 
@@ -1226,7 +1213,7 @@ Les instructions ci-dessous couvrent le câblage, permettant la superposition et
 ##### Activer la configuration de la caméra {#cm5-io-enable-camera-configuration}
 Avant d'utiliser une caméra, activez la superposition de l'arbre-appareil en localisant les deux lignes suivantes :
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
 ```
@@ -1240,12 +1227,12 @@ Décommentez la ligne pour l'appareil photo que vous voulez utiliser, enregistre
 - Voir la topologie des médias. Lorsque les deux caméras sont activées, la caméra IMX219 est généralement `media0` et la caméra OV13850 est généralement `media1`.
 
 ```bash
-root@armsom:/# media-ctl -d /dev/media1 -p
+armsom@armsom:~$ media-ctl -d /dev/media1 -p
 ```
 
 Visualisez les formats vidéo pris en charge par le nœud vidéo.
 ```bash
-root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
 Format Video Capture Multiplanar:
         Width/Height      : 2112/1568
         Pixel Format      : 'NV12' (Y/UV 4:2:0)
@@ -1267,8 +1254,8 @@ Format Video Capture Multiplanar:
 Avant d'actualiser l'index, vérifiez l'horloge système et les référentiels dans [Mettre à jour la liste des sources du package APT](/fr/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@armsom:/# apt-get update
-root@armsom:/# apt-get install gstreamer1.0*
+armsom@armsom:~$ sudo apt-get update
+armsom@armsom:~$ sudo apt-get install gstreamer1.0*
 ```
 
 ##### Utilisation du module caméra ArmSoM1 {#cm5-io-using-the-armsom-camera-module1}
@@ -1276,7 +1263,7 @@ root@armsom:/# apt-get install gstreamer1.0*
 Cette caméra utilise le [appareil photo-module1](./armsom-camera-module1) module. Après avoir connecté et alimenté le module de la caméra, vérifiez le journal de démarrage.
 
 ```bash
-root@armsom:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1318,7 +1305,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 Vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2). Ces deux modules utilisent le capteur Sony IMX219. Une fois le module connecté et la carte allumée, consultez le journal de démarrage.
 
 ```bash
-root@armsom:/# dmesg | grep imx219
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    4.049680] imx219 4-0010: driver version: 00.01.02
 [    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
 [    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
@@ -1392,15 +1379,15 @@ Clés raccourcies : Ctrl + S pour enregistrer Ctrl + X pour sortir
 
 ```bash
 // Remount the file system
-root@armsom-cm5-io:/home/armsom# sudo mount -o remount 
+armsom@armsom:~$ sudo mount -o remount
 // or
-root@armsom-cm5-io:/home/armsom# sync
+armsom@armsom:~$ sync
 ```
 
 Si vous avez également besoin d'utiliser la fonctionnalité tactile, vous devrez charger le pilote correspondant:
 
 ```bash
-root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
 ```
 
 Redémarrez le périphérique pour appliquer les paramètres Overlays et activez le support HD de Display 10.

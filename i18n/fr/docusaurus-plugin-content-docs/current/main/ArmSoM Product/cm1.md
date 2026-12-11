@@ -316,25 +316,24 @@ Obtenez CM1 Schematics, fichiers DXF et d'autres ressources matérielles.
 
 ## Manuel de l'utilisateur {#user-manual}
 
-Avant de commencer à utiliser CM1-IO, veuillez préparer les éléments suivants.
-
 :::tip
  Le texte suivant utilise le kit CM1 pour représenter CM1+CM1-IO 
 :::
 
 ### Préparation des outils {#tool-preparation}
-* Alimentation en 5/12v
-* installation du système
-  * Démarrage de NAND à bord
-    * Câble de données de type C USB, écrivez l'image du port Type-C au kit CM1, vous avez besoin d'un câble de données de type C pour connecter le kit et le PC CM1.
-  * Démarrement de la carte MicroSD/TF
 
+Préparez l’alimentation du kit, puis choisissez la mémoire NAND intégrée ou une carte microSD comme support de démarrage. Le reste du matériel dépend de votre utilisation.
 
-**Options facultatives**
-* USB conversion de port série
-* Ethernet
-* Écran LCD
-* câble audio
+| Utilisation | Matériel à prévoir |
+| --- | --- |
+| Alimenter le kit | CM1 + CM1-IO V1.1 et un adaptateur secteur (12 V DC, 2 A) avec une fiche cylindrique de 5,5 mm de diamètre extérieur, adaptée à la broche centrale de 2,0 mm de la prise. |
+| Écrire sur la mémoire NAND intégrée | Reliez le port USB-C de CM1 à un ordinateur avec un câble USB-C de données. Laissez la carte sous tension pendant l’écriture. |
+| Démarrer sur microSD | Une carte microSD (TF) d’au moins 8 Go, de classe 10 ou supérieure, et un lecteur de cartes. |
+| Périphériques en option | Pour la console série, utilisez un adaptateur USB-TTL. Selon l’usage, prévoyez un câble Ethernet, un écran LCD, un câble audio pour le connecteur de 0,8 mm ou un casque avec fiche de 3,5 mm. |
+
+ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, cartes de 32 Go pour caméras embarquées ou de surveillance en fonctionnement continu, 8 Go de classe 10, et microSDXC de 128 Go de classe 10 (48 Mo/s).
+
+Utilisé seul, le module CM1 peut être alimenté en 5 V par son port USB-C.
 
 ### Sélection de la méthode de gravure {#selection-of-burning-method}
 <div class="cards">
@@ -354,6 +353,8 @@ Avant de commencer à utiliser CM1-IO, veuillez préparer les éléments suivant
 ## Utilisation de l'interface {#interface-usage}
 
 Si vous utilisez le kit CM1 pour la première fois, veuillez vous familiariser avec chaque produit [interface matérielle](#cm1-io-hardware-interface).
+
+Si vous utilisez Buildroot avec le compte `root`, omettez `sudo` dans les commandes ci-dessous.
 
 ### Port de débogage {#debug-port}
 
@@ -376,7 +377,7 @@ PC peut également se connecter à l'interface Type-C pour le débogage adb
 2. Une fois le système démarré, il attribuera automatiquement une adresse IP à la carte Ethernet via DHCP, sans aucune autre configuration requise
 3. La commande pour afficher les adresses IP dans le système Linux du kit CM1 est la suivante :
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -395,7 +396,7 @@ root@armsom:/# ip a
 
 La commande de tester la connectivité réseau est la suivante. La commande ping peut être interrompue en appuyant sur la touche raccourci Ctrl+C
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -417,9 +418,9 @@ Le mode Wi-Fi Station est un mode d'exploitation qui permet à un appareil Wi-Fi
 <summary>Afficher les commandes complètes et la sortie du terminal</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -457,7 +458,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -511,7 +512,7 @@ connmanctl> exit #Exit the terminal.
 Après avoir réussi la connexion, utilisez la commande ifconfig pour afficher l'adresse IP obtenue par wlan0.
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT {#bt}
@@ -519,7 +520,7 @@ root@armsom:/# ping www.baidu.com
 **1. Afficher Bluetooth**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -539,15 +540,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **bleutoothctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **Saisissez la commande suivante pour vous connecter**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB {#usb}
@@ -556,20 +557,20 @@ root@armsom:/# pair yourDeviceMAC
 1. D'abord, insérer le lecteur flash USB ou le disque dur portable USB dans l'interface USB du kit CM1
 2. Si vous pouvez voir la sortie de sdX en exécutant la commande suivante, elle indique que la reconnaissance du lecteur USB est réussie
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. La commande mount peut être utilisée pour monter un lecteur USB vers/mnt, puis les fichiers du lecteur USB peuvent être consultés
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. Après le montage, vous pouvez utiliser le `df - h` commande pour voir l'utilisation de la capacité et les points de montage du lecteur flash USB
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -579,7 +580,7 @@ root@armsom:/mnt# df -h | grep "sd"
 Vérifiez la carte son dans le système.
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

@@ -316,8 +316,6 @@ CM1 回路図、DXF ファイル、その他のハードウェア リソース�
 
 ## ユーザーマニュアル {#user-manual}
 
-CM1-IO を使用する前に、以下のものを準備してください。
-
 :::tip
 
 次のテキストでは、CM1 Kit を使用して CM1+CM1-IO を表します
@@ -325,18 +323,19 @@ CM1-IO を使用する前に、以下のものを準備してください。
 :::
 
 ### 工具の準備 {#tool-preparation}
-* 5/12v 電源
-* システムのインストール
-  * オンボードNAND起動
-    * USB Type-C データケーブル、Type-C ポートからCM1 キットに画像を書き込みます。CM1 キットと PC を接続するには Type-C データケーブルが必要です。
-  * microSDカード/TFカード起動
 
+キット用の電源を用意し、起動先として内蔵 NAND または microSD のいずれかを選びます。周辺機器は用途に合わせて用意してください。
 
-**オプションオプション**
-* USB からシリアルポートへの変換
-* イーサネット
-* 液晶表示画面
-* オーディオケーブル
+| 用途 | 用意するもの |
+| --- | --- |
+| キットの電源 | CM1 + CM1-IO V1.1 と、DC 12 V / 2 A の電源アダプター。丸型プラグは外径 5.5 mm で、ジャックの中心ピン（直径 2.0 mm）に適合するもの。 |
+| 内蔵 NAND への書き込み | CM1 の USB-C ポートと PC をデータ転送対応の USB-C ケーブルで接続します。書き込み中は電源を接続したままにします。 |
+| microSD からの起動 | 8 GB 以上、Class 10 以上の microSD（TF）カードとカードリーダー。 |
+| 必要に応じて用意する周辺機器 | シリアルコンソールには USB-TTL アダプターを使用します。必要に応じて Ethernet ケーブル、LCD、0.8 mm 端子用オーディオケーブル、3.5 mm ヘッドホンを用意します。 |
+
+ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microSD、連続運転用の 32 GB ドライブレコーダー・監視カメラ用カード、8 GB Class 10、128 GB Class 10 microSDXC（48 MB/s）です。
+
+CM1 モジュール単体で使用する場合は、モジュールの USB-C ポートから 5 V を供給できます。
 
 ### 書き込み方法の選択 {#selection-of-burning-method}
 <div class="cards">
@@ -356,6 +355,8 @@ CM1-IO を使用する前に、以下のものを準備してください。
 ## インターフェースの使用法 {#interface-usage}
 
 CM1 キットを初めて使用する場合は、各製品の説明をよく理解してください。 [ハードウェアインターフェース](#cm1-io-hardware-interface).
+
+Buildroot に `root` でログインしている場合は、以下のコマンドの `sudo` を省略してください。
 
 ### デバッグポート {#debug-port}
 
@@ -378,7 +379,7 @@ PC は ADB デバッグ用に Type-C インターフェイスに接続するこ�
 2. システムが起動すると、他の設定を必要とせずに、DHCP を通じて IP アドレスがイーサネット カードに自動的に割り当てられます。
 3. CM1キットのLinuxシステムのIPアドレスを表示するコマンドは次のとおりです。
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -397,7 +398,7 @@ root@armsom:/# ip a
 
 ネットワーク接続をテストするコマンドは次のとおりです。 ping コマンドは、Ctrl+C ショートカット キーを押すと中断できます。
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -419,9 +420,9 @@ Wi-Fi ステーション モードは、Wi-Fi デバイスが Wi-Fi ネットワ
 <summary>完全なコマンドと端末出力を表示する</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -459,7 +460,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -513,7 +514,7 @@ connmanctl> exit #Exit the terminal.
 正常に接続したら、ifconfig コマンドを使用して、wlan0 によって取得された IP アドレスを表示します。
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT {#bt}
@@ -521,7 +522,7 @@ root@armsom:/# ping www.baidu.com
 **1。 Bluetooth を見る**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -541,15 +542,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **ブルートゥースctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **次のコマンドを入力して接続します**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB {#usb}
@@ -558,20 +559,20 @@ root@armsom:/# pair yourDeviceMAC
 1. まず、USB フラッシュ ドライブまたは USB ポータブル ハード ドライブを CM1 キットの USB インターフェイスに挿入します。
 2. 以下のコマンドを実行して sdX の出力が確認できれば、USB ドライブの認識が成功したことを示しています。
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. mount コマンドを使用して、USB ドライブを/mnt にマウントすると、USB ドライブ上のファイルを表示できます。
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. 取り付け後、使用できます。 `df - h` USB フラッシュ ドライブの容量使用状況とマウント ポイントを表示するコマンド
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -581,7 +582,7 @@ root@armsom:/mnt# df -h | grep "sd"
 システムのサウンドカードを確認してください。
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

@@ -57,7 +57,7 @@ Das Feld „ExecutStart“ definiert das selbststartende Skript für „Hello Ar
 ## 1.3 aktiviere hello-armsom.service {#13-enable-hello-armsomservice}
 Geben Sie den Befehl 'sudo systemctl list unit files - type=service | grep hello' ein, um zu prüfen, ob hello.service zur Dienstliste hinzugefügt wurde.
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 Sie sehen, dass Hello. service deaktiviert ist. Wenn nach Eingabe des obigen Befehls keine Ausgabe erscheint, liegt ein Problem mit dem erstellten Dienst vor, das sorgfältig untersucht werden muss.

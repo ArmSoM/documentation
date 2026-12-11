@@ -57,8 +57,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-sige7-display-1200x1900-10.1hd-overlay.dtbo
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 - ArmSoM 디스플레이 10 HD가 활성화되어 있는지 확인**
@@ -594,28 +594,28 @@ Type-C 인터페이스는 Type-C의 CC 감지 및 PD 협상을 통해 레인 및
 /sys/class/drm 디렉토리에서 드라이버가 등록한 다양한 카드를 볼 수 있습니다. 여기서 카드0-DP-1는 DP 디스플레이 장치입니다.
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/
+armsom@armsom:~$  ls /sys/class/drm/
 card0  card0-DP-1  card0-HDMI-A-1  card0-Writeback-1  card1  renderD128  renderD129  version
 ```
 
 예를 들어 카드0-DP-1을 사용하면 다음 내용이 기록됩니다.
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/card0-DP-1/
+armsom@armsom:~$  ls /sys/class/drm/card0-DP-1/
 device  dpms  edid  enabled  modes  power  status  subsystem  uevent
 ```
 
 **활성화 상태를 보려면 활성화하세요.**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/enabled
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/enabled
 disabled
 ```
 
 **상태 보기 연결 상태:**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/status
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/status
 disconnected
 ```
 

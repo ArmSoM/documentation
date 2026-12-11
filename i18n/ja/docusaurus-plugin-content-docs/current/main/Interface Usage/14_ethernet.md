@@ -174,7 +174,7 @@ gmac0: ethernet@fe1b0000 {
 ### 14.4.2 接続テスト {#1442-connectivity-test}
 
 ```bash
-armsom@armsom-sige7:/$ sudo ping -c 10 www.baidu.com
+armsom@armsom:~$ sudo ping -c 10 www.baidu.com
 PING www.a.shifen.com (183.2.172.42) 56(84) bytes of data.
 64 bytes from 183.2.172.42 (183.2.172.42): icmp_seq=1 ttl=52 time=8.40 ms
 64 bytes from 183.2.172.42 (183.2.172.42): icmp_seq=2 ttl=52 time=8.17 ms
@@ -199,7 +199,7 @@ iperf は、2 台のコンピュータ間でデータを送信することによ
 - クライアント:
 
 ```bash
-armsom@armsom-sige7:/$ sudo iperf -c 192.168.100.111 -t 10 -i 1
+armsom@armsom:~$ sudo iperf -c 192.168.100.111 -t 10 -i 1
 -------------------------------------------------------------
 Client connecting to 192.168.100.111, TCP port 5001
 TCP window size: 45.0 KByte (default)
@@ -223,7 +223,7 @@ TCP window size: 45.0 KByte (default)
 - サーバー:
 
 ```bash
-armsom@armsom-w3:/$ iperf -s
+armsom@armsom:~$ iperf -s
 -------------------------------------------------------------
 Server listening on TCP port 5001
 TCP window size: 128 KByte (default)

@@ -446,32 +446,24 @@ V1.1
 ## 사용설명서 {#user-manual}
 ### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
 
-ArmSoM-Sige7s 제품을 사용하기 전, 다음 사항을 준비해주세요.
+부팅 가능한 시스템이 이미 설치되어 있다면 전원과 접속 방식에 맞는 장비를 준비합니다. 새로 설치할 때는 eMMC 또는 microSD를 선택하고 보드 모델에 맞는 이미지를 내려받습니다.
 
 #### 도구 준비 {#tools-ready}
-* 전원공급장치
-* 시스템 설치(하나 선택)
-  * 온보드 eMMC 시작
-    * USB Type-C 케이블은 전원을 공급하고, USB 듀얼 수 케이블은 플래싱에 사용됩니다. USB 3.0 포트에서 Sige7s로 이미지를 쓰려면 USB 이중 수 케이블을 사용하여 Sige 시리즈를 PC에 연결하고, USB Type-C 케이블을 사용하여 Type-C 포트를 통해 Sige7s에 전원을 공급해야 합니다.
-  * MicroSD 카드/TF 카드 부츠
-    * MicroSD 카드/TF 카드, 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기
-    * ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드는 다음과 같습니다.
-      * SanDisk 32GB TF(MicroSD) Dashcam 및 보안 모니터링 전용 스토리지 카드(장기 사용 권장)
-      * SanDisk 32GB 대시캠 및 보안 모니터링용 TF(MicroSD) 스토리지 카드(장기 사용 권장)
-      * SanDisk TF 8GB Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S:
 
-Sige를 데스크톱 대화형 컴퓨터로 설정할 수도 있고, 네트워크를 통해서만 액세스할 수 있는 헤드리스 컴퓨터로 설정할 수도 있습니다. Sige를 헤드리스 컴퓨터로 설정하려면 운영 체제 초기 설치 중에 호스트 이름, 사용자 계정, 네트워크 연결 및 SSH를 구성합니다. Sige를 직접 사용하려면 다음과 같은 추가 액세서리가 필요합니다.
+| 용도 | 준비물 |
+| --- | --- |
+| eMMC에 이미지 쓰기 | 장착된 eMMC 모듈, 컴퓨터, 양쪽이 USB-A 수 커넥터인 데이터 케이블. 컴퓨터를 파란색 USB 3.0 상단 포트(기판에서 먼 쪽)에 연결하고 USB-C 전원은 별도로 연결합니다. 플래싱 핀을 연결할 점퍼 캡 하나 또는 점퍼선 한 가닥을 준비합니다. |
+| microSD로 부팅 | 컴퓨터, 카드 리더기, 8 GB 이상 Class 10 이상의 microSD(TF) 카드. |
+| 로컬 데스크톱 | HDMI 또는 DisplayPort 모니터, 규격에 맞는 HDMI 또는 Mini DisplayPort 케이블이나 어댑터, USB 키보드와 마우스. |
+| SSH 원격 접속 | 초기 설정에서 호스트 이름과 사용자 계정, 네트워크를 설정하고 SSH를 활성화합니다. 유선 연결에는 이더넷 케이블이 필요합니다. |
 
-**선택적 옵션**
-* 키보드 및 마우스
-* HDMI 모니터, DP 모니터, HDMI 케이블, DP 케이블
-* 이더넷 케이블(네트워크 케이블)
-* 카메라 모듈
-  * imx219 모듈을 사용하는 것이 좋습니다.
-* LCD 디스플레이
-  * Waveshare 7인치 800×480 LCD 화면 사용을 권장합니다.
-* 3.5mm 마이크가 있는 유선 헤드폰.
+**ArmSoM이 테스트한 SanDisk 카드**
+
+8 GB Class 10, 개발용 32 GB, 연속 사용을 위한 차량용 블랙박스·보안 카메라용 32 GB, 128 GB Class 10 microSDXC(48 MB/s).
+
+**선택 사항**
+
+- IMX219 카메라 모듈, Waveshare 7인치 DSI 화면(800 × 480), 마이크가 달린 3.5 mm 유선 헤드셋을 사용할 수 있습니다.
 
 #### 전원공급장치 {#power-supply}
 
@@ -482,7 +474,7 @@ Sige를 데스크톱 대화형 컴퓨터로 설정할 수도 있고, 네트워�
 | Sige7s | 5V/3A |  USB C형 |
 
 
-"PWR IN"이라고 표시된 포트에 전원을 연결하고 올바른 포트를 사용하십시오!
+"POWER IN"이라고 표시된 포트에 전원을 연결하고 올바른 포트를 사용하십시오!
 
 #### 로그인하려면 계정이 필요합니다 {#account-needed-to-log-in}
 | 사용자 이름 | 비밀번호
@@ -496,36 +488,59 @@ ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아�
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
 #### 2.1 펌웨어를 eMMC로 플래시하세요. {#21-flash-the-firmware-to-the-emmc}
-- ArmSoM-sige7s를 플래싱 모드로 전환하려면 아래 그림과 같이 핀을 단락시켜야 합니다. Maskrom 모드에 들어가려면 Maskrom 핀을 GND 핀에 단락시키고, 로더 모드에 들어가려면 Recovery 핀을 GND 핀에 단락시키십시오.                                      
-- ArmSoM-sige7s는 USB 이중 수 케이블을 사용하여 프로그래밍되었으며 한쪽 끝은 온보드 USB 3.0 포트에 연결되고 다른 쪽 끝은 컴퓨터에 연결되며 USB Type-C 케이블을 사용하여 개발 보드에 전원을 공급합니다.                
-![armsom-sige7s-burn_image](/img/sige/armsom-sige7s-burn-image.png)                                         
+- Maskrom 모드로 진입하려면 점퍼 캡이나 양쪽이 암단자인 듀폰 케이블로 Maskrom과 GND 핀을 연결합니다. Loader 모드에서는 같은 방법으로 Recovery와 GND 핀을 연결합니다.
+- USB-A 수–수 데이터 케이블로 컴퓨터와 **파란색 USB 3.0 단자의 위쪽 포트**(기판에서 더 먼 쪽)를 연결합니다. 전원은 POWER IN이라고 표시된 USB-C 포트에 연결합니다.
 
-<div className="armsom-image-caption">armsom-sige7s-burn_image</div>
+<div className="sige7s-flash-figure">
+
+[![Sige7S 플래싱 연결. 위쪽 USB 3.0 포트는 컴퓨터에 연결하고 USB-C로 전원을 공급합니다. 점퍼 핀은 왼쪽부터 Loader(Recovery), GND, Maskrom입니다.](/img/sige/sige7s-flashing.webp)](/img/sige/sige7s-flashing.webp)
+
+</div>
 
                                                                                         
 1. 위와 같이 모두 연결한 후, 먼저 USB 드라이버를 설치해 보도록 하겠습니다. RK Driver Assistant를 열고 ① ② ③ 단계를 따르십시오.           
-![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)                                            
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-usb-driver](/img/general-tutorial/armsom-sige7s-usb-driver_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-usb-드라이버</div>
 
+</div>
+
 
 2. 드라이버를 설치한 후 플래싱 도구 RKDevTool을 열고 ④에서 어떤 모드가 인식되는지 확인합니다. Maskrom 모드 또는 로더 모드가 표시되면 ①을 클릭하여 펌웨어를 선택한 다음 ②를 클릭하여 업그레이드하고 오른쪽 정보 표시줄에 펌웨어 업그레이드가 완료되었다고 표시될 때까지 계속 진행할 수 있습니다.                                  
-![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)                                        
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-rkdevtool](/img/general-tutorial/armsom-sige7s-rkdevtool_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-rkdevtool</div>
 
+</div>
+
 
 3. 위의 ④로 표시된 부분에 'ADB 장치 발견'이 표시되고 깜박임 모드로 전환하려면 'Rockusb로 전환 성공'이 표시될 때까지 그림의 ③ 스위치를 클릭하십시오. 잠시 기다리면 ④가 Maskrom 모드 또는 Loader 모드로 표시되는 것을 볼 수 있습니다. 이 시점에서 2단계로 돌아가 펌웨어를 업그레이드할 수 있습니다.             
-![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)                          
+
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-returnmode](/img/general-tutorial/armsom-sige7s-returnmode_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-returnmode</div>
+
+</div>
 
 
 #### 2.2 SD 카드에 펌웨어 플래시 {#22-flash-the-firmware-to-the-sd-card}
 - SD 카드를 SD 카드 리더기에 삽입하고 컴퓨터에 연결한 다음 두 번 클릭하여 SD_Firmware_Tool.exe를 실행하고 ① ② ③ 단계를 따르십시오.                                             
+
+<div className="sige7s-flash-figure">
+
 ![armsom-sige7s-sdflash](/img/general-tutorial/armsom-sige7s-sdflash_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-sdflash</div>
+
+</div>
 
 
 #### 2.3 지우기 SPI 플래시 {#23-erase-spi-flash}
@@ -533,16 +548,24 @@ ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아�
 
 1. ① 굽기 도구 RKDevTool을 열고, ② 고급 기능을 선택하고, ③ MiniLoaderAll.bin 펌웨어를 선택하고, ④ 다운로드를 클릭하고 완료될 때까지 기다립니다.
 
-![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)                   
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-loadbin](/img/general-tutorial/armsom-sige7s-loadbin_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-loadbin</div>
+
+</div>
 
 
 2. ⑤ 저장장치를 SPINOR로 선택하고, ⑥ 저장장치 전환을 클릭하고, ⑦ 모두 삭제를 클릭한 후 삭제가 완료될 때까지 기다립니다.         
 
-![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png) 
+<div className="sige7s-flash-figure">
+
+![armsom-sige7s-eraseflash](/img/general-tutorial/armsom-sige7s-eraseflash_en.png)
 
 <div className="armsom-image-caption">armsom-sige7s-eraseflash</div>
+
+</div>
 
 
 
@@ -861,7 +884,7 @@ hci0:   Type: Primary  Bus: UART
 <details className="armsom-long-code"><summary>전체 코드/명령 및 출력 확장(완전 원본)</summary>
 
 ```bash
-root@localhost:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 Agent registered
 1. Enable Bluetooth controller
 [bluetooth]# power on    
@@ -1008,7 +1031,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. 마운트 후 df -h 명령을 사용하여 USB 드라이브의 용량 사용량 및 마운트 지점을 확인할 수 있습니다.
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -1077,7 +1100,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -1129,14 +1152,14 @@ WiringOP 코드를 개발 보드에 다운로드합니다. [배선-암비안](ht
 
 - wiringOP 코드를 다운로드한 후 먼저 컴파일하고 설치한 후 다음 명령을 실행합니다.
 ```bash
-armsom@armsom:/$ cd wiring-armbian/
-armsom@armsom:/wiring-armbian$ ./build clean
-armsom@armsom:/wiring-armbian$ ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ ./build clean
+armsom@armsom:~$ ./build
 ```
 
 - 컴파일 후 test gpio readall 명령의 출력은 다음과 같습니다.
 ```bash
- armsom@armsom:/wiring-armbian$ gpio readall
+ armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -1168,27 +1191,27 @@ armsom@armsom:/wiring-armbian$ ./build
 - GPIO 포트를 출력 모드로 설정합니다. 여기서 세 번째 매개변수에는 핀 입력에 해당하는 WPI 인덱스가 필요합니다.
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio mode 5 out
+armsom@armsom:~$ gpio mode 5 out
 ```
 
 - 해당 핀의 현재 레벨 상태를 읽습니다.
 ```bash
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio read 5
 0
 ```
 
 - GPIO 포트 출력을 높은 레벨로 설정하세요. 설정 후 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 3.3V이면 상위레벨 설정이 성공한 것입니다.
 
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 1
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 1
+armsom@armsom:~$ gpio read 5
 1
 ```
 
 - GPIO 포트 출력을 Low로 설정하세요. 설정 후 멀티미터를 사용하여 핀의 전압을 측정할 수 있습니다. 0V이면 낮은 레벨이 성공적으로 설정되었음을 의미합니다.
 ```bash
-armsom@armsom:/wiring-armbian$ gpio write 5 0
-armsom@armsom:/wiring-armbian$ gpio read 5
+armsom@armsom:~$ gpio write 5 0
+armsom@armsom:~$ gpio read 5
 0
 ```                                 
 - 다른 핀 설정도 비슷합니다. 핀의 일련번호와 일치하도록 wPi 일련번호를 변경하세요.
@@ -1280,14 +1303,14 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 1. 시스템에는 기본적으로 카메라 기능이 꺼져 있습니다. 이 기능을 켜려면 아래 단계에 따라 MIPI-CSI 카메라 오버레이를 활성화해야 합니다.
 ```bash
-root@armsom:~# vi /boot/uEnv/uEnvarmsom-sige7s.txt
+armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
 Find this part, and just uncomment the line below to enable the overlay:
 #dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-root@armsom:~#  # Save and restart after exiting
+armsom@armsom:~$ # Save and restart after exiting
 ```
 2. 카메라 설정을 연 후 먼저 드라이버가 제대로 로딩되고 있는지 확인해 보겠습니다.
 ```bash
-root@armsom:~# dmesg | grep imx219        
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
 [    2.333293] imx219 8-0010: module_facing == front
 [    2.333306] imx219 8-0010: module_name == GEIR180089
@@ -1401,11 +1424,11 @@ interactive conservative ondemand userspace powersave performance schedutil
 
 ###### 수동 빈도 설정 {#set-manual-frequency}
 ```bash
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq
 600000   # Check current frequency
-root@armsom:~$ echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor  # Manual fixed-frequency mode:userspace
-root@armsom:~$ echo 1608000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed  # Set the frequency to 1,608,000
-root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed-frequency mode:userspace
+armsom@armsom:~$ echo 1608000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set the frequency to 1,608,000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    # Check if the setup was successful
 1608000
 ```
 다른 두 CPU 그룹도 유사하게 구성됩니다. 해당 노드를 조작하면 됩니다.
@@ -1413,85 +1436,85 @@ root@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq    #
 ###### GPU 고정 주파수 {#gpu-fixed-frequency}
 ###### GPU 노드 경로 {#gpu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu
 available_frequencies  governor  name              target_freq
 available_governors    load      polling_interval  timer
 cur_freq               max_freq  power             trans_stat
 device                 min_freq  subsystem         uevent
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  # Get GPU-supported frequency bands
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000  
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors  # Get the mode in which the GPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 일반적인 주문형 주파수 스케일링 모드입니다: simple_ondemand(복원하려면 이 모드로 설정하기만 하면 됩니다).
 
 ###### 수동 빈도 설정 {#set-manual-frequency-1}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq # Check current frequency
 300000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fb000000.gpu/governor  # Manual fixed-frequency mode: userspace
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq  # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed-frequency mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  # Check if it's set up successfully
 600000000
 ```
 
 ###### NPU 고정 주파수 {#npu-fixed-frequency}
 ###### NPU 노드 경로 {#npu-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  device    max_freq  power        trans_stat
 available_governors    governor  min_freq  subsystem    uevent
 cur_freq               load      name      target_freq
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies  # Get the frequency bands supported by the NPU
 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors # Get the mode in which the NPU is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 주문형 주파수 모드입니다: rknpu_ondemand(복원하려면 이 모드로 설정하기만 하면 됩니다).
 
 ###### 수동 빈도 설정 {#set-manual-frequency-2}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq # Check current NPU frequency
 1000000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/fdab0000.npu/governor # Manual Frequency Mode: userspace 
-root@armsom:~$ echo 600000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq # Set the frequency to 600,000,000
-root@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual Frequency Mode: userspace
+armsom@armsom:~$ echo 600000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set the frequency to 600,000,000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  # Check if it's set up successfully
 600000000
-root@armsom:~$ cat /sys/kernel/debug/rknpu/load # Check the NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load # Check the NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ###### DDR 고정 주파수 {#ddr-fixed-frequency}
 ###### DDR 노드 경로 {#ddr-node-path}
 ```bash
-root@armsom:~$ ls /sys/class/devfreq/dmc/
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  downdifferential  min_freq   system_status  upthreshold
 available_governors    governor          name       target_freq
 cur_freq               load              power      trans_stat
 device                 max_freq          subsystem  uevent
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies # Get DDR-supported frequency bands
 528000000 1068000000 1560000000 2112000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors # Get the mode in which DDR is running
 rknpu_ondemand dmc_ondemand userspace powersave performance simple_ondemand
 ```
 기본값은 주문형 주파수 모드입니다: dmc_ondemand(복원하려면 이 모드로 설정하면 됩니다).
 
 ###### 수동 빈도 설정 {#set-manual-frequency-3}
 ```bash
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq # Check current frequency
 528000000
-root@armsom:~$ echo userspace > /sys/class/devfreq/dmc/governor # Manual fixed frequency mode: userspace
-root@armsom:~$ echo 1560000000 > /sys/class/devfreq/dmc/userspace/set_freq  # Set the frequency to 1560000000
-root@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1560000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set the frequency to 1560000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   # Check if the setup was successful
 1560000000
 ```
 
 ##### 성능 모드 {#performance-mode}
 ```bash
-root@armsom:~$ echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/dmc/governor
-root@armsom:~$ echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```
 
 <span id="doc-section-6" className="armsom-section-anchor" />

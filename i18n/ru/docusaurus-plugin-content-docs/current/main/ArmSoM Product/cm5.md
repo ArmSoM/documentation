@@ -700,8 +700,6 @@ ArmSoM предоставляет следующие официальные об
 
 ### Начало работы {#cm5-io-getting-started}
 
-Подготовка к использованию CM5-IO
-
 :::tip
 
 В следующем тексте «Комплект CM5» относится к CM5 + CM5-IO.
@@ -709,36 +707,25 @@ ArmSoM предоставляет следующие официальные об
 :::
 
 #### Подготовка инструментов {#cm5-io-tools-preparation}
-* Источник питания
-* Установка системы (выберите один)
-  * **eMMC Ботинок**
-    * USB Кабель Type-C: используйте кабель Type-C для записи изображения в комплект CM5 через порт Type-C. Для подключения комплекта CM5 к компьютеру вам понадобится кабель Type-C.
-  * **Загрузка карты MicroSD/TF**
-    * Карта MicroSD/TF: класса 10 или выше, минимум 8GB SDHC и устройство для чтения карт.
-    * Ниже представлены высокоскоростные TF-карты, протестированные и проверенные командой ArmSoM:
-      * SanDisk 32GB TF (MicroSD) (рекомендуется для разработчиков)
-      * Карта памяти SanDisk 32GB TF (MicroSD) для видеорегистратора и видеонаблюдения (рекомендуется для долгосрочной эксплуатации)
-      * SanDisk TF 8G microSD класса 10
-      * SanDisk TF 128G MicroSD класса 10 XC TF 128G 48MB/S
 
-Вы можете настроить комплект CM5 как интерактивный настольный компьютер или как автономный компьютер, доступ к которому возможен только через сеть. Чтобы настроить комплект CM5 в качестве автономного компьютера, настройте имя хоста, учетную запись пользователя, сетевое подключение и SSH во время первоначальной установки ОС. Если вы планируете использовать комплект CM5 напрямую, вам потребуются следующие дополнительные аксессуары:
+Подготовьте блок питания. Для загрузки выберите встроенную память eMMC или карту microSD. Остальное оборудование зависит от способа работы.
 
-**Дополнительные аксессуары**
-* Клавиатура и мышь
-* HDMI монитор и HDMI кабель
-* Ethernet-кабель
-* Модуль камеры
-  * Для камеры с полосой 4 рекомендуется использовать [камера-модуль1](./armsom-camera-module1).
-  * Для двухлинейной камеры IMX219 можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2).
-* ЖК-дисплей
-  * Рекомендуется использовать [Дисплей 10 HD](./armsom-display-10-hd).
-* Аудиокабель, вертикальное гнездо 0.8mm.
-* Батарея RTC, вертикальное гнездо 0.8mm.
-* Вентилятор, 0.8mm вертикальная розетка.
+| Сценарий | Что подготовить |
+| --- | --- |
+| Питание комплекта | CM5 + CM5-IO V1.1 и блок питания (12 V DC). Нужен цилиндрический штекер с наружным диаметром 5,5 мм, подходящий к центральному штырю гнезда диаметром 2,0 мм. |
+| Запись во встроенную память eMMC | Подключите порт USB-C на CM5-IO к компьютеру кабелем USB-C с передачей данных. Оставьте питание включённым во время записи. |
+| Загрузка с microSD | Карта microSD (TF) объёмом от 8 ГБ, класса 10 или выше, и картридер. |
+| Работа за монитором | Монитор с входом HDMI, подходящий видеокабель, клавиатура и мышь. |
+| Удалённый доступ по SSH | При первой установке задайте имя узла, создайте учётную запись, настройте сеть и SSH. Для проводного подключения понадобится кабель Ethernet. |
+| Камера | Для OV13850 с четырьмя линиями подойдёт [ArmSoM Camera Module 1](./armsom-camera-module1). Для IMX219 с двумя линиями используйте [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). |
+| Дисплей MIPI | [Display 10 HD](./armsom-display-10-hd) |
+| Дополнительное оборудование | Аудиокабель, батарея RTC и вентилятор подключаются к отдельным вертикальным разъёмам 0,8 мм. Подготовьте нужную периферию. |
+
+ArmSoM проверила карты SanDisk: microSD на 32 ГБ для разработки, карты на 32 ГБ для видеорегистраторов и систем наблюдения для непрерывной работы, 8 ГБ Class 10 и 128 ГБ Class 10 microSDXC (48 МБ/с).
 
 #### Источник питания {#cm5-io-power-supply}
 
-* Поддерживает адаптер постоянного тока 12V, 2.5mm
+Подключите блок питания 12 В постоянного тока к круглому разъёму на CM5-IO. Центральный контакт — положительный.
 
 #### Выбор метода перепрошивки {#cm5-io-choosing-a-flashing-method}
 <div class="cards">
@@ -782,7 +769,7 @@ ArmSoM предоставляет следующие официальные об
 3. Чтобы просмотреть IP-адрес в системе Linux на комплекте CM5, используйте следующую команду:
 
 ```
-root@armsom-cm5:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -822,7 +809,7 @@ root@armsom-cm5:/# ip a
 Команда для проверки сетевого подключения показана ниже. Вы можете прервать `ping` команду, нажав `Ctrl+C`.
 
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -849,11 +836,11 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
    ```bash
    # 1. Enable WiFi
-   root@armsom-cm5:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WiFi
-   root@armsom-cm5:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WiFi network
-   root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -864,14 +851,14 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    - Заменить `wifi_password` с паролем для этой точки доступа Wi-Fi.
 
    ```bash
-   root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса Wi-Fi-соединения.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -883,7 +870,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 5. Используйте `ping` команда для проверки сетевого подключения через Wi-Fi. Вы можете прервать команду ping, используя `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -907,7 +894,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   root@armsom-cm5:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. Выберите «Активировать соединение» и нажмите Enter.
@@ -921,7 +908,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 5. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WiFi-соединения.
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -933,7 +920,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 6. Используйте `ping` команда для проверки подключения к сети Wi-Fi. Вы можете прервать команду ping, используя `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -992,15 +979,15 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ```bash
 # 1. Activate Bluetooth
-root@armsom-cm5:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@armsom-cm5:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following commands to connect
-root@armsom-cm5:/# power on
-root@armsom-cm5:/# agent on
-root@armsom-cm5:/# default-agent
-root@armsom-cm5:/# scan on
-root@armsom-cm5:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### HDMI {#cm5-io-hdmi}
@@ -1049,7 +1036,7 @@ root@armsom-cm5:/# pair yourDeviceMAC
 2. Выполните следующую команду. Если вы видите результат для `sdX`, это означает, что диск USB успешно распознан:
 
 ```bash
-root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
@@ -1057,13 +1044,13 @@ major minor  #blocks  name
 3. Используйте `mount` команда для подключения диска USB к `/mnt/`, а затем вы сможете просмотреть файлы на диске USB:
 
 ```bash
-root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. После установки используйте `df -h` Команда для проверки емкости диска USB и точки монтирования:
 
 ```bash
-root@armsom-cm5:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1074,7 +1061,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 2. Команда `v4l2-ctl --list-devices` покажет узел захвата USB-камеры. В этом примере используется `/dev/video40`.
 
 ```bash
-root@armsom-cm5:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1127,8 +1114,8 @@ gst-launch-1.0 v4l2src device=/dev/video40 \
   **<font color='red'>Примечание. Этот интерфейс M.2 не поддерживает твердотельные накопители M.2 SATA.</font>**
 
 ```
-root@armsom-cm5:/# mkdir temp
-root@armsom-cm5:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### Аудио {#cm5-io-audio}
@@ -1136,7 +1123,7 @@ root@armsom-cm5:/# mount /dev/nvme0n1 temp
 Проверьте звуковые карты в системе.
 
 ```bash
-root@armsom-cm5:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
   Subdevices: 1/1
@@ -1151,14 +1138,14 @@ card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockch
 
 Перед воспроизведением звука необходимо сначала включить соответствующие элементы управления звуком.
 ```bash
-root@armsom-cm5:/# amixer -c 0 cset numid=72 on
-root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+armsom@armsom:~$ amixer -c 0 cset numid=72 on
+armsom@armsom:~$ amixer -c 0 cset numid=73 on
 ```
 
 Воспроизвести аудио
 
 ```bash
-root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#cm5-io-fan}
@@ -1178,7 +1165,7 @@ root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 
 ```bash
 // Check the current speed 
-root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 ПИН-код {#cm5-io-40-pin}
@@ -1198,7 +1185,7 @@ root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
 - Примечание. Батарея RTC должна оставаться в разъеме RTC. Подтвердите создание устройства rtc LK8563S.
 
 ```bash
-root@armsom-cm5:/# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.476710] rtc-hym8563 2-0051: rtc information is valid
 [    3.488534] rtc-hym8563 2-0051: registered as rtc0
 [    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
@@ -1207,21 +1194,21 @@ root@armsom-cm5:/# dmesg | grep rtc
 - Найдите rtc0, затем используйте следующие команды, чтобы установить системное время и синхронизировать его с rtc0.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:33:12 UTC
-root@armsom-cm5:/# hwclock -w
-root@armsom-cm5:/# hwclock -r
-root@armsom-cm5:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - Извлеките батарею RTC, подождите 10 минут или дольше, снова вставьте батарею RTC и включите питание Sige7. Проверьте, синхронизированы ли часы реального времени с системными часами.
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:36:01 UTC
 ```
 
@@ -1242,7 +1229,7 @@ Fri Nov 03 2023 10:36:01 UTC
 ##### Включить конфигурацию камеры {#cm5-io-enable-camera-configuration}
 Прежде чем использовать камеру, включите наложение дерева устройств камеры, найдя следующие две строки:
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
 ```
@@ -1256,12 +1243,12 @@ root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 - Просмотрите топологию носителя. Когда обе камеры включены, обычно используется камера IMX219. `media0` и камера OV13850 обычно `media1`.
 
 ```bash
-root@armsom:/# media-ctl -d /dev/media1 -p
+armsom@armsom:~$ media-ctl -d /dev/media1 -p
 ```
 
 Просмотрите форматы видео, поддерживаемые видеоузлом.
 ```bash
-root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
 Format Video Capture Multiplanar:
         Width/Height      : 2112/1568
         Pixel Format      : 'NV12' (Y/UV 4:2:0)
@@ -1283,8 +1270,8 @@ Format Video Capture Multiplanar:
 Прежде чем обновлять индекс, проверьте системные часы и репозитории в [Обновите список источников пакетов APT.](/ru/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@armsom:/# apt-get update
-root@armsom:/# apt-get install gstreamer1.0*
+armsom@armsom:~$ sudo apt-get update
+armsom@armsom:~$ sudo apt-get install gstreamer1.0*
 ```
 
 ##### Использование модуля камеры ArmSoM1 {#cm5-io-using-the-armsom-camera-module1}
@@ -1292,7 +1279,7 @@ root@armsom:/# apt-get install gstreamer1.0*
 В этой камере используется [камера-модуль1](./armsom-camera-module1) модуль. После подключения и включения модуля камеры проверьте журнал загрузки.
 
 ```bash
-root@armsom:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1334,7 +1321,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 Можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). Оба модуля оснащены сенсором Sony IMX219. После подключения модуля камеры и включения платы проверьте журнал загрузки.
 
 ```bash
-root@armsom:/# dmesg | grep imx219
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    4.049680] imx219 4-0010: driver version: 00.01.02
 [    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
 [    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
@@ -1410,15 +1397,15 @@ overlays=armsom-cm5-rpi-cm4-io-display // cm5-rpi-cm4-io
 
 ```bash
 // Remount the file system
-root@armsom-cm5-io:/home/armsom# sudo mount -o remount 
+armsom@armsom:~$ sudo mount -o remount
 // or
-root@armsom-cm5-io:/home/armsom# sync
+armsom@armsom:~$ sync
 ```
 
 Если вам также необходимо использовать сенсорный функционал, вам потребуется загрузить соответствующий драйвер:
 
 ```bash
-root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
 ```
 
 Перезагрузите устройство, чтобы применить настройки наложений и включить поддержку дисплея 10 HD.

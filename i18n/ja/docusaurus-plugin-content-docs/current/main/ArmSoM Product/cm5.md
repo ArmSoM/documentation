@@ -700,8 +700,6 @@ cm5-io 開発キットの回路図、PCB、DXF、その他のハードウェア 
 
 ### はじめに {#cm5-io-getting-started}
 
-CM5-IO の使用の準備
-
 :::tip
 
 以下の本文では、「CM5 キット」は、CM5 + CM5-IO を指します。
@@ -709,36 +707,25 @@ CM5-IO の使用の準備
 :::
 
 #### ツールの準備 {#cm5-io-tools-preparation}
-* 電源
-* システムのインストール (1 つ選択)
-  * **eMMC ブーツ**
-    * USB Type-C ケーブル: Type-C ケーブルを使用して、Type-C ポート経由で画像をCM5 キットに書き込みます。 CM5 キットを PC に接続するには Type-C ケーブルが必要です。
-  * **microSD/TFカードブート**
-    * MicroSD/TF カード: クラス 10 以上、少なくとも 8GB SDHC、およびカード リーダー。
-    * 以下は、ArmSoM チームによってテストおよび検証された高速 TF カードです。
-      * SanDisk 32GB TF (MicroSD) (開発者向けに推奨)
-      * SanDisk 32GB TF (MicroSD) ドライブレコーダー & 監視専用ストレージカード (長期使用に推奨)
-      * サンディスク TF8G クラス10 microSD
-      * サンディスク TF128G クラス10 microSD XC TF128G 48MB/S
 
-CM5 キットは、対話型デスクトップ コンピューターとして、またはネットワーク経由でのみアクセスできるヘッドレス コンピューターとしてセットアップできます。 CM5 キットをヘッドレス コンピューターとしてセットアップするには、OS の初期インストール時にホスト名、ユーザー アカウント、ネットワーク接続、および SSH を構成します。 CM5 キットを直接使用する場合は、次の追加アクセサリが必要になります。
+キット用の電源を用意し、起動先として内蔵 eMMC または microSD のいずれかを選びます。周辺機器は用途に合わせて用意してください。
 
-**オプションのアクセサリ**
-* キーボードとマウス
-* HDMIモニターとHDMIケーブル
-* イーサネットケーブル
-* カメラモジュール
-  * 4 レーン カメラの場合は、 [カメラモジュール1](./armsom-camera-module1).
-  * 2 レーンの IMX219 カメラには、[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。
-* 液晶ディスプレイ
-  * を使用することをお勧めします [ディスプレイ 10 HD](./armsom-display-10-hd).
-* オーディオケーブル、0.8mm 垂直ソケット。
-* RTC バッテリー、0.8mm 垂直ソケット。
-* ファン、0.8mm 垂直ソケット。
+| 用途 | 用意するもの |
+| --- | --- |
+| キットの電源 | CM5 + CM5-IO V1.1 と、DC 12 V の電源アダプター。丸型プラグは外径 5.5 mm で、ジャックの中心ピン（直径 2.0 mm）に適合するもの。 |
+| 内蔵 eMMC への書き込み | CM5-IO の USB-C ポートと PC をデータ転送対応の USB-C ケーブルで接続します。書き込み中は電源を接続したままにします。 |
+| microSD からの起動 | 8 GB 以上、Class 10 以上の microSD（TF）カードとカードリーダー。 |
+| ローカルデスクトップ | HDMI 対応モニター、対応する映像ケーブル、キーボード、マウス。 |
+| SSH によるリモート接続 | 初期設定時にホスト名、ユーザーアカウント、ネットワーク、SSH を設定します。有線接続には Ethernet ケーブルを用意します。 |
+| カメラ | 4 レーンの OV13850 には [ArmSoM Camera Module 1](./armsom-camera-module1)、2 レーンの IMX219 には [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。 |
+| MIPI ディスプレイ | [Display 10 HD](./armsom-display-10-hd) |
+| 必要に応じて用意する周辺機器 | オーディオケーブル、RTC 電池、ファンはそれぞれ 0.8 mm の垂直コネクターに接続します。使用するものを用意してください。 |
+
+ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microSD、連続運転用の 32 GB ドライブレコーダー・監視カメラ用カード、8 GB Class 10、128 GB Class 10 microSDXC（48 MB/s）です。
 
 #### 電源 {#cm5-io-power-supply}
 
-* DC 12V アダプター、2.5mm をサポート
+CM5-IO の DC ジャックにセンタープラスの DC 12 V アダプターを接続します。
 
 #### 書き込み方法の選択 {#cm5-io-choosing-a-flashing-method}
 <div class="cards">
@@ -782,7 +769,7 @@ CM5 キットを初めて使用する場合は、 [ハードウェアインタ�
 3. CM5 キットの Linux システムの IP アドレスを表示するには、次のコマンドを使用します。
 
 ```
-root@armsom-cm5:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -822,7 +809,7 @@ CM5 キットでの DHCP 自動 IP 割り当てには設定が必要ないこと
 ネットワーク接続をテストするコマンドを以下に示します。中断できます `ping` を押してコマンドを実行する `Ctrl+C`.
 
 ```bash
-root@armsom-cm5:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -849,11 +836,11 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 
    ```bash
    # 1. Enable WiFi
-   root@armsom-cm5:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WiFi
-   root@armsom-cm5:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WiFi network
-   root@armsom-cm5:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -864,14 +851,14 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
    - 交換する `wifi_password` そのWiFiホットスポットのパスワードを入力します。
 
    ```bash
-   root@armsom-cm5:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. を使用します。 `ip addr show wlan0` WiFi 接続の IP アドレスを表示するコマンド。
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -883,7 +870,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 5. を使用します。 `ping` WiFi 経由のネットワーク接続をテストするコマンド。次を使用して ping コマンドを中断できます。 `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -907,7 +894,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
    ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   root@armsom-cm5:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. 「接続をアクティブにする」を選択し、Enter キーを押します。
@@ -921,7 +908,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 5. を使用します。 `ip addr show wlan0` WiFi 接続の IP アドレスを表示するコマンド。
 
    ```bash
-   root@armsom-cm5:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -933,7 +920,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 6. を使用します。 `ping` WiFi ネットワーク接続をテストするコマンド。次を使用して ping コマンドを中断できます。 `Ctrl+C`.
 
    ```bash
-   root@armsom-cm5:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -992,15 +979,15 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 
 ```bash
 # 1. Activate Bluetooth
-root@armsom-cm5:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@armsom-cm5:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following commands to connect
-root@armsom-cm5:/# power on
-root@armsom-cm5:/# agent on
-root@armsom-cm5:/# default-agent
-root@armsom-cm5:/# scan on
-root@armsom-cm5:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### HDMI {#cm5-io-hdmi}
@@ -1049,7 +1036,7 @@ HDMI を VGA ディスプレイに使用する場合、CM5 キットまたはLin
 2. 次のコマンドを実行します。の出力が表示された場合は、 `sdX`、これは、USB ドライブが正常に認識されたことを示しています。
 
 ```bash
-root@armsom-cm5:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
@@ -1057,13 +1044,13 @@ major minor  #blocks  name
 3. を使用します。 `mount` USB ドライブをマウントするコマンド `/mnt/`をクリックすると、USB ドライブ上のファイルを表示できます。
 
 ```bash
-root@armsom-cm5:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. 取り付け後は、 `df -h` USB ドライブの容量とマウント ポイントを確認するコマンド:
 
 ```bash
-root@armsom-cm5:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -1074,7 +1061,7 @@ root@armsom-cm5:/test# df -h | grep "sd"
 2. `v4l2-ctl --list-devices` で USB カメラのキャプチャ用デバイスノードを確認します。この例では `/dev/video40` を使用します。
 
 ```bash
-root@armsom-cm5:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -1127,8 +1114,8 @@ CM5 キットには、M.2 Key M コネクタが搭載されています。
   **<font color='red'>注: この M.2 インターフェイスは、M.2 SATA SSD をサポートしません。</font>**
 
 ```
-root@armsom-cm5:/# mkdir temp
-root@armsom-cm5:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### オーディオ {#cm5-io-audio}
@@ -1136,7 +1123,7 @@ root@armsom-cm5:/# mount /dev/nvme0n1 temp
 システムのサウンドカードを確認してください。
 
 ```bash
-root@armsom-cm5:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
   Subdevices: 1/1
@@ -1151,14 +1138,14 @@ card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockch
 
 オーディオを再生する前に、まず関連するオーディオ コントロールをオンにする必要があります。
 ```bash
-root@armsom-cm5:/# amixer -c 0 cset numid=72 on
-root@armsom-cm5:/# amixer -c 0 cset numid=73 on
+armsom@armsom:~$ amixer -c 0 cset numid=72 on
+armsom@armsom:~$ amixer -c 0 cset numid=73 on
 ```
 
 オーディオを再生する
 
 ```bash
-root@armsom-cm5:/# aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#cm5-io-fan}
@@ -1178,7 +1165,7 @@ CM5 キットには、0.8mm コネクタを使用する 5V ファンが付属し
 
 ```bash
 // Check the current speed 
-root@armsom-cm5:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 #### 40 PIN {#cm5-io-40-pin}
@@ -1198,7 +1185,7 @@ CM5 キットには緑色の LED が付いています。
 - 注: RTC バッテリーは RTC コネクターに残しておいて、rtc LK8563S デバイスが作成されていることを確認してください。
 
 ```bash
-root@armsom-cm5:/# dmesg | grep rtc
+armsom@armsom:~$ sudo dmesg | grep rtc
 [    3.476710] rtc-hym8563 2-0051: rtc information is valid
 [    3.488534] rtc-hym8563 2-0051: registered as rtc0
 [    3.490109] rtc-hym8563 2-0051: setting system clock to 2024-06-16T09:45:52 UTC (1718531152)
@@ -1207,21 +1194,21 @@ root@armsom-cm5:/# dmesg | grep rtc
 - rtc0 を見つけて、次のコマンドを使用してシステム時刻を設定し、rtc0 と同期します。
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:32:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:33:12 UTC
-root@armsom-cm5:/# hwclock -w
-root@armsom-cm5:/# hwclock -r
-root@armsom-cm5:/# poweroff
+armsom@armsom:~$ sudo hwclock -w
+armsom@armsom:~$ sudo hwclock -r
+armsom@armsom:~$ sudo poweroff
 ```
 
 - RTC バッテリーを取り外し、10 分以上待ってから、RTC バッテリーを再度挿入し、Sige7 の電源をオンにします。 RTC がシステム クロックと同期しているかどうかを確認します。
 
 ```bash
-root@armsom-cm5:/# hwclock -r
+armsom@armsom:~$ sudo hwclock -r
 2023-11-03 10:35:40.461910+00:00
-root@armsom-cm5:/# date
+armsom@armsom:~$ date
 Fri Nov 03 2023 10:36:01 UTC
 ```
 
@@ -1242,7 +1229,7 @@ Fri Nov 03 2023 10:36:01 UTC
 ##### カメラ設定を有効にする {#cm5-io-enable-camera-configuration}
 カメラを使用する前に、次の 2 行を見つけてカメラのデバイス ツリー オーバーレイを有効にします。
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
 ```
@@ -1256,12 +1243,12 @@ root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 - メディア トポロジを表示します。両方のカメラが有効になっている場合、通常、IMX219 カメラは `media0` OV13850 カメラは通常、 `media1`.
 
 ```bash
-root@armsom:/# media-ctl -d /dev/media1 -p
+armsom@armsom:~$ media-ctl -d /dev/media1 -p
 ```
 
 ビデオ ノードでサポートされているビデオ形式を表示します。
 ```bash
-root@armsom:~# v4l2-ctl -d /dev/video31 --get-fmt-video
+armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
 Format Video Capture Multiplanar:
         Width/Height      : 2112/1568
         Pixel Format      : 'NV12' (Y/UV 4:2:0)
@@ -1283,8 +1270,8 @@ Format Video Capture Multiplanar:
 インデックスを更新する前に、システム クロックとリポジトリを確認してください。 [APTパッケージのソースリストを更新する](/ja/getting-start/apt-update#fresh-image-apt).
 
 ```bash
-root@armsom:/# apt-get update
-root@armsom:/# apt-get install gstreamer1.0*
+armsom@armsom:~$ sudo apt-get update
+armsom@armsom:~$ sudo apt-get install gstreamer1.0*
 ```
 
 ##### ArmSoM カメラモジュール 1 の使用 {#cm5-io-using-the-armsom-camera-module1}
@@ -1292,7 +1279,7 @@ root@armsom:/# apt-get install gstreamer1.0*
 このカメラが使用しているのは、 [カメラモジュール1](./armsom-camera-module1) モジュール。カメラモジュールを接続して電源を入れた後、ブートログを確認してください。
 
 ```bash
-root@armsom:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -1334,7 +1321,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。カメラモジュールを接続してボードの電源を入れたら、起動ログを確認してください。
 
 ```bash
-root@armsom:/# dmesg | grep imx219
+armsom@armsom:~$ sudo dmesg | grep imx219
 [    4.049680] imx219 4-0010: driver version: 00.01.02
 [    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
 [    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
@@ -1410,15 +1397,15 @@ overlays=armsom-cm5-rpi-cm4-io-display // cm5-rpi-cm4-io
 
 ```bash
 // Remount the file system
-root@armsom-cm5-io:/home/armsom# sudo mount -o remount 
+armsom@armsom:~$ sudo mount -o remount
 // or
-root@armsom-cm5-io:/home/armsom# sync
+armsom@armsom:~$ sync
 ```
 
 タッチ機能も使用する必要がある場合は、対応するドライバーをロードする必要があります。
 
 ```bash
-root@armsom-cm5-io:/home/armsom# insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
+armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/drivers/input/touchscreen/gt9xx/goodix_gt9xx.ko
 ```
 
 デバイスを再起動してオーバーレイ設定を適用し、ディスプレイ 10 HD サポートを有効にします。

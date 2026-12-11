@@ -263,34 +263,25 @@ v1.0 — внутренняя версия (сейчас не разглашае
 
 ### Начало работы {#getting-started}
 
-Прежде чем начать использовать ArmSoM-P2pro, подготовьте следующие предметы.
+Подготовьте плату ArmSoM-P2pro, выберите один способ питания и носитель для загрузки системы.
 
 #### Подготовка инструмента {#tool-preparation}
 
-* Основная плата P2pro
-* Источник питания: USB Тип-C
-  * Поддержка 5V/2A
-* Установка системы (выберите один) 
-  * Загрузка карты MicroSD/TF
-    * Карта MicroSD/TF-карта класса 10 или выше, не менее 8GB SDHC и кард-ридер
-    * Ниже приведены высокоскоростные TF-карты, протестированные и проверенные командой ArmSoM.
-      * SanDisk 32GB TF (MicroSD) (рекомендуется разработчиком)
-      * SanDisk 32GB TF (MicroSD) Специальная карта памяти для записи вождения и наблюдения за безопасностью (рекомендуется долгосрочная эксплуатация)
-      * Sandisk TF 8G microSD класса 10
-      * Sandisk TF 128G Class10 microSD XC TF 128G 48MB/S:
-  * Встроенная загрузка eMMC  
-    * USB Кабель для передачи данных Type-C, порт Typec P2pro, подключенный к компьютеру, запись изображения.
+| Задача | Что понадобится |
+| --- | --- |
+| Питание | Блок питания USB-C 5 В / 2 А. Для питания по Ethernet понадобятся дополнительный модуль PoE для P2pro и источник питания PoE. |
+| Загрузка с microSD | Карта microSD (TF) с образом системы, объёмом не менее 8 ГБ и классом скорости не ниже Class 10. Для самостоятельной записи образа понадобятся компьютер и кардридер. |
+| Загрузка с eMMC | Установите дополнительный модуль eMMC для P2pro. Для записи образа соедините компьютер с платой кабелем USB-A — USB-C с поддержкой передачи данных. |
 
-#### Дополнительные опции {#optional-options}
+ArmSoM проверила карты SanDisk: 8 ГБ Class 10, microSD 32 ГБ для разработки, 32 ГБ для видеорегистраторов и камер наблюдения при непрерывной работе, а также microSDXC 128 ГБ (48 МБ/с).
 
-* Ethernet-кабель
-  * P2pro поддерживает доступ Ethernet до 100M.
-  * Сетевой кабель используется для подключения P2pro к локальной сети и Интернету.
-* Беспроводной Wi-Fi
-  * P2pro поддерживает беспроводной доступ в Интернет и поддерживает 802.11 a/b/g/n/ac и BT5.0 (AP6256)
-* Аудиокабель
-  * Вы можете воспроизводить звук через динамики или наушники, используя стандартный разъем 3.5 mm.
-* Кабель передачи данных от USB-A до USB-C
+#### Дополнительное оборудование {#optional-options}
+
+| Задача | Что понадобится |
+| --- | --- |
+| Проводная сеть | Кабель Ethernet. Порт поддерживает скорость до 100 Мбит/с. |
+| Wi-Fi / Bluetooth | Встроенный AP6256 поддерживает 802.11a/b/g/n/ac и Bluetooth 5.0. |
+| Вывод звука | Наушники со штекером 3,5 мм или активные колонки с аудиокабелем. |
 
 ### Изображение мигает  {#image-flashing}
 
@@ -334,7 +325,7 @@ ping www.baidu.com
 - Если не удается выполнить пинг, попробуйте
 
 ```bash 
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### Отладка последовательного порта    {#debug-serial-port}
@@ -355,11 +346,11 @@ $ sudo dhclient eth0
 #### WIFI {#wifi}
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | p2pro Wi-Fi       | 2.4G  | 5G |
@@ -371,15 +362,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. Activate Bluetooth
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following command to connect
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### Аудио {#audio}
@@ -387,7 +378,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 **Просмотр звуковых карт в системе: ** 
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -418,7 +409,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 **играть музыку**
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB Интерфейс   {#usb-interface}

@@ -20,41 +20,25 @@ Hier ist die Übersetzung:
 
 ## Erste Schritte {#getting-started}
 
-Bevor Sie mit der Verwendung des AIM-Entwicklungskits beginnen, bereiten Sie bitte die folgenden Elemente vor:
-
 ### Werkzeugvorbereitung {#tools-preparation}
-* Stromversorgung
-* Systeminstallation (Wählen Sie eine aus)
-  * Onboard-eMMC-Boot
-    * USB Typ-C-Datenkabel: Schreiben Sie das Bild über den Typ-C-Anschluss in das AIM-Entwicklungskit. Sie benötigen ein Typ-C-Datenkabel, um das AIM-Entwicklungskit an einen PC anzuschließen.
-  * Booten der MicroSD/TF-Karte
-    * MicroSD/TF-Karte: Klasse 10 oder höher, mindestens 8GB SDHC und ein Kartenleser.
-    * Die folgenden Hochgeschwindigkeits-TF-Karten wurden vom ArmSoM-Team getestet und verifiziert:
-      * SanDisk 32GB TF (MicroSD) (empfohlen für Entwickler)
-      * SanDisk 32GB TF (MicroSD) Dashcam- und Sicherheitsüberwachungskarte (empfohlen für den Langzeitbetrieb)
-      * SanDisk TF 8G Class10 microSD 
-      * SanDisk TF 128G Class10 microSD XC TF 128G 48MB/S
 
-Sie können das AIM-Entwicklungskit als interaktiven Desktop-Computer oder als Headless-Computer einrichten, auf den nur über das Netzwerk zugegriffen werden kann. Um das AIM-Entwicklungskit als Headless-Computer einzurichten, konfigurieren Sie bei der Erstinstallation des Betriebssystems den Hostnamen, das Benutzerkonto, die Netzwerkverbindung und SSH. Wenn Sie das AIM-Entwicklungskit direkt nutzen möchten, benötigen Sie folgendes zusätzliches Zubehör:
+Für das Kit benötigen Sie ein Netzteil. Wählen Sie zum Starten entweder den integrierten eMMC-Speicher oder eine microSD-Karte. Das weitere Zubehör richtet sich nach dem Einsatz.
 
-**Optionale Artikel**
-* Tastatur und Maus
-* HDMI Monitor und HDMI Kabel
-* DP-Monitor und DP-Kabel
-* Ethernet-Kabel
-* Kameramodul
-  * Es wird empfohlen, das zu verwenden [Kameramodul1](./armsom-camera-module1).
-* LCD-Display
-  * Es wird empfohlen, das zu verwenden [Anzeige 10 HD](./armsom-display-10-hd).
+| Einsatz | Benötigte Ausstattung |
+| --- | --- |
+| Stromversorgung | (AIM5 / AIM7) + AIM-IO V1.1 und ein Netzteil (12 V DC, 2–3 A) mit Hohlstecker mit 5,5 mm Außen- und 2,0 mm Innendurchmesser. |
+| Integrierten eMMC-Speicher beschreiben | Verbinden Sie den USB-C-Anschluss von AIM-IO über ein USB-C-Datenkabel mit einem Computer. Lassen Sie die Stromversorgung während des Schreibens angeschlossen. |
+| Von microSD starten | Eine microSD-Karte (TF) mit mindestens 8 GB und Class 10 oder höher sowie ein Kartenleser. |
+| Lokaler Desktop | Monitor mit HDMI oder DisplayPort, passendes Videokabel, Tastatur und Maus. |
+| Fernzugriff per SSH | Richten Sie bei der Erstinstallation Hostnamen, Benutzerkonto, Netzwerk und SSH ein. Für eine Kabelverbindung benötigen Sie ein Ethernet-Kabel. |
+| Kamera | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI-Display | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM hat folgende SanDisk-Karten getestet: 32 GB microSD für die Entwicklung, 32 GB für Dashcams oder Überwachung im Dauerbetrieb, 8 GB Class 10 und 128 GB Class 10 microSDXC (48 MB/s).
 
 ### Stromversorgung {#power-supply}
 
-Die folgende Tabelle zeigt die für die Stromversorgung des AIM-Entwicklungskits erforderlichen Leistungsspezifikationen. Sie können jedes hochwertige Netzteil verwenden, das den richtigen Strommodus bietet.
-
-| Modell        | Empfohlene Leistung (Spannung/Strom) | Power-Modus |
-| ------------ | ----------------------------------- | ---------- |
-| AIM7 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC-Adapter, 2.5mm |
-| AIM5 + AIM-IO | 5V/3A, 9V/2A, 12V/2A, 15V/2A       | DC-Adapter, 2.5mm |
+Für AIM5 und AIM7 auf AIM-IO verwenden Sie ein 12-V-Gleichspannungsnetzteil mit 2–3 A an der Hohlbuchse der Trägerplatine.
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -90,7 +74,7 @@ Schließen Sie einen seriellen USB-zu-TTL-Adapter wie folgt an:
 3. Verwenden Sie den folgenden Befehl auf dem ArmSoM-AIM Linux-System, um die IP-Adresse anzuzeigen:
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 ```
 
 Sie können die IP-Adresse ermitteln, indem Sie ein HDMI-Display anschließen und ausführen `ip a`, mit der [Debuggen Sie die serielle Schnittstelle](#1-debug-serial-port), oder sehen Sie sich die Administrationsseite des Routers an. Wenn die Karte nicht im Router angezeigt wird, überprüfen Sie, ob Linux gestartet wurde, überprüfen oder ersetzen Sie das Ethernet-Kabel und versuchen Sie es nach Möglichkeit mit einem anderen Router.
@@ -104,7 +88,7 @@ Für die DHCP-Adresszuweisung auf ArmSoM-AIM ist keine zusätzliche Einrichtung 
 Benutzen `ping` um die Netzwerkkonnektivität zu überprüfen. Drücken Sie <kbd>Strg</kbd>+<kbd>C</kbd> um es zu stoppen.
 
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### 3. HDMI {#3-hdmi}
@@ -155,13 +139,13 @@ Sie können einen USB-Hub anschließen, um die Anzahl der USB-Ports zu erweitern
 2. Der folgende Befehl sollte eine anzeigen `sdX` Gerät, wenn das Laufwerk erkannt wird:
 
 ```bash
-armsom@armsom-aim7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 ```
 
 3. Mounten Sie das Laufwerk, um seine Dateien anzuzeigen:
 
 ```bash
-armsom@armsom-aim7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 
 4. Benutzen `df -h` um die Kapazität und den Mount-Punkt zu überprüfen.

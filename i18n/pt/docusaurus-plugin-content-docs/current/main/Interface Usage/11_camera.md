@@ -63,8 +63,8 @@ Remova o `#` antes do dtoverlay, após a edição, salve o arquivo e saia do edi
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip

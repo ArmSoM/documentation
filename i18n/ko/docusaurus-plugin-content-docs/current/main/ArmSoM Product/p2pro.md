@@ -263,34 +263,25 @@ P2pro 사용자 매뉴얼은 사용자가 P2pro에 필요한 기본적인 사용
 
 ### 시작하기 {#getting-started}
 
-ArmSoM-P2pro 사용을 시작하기 전, 다음 사항을 준비해주세요.
+ArmSoM-P2pro 보드를 준비하고 전원 공급 방법을 하나 선택합니다. 부팅에 사용할 저장 매체에 맞춰 아래 장비를 준비하세요.
 
 #### 도구 준비 {#tool-preparation}
 
-* P2pro 메인보드
-* 전원 공급 장치: USB Type-C
-  * 지원 5V/2A
-* 시스템 설치(하나 선택) 
-  * MicroSD 카드/TF 카드 부팅
-    * MicroSD 카드/TF 카드, 클래스 10 이상, 최소 8GB SDHC 및 카드 리더기
-    * 다음은 ArmSoM 팀에서 테스트하고 검증한 고속 TF 카드입니다.
-      * SanDisk 32GB TF(MicroSD)(개발자 권장)
-      * SanDisk 32GB TF(MicroSD) 운전 기록 장치 및 보안 감시 전용 저장 카드(장기 주행 권장)
-      * 샌디스크 TF 8G Class10 microSD
-      * Sandisk TF 128G Class10 microSD XC TF 128G 48MB/S:
-  * 온보드 eMMC 부팅  
-    * USB Type-C 데이터 케이블, 컴퓨터에 연결된 P2pro typec 포트, 이미지 쓰기.
+| 용도 | 준비물 |
+| --- | --- |
+| 전원 공급 | 5 V / 2 A USB-C 전원 공급 장치. 이더넷을 통해 전원을 공급하려면 별매 P2pro PoE 모듈과 PoE 전원 공급 장치가 필요합니다. |
+| microSD로 부팅 | 시스템 이미지를 기록한 8 GB 이상, Class 10 이상의 microSD(TF) 카드. 직접 이미지를 기록하려면 PC와 카드 리더기도 필요합니다. |
+| eMMC로 부팅 | 별매 P2pro eMMC 모듈을 장착합니다. 이미지를 기록할 때는 PC와 보드를 USB-A–USB-C 데이터 케이블로 연결합니다. |
 
-#### 선택적 옵션 {#optional-options}
+ArmSoM이 시험한 SanDisk 카드는 8 GB Class 10, 개발용 32 GB microSD, 장시간 운용에 적합한 차량용 블랙박스·감시 카메라용 32 GB, 128 GB microSDXC(48 MB/s)입니다.
 
-* 이더넷 케이블
-  * P2pro는 최대 100M의 이더넷 액세스를 지원합니다.
-  * 네트워크 케이블은 P2pro를 로컬 네트워크와 인터넷에 연결하는 데 사용됩니다.
-* 무선와이파이
-  * P2pro는 무선 인터넷 접속을 지원하며, 802.11 a/b/g/n/ac & BT5.0 (AP6256)을 지원합니다.
-* 오디오 케이블
-  * 표준 3.5 mm 잭을 사용하면 스피커나 헤드폰을 통해 오디오를 재생할 수 있습니다.
-* USB-A - USB-C 데이터 케이블
+#### 용도별 주변 기기 {#optional-options}
+
+| 용도 | 준비물 |
+| --- | --- |
+| 유선 네트워크 | 이더넷 케이블. 포트는 최대 100 Mbit/s를 지원합니다. |
+| Wi-Fi / Bluetooth | 내장 AP6256이 802.11a/b/g/n/ac 및 Bluetooth 5.0을 지원합니다. |
+| 오디오 출력 | 3.5 mm 헤드폰 또는 오디오 케이블과 앰프 내장 스피커. |
 
 ### 이미지 깜박임  {#image-flashing}
 
@@ -334,7 +325,7 @@ ping www.baidu.com
 - 핑이 안되면 시도해 보세요
 
 ```bash 
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### 디버그 직렬 포트    {#debug-serial-port}
@@ -355,11 +346,11 @@ $ sudo dhclient eth0
 #### WIFI {#wifi}
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | p2pro 와이파이       | 2.4G  | 5G |
@@ -371,15 +362,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. Activate Bluetooth
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following command to connect
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### 오디오 {#audio}
@@ -387,7 +378,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 **시스템의 사운드 카드 보기: ** 
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -418,7 +409,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 **음악을 틀다**
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB 인터페이스   {#usb-interface}

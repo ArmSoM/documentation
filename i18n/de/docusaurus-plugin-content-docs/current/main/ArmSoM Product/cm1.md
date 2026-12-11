@@ -316,8 +316,6 @@ Holen Sie sich CM1 Schaltpläne, DXF-Dateien und andere Hardwareressourcen.
 
 ## Benutzerhandbuch {#user-manual}
 
-Bevor Sie mit der Verwendung von CM1-IO beginnen, bereiten Sie bitte die folgenden Dinge vor.
-
 :::tip
 
 Im folgenden Text wird CM1 Kit verwendet, um CM1+CM1-IO darzustellen
@@ -325,18 +323,19 @@ Im folgenden Text wird CM1 Kit verwendet, um CM1+CM1-IO darzustellen
 :::
 
 ### Werkzeugvorbereitung {#tool-preparation}
-* 5/12V-Stromversorgung
-* Systeminstallation
-  * Onboard-NAND-Startup
-    * USB Typ-C-Datenkabel, schreiben Sie das Bild vom Typ-C-Anschluss in das CM1-Kit. Sie benötigen ein Typ-C-Datenkabel, um das CM1-Kit und den PC zu verbinden.
-  * Start der MicroSD-Karte/TF-Karte
 
+Für das Kit benötigen Sie ein Netzteil. Wählen Sie zum Starten entweder den integrierten NAND-Speicher oder eine microSD-Karte. Das weitere Zubehör richtet sich nach dem Einsatz.
 
-**Optionale Optionen**
-* Konvertierung von USB in serielle Schnittstelle
-* Ethernet
-* LCD-Bildschirm
-* Audiokabel
+| Einsatz | Benötigte Ausstattung |
+| --- | --- |
+| Stromversorgung | CM1 + CM1-IO V1.1 und ein Netzteil (12 V DC, 2 A) mit Hohlstecker mit 5,5 mm Außendurchmesser, passend zum 2,0-mm-Mittelstift der Buchse. |
+| Integrierten NAND-Speicher beschreiben | Verbinden Sie den USB-C-Anschluss von CM1 über ein USB-C-Datenkabel mit einem Computer. Lassen Sie die Stromversorgung während des Schreibens angeschlossen. |
+| Von microSD starten | Eine microSD-Karte (TF) mit mindestens 8 GB und Class 10 oder höher sowie ein Kartenleser. |
+| Optionales Zubehör | Für die serielle Konsole eignet sich ein USB-TTL-Adapter. Weiteres Zubehör nach Bedarf: Ethernet-Kabel, LCD, Audiokabel für den 0,8-mm-Anschluss oder 3,5-mm-Kopfhörer. |
+
+ArmSoM hat folgende SanDisk-Karten getestet: 32 GB microSD für die Entwicklung, 32 GB für Dashcams oder Überwachung im Dauerbetrieb, 8 GB Class 10 und 128 GB Class 10 microSDXC (48 MB/s).
+
+Beim einzelnen CM1-Modul ist die Versorgung mit 5 V über dessen USB-C-Anschluss möglich.
 
 ### Auswahl der Brennmethode {#selection-of-burning-method}
 <div class="cards">
@@ -356,6 +355,8 @@ Im folgenden Text wird CM1 Kit verwendet, um CM1+CM1-IO darzustellen
 ## Schnittstellennutzung {#interface-usage}
 
 Wenn Sie das CM1 Kit zum ersten Mal verwenden, machen Sie sich bitte mit den einzelnen Produkten vertraut [Hardware-Schnittstelle](#cm1-io-hardware-interface).
+
+Wenn Sie in Buildroot als `root` angemeldet sind, lassen Sie bei den folgenden Befehlen `sudo` weg.
 
 ### Debug-Port {#debug-port}
 
@@ -378,7 +379,7 @@ Der PC kann zum ADB-Debugging auch an die Typ-C-Schnittstelle angeschlossen werd
 2. Nachdem das System gestartet ist, weist es der Ethernet-Karte automatisch über DHCP eine IP-Adresse zu, ohne dass eine weitere Konfiguration erforderlich ist
 3. Der Befehl zum Anzeigen von IP-Adressen im Linux-System von CM1 Kit lautet wie folgt
 ```bash
-root@armsom:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -397,7 +398,7 @@ root@armsom:/# ip a
 
 Der Befehl zum Testen der Netzwerkkonnektivität lautet wie folgt. Der Ping-Befehl kann durch Drücken der Tastenkombination Strg+C unterbrochen werden
 ```bash
-root@armsom:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -419,9 +420,9 @@ Der Wi-Fi-Station-Modus ist ein Betriebsmodus, der es einem Wi-Fi-Gerät ermögl
 <summary>Vollständige Befehle und Terminalausgabe anzeigen</summary>
 
 ```bash
-root@armsom:/# ifconfig wlan0 up #Open wlan0
-root@armsom:/# ifconfig -a
-root@rk3506-buildroot:/# ifconfig -a
+armsom@armsom:~$ sudo ifconfig wlan0 up #Open wlan0
+armsom@armsom:~$ ifconfig -a
+armsom@armsom:~$ ifconfig -a
 can0 Link encap:UNSPEC HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 NOARP MTU:16 Metric:1
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
@@ -459,7 +460,7 @@ RX packets: 0 errors: 0 dropped: 0 overruns: 0 frame: 0
 TX packets: 0 errors: 0 dropped: 0 overruns: 0 carrier: 0
 collisions: 0 txqueuelen: 1000
 RX bytes: 0 (0.0 B) TX bytes: 0 (0.0 B)
-root@armsom:/# connmanctl #Enter the Wi-Fi console
+armsom@armsom:~$ connmanctl #Enter the Wi-Fi console
 connmanctl> enable wifi #Enable Wi-Fi, enabled by default
 connmanctl> agent on #Turn on the agent
 connmanctl> scan wifi #Turn on Wi-Fi scanning, supports multiple scans
@@ -513,7 +514,7 @@ connmanctl> exit #Exit the terminal.
 Verwenden Sie nach erfolgreicher Verbindung den Befehl ifconfig, um die von wlan0 erhaltene IP-Adresse anzuzeigen.
 
 ```bash
-root@armsom:/# ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 ```
 
 ### BT {#bt}
@@ -521,7 +522,7 @@ root@armsom:/# ping www.baidu.com
 **1. Bluetooth anzeigen**
 
 ```bash
-root@armsom:/# hciconfig -a
+armsom@armsom:~$ hciconfig -a
 hci0:   Type: Primary  Bus: USB
         BD Address: CC:64:1A:61:E9:B6  ACL MTU: 1021:6  SCO MTU: 255:12
         UP RUNNING
@@ -541,15 +542,15 @@ hci0:   Type: Primary  Bus: USB
 ```
 **Bluetoothctl**
 ```bash
-root@armsom:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 ```
 **Geben Sie den folgenden Befehl ein, um eine Verbindung herzustellen**
 ```bash
-root@armsom:/# power on
-root@armsom:/# agent on
-root@armsom:/# default-agent
-root@armsom:/# scan on
-root@armsom:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 ### USB {#usb}
@@ -558,20 +559,20 @@ root@armsom:/# pair yourDeviceMAC
 1. Stecken Sie zunächst das USB-Flash-Laufwerk oder die USB tragbare Festplatte in die USB-Schnittstelle des CM1-Kits
 2. Wenn Sie die Ausgabe von sdX durch Ausführen des folgenden Befehls sehen können, bedeutet dies, dass die Erkennung des Laufwerks USB erfolgreich war
 ```
-root@armsom:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. Mit dem Befehl „mount“ kann ein Laufwerk USB in/mnt gemountet werden. Anschließend können die Dateien auf dem Laufwerk USB angezeigt werden
 
 ```
-root@armsom:/# sudo mount /dev/sda1 /mnt
+armsom@armsom:~$ sudo mount /dev/sda1 /mnt
 ```
 
 4. Nach der Montage können Sie die verwenden `df - h` Befehl zum Anzeigen der Kapazitätsnutzung und der Montagepunkte des USB-Flash-Laufwerks
 
 ```
-root@armsom:/mnt# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /mnt
 ```
 
@@ -581,7 +582,7 @@ root@armsom:/mnt# df -h | grep "sd"
 Überprüfen Sie die Soundkarte im System.
 
 ```bash
-root@armsom:/# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk730 [rockchip-rk730], device 0: dailink-multicodecs HiFi-0 [dailink-multicodecs HiFi-0]
   Subdevices: 1/1

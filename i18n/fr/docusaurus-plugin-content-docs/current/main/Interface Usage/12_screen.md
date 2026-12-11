@@ -55,8 +55,8 @@ Supprimer `#` avant dtoverlay, après avoir édité, enregistrez le fichier et q
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 -Vérifier si l'affichage ArmSoM 10 HD est activé**
@@ -574,28 +574,28 @@ Il est à noter que l'attribut connect de cette configuration permet à DP de li
 Dans le répertoire /sys/class/drm, vous pouvez voir les différentes cartes enregistrées par le pilote, où les cartes 0-DP-1 sont des périphériques d'affichage DP
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/
+armsom@armsom:~$  ls /sys/class/drm/
 card0  card0-DP-1  card0-HDMI-A-1  card0-Writeback-1  card1  renderD128  renderD129  version
 ```
 
 En prenant comme exemple la carte0-DP-1, le contenu suivant est enregistré :
 
 ```bash
-armsom@armsom :~$  ls /sys/class/drm/card0-DP-1/
+armsom@armsom:~$  ls /sys/class/drm/card0-DP-1/
 device  dpms  edid  enabled  modes  power  status  subsystem  uevent
 ```
 
 **Activer pour afficher l'état activé :**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/enabled
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/enabled
 disabled
 ```
 
 **État de la connexion de la vue d'état :**
 
 ```bash
-armsom@armsom :~$  cat /sys/class/drm/card0-DP-1/status
+armsom@armsom:~$  cat /sys/class/drm/card0-DP-1/status
 disconnected
 ```
 

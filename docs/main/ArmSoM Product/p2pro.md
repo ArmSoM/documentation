@@ -260,34 +260,25 @@ This article gives an overview of the product information to you in as much deta
 
 ### Getting Started
 
-Before starting to use ArmSoM-P2pro, please prepare the following items
+Start with the ArmSoM-P2pro board. Choose one power source, then prepare the items for your boot medium.
 
 #### Tool Preparation
 
-* P2pro main board
-* Power supply: USB Type-C
-  * Support 5V/2A
-* System Installation (choose one) 
-  * MicroSD card/TF card boot
-    * MicroSD card/TF card, Class 10 or above, at least 8GB SDHC and card reader
-    * The following are high-speed TF cards tested and verified by the ArmSoM team
-      * SanDisk 32GB TF (MicroSD) (Developer Recommended)
-      * SanDisk 32GB TF (MicroSD) Driving Recorder & Security Surveillance Dedicated Storage Card (Long Term Running Recommended)
-      * Sandisk TF 8G Class10 microSD
-      * Sandisk TF 128G Class10 microSD XC TF 128G 48MB/S:
-  * Onboard eMMC boot  
-    * USB Type-C data cable, P2pro typec port connected to computer, write image.
+| Use | What to prepare |
+| --- | --- |
+| Power | A 5 V / 2 A USB-C supply. For power over Ethernet, use the optional P2pro PoE module and a PoE power source. |
+| Boot from microSD | A microSD (TF) card with a system image, at least 8 GB and Class 10 or faster. To write the card yourself, use a computer and a card reader. |
+| Boot from eMMC | Install the optional P2pro eMMC module. To flash an image, connect the board to a computer with a USB-A to USB-C data cable. |
 
-#### Optional Options
+ArmSoM has tested these SanDisk cards: 8 GB Class 10, 32 GB microSD for development, 32 GB dashcam and surveillance cards for continuous use, and 128 GB microSDXC (48 MB/s).
 
-* Ethernet cable
-  * P2pro supports Ethernet access, up to 100M.
-  * The network cable is used to connect P2pro to the local network and the Internet.
-* Wireless WIFI
-  * P2pro supports wireless Internet access, and supports 802.11 a/b/g/n/ac & BT5.0 (AP6256)
-* Audio cable
-  * You can play audio through speakers or headphones using a standard 3.5 mm jack.
-* USB-A to USB-C data cable
+#### Optional accessories {#optional-options}
+
+| Use | What to prepare |
+| --- | --- |
+| Wired network | An Ethernet cable. The port supports up to 100 Mbit/s. |
+| Wi-Fi / Bluetooth | The onboard AP6256 supports 802.11a/b/g/n/ac and Bluetooth 5.0. |
+| Audio output | 3.5 mm headphones, or powered speakers with an audio cable. |
 
 ### Image Flashing 
 
@@ -331,7 +322,7 @@ ping www.baidu.com
 - If unable to ping, please try
 
 ```bash 
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### Debug Serial Port   
@@ -352,11 +343,11 @@ The debug serial port location is pin 9 and 11 of the 12-pin header
 #### WIFI
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | p2pro wifi       | 2.4G  | 5G |
@@ -368,15 +359,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. Activate Bluetooth
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. Enter bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Enter the following command to connect
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 #### Audio
@@ -384,7 +375,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 **View sound cards in the system: ** 
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -415,7 +406,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 **play music**
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB Interface  

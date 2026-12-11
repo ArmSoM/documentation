@@ -73,8 +73,8 @@ dtoverlay=/dtb/overlay/rk3588-armsom-uart3-m1.dtbo
 
 ```bash
 // Run sync first
-armsom@armsom:/boot# sync
-armsom@armsom:/boot# sudo reboot
+armsom@armsom:~$ sync
+armsom@armsom:~$ sudo reboot
 ```
 
 :::tip

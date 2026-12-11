@@ -57,7 +57,7 @@ The ExecutStart field defines the self starting script for the hello armsom. ser
 ## 1.3 enable hello-armsom.service
 Enter the command 'sudo systemctl list unit files - type=service | grep hello' to check if hello.service has been added to the service list
 ```
-armsom@armsom:/etc/systemd/system$ sudo systemctl list-unit-files --type=service | grep hello
+armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
 You can see that Hello. service is in a disabled state. If there is no display after entering the above command, then the service you created has a problem and needs to be carefully investigated.

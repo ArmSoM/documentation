@@ -1102,37 +1102,25 @@ Das AIM-IO-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von AIM
 
 ### Erste Schritte {#aim-io-getting-started}
 
-Bevor Sie das Produkt ArmSoM-AIM verwenden, bereiten Sie bitte die folgenden Dinge vor.
-
 #### Werkzeugvorbereitung {#aim-io-tools-preparation}
-* Stromversorgung
-* Systeminstallation (Wählen Sie eine aus)
-  * Onboard eMMC Boot
-    * USB Typ-C-Datenkabel zum Schreiben des Bildes vom Typ-C-Anschluss der ArmSoM-AIM-Serie. Sie müssen das ArmSoM-AIM über ein Typ-C-Datenkabel mit Ihrem PC verbinden.
-  * Booten der MicroSD/TF-Karte
-    * MicroSD/TF-Karte, Klasse 10 oder höher, mindestens 8GB SDHC und ein Kartenleser.
-    * Die folgenden Hochgeschwindigkeits-TF-Karten wurden vom ArmSoM-Team getestet und validiert:
-      * SanDisk 32GB TF (MicroSD) (Entwickler empfohlen)
-      * SanDisk 32GB TF (MicroSD) für Dashcam und Sicherheitsüberwachung (empfohlen für den Langzeitgebrauch)
-      * SanDisk TF 8GB Klasse 10 microSD 
-      * SanDisk TF 128GB Klasse 10 microSD XC 48MB/S
 
-Sie können das ArmSoM-AIM als interaktiven Computer mit Desktop-Oberfläche einrichten oder als Headless-Computer konfigurieren, auf den nur über das Netzwerk zugegriffen werden kann. Um das ArmSoM-AIM als Headless-Computer einzurichten, konfigurieren Sie den Hostnamen, das Benutzerkonto, die Netzwerkverbindung und SSH während der Erstinstallation des Betriebssystems. Wenn Sie das ArmSoM-AIM direkt nutzen möchten, benötigen Sie folgendes zusätzliches Zubehör:
+Für das Kit benötigen Sie ein Netzteil. Wählen Sie zum Starten entweder den integrierten eMMC-Speicher oder eine microSD-Karte. Das weitere Zubehör richtet sich nach dem Einsatz.
 
-**Optionale Artikel**
-* Tastatur und Maus
-* HDMI Monitor und HDMI Kabel
-* Ethernet-Kabel
-* Kameramodul
-  * Empfohlen: [Kameramodul1](./armsom-camera-module1).
-* LCD-Display
-  * Empfohlen: [Anzeige 10 HD](./armsom-display-10-hd).
+| Einsatz | Benötigte Ausstattung |
+| --- | --- |
+| Stromversorgung | AIM7 + AIM-IO V1.1 und ein Netzteil (12 V DC, 2–3 A) mit Hohlstecker mit 5,5 mm Außen- und 2,0 mm Innendurchmesser. |
+| Integrierten eMMC-Speicher beschreiben | Verbinden Sie den USB-C-Anschluss von AIM-IO über ein USB-C-Datenkabel mit einem Computer. Lassen Sie die Stromversorgung während des Schreibens angeschlossen. |
+| Von microSD starten | Eine microSD-Karte (TF) mit mindestens 8 GB und Class 10 oder höher sowie ein Kartenleser. |
+| Lokaler Desktop | Monitor mit HDMI oder DisplayPort, passendes Videokabel, Tastatur und Maus. |
+| Fernzugriff per SSH | Richten Sie bei der Erstinstallation Hostnamen, Benutzerkonto, Netzwerk und SSH ein. Für eine Kabelverbindung benötigen Sie ein Ethernet-Kabel. |
+| Kamera | [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) |
+| MIPI-Display | [Display 10 HD](./armsom-display-10-hd) |
+
+ArmSoM hat folgende SanDisk-Karten getestet: 32 GB microSD für die Entwicklung, 32 GB für Dashcams oder Überwachung im Dauerbetrieb, 8 GB Class 10 und 128 GB Class 10 microSDXC (48 MB/s).
 
 #### Stromversorgung {#aim-io-power-supply}
 
-Verwenden Sie am DC-Eingang der AIM-IO-Trägerplatine ein hochwertiges 12V/2-3A-Netzteil mit passendem Anschluss und Versorgungsmodus. Dies ist die Eingangsspezifikation der Trägerplatine, nicht die Modulspannung; siehe [Stromversorgung des Moduls](#module-power-supply).
-
-Stecken Sie das Netzteil in die DC-Hohlbuchse und achten Sie darauf, dass Sie den richtigen Anschluss verwenden!
+Schließen Sie das Netzteil an die DC-Hohlbuchse der AIM-IO an. Die Anforderungen für das Modul selbst finden Sie unter [Stromversorgung des Moduls](#module-power-supply).
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -1406,7 +1394,7 @@ Konfigurieren Sie das serielle Terminal und schalten Sie dann das Board ein, um 
 3. Um die IP-Adresse im ArmSoM-AIM Linux-System zu überprüfen, verwenden Sie den folgenden Befehl:
 
 ```bash
-root@armsom-aim7:/# ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1441,7 +1429,7 @@ Es ist wichtig zu beachten, dass das ArmSoM-AIM automatisch eine IP-Adresse übe
 
 Der Befehl zum Testen der Netzwerkkonnektivität lautet wie folgt. Sie können das unterbrechen `ping` Befehl mit der Tastenkombination Strg+C:
 ```bash
-armsom@armsom-aim7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms

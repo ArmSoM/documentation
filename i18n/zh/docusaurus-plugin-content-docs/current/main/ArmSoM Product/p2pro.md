@@ -257,36 +257,30 @@ P2pro 使用手册，帮助用户了解P2pro的基本使用和需要的准备工
 当您拿到产品的时候，您需要知道它的型号以及硬件版本，这些信息都可以在板子上的丝印找到，我们会尽可能详细地向您介绍产品的信息。
 
 ### 入门准备
-在开始使用 ArmSoM-P2pro 之前，请准备好以下物品
+
+准备好 ArmSoM-P2pro 主板，选择一种供电方式，再按启动介质准备相应物品。
 
 **工具准备**
-* P2pro 主板
-* 电源: USB Type-C
-  * 支持 5V/2A
-* 系统安装（二选一）
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
-  * 板载eMMC启动
-    * USB Type-C数据线，P2pro typec端口连接电脑，写入镜像。
 
-**可选选项**
-* Ethernet 线（网线）
-  * P2pro 支持以太网上网，最高支持100M。
-  * 网线用于将 P2pro 连接到本地网络和互联网。
-* 无线WIFI
-  * P2pro 支持无线上网功能，支持802.11 a/b/g/n/ac & BT5.0 (AP6256)
-* 音频线
-   * 可以使用标准 3.5 毫米插孔通过扬声器或耳机播放音频。
-* USB-A型转USB-C型数据线
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 供电 | USB-C 5 V / 2 A 电源。通过以太网供电时，需另配 P2pro PoE 模块和 PoE 供电设备。 |
+| 从 microSD 启动 | 准备一张已写入系统镜像的 microSD（TF）卡，容量至少 8 GB，速度等级 Class 10 或以上。自行写卡时还需电脑和读卡器。 |
+| 从 eMMC 启动 | 安装选配的 P2pro eMMC 模块。需要写入镜像时，用 USB-A 转 USB-C 数据线将电脑连接到 P2pro。 |
+
+ArmSoM 已测试的 SanDisk 卡包括 8 GB Class 10、32 GB microSD（开发用）、32 GB 行车记录仪和安防监控用卡（长期运行）以及 128 GB microSDXC（48 MB/s）。
+
+**按需准备的配件**
+
+| 使用场景 | 需要准备 |
+| --- | --- |
+| 有线网络 | 以太网线，网口最高速率为 100 Mbit/s。 |
+| Wi-Fi / 蓝牙 | 板载 AP6256 支持 802.11a/b/g/n/ac 和蓝牙 5.0。 |
+| 音频输出 | 3.5 mm 耳机或有源音箱及音频线。 |
 
 ### 烧录方式选择
 
-[系统镜像烧录]./getting-start/flash-img)
+[系统镜像烧录](./getting-start/flash-img)
 
 
 #### 接口设置
@@ -314,7 +308,7 @@ ping www.baidu.com
 - 如果无法ping通，尝试
 
 ```bash
-$ sudo dhclient eth0
+armsom@armsom:~$ sudo dhclient eth0
 ```
 
 #### 调试串口
@@ -334,11 +328,11 @@ $ sudo dhclient eth0
 #### WIFI
 ```
 # 1. Open the WIFI
-root@linaro-alip:/# nmcli r wifi on
+armsom@armsom:~$ nmcli r wifi on
 # 2. Scan WIFI
-root@linaro-alip:/# nmcli dev wifi
+armsom@armsom:~$ nmcli dev wifi
 # 3. Connect to WIFI network
-root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
 | p2pro wifi       | 2.4G  | 5G |
@@ -350,15 +344,15 @@ root@linaro-alip:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
 
 ```
 # 1. 激活蓝牙
-root@linaro-alip:/# service bluetooth start
+armsom@armsom:~$ sudo service bluetooth start
 # 2. 进入bluetoothctl
-root@linaro-alip:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. 输入以下命令即可连接
-root@linaro-alip:/# power on
-root@linaro-alip:/# agent on
-root@linaro-alip:/# default-agent
-root@linaro-alip:/# scan on
-root@linaro-alip:/# pair yourDeviceMAC
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# scan on
+[bluetooth]# pair yourDeviceMAC
 ```
 
 
@@ -367,7 +361,7 @@ root@linaro-alip:/# pair yourDeviceMAC
 查看系统中的声卡
 
 ```bash
-root@linaro-alip:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchiprk3308a [rockchip,rk3308-acodec], device 0: dailink-multicodecs ff560000.acodec-0 [dailink-multicodecs ff560000.acodec-0]
   Subdevices: 1/1
@@ -397,7 +391,7 @@ card 7: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
 播放音乐
 
 ```
-root@linaro-alip:/# aplay -D plughw:0,0  ./usr/share/sounds/alsa/Rear_Right.wav
+armsom@armsom:~$ aplay -D plughw:0,0 /usr/share/sounds/alsa/Rear_Right.wav
 ```
 
 #### USB接口

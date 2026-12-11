@@ -333,6 +333,6 @@ Existem quatro pacotes no total para a atualização, mas apenas dois precisam s
 
 Transfira esses dois pacotes de atualização para qualquer diretório no sistema de arquivos da placa de desenvolvimento via ADB ou SSH e execute o seguinte comando para instalá-los:
 ```
-armsom@armsom:/$ sudo dpkg -i linux-*.deb   
+armsom@armsom:~$ sudo dpkg -i linux-*.deb
 ```
 Após a instalação, reinicie.

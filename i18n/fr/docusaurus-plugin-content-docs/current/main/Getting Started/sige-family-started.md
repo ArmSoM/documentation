@@ -67,34 +67,27 @@ Le manuel d'utilisation de Sige aide les utilisateurs à comprendre l'utilisatio
 
 ## Commencer {#getting-started}
 
-Avant de commencer à utiliser le produit ArmSoM-Sige, veuillez préparer les éléments suivants :
+Cette section concerne les Sige1, Sige3, Sige5 et Sige7.
+
+Si un système amorçable est déjà installé, préparez l’alimentation et le matériel correspondant au mode d’accès choisi. Pour installer un système, choisissez l’eMMC ou la carte microSD et téléchargez l’image de votre modèle.
 
 ### Outils requis {#tools-required}
-* Alimentation électrique
-* Installation du système (choisir un système):
-  * Démarrer eMMC à bord
-    * Câble de type C USB pour l'écriture d'images à la série Sige depuis le port de typec, vous avez besoin d'un câble de données Type-C pour connecter la série Sige et PC.
-  * Carte MicroSD/Fut démarrage de la carte
-    * Carte microSD/carte FT, classe 10 ou plus, avec au moins 8GB SDHC et un lecteur de carte
-    * Les cartes TF à grande vitesse suivantes ont été testées et vérifiées par l'équipe ArmSoM :
-      * SanDisk 32GB TF (MicroSD) (recommandé pour les développeurs)
-      * SanDisk 32GB TF (MicroSD) pour les dashcams et la surveillance de la sécurité carte de stockage dédiée (recommandée pour une exploitation à long terme)
-      * SanDisk TF 8G Classe 10 microSD
-      * SanDisk TF 128G Classe 10 microSD XC TF 128G 48MB/S
 
-Vous pouvez configurer Sige comme un ordinateur interactif avec un bureau ou comme un ordinateur sans tête accessible uniquement par réseau. Pour configurer Sige comme un ordinateur sans tête, configurer le nom d'hôte, le compte utilisateur, la connexion réseau et SSH lors de l'installation initiale de l'OS. Si vous souhaitez utiliser Sige directement, vous aurez besoin des accessoires supplémentaires suivants:
+| Utilisation | Matériel à prévoir |
+| --- | --- |
+| Écrire sur l’eMMC | Un ordinateur et un câble USB-C de données pour le relier au port USB-C OTG de la carte. Cette option nécessite une mémoire eMMC. Utilisez une carte microSD sur une Sige1 sans eMMC. |
+| Démarrer sur microSD | Un ordinateur, un lecteur de cartes et une microSD (TF) d’au moins 8 Go, de classe 10 ou supérieure. |
+| Bureau local | Un écran HDMI et son câble, un clavier USB et une souris. |
+| Accès distant par SSH | Lors de la configuration initiale, définissez le nom d’hôte et le compte utilisateur, configurez le réseau et activez SSH. Prévoyez un câble Ethernet pour une connexion filaire. |
+
+**Cartes SanDisk testées par ArmSoM**
+
+8 Go classe 10, 32 Go pour le développement, 32 Go pour caméras embarquées ou de surveillance en fonctionnement continu, et 128 Go microSDXC classe 10 (48 Mo/s).
 
 **Accessoires en option**
-* Clavier & Souris
-* Moniteur HDMI et câble HDMI
-* Câble Ethernet
-* Module caméra
-  * Recommandé : [appareil photo-module1](./armsom-camera-module1) module.
-* Affichage LCD
-  * Recommandé : [Afficher 10 HD](./armsom-display-10-hd).
-* Câble audio, prise verticale 0.8mm.
-* Batterie RTC, prise verticale 0.8mm.
-* Ventilateur, prise verticale 0.8mm.
+
+- (Sige3, Sige5 et Sige7 uniquement) Pour une caméra ou un écran MIPI, utilisez le [Camera Module 1](./armsom-camera-module1) ou le [Display 10 HD](./armsom-display-10-hd).
+- Le câble audio, la pile RTC et le ventilateur se branchent au besoin sur les connecteurs verticaux de 0,8 mm correspondants.
 
 ### Alimentation électrique {#power-supply}
 
@@ -107,7 +100,7 @@ Le tableau ci-dessous présente les caractéristiques de puissance requises pour
 | Sige3    | 5V/3A, 9V/2A, 12V/2A, 15V/2A      | USB-PD     |
 | Sige1    | 5V/2.5A, 12V/2A                    | Non-PD     |
 
-Insérez l'alimentation dans le port marqué "DCIN". Assurez-vous d'utiliser le bon port!
+Branchez l’alimentation sur le port USB-C marqué `DC IN` sur les Sige1 et Sige3, ou `PD Only` sur les Sige5 et Sige7.
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
@@ -157,7 +150,7 @@ Connectez le câble série USB au câble série TTL comme suit:
 3. Pour vérifier l'adresse IP du système ArmSoM-SigeX Linux, utilisez la commande suivante :
 
 ```bash
-armsom@armsom-sige7:~$ ip a
+armsom@armsom:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -195,7 +188,7 @@ Il y a trois façons de vérifier l'adresse IP de ArmSoM-SigeX après le démarr
 La commande de tester la connectivité réseau est montrée ci-dessous. Tu peux arrêter le `ping` commande avec le raccourci Ctrl+C.
 
 ```bash
-armsom@armsom-sige7:~$ ping www.baidu.com
+armsom@armsom:~$ ping www.baidu.com
 PING www.a.shifen.com (183.2.172.185): 56 data bytes
 64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
 64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -222,11 +215,11 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
 
    ```bash
    # 1. Enable WIFI
-   armsom@armsom-sige:/# nmcli r wifi on
+   armsom@armsom:~$ nmcli r wifi on
    # 2. Scan for WIFI
-   armsom@armsom-sige:/# nmcli dev wifi
+   armsom@armsom:~$ nmcli dev wifi
    # 3. Connect to a WIFI network
-   armsom@armsom-sige:/# nmcli dev wifi connect "wifi_name" password "wifi_password"
+   armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
    ![wifi-nmcli-scan](/img/general-tutorial/wifi-nmcli-scan.png)
@@ -237,14 +230,14 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
    - Remplacer `wifi_password` avec le mot de passe pour le hotspot WIFI.
 
    ```bash
-   armsom@armsom-sige7:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
+   armsom@armsom:~$ nmcli dev wifi connect "ydtx_5G" password "ydtx123456"
    Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f".
    ```
 
 4. Utilisez le `ip addr show wlan0` commande pour afficher l'adresse IP WIFI:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -256,7 +249,7 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
 5. Utilisez le `ping` commande pour tester la connectivité réseau WIFI. Vous pouvez interrompre le `ping` commande avec le raccourci Ctrl+C :
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -280,7 +273,7 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
    ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
-   armsom@armsom-sige7:~$ nmtui
+   armsom@armsom:~$ nmtui
    ```
 
 3. Sélectionnez «Activer une connexion» et appuyez sur Entrée :
@@ -294,7 +287,7 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
 5. Utilisez le `ip addr show wlan0` commande pour afficher l'adresse IP WIFI:
 
    ```bash
-   armsom@armsom-sige7:~$ ip addr show wlan0
+   armsom@armsom:~$ ip addr show wlan0
    4: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
        link/ether b8:2d:28:5a:52:6a brd ff:ff:ff:ff:ff:ff
        inet 192.168.10.9/24 brd 192.168.10.255 scope global dynamic noprefixroute wlan0
@@ -306,7 +299,7 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
 6. Utilisez le `ping` commande pour tester la connectivité réseau WIFI. Vous pouvez interrompre le `ping` commande avec le raccourci Ctrl+C :
 
    ```bash
-   armsom@armsom-sige7:~$ ping www.baidu.com
+   armsom@armsom:~$ ping www.baidu.com
    PING www.a.shifen.com (183.2.172.185): 56 data bytes
    64 bytes from 183.2.172.185: icmp_seq=0 ttl=53 time=8.370 ms
    64 bytes from 183.2.172.185: icmp_seq=1 ttl=53 time=8.917 ms
@@ -364,15 +357,15 @@ Les produits de la série ArmSoM-Sige sont équipés d'un module WIFI embarqué,
 
 ```
 # 1. Activate bluetooth  
-armsom@armsom-sige7:/# service bluetooth start
+armsom@armsom:~$ service bluetooth start
 # 2. Enter to bluetoothctl
-armsom@armsom-sige7:/# bluetoothctl
+armsom@armsom:~$ bluetoothctl
 # 3. Input the below commands to connect
-armsom@armsom-sige7:/# power on
-armsom@armsom-sige7:/# agent on
-armsom@armsom-sige7:/# default-agent
-armsom@armsom-sige7:/# scan on
-armsom@armsom-sige7:/# pair yourDeviceMAC
+armsom@armsom:~$ power on
+armsom@armsom:~$ agent on
+armsom@armsom:~$ default-agent
+armsom@armsom:~$ scan on
+armsom@armsom:~$ pair yourDeviceMAC
 ```
 ### HDMI {#hdmi}
 
@@ -421,17 +414,17 @@ armsom@armsom-sige7:/# pair yourDeviceMAC
 1. Insérer un USB lecteur flash ou USB disque dur externe dans le ArmSoM -Produits en bois USB port.
 2. Exécutez la commande suivante; si vous voyez `sdX` sortie, le lecteur USB est reconnu avec succès:
 ```
-armsom@armsom-sige7:/# cat /proc/partitions | grep "sd*"
+armsom@armsom:~$ cat /proc/partitions | grep "sd*"
 major minor  #blocks  name
    8        0  122880000 sda
 ```
 3. Utilisez le `mount` commande pour monter le lecteur USB vers `/mnt` et afficher les fichiers sur le lecteur USB :
 ```
-armsom@armsom-sige7:/# sudo mount /dev/sda1 /test/
+armsom@armsom:~$ sudo mount /dev/sda1 /test/
 ```
 4. Après le montage, utiliser le `df -h` commande pour vérifier l'utilisation de la capacité du lecteur USB et le point de montage:
 ```
-armsom@armsom-sige7:/test# df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda        4.7G  4.7G     0  100% /test
 ```
 
@@ -441,7 +434,7 @@ armsom@armsom-sige7:/test# df -h | grep "sd"
 
 2. Utilisez `v4l2-ctl --list-devices` pour trouver le nœud de capture de la caméra USB. Cet exemple utilise `/dev/video40`.
 ```
-armsom@armsom-sige7:/# v4l2-ctl --list-devices
+armsom@armsom:~$ v4l2-ctl --list-devices
 Logitech HD Webcam C93 (usb-xhci-hcd.5.auto-1):
         /dev/video40
         /dev/video41
@@ -485,8 +478,8 @@ Le ArmSoM-Sige7/5/3 fournit un connecteur M.2 Key M:
   **<font color='red'>Note : Cette interface M.2 ne supporte pas les SSD M.2 SATA.</font>**
 
 ```
-armsom@armsom-sige:/# mkdir temp
-armsom@armsom-sige:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ mount /dev/nvme0n1 temp
 ```
 
 ### Audio {#audio}
@@ -494,7 +487,7 @@ armsom@armsom-sige:/# mount /dev/nvme0n1 temp
 Afficher les cartes son dans le système:  
 
 ```bash 
-armsom@armsom-sige:/# aplay -l  
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****  
 card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
  Subdevices: 1/1  
@@ -524,7 +517,7 @@ Le ventilateur fonctionne actuellement dans cinq états par défaut:
 
 ```
 // Check current fan speed
-armsom@armsom-sige:/# cat /sys/class/hwmon/hwmon9/pwm1
+armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 ```
 
 ### PIN 40   {#40-pin}
@@ -573,19 +566,19 @@ Télécharger le code de câblage de [Câblage-armbien](https://github.com/ArmSo
 - Réglez la broche GPIO en mode sortie. Le troisième paramètre nécessite le numéro wPi correspondant à la broche.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio mode 2 out
+armsom@armsom:~$ sudo gpio mode 2 out
 ```
 
 - Définissez la broche GPIO pour obtenir un niveau bas. Après réglage, vous pouvez mesurer la tension sur la broche avec un multimètre; si elle lit 0V, le niveau bas est réglé avec succès.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 0
+armsom@armsom:~$ sudo gpio write 2 0
 ```
 
 - Réglez la broche GPIO pour obtenir un niveau élevé. Après le réglage, vous pouvez mesurer la tension sur la broche avec un multimètre; si elle lit 3.3V, le niveau élevé est réglé avec succès.
 
 ```
-root@armsom-sige7:~/wiring-armbian# gpio write 2 1
+armsom@armsom:~$ sudo gpio write 2 1
 ```
 
 - La méthode de configuration pour les autres broches est similaire ; il suffit de changer le numéro wPi en numéro correspondant de la broche.
@@ -602,9 +595,9 @@ Sige dispose de deux LEDs indicateurs d'utilisateur: une LED verte et une LED ro
 Les utilisateurs peuvent contrôler avec des commandes :   
 
 ```  
-armsom@armsom-sige:/# sudo su  
-armsom@armsom-sige:/# echo timer > /sys/class/leds/red/trigger  
-armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
+armsom@armsom:~$ sudo su
+armsom@armsom:~$ echo timer > /sys/class/leds/red/trigger
+armsom@armsom:~$ echo activity > /sys/class/leds/red/trigger
 ```
 
 ### RTC   {#rtc}
@@ -614,7 +607,7 @@ armsom@armsom-sige:/# echo activity > /sys/class/leds/red/trigger
 - Notez que nous devons garder la batterie du RTC dans le connecteur du RTC et confirmer le dispositif rtc hym8563 qui a été créé. 
 
 ```bash 
-armsom@armsom-sige:/# dmesg | grep rtc  
+armsom@armsom:~$ dmesg | grep rtc
 [ 6.407133] rtc-hym8563 6-0051: rtc information is valid  
 [ 6.412731] rtc-hym8563 6-0051: registered as rtc0  
 [ 6.413779] rtc-hym8563 6-0051: setting system clock to 2022-06-22T01:22:26 UTC (1655860946)  
@@ -623,21 +616,21 @@ armsom@armsom-sige:/# dmesg | grep rtc
 - Trouvez rtc0, puis utilisez les commandes suivantes pour définir l'heure du système et synchroniser vers rtc0 :  
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:32:40.461910+00:00  
-armsom@armsom-sige7:/# date  
+armsom@armsom:~$ date
 Fri 3rd Nov 10:33:12 UTC 2023
-armsom@armsom-sige7:/# hwclock -w  
-armsom@armsom-sige7:/# hwclock -r  
-armsom@armsom-sige7:/# poweroff  
+armsom@armsom:~$ hwclock -w
+armsom@armsom:~$ hwclock -r
+armsom@armsom:~$ poweroff
 ```
 
 - Éteignez la batterie RTC pendant les minutes 10+, insérez la batterie à nouveau et démarrez Sige7, et vérifiez si RTC est synchronisé avec l'horloge système:   
 
 ```bash
-armsom@armsom-sige7:/# hwclock -r  
+armsom@armsom:~$ hwclock -r
 2023-11-03 10:35:40.461910+00:00  
-armsom@armsom-sige7:/# date
+armsom@armsom:~$ date
 Fri 3rd Nov 10:36:01 UTC 2023
 ```
 
@@ -647,7 +640,7 @@ Fri 3rd Nov 10:36:01 UTC 2023
 La caméra utilise la [appareil photo-module1](./armsom-camera-module1)- Oui. Après avoir connecté et alimenté le module de la caméra, vous pouvez voir le journal de démarrage.
 
 ```bash
-root@armsom-sige7:/# dmesg | grep ov13850
+armsom@armsom:~$ sudo dmesg | grep ov13850
 [    2.302905] ov13850 5-0010: driver version: 00.01.05
 [    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
 [    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
@@ -746,9 +739,9 @@ cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_availabl
 affected_cpus     cpuinfo_max_freq  cpuinfo_transition_latency  scaling_available_frequencies  scaling_cur_freq  scaling_governor  scaling_min_freq  stats
 cpuinfo_cur_freq  cpuinfo_min_freq  related_cpus                scaling_available_governors    scaling_driver    scaling_max_freq  scaling_setspeed
 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies // Get current supported CPU frequencies
 408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2400000 
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
+armsom@armsom:~$ cat /sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors // Get CPU operating modes
 conservative ondemand userspace powersave performance schedutil 
 ```
 
@@ -756,10 +749,9 @@ La valeur par défaut est le mode de calibrage automatique de fréquence : sched
 
 ##### Configuration manuelle de fréquence fixe {#manual-fixed-frequency-settings}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2016000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed // Set frequency to 2016000
-root@armsom-sige7:/ # cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2016000 | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed > /dev/null  # Set frequency to 2016000
+armsom@armsom:~$ sudo cat /sys/devices/system/cpu/cpufreq/policy6/cpuinfo_cur_freq  # Verify if set successfully
 2016000
 ```
 Les deux autres groupes CPU peuvent être définis de la même façon en utilisant les nœuds correspondants.
@@ -767,81 +759,77 @@ Les deux autres groupes CPU peuvent être définis de la même façon en utilisa
 #### GPU Fréquence fixe {#gpu-fixed-frequency}
 ##### Piste du nœud GPU {#gpu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fb000000.gpu/    
+armsom@armsom:~$ ls /sys/class/devfreq/fb000000.gpu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_frequencies  // Get supported GPU frequencies
 1000000000 900000000 800000000 700000000 600000000 500000000 400000000 300000000 200000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/available_governors // Get GPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 La valeur par défaut est le mode de calibrage automatique de fréquence : simple_ondemand (pour restaurer, régler ce mode).
 
 ##### Configuration manuelle de fréquence fixe {#manual-fixed-frequency-settings-1}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fb000000.gpu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fb000000.gpu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fb000000.gpu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
+armsom@armsom:~$ cat /sys/class/devfreq/fb000000.gpu/load   // Check GPU load
 28@300000000Hz
 ```
 
 #### DDR Fréquence fixe {#ddr-fixed-frequency}
 ##### Voie de nœuds de DDR {#ddr-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/dmc/  
+armsom@armsom:~$ ls /sys/class/devfreq/dmc/
 available_frequencies  cur_freq  downdifferential  load      min_freq  polling_interval  subsystem      target_freq  trans_stat  upthreshold
 available_governors    device    governor          max_freq  name      power             system_status  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_frequencies // Get supported DDR frequencies
 528000000 1068000000 1560000000 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/available_governors // Get DDR operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 La valeur par défaut est le mode de calibrage automatique de fréquence : dmc_ondemand (pour restaurer, régler ce mode).
 
 ##### Configuration manuelle de fréquence fixe  {#manual-fixed-frequency-settings-2}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/dmc/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 2112000000 > /sys/class/devfreq/dmc/userspace/set_freq  // Set frequency to 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/dmc/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 2112000000 | sudo tee /sys/class/devfreq/dmc/userspace/set_freq > /dev/null  # Set frequency to 2112000000
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/cur_freq   // Verify if set successfully
 2112000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/dmc/load  // Check DDR load
+armsom@armsom:~$ cat /sys/class/devfreq/dmc/load  // Check DDR load
 7@528000000Hz
 ```
 
 #### Fréquence NPU fixe {#npu-fixed-frequency}
 ##### Piste du nœud NPU {#npu-node-path}
 ```
-root@armsom-sige7:/ # ls /sys/class/devfreq/fdab0000.npu/
+armsom@armsom:~$ ls /sys/class/devfreq/fdab0000.npu/
 available_frequencies  cur_freq  governor  max_freq  name              power      target_freq  trans_stat  userspace
 available_governors    device    load      min_freq  polling_interval  subsystem  timer        uevent
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies       
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_frequencies     // Get supported NPU frequencies
 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes 
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/available_governors // Get NPU operating modes
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 La valeur par défaut est le mode de calibrage automatique de fréquence : simple_ondemand (pour restaurer, régler ce mode).
 
 ##### Configuration manuelle de fréquence fixe  {#manual-fixed-frequency-settings-3}
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo userspace > /sys/class/devfreq/fdab0000.npu/governor // Manual fixed frequency mode: userspace
-root@armsom-sige7:/ # echo 1000000000 > /sys/class/devfreq/fdab0000.npu/userspace/set_freq // Set frequency to 1000000000
-root@armsom-sige7:/ # cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
+armsom@armsom:~$ echo userspace | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null  # Manual fixed frequency mode: userspace
+armsom@armsom:~$ echo 1000000000 | sudo tee /sys/class/devfreq/fdab0000.npu/userspace/set_freq > /dev/null  # Set frequency to 1000000000
+armsom@armsom:~$ cat /sys/class/devfreq/fdab0000.npu/cur_freq  // Verify if set successfully
 1000000000
-root@armsom-sige7:/ # cat /sys/kernel/debug/rknpu/load // Check NPU load
+armsom@armsom:~$ sudo cat /sys/kernel/debug/rknpu/load  # Check NPU load
 NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
 ```
 
 ### Modes de performance {#performance-modes}
 
 ```
-root@armsom-sige7:/ $ su
-root@armsom-sige7:/ # echo performance > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fb000000.gpu/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/dmc/governor
-root@armsom-sige7:/ # echo performance > /sys/class/devfreq/fdab0000.npu/governor
+armsom@armsom:~$ echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy6/scaling_governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fb000000.gpu/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/dmc/governor > /dev/null
+armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/governor > /dev/null
 ```

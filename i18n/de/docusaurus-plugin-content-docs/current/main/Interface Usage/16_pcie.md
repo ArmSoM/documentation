@@ -184,7 +184,7 @@ Die PCIe-Schnittstelle wird häufig zum Anschluss von Hochgeschwindigkeits-Solid
   - Führen Sie den folgenden Befehl aus, um zu überprüfen, ob das System das NVMe-Gerät richtig erkennt:
 
 ```bash
-armsom@armsom:/$  lspci | grep NVMe
+armsom@armsom:~$  lspci | grep NVMe
 0000:01:00.0 Non-Volatile memory controller: Intel Corporation NVMe Optane Memory Series
 ```
 
@@ -200,7 +200,7 @@ ls /dev/nvme*
 3. Sehen Sie sich die Partitionsinformationen des Geräts an:
 
 ```bash
-armsom@armsom:/$ lsblk
+armsom@armsom:~$ lsblk
 NAME         MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 mmcblk0      179:0    0 58.3G  0 disk
 ├─mmcblk0p1  179:1    0    4M  0 part

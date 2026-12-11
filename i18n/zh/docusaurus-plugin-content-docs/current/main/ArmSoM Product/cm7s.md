@@ -527,37 +527,26 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 ## 使用手册
 ### 1. 入门准备
 
-在开始使用 ArmSoM-CM7s-IO 产品之前，请准备好以下物品
-
 #### 工具准备
-* 电源
-* 系统安装（二选一）
-  * 板载eMMC启动
-    * USB Type-c线烧录，12V 电源适配器给底板供电；从 CM7s-IO 的 Type-C 端口向 CM7s 写入镜像，您需要使用 USB Type-C 连接 CM7s-IO 和 PC，同时使用 12V 电源适配器连接 CM7s-IO 的 DC 口供电。
-  * MicroSD卡/TF卡启动
-    * MicroSD卡/TF卡，Class 10或以上至少8GB SDHC 和 读卡器
-    * 以下是经过ArmSoM团队测试验证的高速TF卡
-      * SanDisk 32GB TF（MicroSD）（开发者推荐）
-      * SanDisk 32GB TF（MicroSD） 行车记录仪&安防监控专用存储卡（长期运行推荐）
-      * 闪迪 TF 8G Class10 microSD 
-      * 闪迪 TF 128G Class10 microSD XC TF 128G 48MB/S：
 
-您可以将 CM7s 设置为带有桌面的交互式计算机，也可以将其设置为仅可通过网络访问的无头计算机。要将 CM7s 设置为Headless计算机，您在初次安装操作系统时配置主机名、用户帐户、网络连接和 SSH 。如果您想直接使用 CM7s，则需要以下附加配件：
+先给套件准备电源，再从板载 eMMC 和 microSD 中选择一种启动方式。其余设备按用途准备。
 
-**可选配件**
-* 键盘 & 鼠标
-* HDMI显示器、 HDMI线
-* Ethernet 线（网线）
-* 摄像头模块
-  * 4lan 摄像头推荐使用 [camera-module1](./armsom-camera-module1) 模组（OV13850）。
-  * 双通道 IMX219 摄像头可选用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。
-* LCD显示屏
-  * 推荐使用 [Display 10 HD](./armsom-display-10-hd)。
-* 3.5mm带麦克风功能有线耳机。
+| 使用场景 | 需要准备什么 |
+| --- | --- |
+| 套件供电 | CM7s + CM7s-IO V1.0，以及 12 V 直流电源适配器。圆头插头外径 5.5 mm，须与插座直径 2.0 mm 的中心针匹配。 |
+| 写入板载 eMMC | 用支持数据传输的 USB-C 线将 CM7s-IO 的 USB-C 接口连接到电脑，烧录时保持供电。 |
+| 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
+| 本地桌面 | HDMI 显示器、配套视频线、键盘和鼠标。 |
+| 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
+| 摄像头 | 四通道 OV13850 可用 [ArmSoM Camera Module 1](./armsom-camera-module1)。双通道 IMX219 可用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。 |
+| MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
+| 按需连接 | 带麦克风的 3.5 mm 有线耳机。 |
+
+ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
 #### 电源
 
-* 支持 DC 12V适配器，2.5mm
+整套使用时，将 12 V DC 电源接到 CM7s-IO 的圆口，极性为内正外负。
 
 #### 登录系统所需账号
 | 用户名 | 密码
@@ -727,7 +716,7 @@ mount: /test: /dev/sda1 already mounted on /test.
 4. 挂载完后通过 df -h 命令就能查看 U 盘的容量使用情况和挂载点
 
 ```bash
-armsom@armsom:/$ df -h | grep "sd"
+armsom@armsom:~$ df -h | grep "sd"
 /dev/sda1        30G   64K   30G   1% /test
 ```
 
@@ -763,8 +752,8 @@ CM7s-IO 提供 M.2 Key M 连接器：
 
 接好 NVMe 设备后，尝试挂载到新建目录，挂载成功即可
 ```
-root@armsom:/# mkdir temp
-root@armsom:/# mount /dev/nvme0n1 temp
+armsom@armsom:~$ mkdir temp
+armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 ```
 
 #### 3.7 Micro SD card slot
@@ -810,7 +799,7 @@ armsom@armsom:~$ df -h /mnt/sdcard
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/mmcblk1p2  6.8G  6.6G     0 100% /mnt/sdcard
 armsom@armsom:~$ cd /mnt/sdcard/
-armsom@armsom:/mnt/sdcard$ ls
+armsom@armsom:~$ ls
 bin   dev  home  lost+found  mnt  proc  run   snap  swapfile  tmp  var
 boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ```
@@ -820,7 +809,7 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 ##### 1. 查看系统中的声卡。
 
 ```bash
-root@armsom:~# aplay -l
+armsom@armsom:~$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
   Subdevices: 1/1
@@ -872,20 +861,20 @@ CM7s 提供了一个40pin针脚的GPIO座子，兼容于市面上大部分传感
 
 - 下载好 wiringOP 代码后，先编译安装，执行如下命令：
 ```bash
-root@armsom:~# cd wiring-armbian/
-root@armsom:/wiring-armbian# chmod +x build
-root@armsom:/wiring-armbian# ./build 
+armsom@armsom:~$ cd wiring-armbian/
+armsom@armsom:~$ chmod +x build
+armsom@armsom:~$ sudo ./build
 ```
 
 - 编译完成后，更改 /etc/armbian-release 文件内容里版型名称，改为 'armsom-cm7s'后保存退出即可
 ```bash
-root@armsom:~# vi /etc/armbian-release
+armsom@armsom:~$ sudo vi /etc/armbian-release
 BOARD=armsom-cm7s
 ```
 
 - 测试 gpio readall 命令的输出如下
 ```bash
- root@armsom:/wiring-armbian# gpio readall
+ armsom@armsom:~$ sudo gpio readall
  +------+-----+----------+--------+---+  ArmSoM-CM7s +---+--------+----------+-----+------+
  | GPIO | wPi |   Name   |  Mode  | V | Physical | V |  Mode  | Name     | wPi | GPIO |
  +------+-----+----------+--------+---+----++----+---+--------+----------+-----+------+
@@ -917,27 +906,27 @@ BOARD=armsom-cm7s
 - 设置 GPIO 口为输出模式，其中第三个参数需要输入引脚对应的 wPi 的序号
 
 ```bash
-root@armsom:/wiring-armbian# gpio mode 5 out
+armsom@armsom:~$ sudo gpio mode 5 out
 ```
 
 - 读取对应引脚当前的电平状态
 ```bash
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
 - 设置 GPIO 口输出高电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 3.3v，说明设置高电平成功
 
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 1
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 1
+armsom@armsom:~$ sudo gpio read 5
 1
 ```
 
 - 设置 GPIO 口输出低电平，设置完后可以使用万用表测量引脚的电压的数值，如果为 0v，说明设置低电平成功
 ```bash
-root@armsom:/wiring-armbian# gpio write 5 0
-root@armsom:/wiring-armbian# gpio read 5
+armsom@armsom:~$ sudo gpio write 5 0
+armsom@armsom:~$ sudo gpio read 5
 0
 ```
 
@@ -966,7 +955,7 @@ armsom@armsom:~$ echo heartbeat > /sys/class/leds/led-green-usr/trigger （恢�
 - CM7s 板内集成一颗RTC时钟芯片 **LK8563S**，同时 CM7s-IO 上板载了一个VRTC座子，用于接RTC电池。
 
 ```bash
-root@armsom:~# dmesg | grep -w rtc
+armsom@armsom:~$ sudo dmesg | grep -w rtc
 [    2.024480] rtc-hym8563 6-0051: rtc information is invalid
 [    2.032951] rtc-hym8563 6-0051: registered as rtc0
 [    2.033959] rtc-hym8563 6-0051: setting system clock to 2021-01-01T12:00:00 UTC (1609502400)
@@ -976,22 +965,22 @@ root@armsom:~# dmesg | grep -w rtc
 
 ```bash
 //读取RTC芯片当前时间
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 
 //查看系统当前时间
-root@armsom:~# date
+armsom@armsom:~$ date
 Tue Apr 28 07:26:38 AM CST 2026
 
 //设置系统时间
-root@armsom:~# date -s "2026-10-12 10:30:00"
+armsom@armsom:~$ sudo date -s "2026-10-12 10:30:00"
 Mon Oct 12 10:30:00 AM CST 2026
 
 //将系统当前时间写入 RTC
-root@armsom:~# hwclock -w -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -w -f /dev/rtc0
 
 //然后读取 RTC 芯片当前时间
-root@armsom:~# hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-10-12 10:30:45.494092+08:00
 ```
 
@@ -999,7 +988,7 @@ root@armsom:~# hwclock -r -f /dev/rtc0
 - 如果我们没有接RTC电池，那么执行下述命令会发现时间又重置了（RTC掉电丢失数据）。
 
 ```bash
-root@armsom:~# sudo hwclock -r -f /dev/rtc0
+armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 2026-04-28 07:26:02.198445+08:00
 ```
 
@@ -1182,7 +1171,7 @@ CM7s MIPI-DSI 分辨率最高分辨率可达 2K@60Hz
 2. linux 镜像默认是没有打开 mipi lcd 屏幕的配置的，如果需要使用 mipi lcd 屏幕，需要手动打开
 
 ```bash
-root@armsom:~# nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
+armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 #dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-display-1200x1900-10.1hd-overlay.dtbo
 ```
 将此行注释解除后保存退出，随后重启，能看到lcd屏幕点亮即可
