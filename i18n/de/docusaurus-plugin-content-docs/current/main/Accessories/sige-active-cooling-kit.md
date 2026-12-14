@@ -32,70 +32,31 @@ Auf der Vorderseite sind Lüfter, Lamellen und Kabel zu sehen; Auf der Rückseit
 
 Für [ArmSoM AIM7](/de/armsom-aim7).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>AIM7 Variante · Vorne</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>AIM7-Variante · Hinten</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="aim7" label="AIM7 · Komplettes Set" />
-    <figcaption>AIM7 · Komplettes Set</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="aim7"
+  frontLabel="AIM7 Variante · Vorne"
+  backLabel="AIM7-Variante · Hinten"
+  kitLabel="AIM7 · Komplettes Set"
+/>
 
 ### 2.2 CM5/CM7S Variante {#cm5-cm7s}
 
 Für [ArmSoM CM5](/de/armsom-cm5) und [ArmSoM CM7S](/de/armsom-cm7s). Beide Module verwenden diese Kühlkörpervariante.
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
-    </div>
-    <figcaption>Variante CM5/CM7S · Vorne</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>Variante CM5/CM7S · Hinten</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S · Komplettes Set" />
-    <figcaption>CM5/CM7S · Komplettes Set</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="cm5-cm7s"
+  frontLabel="Variante CM5/CM7S · Vorne"
+  backLabel="Variante CM5/CM7S · Hinten"
+  kitLabel="CM5/CM7S · Komplettes Set"
+/>
 
 ### 2.3 Sige6 Variante {#sige6}
 
 Für [ArmSoM Sige6](/de/armsom-sige6).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>Sige6 Variante · Vorne</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>Sige6-Variante · Hinten</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="sige6" label="Sige6 · Komplettes Set" />
-    <figcaption>Sige6 · Komplettes Set</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="sige6"
+  frontLabel="Sige6 Variante · Vorne"
+  backLabel="Sige6-Variante · Hinten"
+  kitLabel="Sige6 · Komplettes Set"
+/>
 
 <span id="doc-section-1" />
 
@@ -103,7 +64,7 @@ Für [ArmSoM Sige6](/de/armsom-sige6).
 
 <span id="heatsink" />
 
-<figure className="armsom-doc-figure">
+<figure className="armsom-heatsink-single">
   <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Variante Sige1/3/5/7 · Kühlkörper und Lüfter</figcaption>
 </figure>

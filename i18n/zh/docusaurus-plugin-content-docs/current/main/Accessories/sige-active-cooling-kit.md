@@ -32,70 +32,31 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 
 适用于 [ArmSoM AIM7](/armsom-aim7)。
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 款 · 正面" loading="lazy" />
-    </div>
-    <figcaption>AIM7 款 · 正面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 款 · 背面" loading="lazy" />
-    </div>
-    <figcaption>AIM7 款 · 背面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="aim7" label="AIM7 款 · 套件全家福" />
-    <figcaption>AIM7 款 · 套件全家福</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="aim7"
+  frontLabel="AIM7 款 · 正面"
+  backLabel="AIM7 款 · 背面"
+  kitLabel="AIM7 款 · 套件全家福"
+/>
 
 ### 2.2 CM5/CM7S 款 {#cm5-cm7s}
 
 适用于 [ArmSoM CM5](/armsom-cm5) 和 [ArmSoM CM7S](/armsom-cm7s)，两款核心板使用同款散热器。
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S 款 · 正面" loading="lazy" />
-    </div>
-    <figcaption>CM5/CM7S 款 · 正面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S 款 · 背面" loading="lazy" />
-    </div>
-    <figcaption>CM5/CM7S 款 · 背面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S 款 · 套件全家福" />
-    <figcaption>CM5/CM7S 款 · 套件全家福</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="cm5-cm7s"
+  frontLabel="CM5/CM7S 款 · 正面"
+  backLabel="CM5/CM7S 款 · 背面"
+  kitLabel="CM5/CM7S 款 · 套件全家福"
+/>
 
 ### 2.3 Sige6 款 {#sige6}
 
 适用于 [ArmSoM Sige6](/armsom-sige6)。
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 款 · 正面" loading="lazy" />
-    </div>
-    <figcaption>Sige6 款 · 正面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 款 · 背面" loading="lazy" />
-    </div>
-    <figcaption>Sige6 款 · 背面</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="sige6" label="Sige6 款 · 套件全家福" />
-    <figcaption>Sige6 款 · 套件全家福</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="sige6"
+  frontLabel="Sige6 款 · 正面"
+  backLabel="Sige6 款 · 背面"
+  kitLabel="Sige6 款 · 套件全家福"
+/>
 
 <span id="doc-section-1" />
 
@@ -103,7 +64,7 @@ ArmSoM 主动散热套件由**鳍片散热器与风扇**组成，通过散热底
 
 <span id="heatsink" /><span id="散热器" />
 
-<figure className="armsom-doc-figure">
+<figure className="armsom-heatsink-single">
   <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 款主动散热套件" />
   <figcaption>Sige1/3/5/7 款 · 散热器与鼓风机</figcaption>
 </figure>

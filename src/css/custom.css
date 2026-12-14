@@ -165,67 +165,91 @@
   justify-content: flex-start;
 }
 
+/* Keep product photos on a neutral surface, including in dark mode. */
 .armsom-heatsink-views {
-  --heatsink-body-size: min(calc((100cqi - 1rem) * .265), 15rem);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   container-type: inline-size;
-  gap: .75rem 1rem;
-  margin: 1rem 0 1.25rem;
+  margin: 1rem 0 1.5rem;
 }
-.armsom-heatsink-views .armsom-doc-figure { margin: 0; min-width: 0; }
-.armsom-heatsink-kit { grid-column: 1 / -1; justify-self: center; width: min(88%, 34rem); }
-.armsom-heatsink-kit-layout {
-  position: relative;
-  width: calc(var(--heatsink-body-size) * var(--kit-span));
-  max-width: 100%;
-  margin-inline: auto;
+.armsom-heatsink-grid,
+.armsom-heatsink-single {
+  background: #f6f9fb;
+  border: 1px solid #dfe7ec;
+  border-radius: 12px;
+  text-align: center;
 }
-.armsom-heatsink-kit-piece {
-  position: absolute;
-  overflow: hidden;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 16%));
+.armsom-heatsink-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.34fr;
+  --body-size: min(17cqi, 14rem);
 }
-.armsom-heatsink-views .armsom-heatsink-kit-piece img {
-  position: absolute;
-  max-width: none;
-  max-height: none;
-  border-radius: 0;
+.armsom-heatsink-grid figure {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem 0 .875rem;
+}
+.armsom-heatsink-grid figure + figure { border-inline-start: 1px solid #dfe7ec; }
+.armsom-heatsink-grid figcaption,
+.armsom-heatsink-single figcaption {
+  padding: .5rem .75rem 0;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: #365367;
+  text-wrap: balance;
+}
+.armsom-heatsink-single {
+  max-width: 24rem;
+  margin: 1rem auto 1.5rem;
+  padding: 1rem;
+}
+.armsom-heatsink-single img { display: block; margin: auto; }
+.armsom-heatsink-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 14%));
 }
 
-.armsom-heatsink-photo {
-  position: relative;
-  height: calc(var(--heatsink-body-size) * var(--frame-height));
-  overflow: hidden;
-}
-.armsom-heatsink-views .armsom-heatsink-photo img {
-  position: absolute;
-  left: 50%;
-  top: var(--photo-center, 50%);
-  width: calc(var(--heatsink-body-size) * 1448 / var(--source-body-width));
-  max-width: none;
-  height: auto;
-  max-height: none;
-  border-radius: 0;
-  transform: translate(var(--body-x, -50%), var(--body-y, -50%));
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 16%));
-}
-/* Scale each 1448px source by the measured heatsink body, excluding its lead and tools. */
-.armsom-heatsink-photo:is([data-view="aim7-front"], [data-view="aim7-back"]) { --frame-height: 1.105; --photo-center: 65.9%; }
-.armsom-heatsink-photo:is([data-view="cm5-cm7s-front"], [data-view="cm5-cm7s-back"]) { --frame-height: .94; --photo-center: 45.9%; }
-.armsom-heatsink-photo:is([data-view="sige6-front"], [data-view="sige6-back"]) { --frame-height: 1.025; --photo-center: 50.1%; }
-.armsom-heatsink-photo[data-view="aim7-front"] { --source-body-width: 984; --body-y: -64.6%; }
-.armsom-heatsink-photo[data-view="aim7-back"] { --source-body-width: 855; --body-y: -60.8%; }
-.armsom-heatsink-photo[data-view="cm5-cm7s-front"] { --source-body-width: 952; --body-x: -56.3%; --body-y: -44.6%; }
-.armsom-heatsink-photo[data-view="cm5-cm7s-back"] { --source-body-width: 603; --body-x: -47.5%; --body-y: -46.2%; }
-.armsom-heatsink-photo[data-view="sige6-front"] { --source-body-width: 937; --body-x: -54.5%; --body-y: -50.4%; }
-.armsom-heatsink-photo[data-view="sige6-back"] { --source-body-width: 823; --body-x: -48.4%; --body-y: -47.9%; }
-@media (max-width: 600px) {
-  .armsom-heatsink-views {
-    --heatsink-body-size: min(44cqi, 15rem);
-    grid-template-columns: minmax(0, 1fr);
+/* Only hide the transparent margins when container units are available. */
+@supports (width: 1cqi) {
+  .armsom-heatsink-photo {
+    position: relative;
+    height: var(--body-size);
+    overflow: hidden;
   }
-  .armsom-heatsink-kit { width: min(100%, 34rem); }
+  .armsom-heatsink-photo img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--body-size) * var(--scale));
+    max-width: none;
+    transform: translate(var(--offset-x), var(--offset-y));
+  }
+  /* AIM7's lead extends above the fins. */
+  .armsom-heatsink-views[data-model="aim7"] .armsom-heatsink-photo {
+    height: calc(var(--body-size) * 1.18);
+  }
+  .armsom-heatsink-views[data-model="aim7"] img { top: 62%; }
+}
+@container (max-width: 740px) {
+  .armsom-heatsink-grid {
+    grid-template-columns: repeat(2, 1fr);
+    --body-size: 26cqi;
+  }
+  .armsom-heatsink-grid figure:last-child {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+    border-top: 1px solid #dfe7ec;
+  }
+}
+@container (max-width: 460px) {
+  .armsom-heatsink-grid {
+    grid-template-columns: 1fr;
+    --body-size: 43cqi;
+  }
+  .armsom-heatsink-grid figure + figure {
+    border-inline-start: 0;
+    border-top: 1px solid #dfe7ec;
+  }
 }
 
 .card-link {

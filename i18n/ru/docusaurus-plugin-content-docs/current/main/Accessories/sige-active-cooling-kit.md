@@ -32,70 +32,31 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 Для [ArmSoM AIM7](/ru/armsom-aim7).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>вариант AIM7 · Передний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>вариант AIM7 · Задний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="aim7" label="AIM7 · Полный комплект" />
-    <figcaption>AIM7 · Полный комплект</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="aim7"
+  frontLabel="вариант AIM7 · Передний"
+  backLabel="вариант AIM7 · Задний"
+  kitLabel="AIM7 · Полный комплект"
+/>
 
 ### 2.2 CM5/CM7S Вариант {#cm5-cm7s}
 
 Для [ArmSoM CM5](/ru/armsom-cm5) и [ArmSoM CM7S](/ru/armsom-cm7s). Оба модуля используют этот вариант радиатора.
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
-    </div>
-    <figcaption>Вариант CM5/CM7S · Передний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>Вариант CM5/CM7S · Задний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S · Полный комплект" />
-    <figcaption>CM5/CM7S · Полный комплект</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="cm5-cm7s"
+  frontLabel="Вариант CM5/CM7S · Передний"
+  backLabel="Вариант CM5/CM7S · Задний"
+  kitLabel="CM5/CM7S · Полный комплект"
+/>
 
 ### 2.3 Sige6 Вариант {#sige6}
 
 Для [ArmSoM Sige6](/ru/armsom-sige6).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>вариант Sige6 · Передний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>вариант Sige6 · Задний</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="sige6" label="Sige6 · Полный комплект" />
-    <figcaption>Sige6 · Полный комплект</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="sige6"
+  frontLabel="вариант Sige6 · Передний"
+  backLabel="вариант Sige6 · Задний"
+  kitLabel="Sige6 · Полный комплект"
+/>
 
 <span id="doc-section-1" />
 
@@ -103,7 +64,7 @@ ArmSoM комплекты активного охлаждения сочетаю
 
 <span id="heatsink" />
 
-<figure className="armsom-doc-figure">
+<figure className="armsom-heatsink-single">
   <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Вариант Sige1/3/5/7 · Радиатор и вентилятор</figcaption>
 </figure>

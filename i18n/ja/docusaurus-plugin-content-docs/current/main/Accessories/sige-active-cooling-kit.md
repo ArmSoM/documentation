@@ -32,70 +32,31 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 のために [ArmSoM AIM7](/ja/armsom-aim7).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="AIM7 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>AIM7 バリアント · フロント</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="aim7-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/aim7-back-optimized.webp')} alt="AIM7 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>AIM7 バリアント・リア</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="aim7" label="AIM7 用キット一式" />
-    <figcaption>AIM7 用キット一式</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="aim7"
+  frontLabel="AIM7 バリアント · フロント"
+  backLabel="AIM7 バリアント・リア"
+  kitLabel="AIM7 用キット一式"
+/>
 
 ### 2.2 CM5/CM7S バリアント {#cm5-cm7s}
 
 のために [ArmSoM CM5](/ja/armsom-cm5) そして [ArmSoM CM7S](/ja/armsom-cm7s)。どちらのモジュールもこのヒートシンクのバリアントを使用します。
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="CM5/CM7S variant · Front" loading="lazy" />
-    </div>
-    <figcaption>CM5/CM7S バリエーション・フロント</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="cm5-cm7s-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-back-optimized.webp')} alt="CM5/CM7S variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>CM5/CM7S バリアント・リア</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="cm5-cm7s" label="CM5/CM7S 用キット一式" />
-    <figcaption>CM5/CM7S 用キット一式</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="cm5-cm7s"
+  frontLabel="CM5/CM7S バリエーション・フロント"
+  backLabel="CM5/CM7S バリアント・リア"
+  kitLabel="CM5/CM7S 用キット一式"
+/>
 
 ### 2.3 Sige6 バリアント {#sige6}
 
 のために [ArmSoM Sige6](/ja/armsom-sige6).
 
-<div className="armsom-heatsink-views">
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-front">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Sige6 variant · Front" loading="lazy" />
-    </div>
-    <figcaption>Sige6 バリアント · フロント</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure">
-    <div className="armsom-heatsink-photo" data-view="sige6-back">
-      <img src={useBaseUrl('/img/accessories/heatsinks/sige6-back-optimized.webp')} alt="Sige6 variant · Rear" loading="lazy" />
-    </div>
-    <figcaption>Sige6 バリアント・リア</figcaption>
-  </figure>
-  <figure className="armsom-doc-figure armsom-heatsink-kit">
-    <HeatsinkKit model="sige6" label="Sige6 用キット一式" />
-    <figcaption>Sige6 用キット一式</figcaption>
-  </figure>
-</div>
+<HeatsinkKit model="sige6"
+  frontLabel="Sige6 バリアント · フロント"
+  backLabel="Sige6 バリアント・リア"
+  kitLabel="Sige6 用キット一式"
+/>
 
 <span id="doc-section-1" />
 
@@ -103,7 +64,7 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 <span id="heatsink" />
 
-<figure className="armsom-doc-figure">
+<figure className="armsom-heatsink-single">
   <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Sige1/3/5/7 active cooling kit" />
   <figcaption>Sige1/3/5/7 バリエーション · ヒートシンクとブロワー</figcaption>
 </figure>
