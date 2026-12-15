@@ -6,18 +6,21 @@ keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506产品介绍]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-# Forge1 产品简介
+<span id="forge1-产品简介" className="armsom-section-anchor" />
+
+<ProductIntro model="forge1" />
 
 让我们在 5 分钟内了解 Forge1。
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">概述</a><a href="#doc-section-2">Forge1 使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">接口使用</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -291,23 +294,31 @@ Forge1 使用手册，帮助用户了解Forge1产品的基本使用和需要的�
 | 串口调试 | USB 转 TTL 串口线，用于查看启动日志或进入串口控制台。 |
 | 有线网络 | 以太网线，用于将 Forge1 连接到路由器或交换机。 |
 
-### 烧录方式选择
+#### 配件
+
+我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
+
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>系统镜像烧录</h2>
-            </div>
-        </div>
-    </a>
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-7-hd</h2>
+        <p>7 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
+    </div>
 </div>
+</a>
+</div>
+
+### 烧录方式选择
+
+<FlashOptions model="forge1" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 
-## 接口使用
+## 接口与性能测试 {#接口使用}
 
 如果您是首次使用 ArmSoM-Forge1 产品，请先熟悉下各产品硬件接口，以便于您更好的理解后续的内容。
 
@@ -508,24 +519,6 @@ candump can0 &
 ## 供货声明
 
 ArmSoM-Forge1 将至少生产到 2035 年 5 月。
-
-## 配件
-
-我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-7-hd</h2>
-        <p>7 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 样品购买
 ArmSoM 独立站: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)

@@ -154,7 +154,7 @@ Sige1 및 Sige3는 보급형 및 일반 임베디드 개발을 다룹니다. Sig
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige1](./armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](./armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](./armsom-sige5)<br/>Rockchip RK3576 |
+| [ArmSoM-Sige1](/armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](/armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](/armsom-sige5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM Sige1](/img/sige/armsom-sige1.png) | ![ArmSoM Sige3](/img/sige/armsom-sige3.png) | ![ArmSoM Sige5](/img/sige/armsom-sige5.png) |
 
@@ -162,7 +162,7 @@ Sige1 및 Sige3는 보급형 및 일반 임베디드 개발을 다룹니다. Sig
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige6](./armsom-sige6)<br/>올위너 A733 | [ArmSoM-Sige7](./armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](./armsom-sige7s)<br/>Rockchip RK3588S |
+| [ArmSoM-Sige6](/armsom-sige6)<br/>올위너 A733 | [ArmSoM-Sige7](/armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](/armsom-sige7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM Sige6](/img/sige/armsom-sige6.png) | ![ArmSoM Sige7](/img/sige/armsom-sige7.png) | ![ArmSoM Sige7S](/img/sige/armsom-sige7s.png) |
 
@@ -209,7 +209,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5](./armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](./armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](./armsom-aim5)<br/>Rockchip RK3576 |
+| [ArmSoM-CM5](/armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](/armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](/armsom-aim5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM-CM5](/img/cm/armsom-cm5.png) | ![ArmSoM-CM7S](/img/cm/armsom-cm7s.png) | ![ArmSoM-AIM5](/img/aim/armsom-aim5.png) |
 
@@ -217,7 +217,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-AIM7](./armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](./armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](./armsom-cm7s)<br/>Rockchip RK3588S |
+| [ArmSoM-AIM7](/armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](/armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](/armsom-cm7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM-AIM7](/img/aim/armsom-aim7.png) | ![ArmSoM-LM7](/img/lm/armsom-lm7.png) | ![CM7S + CM7S-IO](/img/cm/cm7s-with-carrier.png) |
 
@@ -225,7 +225,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)<br/>CM5 메이커 키트 | [ArmSoM-AIM-IO](./armsom-aim7#aim-io)<br/>AIM 메이커 키트 | [ArmSoM-W3](./armsom-w3)<br/>LM7 메이커 키트 |
+| [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)<br/>CM5 메이커 키트 | [ArmSoM-AIM-IO](/armsom-aim7#aim-io)<br/>AIM 메이커 키트 | [ArmSoM-W3](/armsom-w3)<br/>LM7 메이커 키트 |
 | --- | --- | --- |
 | ![ArmSoM-CM5-IO](/img/cm/armsom-cm5-io.png) | ![ArmSoM-AIM-IO](/img/aim/armsom-aim-io.png) | ![ArmSoM-W3](/img/lm/armsom-w3.png) |
 
@@ -233,11 +233,11 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 #### 산업용 제어 모듈 {#industrial-control-modules}
 
-[CM1](./armsom-cm1) HMI, 장비 제어 및 산업 통신에 RK3506J를 사용합니다. 사용 [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) 인터페이스 평가를 위해 모듈을 자체 장비에 통합할 때 전용 캐리어를 개발하십시오.
+[CM1](/armsom-cm1) HMI, 장비 제어 및 산업 통신에 RK3506J를 사용합니다. 사용 [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) 인터페이스 평가를 위해 모듈을 자체 장비에 통합할 때 전용 캐리어를 개발하십시오.
 
 <div class="armsom-product-gallery armsom-product-gallery--2">
 
-| [ArmSoM-CM1](./armsom-cm1)<br/>RK3506J 컴퓨팅 모듈 | [ArmSoM-CM1-IO](./armsom-cm1#cm1-io-hardware-interface)<br/>CM1로 표시된 항공사 |
+| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J 컴퓨팅 모듈 | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>CM1로 표시된 항공사 |
 | --- | --- |
 | ![ArmSoM CM1 front and back](/img/cm/armsom-cm1-front&back1.jpg) | ![ArmSoM CM1-IO with CM1](/img/cm/armsom-cm1-io.png) |
 
@@ -247,11 +247,11 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 **장비 연결성, 제어 및 HMI를 중심으로 개발합니다.** Forge는 산업용 게이트웨이, 운영자 인터페이스 및 데이터 수집을 목표로 합니다. 대상 시스템에 대한 통신 인터페이스, 작동 온도 및 소프트웨어 지원을 기준으로 선택하십시오.
 
-[Forge1](./armsom-forge1) RK3506J를 사용하며 RS485, CAN 등 산업용 통신 인터페이스를 제공합니다. 문서에는 −40°C ~ 85°C 작동 범위가 지정되어 있습니다. 이를 사용하여 장치 프로토콜을 평가하고 상호 작용을 표시하며 애플리케이션을 제어합니다. 맞춤형 하드웨어 형식이 필요한 경우 동일한 프로세서 플랫폼의 CM1 모듈을 고려하십시오.
+[Forge1](/armsom-forge1) RK3506J를 사용하며 RS485, CAN 등 산업용 통신 인터페이스를 제공합니다. 문서에는 −40°C ~ 85°C 작동 범위가 지정되어 있습니다. 이를 사용하여 장치 프로토콜을 평가하고 상호 작용을 표시하며 애플리케이션을 제어합니다. 맞춤형 하드웨어 형식이 필요한 경우 동일한 프로세서 플랫폼의 CM1 모듈을 고려하십시오.
 
 <div class="armsom-product-gallery armsom-product-gallery--1">
 
-| [ArmSoM-Forge1](./armsom-forge1)|  
+| [ArmSoM-Forge1](/armsom-forge1) |
 |---------|  
 |![armsom-forge1](/img/forge/armsom-forge1.png)|
 
@@ -264,25 +264,37 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 액세서리를 연결하기 전에 지원되는 보드, 핀 할당, 케이블, 전원 및 드라이버를 확인하세요. 일치하는 40 핀 헤더가 모든 주변 장치와의 호환성을 보장하지는 않습니다.
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-accessory-pairs">
 
-| [ArmSoM 디스플레이 10 HD](./armsom-display-10-hd) | [ArmSoM 디스플레이 7 HD](./armsom-display-7-hd) | [ArmSoM 카메라 모듈 1](./armsom-camera-module1) |
-| --- | --- | --- |
-| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) | ![ArmSoM Camera Module 1](/img/accessories/armsom-camera-module1-real.png) |
+<div class="armsom-product-gallery">
+
+| [ArmSoM 디스플레이 10 HD](/armsom-display-10-hd) | [ArmSoM 디스플레이 7 HD](/armsom-display-7-hd) |
+| --- | --- |
+| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) |
+
+</div>
+
+<div class="armsom-product-gallery armsom-product-gallery--cameras">
+
+| [ArmSoM 카메라 모듈 1](/armsom-camera-module1) | [ArmSoM 카메라 모듈 2](/armsom-camera-module2) |
+| --- | --- |
+| ![ArmSoM 카메라 모듈 1](/img/accessories/camera-module1-front.webp) | ![ArmSoM 카메라 모듈 2](/img/accessories/camera-module2-views.webp) |
+
+</div>
 
 </div>
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM 활성 냉각 키트](./sige-active-cooling-kit) | [시게 DIY 케이스 1](./sige-diy-case1) | [64GB eMMC 모듈](./armsom-emmc-module)<br/>Sige7S 동안 |
+| [ArmSoM 활성 냉각 키트](/sige-active-cooling-kit) | [시게 DIY 케이스 1](/sige-diy-case1) | [64GB eMMC 모듈](/armsom-emmc-module)<br/>Sige7S 동안 |
 | --- | --- | --- |
 | ![ArmSoM Active Cooling Kit](/img/accessories/sige-active-cooling-fan-real.png) | ![Sige DIY Case 1](/img/accessories/sige-diy-case.png) | ![ArmSoM eMMC Module](/img/accessories/armsom-emmc-module-optimized.webp) |
 
 </div>
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-product-gallery armsom-product-gallery--3 armsom-product-gallery--heatsinks">
 
-| [AIM7 방열판](./sige-active-cooling-kit#aim7) | [CM5/CM7S 방열판](./sige-active-cooling-kit#cm5-cm7s) | [Sige6 방열판](./sige-active-cooling-kit#sige6) |
+| [AIM7 방열판](/sige-active-cooling-kit#aim7) | [CM5/CM7S 방열판](/sige-active-cooling-kit#cm5-cm7s) | [Sige6 방열판](/sige-active-cooling-kit#sige6) |
 | --- | --- | --- |
 | ![AIM7 Heatsink](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S Heatsink](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6 Heatsink](/img/accessories/heatsinks/sige6-front-optimized.webp) |
 
@@ -291,12 +303,12 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 ### 제품 카탈로그 테이블   {#product-catalog-table}
 | **Sige 시리즈 단일 보드 컴퓨터** | **모듈 및 캐리어 보드의 시스템** | **IoT/산업 제어** | **액세서리** |  
 |---------|--------------|--------------|---------|  
-|[ArmSoM-Sige1](./armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](./armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)  [CM5 메이커 키트]|[ArmSoM-Forge1](./armsom-forge1)  [Rockchip RK3506J] | [디스플레이-10-hd](./armsom-display-10-hd)|
-|[ArmSoM-Sige3](./armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](./armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [AIM 메이커 키트]|[ArmSoM-P2pro](./armsom-p2pro)  [Rockchip RK3308] | [카메라-모듈-1](./armsom-camera-module1)	|
-|[ArmSoM-Sige5](./armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](./armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [AIM 메이커 키트]| [ArmSoM-KVM](./armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM 활성 냉각 키트](./sige-active-cooling-kit) |
-|[ArmSoM-Sige6](./armsom-sige6)  [올위너 A733]|[ArmSoM-LM7](./armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](./armsom-w3)  [LM7 메이커 키트]| ---- | [카메라-모듈-1](./armsom-camera-module1) |
-|[ArmSoM-Sige7](./armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](./armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige DIY 케이스 1](./sige-diy-case1)  |
-|[ArmSoM-Sige7s](./armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC 모듈](./armsom-emmc-module) |
+|[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 메이커 키트]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [디스플레이-10-hd](/armsom-display-10-hd)|
+|[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM 메이커 키트]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM 카메라 모듈 1](/armsom-camera-module1) |
+|[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM 메이커 키트]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM 활성 냉각 키트](/sige-active-cooling-kit) |
+|[ArmSoM-Sige6](/armsom-sige6)  [올위너 A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 메이커 키트]| ---- | [ArmSoM 카메라 모듈 2](/armsom-camera-module2) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige DIY 케이스 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC 모듈](/armsom-emmc-module) |
 ## 문서 센터   {#documentation-center}
 
 이 문서를 사용하는 동안 문제가 발생하면 다음을 통해 문의해 주세요. [포럼](http://forum.armsom.org/) 또는 [Discord](https://discord.gg/THfTEatpfK), 신속하게 답변해 드리겠습니다.  

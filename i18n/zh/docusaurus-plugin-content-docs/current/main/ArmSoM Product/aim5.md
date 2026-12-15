@@ -6,6 +6,7 @@ sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
 image: /img/aim/aim5.jpg
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -13,9 +14,10 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# AIM5 产品简介
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">产品证书</a><a href="#doc-section-6">供货声明</a></nav>
+<ProductIntro model="aim5" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -506,9 +508,51 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 
 将电源接到 AIM-IO 载板的 DC 圆口。单独设计核心板供电时，请参阅[核心板供电建议](#module-power-supply)。
 
+#### 配件 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
 ### 烧录方式选择 {#aim-io-烧录方式选择}
+
+<FlashOptions model="aim5" />
 
 ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以根据自己需求选择相应的镜像下载
 
@@ -726,6 +770,8 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 :::
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
+
+## 接口与性能测试
 
 ### 接口使用 {#aim-io-接口使用}
 
@@ -1331,46 +1377,6 @@ GPIO、UART、SPI 等操作方法可参考[GPIO 使用](<../Interface Usage/2_gp
 ## 供货声明
 
 ArmSoM-AIM5 将至少生产到 2034 年 8 月。
-
-## 配件 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 样品购买
 

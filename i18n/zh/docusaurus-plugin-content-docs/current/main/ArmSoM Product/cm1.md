@@ -6,6 +6,7 @@ keywords: [armsom, armsom-CM1, RK3506J  Development Boards, RK3506J Core borad, 
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -13,9 +14,10 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM1 与 CM1-IO 开发套件
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="页面快捷导航"><a href="#硬件信息">硬件规格</a><a href="#开发资料">下载资料</a><a href="#使用手册">开始使用</a><a href="#接口使用">接口说明</a></nav>
+<ProductIntro model="cm1" />
 
 ## 产品简介 {#11-产品简介}
 
@@ -336,26 +338,33 @@ ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录�
 
 ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
+#### 配件
+
+我们为 ArmSoM-CM1 Kit 设计的官方配件旨在帮助您从计算机获得最佳性能。
+
+<div class="cards">
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-7-hd</h2>
+        <p>7 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
+    </div>
+</div>
+</a>
+</div>
+
 ### 电源
 
 整套使用时，将 12 V 直流电源接到 CM1-IO 底板的 DC 圆口。单独使用 CM1 核心板时，其 USB-C 接口支持 5 V 供电。
 
 ### 烧录方式选择
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>系统镜像烧录</h2>
-            </div>
-        </div>
-    </a>
-</div>
 
+<FlashOptions model="cm1" />
 
-## 接口使用
+## 接口与性能测试 {#接口使用}
 
 如果您是首次使用 CM1 Kit，请先熟悉下各产品[硬件接口](#cm1-io-硬件接口)，以便于您更好的理解后续的内容。
 
@@ -619,24 +628,6 @@ arecord -D hw:0,0 -f S16_LE -t wav -c2 -r 16000 -d 5 /userdata/t.wav
 ## 供货声明
 
 ArmSoM-CM1 将至少生产到 2035 年 7 月。
-
-## 配件
-
-我们为 ArmSoM-CM1 Kit 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-7-hd</h2>
-        <p>7 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 样品购买
 

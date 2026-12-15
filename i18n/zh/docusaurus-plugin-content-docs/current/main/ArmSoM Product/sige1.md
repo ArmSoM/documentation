@@ -9,15 +9,17 @@ image: /img/sige/sige1-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Sige1 产品简介
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="sige1" />
 
 让我们在 5 分钟内了解 Sige1。
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">产品证书</a><a href="#doc-section-6">供货声明</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -425,96 +427,6 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 </a>
 </div>
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## 产品证书
-
-### CE / FCC / RoHS
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## 供货声明
-
-ArmSoM-Sige1 将至少生产到 2034 年 8 月。
-
-## 配件
-
-我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>camera-module1使用OV13850，是低功耗相机模块</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige Diy Case 1</h2>
-        <p>将高品质结构与简洁、简约的设计相结合，金属外壳使其更高端。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige 主动散热套件</h2>
-        <p>主动散热套件可确保Sige在最繁忙的工作中平稳运行。</p>
-    </div>
-</div>
-</a>
-</div>
-
-## 样品购买
-ArmSoM 独立站: [https://www.armsom.org/product-page/Sige1](https://www.armsom.org/product-page/Sige1)
- 
-ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html) 
-
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=824590173298](https://item.taobao.com/item.htm?id=824590173298)
-
-OEM&ODM,  请联系: sales@armsom.org
-
-## 注意事项
-
-:::caution [静电保护]
-1. 在接触设备之前，请务必佩戴静电手环或采取静电释放措施，以避免静电对开发板造成损害。
-2. 进行组装时，应在静电消除环境中进行，避免在干燥和低湿度的条件下操作。
-3. 不使用时，请将设备放置在静电袋内，并存储于温度适宜、低湿度的环境中，以防止静电产生。
-4. 在处理设备时，请避免摩擦或碰撞，以防产生静电并造成损坏。
-5. 握持设备时，尽量避免直接接触主板上的芯片，以免静电损坏芯片。
-6. 使用设备时，请勿在运行过程中插拔电线或其他设备，以避免电流冲击导致的损害。
-7. 在插拔扩展GPIO/MIPI接口时，请先关闭电源并断开电源线，以避免电流对设备造成损害。
-:::
-
-:::danger [注意散热]
-
-在未采取有效散热措施的情况下，主芯片的表面温度可能超过 60 度。在处理设备时，请避免直接接触 SoC 及其周围的电源电感，以免造成烫伤。使用设备时，请确保环境通风良好，以防止局部热量聚集导致过热。同时，请勿将单板机放置在阳光直射的区域。建议根据具体使用情况，选择官方 [散热器风扇](./sige-active-cooling-kit)或[散热外壳](./sige-diy-case1)，或者第三方散热套件，以确保设备的良好散热性能。
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -593,21 +505,64 @@ Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备
 
 将电源插入标有“DC IN”的端口, 请确保使用正确端口！
 
+#### 配件
+
+我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera-module1</h2>
+        <p>camera-module1使用OV13850，是低功耗相机模块</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-10-hd</h2>
+        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Sige Diy Case 1</h2>
+        <p>将高品质结构与简洁、简约的设计相结合，金属外壳使其更高端。</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Sige 主动散热套件</h2>
+        <p>主动散热套件可确保Sige在最繁忙的工作中平稳运行。</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
 ### 烧录方式选择 {#sige-manual-烧录方式选择}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>系统镜像烧录</h2>
-            </div>
-        </div>
-    </a>
-</div>
+
+<FlashOptions />
+
+## 接口与性能测试
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1367,3 +1322,42 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## 产品证书
+
+### CE / FCC / RoHS
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## 供货声明
+
+ArmSoM-Sige1 将至少生产到 2034 年 8 月。
+
+## 样品购买
+ArmSoM 独立站: [https://www.armsom.org/product-page/Sige1](https://www.armsom.org/product-page/Sige1)
+
+ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html)
+
+ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=824590173298](https://item.taobao.com/item.htm?id=824590173298)
+
+OEM&ODM,  请联系: sales@armsom.org
+
+## 注意事项
+
+:::caution [静电保护]
+1. 在接触设备之前，请务必佩戴静电手环或采取静电释放措施，以避免静电对开发板造成损害。
+2. 进行组装时，应在静电消除环境中进行，避免在干燥和低湿度的条件下操作。
+3. 不使用时，请将设备放置在静电袋内，并存储于温度适宜、低湿度的环境中，以防止静电产生。
+4. 在处理设备时，请避免摩擦或碰撞，以防产生静电并造成损坏。
+5. 握持设备时，尽量避免直接接触主板上的芯片，以免静电损坏芯片。
+6. 使用设备时，请勿在运行过程中插拔电线或其他设备，以避免电流冲击导致的损害。
+7. 在插拔扩展GPIO/MIPI接口时，请先关闭电源并断开电源线，以避免电流对设备造成损害。
+:::
+
+:::danger [注意散热]
+
+在未采取有效散热措施的情况下，主芯片的表面温度可能超过 60 度。在处理设备时，请避免直接接触 SoC 及其周围的电源电感，以免造成烫伤。使用设备时，请确保环境通风良好，以防止局部热量聚集导致过热。同时，请勿将单板机放置在阳光直射的区域。建议根据具体使用情况，选择官方 [散热器风扇](./sige-active-cooling-kit)或[散热外壳](./sige-diy-case1)，或者第三方散热套件，以确保设备的良好散热性能。
+
+:::

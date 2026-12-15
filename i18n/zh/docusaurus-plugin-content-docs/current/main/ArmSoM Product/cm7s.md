@@ -6,6 +6,7 @@ sidebar_label: "CM7s"
 sidebar_position: 5
 slug: /armsom-cm7s
 image: /img/cm/armsom-cm7s.jpg
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 5
@@ -13,11 +14,12 @@ toc_max_heading_level: 5
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM7s 产品简介
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="cm7s" />
 
 让我们在 5 分钟内了解 ArmSoM-CM7s 和 ArmSoM-CM7s-IO
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">CM7s 简介</a><a href="#doc-section-2">CM7s 硬件信息</a><a href="#doc-section-3">CM7s-IO 简介</a><a href="#doc-section-4">CM7s-IO 硬件信息</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">开发资料</a><a href="#cm7s-certificates">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -423,7 +425,7 @@ CM7s-IO Board 使用12V DC供电。
 
 ## 使用手册
 
-<a href="./armsom-cm7s#使用手册" class="card-link">
+<a href="#使用手册-1" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📝</i>
@@ -554,19 +556,65 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 | root | root | 
 | armsom | armsom | 
 
-### 2. 烧录方式选择
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>系统镜像烧录</h2>
-            </div>
-        </div>
-    </a>
+#### 配件
+
+我们为 ArmSoM-CM7s-IO 设计的官方配件旨在帮助您从计算机获得最佳性能。
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-10-hd</h2>
+        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera-module1</h2>
+        <p>camera-module1适用OV13850，是低功耗相机模块</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 主动散热套件 · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 主动散热套件</h2>
+        <p>适用于 CM5 / CM7S 的散热器和风扇套件。</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. 烧录方式选择
+
+<FlashOptions model="cm7s" />
+
+## 接口与性能测试
 
 ### 3. 接口使用
 
@@ -1189,60 +1237,6 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ## 供货声明
 
 ArmSoM-CM7s 将至少生产到 2034 年 8 月。
-
-## 配件
-
-我们为 ArmSoM-CM7s-IO 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>camera-module1适用OV13850，是低功耗相机模块</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 主动散热套件 · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 主动散热套件</h2>
-        <p>适用于 CM5 / CM7S 的散热器和风扇套件。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 样品购买
 

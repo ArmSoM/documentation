@@ -1,0 +1,86 @@
+.options {
+  --flash-border: var(--preview-edge, #dbe5eb);
+  --flash-accent: #007582;
+  --flash-tint: #e7f5f5;
+  --flash-hover: #f3fafa;
+  --flash-subtle: #526a7b;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(45%, 17.5rem)), 1fr));
+  gap: .75rem 1rem;
+  margin: 1rem 0 1.75rem;
+}
+:global([data-theme='dark']) .options {
+  --flash-accent: #75d6d7;
+  --flash-tint: #173a41;
+  --flash-hover: #19333b;
+  --flash-subtle: #a7becb;
+}
+.options > * {
+  background: var(--preview-panel, var(--ifm-background-color));
+  border: 1px solid var(--flash-border);
+  border-radius: .75rem;
+  min-width: 0;
+}
+.heading, .options a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+.options a {
+  color: var(--flash-accent);
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s;
+}
+.options a:hover, .options a:focus-visible {
+  background: var(--flash-hover);
+  border-color: var(--flash-accent);
+  color: var(--flash-accent);
+  text-decoration: none;
+}
+.options a:focus-visible {
+  outline: 2px solid var(--flash-accent);
+  outline-offset: 2px;
+}
+.options svg { flex: none; }
+.options a > svg { margin-left: auto; }
+.heading, .method { padding: 1rem; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: .625rem;
+  background: var(--flash-tint);
+  color: var(--flash-accent);
+  flex: none;
+}
+.text { line-height: 1.4; }
+.text strong {
+  font-size: 1.025rem;
+  color: var(--ifm-heading-color);
+}
+.hint {
+  display: block;
+  font-size: .875rem;
+  margin-top: .15rem;
+  color: var(--flash-subtle);
+}
+.options .row {
+  padding: .65rem 1rem;
+  min-height: 2.875rem;
+  border-top: 1px solid var(--flash-border);
+  font-size: .9375rem;
+  font-weight: 550;
+}
+.row:last-child { border-radius: 0 0 .75rem .75rem; }
+.options .shortcut {
+  gap: .625rem;
+  padding: .875rem 1rem;
+}
+.shortcut .icon {
+  width: auto;
+  height: auto;
+  background: none;
+}
+.shortcut strong { font-size: .9375rem; }
+.options a:hover strong, .options a:focus-visible strong { color: var(--flash-accent); }

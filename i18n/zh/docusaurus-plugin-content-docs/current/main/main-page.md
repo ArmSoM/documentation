@@ -14,7 +14,7 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 <div className="armsom-design-preview" data-page="home" />
 
 <section className="docs-intro">
-  <p className="armsom-eyebrow">开源硬件 · 嵌入式 AI · ROCKCHIP</p>
+  <p className="armsom-eyebrow"><span>ArmSoM</span>开源硬件开发者中心</p>
   <h1>更快构建下一代嵌入式产品</h1>
   <p className="docs-intro__lead">探索 Rockchip 单板机、核心板、Linux 镜像与工程实践文档，从首次启动到量产硬件开发。</p>
   <div className="docs-intro__highlights">
@@ -23,22 +23,26 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
     <span><strong>8K</strong> 多媒体</span>
     <span>开放硬件资料</span>
   </div>
-  <nav className="docs-tasks" aria-label="常用资源">
-    <a href="#选择适合的-armsom-平台">
+  <nav className="docs-tasks" aria-label="文档分类导航">
+    <a href={useBaseUrl("/products")}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
       <strong>产品选型</strong><small>比较型号与规格</small>
     </a>
-    <a href={useBaseUrl("/getting-start/cloud-disk")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-      <strong>系统镜像</strong><small>按型号下载资料</small>
+    <a href={useBaseUrl("/getting-start")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-3-3C9 6 14 3 21 3c0 7-3 12-9 15l-3-3Zm-1-6H4l-2 4 5-.5M15 16v4l-4 2 .5-5M6 16c-2.5.5-3.5 2-4 6 4-.5 5.5-1.5 6-4"/><circle cx="15" cy="9" r="2"/></svg>
+      <strong>快速入门</strong><small>烧录与首次启动</small>
     </a>
-    <a href={useBaseUrl("/getting-start/flash-img")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l6-6h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM12 6v3m3-3v3M9 15h6"/></svg>
-      <strong>烧录指南</strong><small>安装系统镜像</small>
+    <a href={useBaseUrl("/interface-usage")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0V8Zm7 10v4M3 8h18"/></svg>
+      <strong>接口使用</strong><small>连接与配置外设</small>
     </a>
-    <a href={useBaseUrl("/armsom-faqs")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2.4m0 3h.01"/></svg>
-      <strong>常见问题</strong><small>查找解决方法</small>
+    <a href={useBaseUrl("/advanced-manual")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m7 0h5"/></svg>
+      <strong>应用实战</strong><small>AI 与多媒体开发</small>
+    </a>
+    <a href={useBaseUrl("/community")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2Zm12 5h2a2 2 0 0 1 2 2v10l-5-3h-4a2 2 0 0 1-2-2v-2M7 9h6"/></svg>
+      <strong>社区交流</strong><small>论坛与技术支持</small>
     </a>
   </nav>
   <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM 开源硬件平台" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
@@ -171,7 +175,7 @@ Sige1、Sige3 面向入门与通用嵌入式开发；Sige5 兼顾通用计算与
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige1](./armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](./armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](./armsom-sige5)<br/>Rockchip RK3576 |
+| [ArmSoM-Sige1](/armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](/armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](/armsom-sige5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM Sige1](/img/sige/armsom-sige1.png) | ![ArmSoM Sige3](/img/sige/armsom-sige3.png) | ![ArmSoM Sige5](/img/sige/armsom-sige5.png) |
 
@@ -179,7 +183,7 @@ Sige1、Sige3 面向入门与通用嵌入式开发；Sige5 兼顾通用计算与
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige6](./armsom-sige6)<br/>Allwinner A733 | [ArmSoM-Sige7](./armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](./armsom-sige7s)<br/>Rockchip RK3588S |
+| [ArmSoM-Sige6](/armsom-sige6)<br/>Allwinner A733 | [ArmSoM-Sige7](/armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](/armsom-sige7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM Sige6](/img/sige/armsom-sige6.png) | ![ArmSoM Sige7](/img/sige/armsom-sige7.png) | ![ArmSoM Sige7S](/img/sige/armsom-sige7s.png) |
 
@@ -226,7 +230,7 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5](./armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](./armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](./armsom-aim5)<br/>Rockchip RK3576 |
+| [ArmSoM-CM5](/armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](/armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](/armsom-aim5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM-CM5](/img/cm/armsom-cm5.png) | ![ArmSoM-CM7S](/img/cm/armsom-cm7s.png) | ![ArmSoM-AIM5](/img/aim/armsom-aim5.png) |
 
@@ -234,7 +238,7 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-AIM7](./armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](./armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](./armsom-cm7s)<br/>Rockchip RK3588S |
+| [ArmSoM-AIM7](/armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](/armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](/armsom-cm7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM-AIM7](/img/aim/armsom-aim7.png) | ![ArmSoM-LM7](/img/lm/armsom-lm7.png) | ![CM7S + CM7S-IO](/img/cm/cm7s-with-carrier.png) |
 
@@ -242,7 +246,7 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)<br/>CM5 Maker kit | [ArmSoM-AIM-IO](./armsom-aim7#aim-io)<br/>AIM Maker kit | [ArmSoM-W3](./armsom-w3)<br/>LM7 Maker kit |
+| [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)<br/>CM5 Maker kit | [ArmSoM-AIM-IO](/armsom-aim7#aim-io)<br/>AIM Maker kit | [ArmSoM-W3](/armsom-w3)<br/>LM7 Maker kit |
 | --- | --- | --- |
 | ![ArmSoM-CM5-IO](/img/cm/armsom-cm5-io.png) | ![ArmSoM-AIM-IO](/img/aim/armsom-aim-io.png) | ![ArmSoM-W3](/img/lm/armsom-w3.png) |
 
@@ -250,11 +254,11 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 #### 工业控制核心板
 
-[CM1](./armsom-cm1) 基于 RK3506J，面向 HMI、设备控制与工业通信。搭配 [CM1-IO](./armsom-cm1#cm1-io-硬件接口) 可进行接口验证；需要集成到自己的设备时，可进一步设计专用载板。
+[CM1](/armsom-cm1) 基于 RK3506J，面向 HMI、设备控制与工业通信。搭配 [CM1-IO](/armsom-cm1#cm1-io-硬件接口) 可进行接口验证；需要集成到自己的设备时，可进一步设计专用载板。
 
 <div class="armsom-product-gallery armsom-product-gallery--2">
 
-| [ArmSoM-CM1](./armsom-cm1)<br/>RK3506J 核心板 | [ArmSoM-CM1-IO](./armsom-cm1#cm1-io-硬件接口)<br/>载板与 CM1 组合展示 |
+| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J 核心板 | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-硬件接口)<br/>载板与 CM1 组合展示 |
 | --- | --- |
 | ![ArmSoM CM1 front and back](/img/cm/armsom-cm1-front&back1.jpg) | ![ArmSoM CM1-IO with CM1](/img/cm/armsom-cm1-io.png) |
 
@@ -264,11 +268,11 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 **围绕设备连接、控制和人机交互开展开发。** Forge 面向工业网关、HMI 和数据采集等场景，选型重点是通信接口、工作温度以及目标系统的软件支持。
 
-[Forge1](./armsom-forge1) 采用 RK3506J，提供 RS485、CAN 等工业通信接口，文档标注工作温度为 −40℃～85℃。适合进行设备协议对接、显示交互和控制应用验证；需要定制硬件形态时，也可以评估同平台的 CM1 核心板。
+[Forge1](/armsom-forge1) 采用 RK3506J，提供 RS485、CAN 等工业通信接口，文档标注工作温度为 −40℃～85℃。适合进行设备协议对接、显示交互和控制应用验证；需要定制硬件形态时，也可以评估同平台的 CM1 核心板。
 
 <div class="armsom-product-gallery armsom-product-gallery--1">
 
-| [ArmSoM-Forge1](./armsom-forge1)| 
+| [ArmSoM-Forge1](/armsom-forge1) |
 |---------|
 |![armsom-forge1](/img/forge/armsom-forge1.png)|
 
@@ -280,26 +284,38 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 连接前请核对支持的板型、接口定义、排线、供电与驱动。40Pin 外形相同不代表所有外设都能直接使用。
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-accessory-pairs">
 
-| [ArmSoM Display 10 HD](./armsom-display-10-hd) | [ArmSoM Display 7 HD](./armsom-display-7-hd) | [ArmSoM Camera Module 1](./armsom-camera-module1) |
-| --- | --- | --- |
-| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) | ![ArmSoM Camera Module 1](/img/accessories/armsom-camera-module1-real.png) |
+<div class="armsom-product-gallery">
+
+| [ArmSoM Display 10 HD](/armsom-display-10-hd) | [ArmSoM Display 7 HD](/armsom-display-7-hd) |
+| --- | --- |
+| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) |
+
+</div>
+
+<div class="armsom-product-gallery armsom-product-gallery--cameras">
+
+| [ArmSoM Camera Module 1](/armsom-camera-module1) | [ArmSoM Camera Module 2](/armsom-camera-module2) |
+| --- | --- |
+| ![ArmSoM Camera Module 1](/img/accessories/camera-module1-front.webp) | ![ArmSoM Camera Module 2](/img/accessories/camera-module2-views.webp) |
+
+</div>
 
 </div>
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM 主动散热套件](./sige-active-cooling-kit) | [Sige DIY Case 1](./sige-diy-case1) | [64GB eMMC 模块](./armsom-emmc-module)<br/>适用于 Sige7S |
+| [ArmSoM 主动散热套件](/sige-active-cooling-kit) | [Sige DIY Case 1](/sige-diy-case1) | [64GB eMMC 模块](/armsom-emmc-module)<br/>适用于 Sige7S |
 | --- | --- | --- |
 | ![ArmSoM 主动散热套件](/img/accessories/sige-active-cooling-fan-real.png) | ![Sige DIY Case 1](/img/accessories/sige-diy-case.png) | ![ArmSoM eMMC 模块](/img/accessories/armsom-emmc-module-optimized.webp) |
 
 </div>
 
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-product-gallery armsom-product-gallery--3 armsom-product-gallery--heatsinks">
 
-| [AIM7 专用散热器](./sige-active-cooling-kit#aim7) | [CM5/CM7S 专用散热器](./sige-active-cooling-kit#cm5-cm7s) | [Sige6 专用散热器](./sige-active-cooling-kit#sige6) |
+| [AIM7 专用散热器](/sige-active-cooling-kit#aim7) | [CM5/CM7S 专用散热器](/sige-active-cooling-kit#cm5-cm7s) | [Sige6 专用散热器](/sige-active-cooling-kit#sige6) |
 | --- | --- | --- |
 | ![AIM7 专用散热器](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S 专用散热器](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6 专用散热器](/img/accessories/heatsinks/sige6-front-optimized.webp) |
 
@@ -309,12 +325,12 @@ CM5-IO、AIM-IO 与基于 LM7 的 W3 提供相应的开发和接口验证平台�
 
 | Sige系列单板计算机 | 模块化核心板和载板 | IoT/Industrial Control | 配件 |
 |---------|--------------|--------------|---------|
-|[ArmSoM-Sige1](./armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](./armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)  [CM5 Maker kit]|[ArmSoM-Forge1](./armsom-forge1)  [Rockchip RK3506J] | [display-10-hd](./armsom-display-10-hd)|
-|[ArmSoM-Sige3](./armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](./armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [AIM Maker kit]|[ArmSoM-P2pro](./armsom-p2pro)  [Rockchip RK3308] | [Camera-Module-1](./armsom-camera-module1)	|
-|[ArmSoM-Sige5](./armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](./armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [AIM Maker kit]| [ArmSoM-KVM](./armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM 主动散热套件](./sige-active-cooling-kit) |
-|[ArmSoM-Sige6](./armsom-sige6)  [Allwinner A733]|[ArmSoM-LM7](./armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](./armsom-w3)  [LM7 Maker kit]| ---- | [Camera-Module-1](./armsom-camera-module1) |
-|[ArmSoM-Sige7](./armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](./armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige Diy Case 1](./sige-diy-case1)  |
-|[ArmSoM-Sige7s](./armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC 模块](./armsom-emmc-module) |
+|[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 Maker kit]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [display-10-hd](/armsom-display-10-hd)|
+|[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM Maker kit]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Camera Module 1](/armsom-camera-module1) |
+|[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM Maker kit]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM 主动散热套件](/sige-active-cooling-kit) |
+|[ArmSoM-Sige6](/armsom-sige6)  [Allwinner A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 Maker kit]| ---- | [ArmSoM Camera Module 2](/armsom-camera-module2) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige Diy Case 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC 模块](/armsom-emmc-module) |
 
 ## 文档中心
 

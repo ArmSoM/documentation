@@ -6,22 +6,24 @@ keywords: [ArmSoM LM7, RK3588 LGA核心板, 计算机模块, 嵌入式AI, 定制
 sidebar_label: "LM7"
 sidebar_position: 4
 slug: /armsom-lm7
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ProductIntro from '@site/src/components/ProductIntro';
 
-# LM7 产品简介
+<span id="lm7-产品简介" className="armsom-section-anchor" />
+
+<ProductIntro model="lm7" />
 
 <div className="armsom-design-preview" data-page="lm7" />
 
 让我们在 5 分钟内了解 LM7。
 
 <section className="preview-product"><div className="preview-product__visual"><img src={require('@site/static/img/lm/lm7.png').default} alt="ArmSoM-lm7" width="636" style={{display: 'block', width: '636px', maxWidth: '100%', height: 'auto', margin: '1.25rem auto'}} /><div className="armsom-image-caption">ArmSoM-lm7</div></div><div className="preview-product__facts"><span className="preview-kicker">LGA SYSTEM ON MODULE</span><h2>Rockchip RK3588</h2><p>从核心计算，到定制产品。</p><dl><div><dt>CPU</dt><dd>8 核</dd></div><div><dt>NPU</dt><dd>6 TOPS</dd></div><div><dt>LGA</dt><dd>506 PIN</dd></div><div><dt>PCB</dt><dd>45 × 50 mm</dd></div></dl><a className="armsom-button armsom-button--primary" href="#doc-section-4">获取开发资料 ↗</a><a className="preview-text-link" href="#doc-section-2">查看使用手册 →</a></div></section>
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">产品证书</a><a href="#supply-statement">供货声明</a><a href="#doc-section-6">样品购买</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -104,6 +106,36 @@ LM7 搭配 W3 载板时可使用 OV13850 摄像头。
 
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
+
+### 配件 {#accessories}
+
+以下配件通过 W3 载板连接 LM7。
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+</div>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -493,36 +525,6 @@ HDMI输出8K对layout走线要求很高，核心板+底板的设计方式基本�
 ## 供货声明
 
 ArmSoM-LM7 将至少生产到 2035 年 1 月。
-
-## 配件 {#accessories}
-
-以下配件通过 W3 载板连接 LM7。
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-</div>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

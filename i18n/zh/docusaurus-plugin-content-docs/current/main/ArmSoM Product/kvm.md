@@ -6,15 +6,19 @@ sidebar_label: "KVM"
 slug: /armsom-kvm
 sidebar_position: 11
 image: /img/link/armsom-kvm-interface.jpg
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-# 产品简介
-让我们在 5 分钟内了解 ArmSoM-KVM。
+import ProductIntro from '@site/src/components/ProductIntro';
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">关键参数</a><a href="#doc-section-3">实物图</a><a href="#doc-section-4">系统镜像</a><a href="#doc-section-5">样品购买</a></nav>
+<span id="产品简介" className="armsom-section-anchor" />
+
+<ProductIntro model="kvm" />
+
+让我们在 5 分钟内了解 ArmSoM-KVM。
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -126,6 +130,10 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 
 固件位置：3. Linux镜像/debian/ArmSoM-KVM
 
+
+## 使用手册
+
+连接设备时，请对照[接口拓扑图](#接口拓扑)确认接线位置。启动与登录步骤请参考[启动系统与系统登录](./getting-start/startup)。
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

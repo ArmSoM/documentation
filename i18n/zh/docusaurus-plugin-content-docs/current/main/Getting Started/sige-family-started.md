@@ -7,6 +7,8 @@ description: "ArmSoM 官方技术文档：Sige 使用手册。提供产品规格
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Sige 使用手册
 
 本手册介绍 Sige1、Sige3、Sige5 和 Sige7 的启动准备、镜像烧录和常用接口。
@@ -82,18 +84,8 @@ Sige1、Sige3 请使用标有 `DC IN` 的 USB-C 供电口，Sige5、Sige7 请使
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 烧录方式选择
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>系统镜像烧录</h2>
-            </div>
-        </div>
-    </a>
-</div>
+
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

@@ -455,11 +455,11 @@
 }
 
 /* Homepage product galleries: consistent frames without cropping hardware. */
-.armsom-product-gallery { margin: 1.25rem 0; }
+.armsom-product-gallery { --gallery-photo-height: 180px; --gallery-padding: 16px; margin: 1.25rem 0; }
 .armsom-product-gallery table { display: table; table-layout: fixed; width: 100%; margin: 0; }
 .armsom-product-gallery th { height: 76px; padding: 12px; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
-.armsom-product-gallery td { padding: 16px; vertical-align: middle; background: #fff; }
-.armsom-product-gallery td img { display: block; width: 100%; height: 180px; object-fit: contain; margin: 0 auto; }
+.armsom-product-gallery td { height: calc(var(--gallery-photo-height) + 2 * var(--gallery-padding)); padding: var(--gallery-padding); vertical-align: middle; background: #fff; }
+.armsom-product-gallery td img { display: block; width: 100%; height: var(--gallery-photo-height); object-fit: contain; margin: 0 auto; }
 .armsom-product-gallery td p { margin: 0; }
 .armsom-product-gallery--1 { width: 33.333%; }
 .armsom-product-gallery--2 { width: 66.666%; }
@@ -467,10 +467,34 @@
 .armsom-product-gallery--5 table { min-width: 900px; }
 @media (max-width: 600px) {
   .armsom-product-gallery th { height: 72px; padding: 8px 4px; font-size: .85rem; }
-  .armsom-product-gallery td { padding: 8px 4px; }
-  .armsom-product-gallery td img { height: 120px; }
+  .armsom-product-gallery { --gallery-photo-height: 120px; --gallery-padding: 8px; }
+  .armsom-product-gallery td { padding-inline: 4px; }
   .armsom-product-gallery--5 table { min-width: 600px; }
 }
+
+/* Keep each pair together when the article is too narrow for four columns. */
+.armsom-accessory-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+.armsom-accessory-pairs .armsom-product-gallery { margin: 0; }
+.armsom-accessory-pairs th { line-height: 1.45; }
+.armsom-accessory-pairs th, .armsom-product-gallery--heatsinks th { text-wrap: balance; }
+.armsom-product-gallery--cameras td { overflow: hidden; }
+.armsom-product-gallery--cameras td img { height: auto; max-width: var(--gallery-photo-height); aspect-ratio: 1; }
+/* The front of Module 2 occupies the left half of the two-view photo. */
+.armsom-product-gallery--cameras td:last-child img {
+  clip-path: inset(0 50% 0 0);
+  transform: translateX(57.5%) scale(2.58);
+}
+
+/* Align the fans in the 4:3 photos, allowing for the different cable positions. */
+.armsom-product-gallery--heatsinks td img { height: auto; max-width: calc(var(--gallery-photo-height) * 4 / 3); }
+.armsom-product-gallery--heatsinks td:nth-child(1) img { transform: translateY(-6.3%); } /* AIM7 */
+.armsom-product-gallery--heatsinks td:nth-child(2) img { transform: translateY(10.3%); } /* CM5/CM7S */
+.armsom-product-gallery--heatsinks td:nth-child(3) img { transform: translateY(13.2%); } /* Sige6 */
 
 /* Shared documentation reading and resource styles. */
 [data-theme='light'] { --ifm-link-color: #08778c; }
@@ -798,7 +822,17 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.docs-intro .armsom-eyebrow { font-size: .8rem; }
+.docs-intro .armsom-eyebrow {
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+.docs-intro .armsom-eyebrow span {
+  margin-inline-end: .4em;
+  font-weight: 800;
+  letter-spacing: 0;
+}
 .docs-intro__lead { margin: 0; text-wrap: balance; }
 .docs-intro__highlights {
   display: flex;
@@ -827,12 +861,14 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
 }
 .docs-tasks {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 1.4rem 0;
   gap: .75rem;
 }
-@container (min-width: 38.25rem) {
-  .docs-tasks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 43rem) {
+  .docs-tasks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .docs-tasks a { grid-column: span 2; }
+  .docs-tasks a:nth-child(n + 4) { grid-column: span 3; }
 }
 .docs-tasks a {
   display: grid;
@@ -854,19 +890,18 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
   stroke-linejoin: round;
 }
 .docs-tasks small { color: var(--ifm-color-emphasis-700); font-size: .8375rem; }
-@media screen and (max-width: 600px) and (max-height: 690px) {
-  .docs-intro .docs-tasks { margin-block: 1rem; }
+@container (max-width: 27rem) {
+  .docs-intro .docs-tasks { margin-block: 1rem; gap: .5rem; }
   .docs-intro .docs-tasks a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .45rem;
-    padding: .7rem .25rem;
+    justify-items: center;
+    gap: .375rem;
+    padding: .75rem .25rem;
+    font-size: .9rem;
   }
   .docs-intro .docs-tasks svg { margin: 0; }
   .docs-intro .docs-tasks small { display: none; }
 }
-.docs-tasks a:hover { text-decoration: none; border-color: var(--ifm-link-color); color: var(--ifm-link-color); }
+.docs-tasks a:is(:hover, :focus-visible) { text-decoration: none; border-color: var(--ifm-link-color); color: var(--ifm-link-color); }
 .docs-intro .armsom-hero__visual { margin-bottom: 1.75rem; }
 body:has(.theme-doc-markdown) .docs-intro + h2 { margin-top: 0; padding-top: 0; border: 0; }
 .series-compare table :is(td, th) { vertical-align: top; text-align: start; }

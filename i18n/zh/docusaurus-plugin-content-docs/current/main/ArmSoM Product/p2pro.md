@@ -6,12 +6,19 @@ sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
 image: /img/link/p2pro.jpg
+hide_title: true
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-# P2pro 产品简介
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="p2pro-产品简介" className="armsom-section-anchor" />
+
+<ProductIntro model="p2pro" />
+
 让我们在 5 分钟内了解 P2pro。
 
 ### 简介
@@ -36,8 +43,6 @@ ArmSoM-P2pro 采用Rockchip RK3308B-S，它配备了64位四核ARM Cortex-A35处
   - **第三方支持**：istoreos(openwrt)
 - **重量**：42g
 - **大小**：52.5mm × 65mm
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">硬件信息</a><a href="#doc-section-2">开发资料</a><a href="#doc-section-3">使用手册</a><a href="#doc-section-4">样品购买</a><a href="#doc-section-5">专家视角</a><a href="#doc-section-6">注意事项</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -280,10 +285,11 @@ ArmSoM 已测试的 SanDisk 卡包括 8 GB Class 10、32 GB microSD（开发用�
 
 ### 烧录方式选择
 
-[系统镜像烧录](./getting-start/flash-img)
+<FlashOptions model="p2pro" />
 
+## 接口与性能测试
 
-#### 接口设置
+### 接口设置
 
 如果你是首次使用 ArmSoM-P2pro，请先熟悉下 [外设接口](#硬件接口)，以便于你更好的理解后续的内容。
 

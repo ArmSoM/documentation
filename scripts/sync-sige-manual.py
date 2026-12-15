@@ -31,11 +31,16 @@ for lang,base in [('en','docs'),('zh','i18n/zh/docusaurus-plugin-content-docs/cu
   p=root/f'main/ArmSoM Product/sige{model}.md';s=p.read_text(encoding='utf-8')
   board_sections = (preparation, audio) if model in (5, 7) else (preparation,)
   model_block=block.replace('## Sige 使用手册 {', f'## Sige{model} 使用手册 {{').replace('## Sige Family User Manual {', f'## Sige{model} User Manual {{')
+  if lang == 'zh':
+   # Preparation includes the board-specific accessory cards.
+   boundary = '<span id="sige-manual-doc-section-3"'
+   if boundary not in model_block:
+    raise ValueError('Missing Sige interface chapter')
+   model_block = model_block.replace(boundary, '## 接口与性能测试\n\n' + boundary, 1)
   for section in board_sections:
    original = section.search(s)
    if original:
     model_block = section.sub(lambda _: original[0], model_block, count=1)
-  s=re.sub(r'<!-- SIGE_MANUAL_START -->.*?<!-- SIGE_MANUAL_END -->\s*','',s,flags=re.S)
   card=re.search(r'<a href="(?:\./sige-family-started|#sige-manual)".*?</a>',s,re.S)
   if not card:raise RuntimeError(str(p))
   if model == 5:
@@ -44,6 +49,14 @@ for lang,base in [('en','docs'),('zh','i18n/zh/docusaurus-plugin-content-docs/cu
     r'<div className="sige5-dsi-wiring">\n\n[\1](\2)\n\n</div>',
     model_block, flags=re.M,
    )
-  s=(s[:card.start()]+card[0].replace('./sige-family-started','#sige-manual')+s[card.end():]).rstrip()+'\n\n'+model_block
+  s=s[:card.start()]+card[0].replace('./sige-family-started','#sige-manual')+s[card.end():]
+  manual = r'<!-- SIGE_MANUAL_START -->.*?<!-- SIGE_MANUAL_END -->'
+  if lang == 'zh':
+   # Keep the manual and tests between the development resources and certificates.
+   if s.count('<!-- SIGE_MANUAL_START -->') != 1 or s.count('<!-- SIGE_MANUAL_END -->') != 1:
+    raise ValueError(f'Expected one Sige manual block in {p}')
+   s = re.sub(manual, lambda _: model_block.rstrip(), s, flags=re.S)
+  else:
+   s = re.sub(manual + r'\s*', '', s, flags=re.S).rstrip()+'\n\n'+model_block
   s=s.replace('<h2>Sige使用手册</h2>', f'<h2>Sige{model} 使用手册</h2>').replace('<h2>Sige User Manual</h2>', f'<h2>Sige{model} User Manual</h2>')
   p.write_text(s,encoding='utf-8');print(p.name,lang)

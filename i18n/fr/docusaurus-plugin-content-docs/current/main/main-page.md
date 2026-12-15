@@ -152,7 +152,7 @@ Sige1 et Sige3 couvrent le niveau d'entrée et le développement intégré gén�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige1](./armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](./armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](./armsom-sige5)<br/>Rockchip RK3576 |
+| [ArmSoM-Sige1](/armsom-sige1)<br/>Rockchip RK3528 | [ArmSoM-Sige3](/armsom-sige3)<br/>Rockchip RK3568B2 | [ArmSoM-Sige5](/armsom-sige5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM Sige1](/img/sige/armsom-sige1.png) | ![ArmSoM Sige3](/img/sige/armsom-sige3.png) | ![ArmSoM Sige5](/img/sige/armsom-sige5.png) |
 
@@ -160,7 +160,7 @@ Sige1 et Sige3 couvrent le niveau d'entrée et le développement intégré gén�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige6](./armsom-sige6)<br/>Allwinner A733 | [ArmSoM-Sige7](./armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](./armsom-sige7s)<br/>Rockchip RK3588S |
+| [ArmSoM-Sige6](/armsom-sige6)<br/>Allwinner A733 | [ArmSoM-Sige7](/armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](/armsom-sige7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM Sige6](/img/sige/armsom-sige6.png) | ![ArmSoM Sige7](/img/sige/armsom-sige7.png) | ![ArmSoM Sige7S](/img/sige/armsom-sige7s.png) |
 
@@ -207,7 +207,7 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5](./armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](./armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](./armsom-aim5)<br/>Rockchip RK3576 |
+| [ArmSoM-CM5](/armsom-cm5)<br/>Rockchip RK3576 | [ArmSoM-CM7S](/armsom-cm7s)<br/>Rockchip RK3588S | [ArmSoM-AIM5](/armsom-aim5)<br/>Rockchip RK3576 |
 | --- | --- | --- |
 | ![ArmSoM-CM5](/img/cm/armsom-cm5.png) | ![ArmSoM-CM7S](/img/cm/armsom-cm7s.png) | ![ArmSoM-AIM5](/img/aim/armsom-aim5.png) |
 
@@ -215,7 +215,7 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-AIM7](./armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](./armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](./armsom-cm7s)<br/>Rockchip RK3588S |
+| [ArmSoM-AIM7](/armsom-aim7)<br/>Rockchip RK3588 | [ArmSoM-LM7](/armsom-lm7)<br/>Rockchip RK3588 | [CM7S + CM7S-IO](/armsom-cm7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM-AIM7](/img/aim/armsom-aim7.png) | ![ArmSoM-LM7](/img/lm/armsom-lm7.png) | ![CM7S + CM7S-IO](/img/cm/cm7s-with-carrier.png) |
 
@@ -223,7 +223,7 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)<br/>Kit fabricant CM5 | [ArmSoM-AIM-IO](./armsom-aim7#aim-io)<br/>Kit AIM Maker | [ArmSoM-W3](./armsom-w3)<br/>Kit fabricant LM7 |
+| [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)<br/>Kit fabricant CM5 | [ArmSoM-AIM-IO](/armsom-aim7#aim-io)<br/>Kit AIM Maker | [ArmSoM-W3](/armsom-w3)<br/>Kit fabricant LM7 |
 | --- | --- | --- |
 | ![ArmSoM-CM5-IO](/img/cm/armsom-cm5-io.png) | ![ArmSoM-AIM-IO](/img/aim/armsom-aim-io.png) | ![ArmSoM-W3](/img/lm/armsom-w3.png) |
 
@@ -231,11 +231,11 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 #### Modules de contrôle industriel {#industrial-control-modules}
 
-[CM1](./armsom-cm1) utilise RK3506J pour HMI, contrôle d'équipement et communication industrielle. Utilisation [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) pour l'évaluation des interfaces, puis développer un support dédié lors de l'intégration du module dans votre propre équipement.
+[CM1](/armsom-cm1) utilise RK3506J pour HMI, contrôle d'équipement et communication industrielle. Utilisation [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) pour l'évaluation des interfaces, puis développer un support dédié lors de l'intégration du module dans votre propre équipement.
 
 <div class="armsom-product-gallery armsom-product-gallery--2">
 
-| [ArmSoM-CM1](./armsom-cm1)<br/>Module de calcul RK3506J | [ArmSoM-CM1-IO](./armsom-cm1#cm1-io-hardware-interface)<br/>Transporteur montré avec CM1 |
+| [ArmSoM-CM1](/armsom-cm1)<br/>Module de calcul RK3506J | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>Transporteur montré avec CM1 |
 | --- | --- |
 | ![ArmSoM CM1 front and back](/img/cm/armsom-cm1-front&back1.jpg) | ![ArmSoM CM1-IO with CM1](/img/cm/armsom-cm1-io.png) |
 
@@ -245,11 +245,11 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 **Développer autour de la connectivité, le contrôle et l'HMI de l'équipement.** Forge cible les passerelles industrielles, les interfaces d'opérateur et l'acquisition de données. Choisissez en fonction des interfaces de communication, de la température de fonctionnement et du support logiciel pour votre système cible.
 
-[Forge1](./armsom-forge1) utilise RK3506J et fournit des interfaces de communication industrielle, y compris RS485 et CAN. Sa documentation spécifie une plage de fonctionnement −40°C à 85°C. Utilisez-le pour évaluer les protocoles de l'appareil, afficher les interactions et les applications de contrôle; considérez le module CM1 sur la même plateforme de processeur quand un format matériel personnalisé est nécessaire.
+[Forge1](/armsom-forge1) utilise RK3506J et fournit des interfaces de communication industrielle, y compris RS485 et CAN. Sa documentation spécifie une plage de fonctionnement −40°C à 85°C. Utilisez-le pour évaluer les protocoles de l'appareil, afficher les interactions et les applications de contrôle; considérez le module CM1 sur la même plateforme de processeur quand un format matériel personnalisé est nécessaire.
 
 <div class="armsom-product-gallery armsom-product-gallery--1">
 
-| [ArmSoM-Forge1](./armsom-forge1)|  
+| [ArmSoM-Forge1](/armsom-forge1) |
 |---------|  
 |![armsom-forge1](/img/forge/armsom-forge1.png)|
 
@@ -262,25 +262,37 @@ CM5-IO, AIM-IO et le W3 basé sur LM7 fournissent des plateformes d'évaluation 
 
 Vérifiez les cartes prises en charge, les assignations d'épingles, les câbles, l'alimentation et les conducteurs avant de connecter les accessoires. Un en-tête correspondant 40-pin ne garantit pas la compatibilité avec chaque périphérique.
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-accessory-pairs">
 
-| [ArmSoM Affichage 10 HD](./armsom-display-10-hd) | [ArmSoM Affichage 7 HD](./armsom-display-7-hd) | [ArmSoM Module caméra 1](./armsom-camera-module1) |
-| --- | --- | --- |
-| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) | ![ArmSoM Camera Module 1](/img/accessories/armsom-camera-module1-real.png) |
+<div class="armsom-product-gallery">
+
+| [ArmSoM Affichage 10 HD](/armsom-display-10-hd) | [ArmSoM Affichage 7 HD](/armsom-display-7-hd) |
+| --- | --- |
+| ![ArmSoM Display 10 HD](/img/accessories/armsom-display-10hd.png) | ![ArmSoM Display 7 HD](/img/accessories/armsom-display-7hd.png) |
+
+</div>
+
+<div class="armsom-product-gallery armsom-product-gallery--cameras">
+
+| [ArmSoM Module caméra 1](/armsom-camera-module1) | [ArmSoM Module caméra 2](/armsom-camera-module2) |
+| --- | --- |
+| ![ArmSoM Module caméra 1](/img/accessories/camera-module1-front.webp) | ![ArmSoM Module caméra 2](/img/accessories/camera-module2-views.webp) |
+
+</div>
 
 </div>
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM Kit de refroidissement actif](./sige-active-cooling-kit) | [Sige Étui DIY 1](./sige-diy-case1) | [64GB eMMC Module](./armsom-emmc-module)<br/>Pour Sige7S |
+| [ArmSoM Kit de refroidissement actif](/sige-active-cooling-kit) | [Sige Étui DIY 1](/sige-diy-case1) | [64GB eMMC Module](/armsom-emmc-module)<br/>Pour Sige7S |
 | --- | --- | --- |
 | ![ArmSoM Active Cooling Kit](/img/accessories/sige-active-cooling-fan-real.png) | ![Sige DIY Case 1](/img/accessories/sige-diy-case.png) | ![ArmSoM eMMC Module](/img/accessories/armsom-emmc-module-optimized.webp) |
 
 </div>
 
-<div class="armsom-product-gallery armsom-product-gallery--3">
+<div class="armsom-product-gallery armsom-product-gallery--3 armsom-product-gallery--heatsinks">
 
-| [AIM7 Récepteur thermique](./sige-active-cooling-kit#aim7) | [CM5/CM7S Récepteur thermique](./sige-active-cooling-kit#cm5-cm7s) | [Sige6 Récepteur thermique](./sige-active-cooling-kit#sige6) |
+| [AIM7 Récepteur thermique](/sige-active-cooling-kit#aim7) | [CM5/CM7S Récepteur thermique](/sige-active-cooling-kit#cm5-cm7s) | [Sige6 Récepteur thermique](/sige-active-cooling-kit#sige6) |
 | --- | --- | --- |
 | ![AIM7 Heatsink](/img/accessories/heatsinks/aim7-front-optimized.webp) | ![CM5/CM7S Heatsink](/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp) | ![Sige6 Heatsink](/img/accessories/heatsinks/sige6-front-optimized.webp) |
 
@@ -289,12 +301,12 @@ Vérifiez les cartes prises en charge, les assignations d'épingles, les câbles
 ### Tableau du catalogue des produits   {#product-catalog-table}
 | **Série Sige Ordinateurs mono-conseil** | **Système sur les modules et les panneaux de transport** | **IdO/contrôle industriel** | **Accessoires** |  
 |---------|--------------|--------------|---------|  
-|[ArmSoM-Sige1](./armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](./armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](./armsom-cm5#cm5-io)  [Kit fabricant CM5]|[ArmSoM-Forge1](./armsom-forge1)  [Rockchip RK3506J] | [affichage-10-hd](./armsom-display-10-hd)|
-|[ArmSoM-Sige3](./armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](./armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [Kit AIM Maker]|[ArmSoM-P2pro](./armsom-p2pro)  [Rockchip RK3308] | [Caméra-Module-1](./armsom-camera-module1)	|
-|[ArmSoM-Sige5](./armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](./armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](./armsom-aim7#aim-io)  [Kit AIM Maker]| [ArmSoM-KVM](./armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM Kit de refroidissement actif](./sige-active-cooling-kit) |
-|[ArmSoM-Sige6](./armsom-sige6)  [Allwinner A733]|[ArmSoM-LM7](./armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](./armsom-w3)  [Kit fabricant LM7]| ---- | [Caméra-Module-1](./armsom-camera-module1) |
-|[ArmSoM-Sige7](./armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](./armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Cas de bricolage Sige 1](./sige-diy-case1)  |
-|[ArmSoM-Sige7s](./armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC Module](./armsom-emmc-module) |
+|[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [Kit fabricant CM5]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [affichage-10-hd](/armsom-display-10-hd)|
+|[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Kit AIM Maker]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Module caméra 1](/armsom-camera-module1) |
+|[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Kit AIM Maker]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM Kit de refroidissement actif](/sige-active-cooling-kit) |
+|[ArmSoM-Sige6](/armsom-sige6)  [Allwinner A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [Kit fabricant LM7]| ---- | [ArmSoM Module caméra 2](/armsom-camera-module2) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Cas de bricolage Sige 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC Module](/armsom-emmc-module) |
 ## Centre de documentation   {#documentation-center}
 
 Si vous rencontrez des problèmes lors de l'utilisation de cette documentation, veuillez nous contacter par l'intermédiaire de [forum](http://forum.armsom.org/) ou [Discord](https://discord.gg/THfTEatpfK), et nous allons répondre rapidement.  

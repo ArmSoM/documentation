@@ -9,15 +9,17 @@ image: /img/sige/sige7s-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Sige7s 产品简介
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="sige7s" />
 
 Rockchip RK3588S 八核处理器 · 6 TOPS NPU · 最高 32 GB 内存
-
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#accessories">配件</a><a href="#doc-section-6">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -448,8 +450,50 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 | root | root | 
 | armsom | armsom | 
 
+#### 配件 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>适用于 Sige7S 的 64 GB 可拆卸 eMMC 模组。</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>800 × 480 DSI 屏的接线与配置说明。</p>
+    </div>
+</div>
+</a>
+</div>
+
 ### 2. 烧录方式选择
 ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到emmc或SD卡两种方式，以及如何擦除SPIFlash
+
+<FlashOptions model="sige7s" />
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
@@ -533,6 +577,8 @@ ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到em
 </div>
 
 
+
+## 接口与性能测试
 
 ### 3. 接口使用
 
@@ -1493,46 +1539,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ## 供货声明
 
 ArmSoM-Sige7s 将至少生产到 2034 年 1 月。
-
-## 配件 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>适用于 Sige7S 的 64 GB 可拆卸 eMMC 模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>800 × 480 DSI 屏的接线与配置说明。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 样品购买
 ArmSoM 独立站: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)
