@@ -481,7 +481,7 @@ Sige5上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 
 ### 官方镜像
 
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](https://docs.armsom.org/zh/getting-start/flash-img)📤
+ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤
 
 以下系统已由ArmSoM官方测试验证：
 
@@ -577,11 +577,11 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 
 ## Sige5 使用手册 {#sige-manual-sige-使用手册}
 
-Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备工作，开始使用你的ArmSoM-Sige🚀
+本手册介绍 Sige1、Sige3、Sige5 和 Sige7 的启动准备、镜像烧录和常用接口。
 
 <details>
     <summary>
-        Sige7/5/3/1规格比较
+        查看四款 Sige 的规格对比
     </summary>
 
 |        | Sige7  | Sige5 | Sige3 |Sige1 |

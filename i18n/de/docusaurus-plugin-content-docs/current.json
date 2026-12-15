@@ -4,7 +4,7 @@
     "description": "The label for version current"
   },
   "sidebar.main.category.ArmSoM Product": {
-    "message": "ArmSoM Produkt",
+    "message": "Produkte",
     "description": "The label for category ArmSoM Product in sidebar main"
   },
   "sidebar.main.category.Getting Started": {
@@ -12,7 +12,7 @@
     "description": "The label for category Getting Started in sidebar main"
   },
   "sidebar.main.category.Interface Usage": {
-    "message": "Schnittstellennutzung",
+    "message": "Peripheriegeräte und Schnittstellen",
     "description": "The label for category Interface Usage in sidebar main"
   },
   "sidebar.main.category.Advanced Manual": {
@@ -28,7 +28,7 @@
     "description": "The label for category Accessories in sidebar main"
   },
   "sidebar.main.category.Community & Support": {
-    "message": "Gemeinschaft und Support",
+    "message": "Gemeinschaft und Unterstützung",
     "description": "The label for category Community & Support in sidebar main"
   },
   "sidebar.main.link.Official Website": {

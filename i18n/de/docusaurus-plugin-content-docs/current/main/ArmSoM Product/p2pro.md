@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Produkteinführung {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="P2pro Produkteinführung" />
 
 Lernen wir den P2pro in 5 Minuten kennen.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Übersicht</a><a href="#doc-section-2">Hardware</a><a href="#doc-section-3">Ressourcen</a><a href="#doc-section-4">Benutzerhandbuch</a><a href="#doc-section-5">Kaufen Sie Muster</a><a href="#doc-section-6">Was sagen andere über den P2 pro?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Übersicht {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### Übersicht {#overview}
 
 Der ArmSoM-P2pro wird vom Rockchip RK3308B-S angetrieben, der mit einem 64-Bit-Quad-Core-ARM-Cortex-A35-Prozessor, USB, Ethernet, Bluetooth, drahtloser Konnektivität und einer Spracherkennungs-Engine ausgestattet ist. Mit umfangreichen Audioschnittstellen (wie z MIC/PDM/SPDIF/I2S),RK3308 ist das ideale Produkt für IoT- und Sprachanwendungen. Der ArmSoM-p2pro nutzt 512MB DDR3-RAM und eMMC (optional) oder eine SD-Karte als Speicher für das Betriebssystem.
 
@@ -44,6 +48,8 @@ Der ArmSoM-P2pro wird vom Rockchip RK3308B-S angetrieben, der mit einem 64-Bit-Q
 - **Größe**: 52.5mm × 65mm 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware {#hardware}
 
@@ -157,6 +163,8 @@ Das PoE-Modul und das eMMC-Modul von P2pro sind optionales Zubehör.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressourcen {#resources}
 
 ### Quellcode {#source-code}
@@ -177,7 +185,7 @@ Das PoE-Modul und das eMMC-Modul von P2pro sind optionales Zubehör.
 
 ### Offizielles Bild {#official-image}
 
-Das ArmSoM-Team verwendet Debian Bullseye als offizielles Betriebssystem.[So flashen Sie ein Bild](https://docs.armsom.org/getting-start/flash-img)📤
+Das ArmSoM-Team verwendet Debian Bullseye als offizielles Betriebssystem.[So flashen Sie ein Bild](/getting-start/flash-img)📤
 
 #### Herunterladen {#download}
 
@@ -253,6 +261,8 @@ v1.0 ist eine interne Version (wird derzeit nicht offengelegt)
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Benutzerhandbuch {#user-manual}
 
 Das P2pro-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung und die erforderlichen Vorbereitungsarbeiten für P2pro zu verstehen. 
@@ -283,25 +293,15 @@ ArmSoM hat folgende SanDisk-Karten getestet: 8 GB Class 10, 32 GB microSD für d
 | WLAN / Bluetooth | Das integrierte AP6256 unterstützt 802.11a/b/g/n/ac und Bluetooth 5.0. |
 | Audioausgabe | Kopfhörer mit 3,5-mm-Stecker oder Aktivlautsprecher mit Audiokabel. |
 
-### Bild blinkt  {#image-flashing}
+### Flash-Optionen {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flash-System-Image</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## Schnittstellen- und Leistungstests {#interface-performance-tests}
 
 ### Schnittstellen-Setup  {#interface-setup}
 
-Wenn Sie den ArmSoM-P2pro zum ersten Mal verwenden, machen Sie sich bitte mit dem vertraut [Peripherieschnittstellen](#Hardware-Schnittstelle), um das Folgende besser zu verstehen.
+Wenn Sie den ArmSoM-P2pro zum ersten Mal verwenden, machen Sie sich bitte mit dem vertraut [Peripherieschnittstellen](#hardware-interface), um das Folgende besser zu verstehen.
 
 #### 100M Ethernet   {#100m-ethernet}
 

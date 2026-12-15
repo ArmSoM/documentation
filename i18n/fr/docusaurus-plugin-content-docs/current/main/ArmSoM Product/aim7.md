@@ -9,15 +9,21 @@ image: /img/aim/aim7.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Introduction du produit: AIM7 {#product-introduction-aim7}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#overview">Aperçu de AIM7</a><a href="#doc-section-2">Manuel de l'utilisateur</a><a href="#doc-section-3">Matériel AIM7</a><a href="#aim-io">AIM-IO Aperçu</a><a href="#aim-io-doc-section-1">Matériel AIM-IO</a><a href="#doc-section-4">Ressources</a></nav>
+<span id="product-introduction-aim7" className="armsom-section-anchor" />
+
+<ProductIntro model="aim7" title="Introduction du produit: AIM7" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Aperçu de AIM7 {#overview}
 
@@ -98,6 +104,8 @@ L’alimentation doit fournir le courant de crête de 3A du module, avec une mar
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Matériel AIM7 {#hardware}
 
@@ -935,6 +943,8 @@ Coché avec le schéma AIM-IO V1.1. Les chiffres du diagramme sont des broches p
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressources {#resources}
 
 ### Code source {#source-code}
@@ -1089,6 +1099,8 @@ Lien de téléchargement:
 
 <span id="aim-io-doc-section-2" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Manuel de l'utilisateur AIM7 {#aim-io-user-manual}
 
 Le manuel d'utilisation AIM-IO aide les utilisateurs à comprendre l'utilisation de base des produits AIM et les préparatifs nécessaires pour commencer avec votre ArmSoM-AIM -.
@@ -1117,9 +1129,75 @@ ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, c
 
 Branchez l’adaptateur sur la prise cylindrique de l’AIM-IO. Pour les exigences propres au module, consultez la rubrique [Alimentation du module](#module-power-supply).
 
+#### Accessoires {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 7 HD</h2>
+        <p>Écran tactile MIPI DSI de 7 pouces.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>Écran tactile MIPI DSI de 10,1 pouces.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Module caméra OV13850 avec interface MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Module caméra MIPI CSI-2 de 8 mégapixels avec capteur Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#aim7" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="Kit de refroidissement actif ArmSoM · AIM7" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de refroidissement actif ArmSoM</h2>
+        <p>Kit avec dissipateur thermique et ventilateur pour AIM7.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
-### Options de gravure d'image {#aim-io-image-burning-options}
+### Modes de flashage {#aim-io-image-burning-options}
+
+<FlashOptions model="aim7" />
 
 Les images système de la série ArmSoM comprennent différents systèmes de fichiers racine, et vous pouvez choisir l'image appropriée pour vos besoins.
 
@@ -1138,7 +1216,9 @@ Visitez la page d'introduction de la ressource Google Drive pour obtenir l'image
 
 #### Systèmes de gravure Ubuntu, Armbian ou OpenWrt {#aim-io-burning-ubuntu-armbian-or-openwrt-systems}
 
-##### Utilisation d'un lecteur de cartes pour graver en microSD {#aim-io-using-a-card-reader-to-burn-to-microsd}
+<span id="flash-community-sd" className="armsom-section-anchor" />
+
+##### Écrire l’image sur une carte microSD avec un lecteur de cartes {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
 **Utilisation d'Etcher pour écrire l'image du système d'exploitation à MicroSD**
 
@@ -1185,7 +1265,9 @@ Préparation de l ' embout
 3. Cliquez sur l'icône du dossier et sélectionnez l'image à écrire.
 4. Après avoir terminé les étapes précédentes, cliquez sur le bouton « Écrire » pour commencer à écrire l'image et attendre que le processus soit terminé.
 
-##### Utilisation du câble USB pour graver vers eMMC {#aim-io-using-usb-cable-to-burn-to-emmc}
+<span id="flash-community-emmc" className="armsom-section-anchor" />
+
+##### Flasher l’eMMC via USB {#aim-io-using-usb-cable-to-burn-to-emmc}
 
 ###### Acquisition et installation d'outils {#aim-io-tool-acquisition-and-installation}
 
@@ -1332,6 +1414,8 @@ Analyse des pannes de flash Si une erreur de démarrage de téléchargement se p
 Bien sûr ! Voici la traduction:
 
 ---
+
+## Tests des interfaces et des performances {#interface-performance-tests}
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
 
@@ -1943,70 +2027,6 @@ Voir [Utilisation de GPIO](<../Interface Usage/2_gpio.md>), [Utilisation de UART
 
 Le ArmSoM-AIM7 sera produit au moins jusqu'en août 2034.
 
-## Accessoires {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 7 HD</h2>
-        <p>Écran tactile MIPI DSI de 7 pouces.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>Écran tactile MIPI DSI de 10,1 pouces.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Module caméra OV13850 avec interface MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Module caméra MIPI CSI-2 de 8 mégapixels avec capteur Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#aim7" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="Kit de refroidissement actif ArmSoM · AIM7" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refroidissement actif ArmSoM</h2>
-        <p>Kit avec dissipateur thermique et ventilateur pour AIM7.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## Acheter des échantillons  {#purchase-samples}
 
 Fourniture de foule : [https://www.crowdsupply.com/armsom/rk3588-ai-module7](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
@@ -2044,4 +2064,3 @@ OEM et ODM, veuillez contacter : sales@armsom.org
 Sans mesures de refroidissement efficaces, la température de surface de la puce principale peut dépasser les degrés 60. Lors de la manipulation de l'appareil, évitez tout contact direct avec la SoC et les inducteurs de puissance environnants pour prévenir les brûlures. Veiller à ce que l'environnement soit bien ventilé pendant l'exploitation afin d'éviter une accumulation de chaleur localisée, ce qui pourrait entraîner une surchauffe. De plus, ne placez pas l'appareil dans la lumière directe du soleil. Il est recommandé de choisir entre les [Résidus de chaleur dédié](./sige-active-cooling-kit#aim7), ou des kits de refroidissement tiers basés sur des conditions d'utilisation spécifiques pour assurer une performance de refroidissement optimale.
 
 :::
-

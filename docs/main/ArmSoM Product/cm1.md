@@ -9,13 +9,17 @@ slug: /armsom-cm1
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM1 and CM1-IO Development Kit
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Page shortcuts"><a href="#hardware-information">Specifications</a><a href="#development-resources">Downloads</a><a href="#user-manual">Get started</a><a href="#interface-usage">Interfaces</a></nav>
+<ProductIntro model="cm1" title="ArmSoM-CM1 and CM1-IO Development Kit" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Product Introduction {#11-product-introduction}
 
@@ -44,6 +48,8 @@ To maximize enterprise development efficiency and shorten R&D cycles, we systema
 ## Application Areas {#12-application-areas}
 
 The RK3506J finds wide application across various fields, including industrial control, smart appliance display control, HMI (Human-Machine Interface), and industrial information & data processing.
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware Information
 
@@ -239,6 +245,8 @@ The RK3506J finds wide application across various fields, including industrial c
 We’ve always believed that the best products come from deep conversations with users. Thanks to a practitioner in our open-source community who keenly spotted areas for improvement in our ArmSoM-CM1 documentation and proactively built the 
 [ArmSoM CM1 — Claude Code plugin](https://github.com/savaughn/armsom) for us, making it easier for users to clearly understand the FLEXBUS mapping in ArmSoM-CM1.
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Development Resources
 
 ### SDK Source Code
@@ -256,9 +264,11 @@ We’ve always believed that the best products come from deep conversations with
     </a>
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Official Images
 
-The ArmSoM team uses Buildroot as the foundation for the official CM1 operating system. [How to flash the system image?](https://docs.armsom.org/getting-start/flash-img)📤
+The ArmSoM team uses Buildroot as the foundation for the official CM1 operating system. [How to flash the system image?](/getting-start/flash-img)📤
 
 The following systems have been tested and validated by ArmSoM:
 
@@ -314,11 +324,15 @@ Get CM1 Schematics, DXF files, and other hardware resources.
 </a>
 </div>
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## User Manual
 
 :::tip
 The following text uses CM1 Kit to represent CM1+CM1-IO
 :::
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### Tool preparation
 
@@ -333,24 +347,33 @@ Prepare the kit’s power supply, then choose either onboard NAND or microSD for
 
 ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dashcam/surveillance cards for continuous use, 8 GB Class 10, and 128 GB Class 10 microSDXC (48 MB/s).
 
-When using the CM1 module on its own, its USB-C port accepts 5 V.
+#### Accessories
 
-### Selection of burning method
+Our official accessories designed for the ArmSoM-CM1 Kit aim to help you achieve the best performance from your computer.
+
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>System image</h2>
-            </div>
-        </div>
-    </a>
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-7-hd</h2>
+        <p>A 7-inch touchscreen display suitable for interactive projects like entertainment systems and information dashboards.</p>
+    </div>
+</div>
+</a>
 </div>
 
+### Power supply {#power-supply}
 
-## Interface usage
+When using the kit, connect the 12 V DC supply to the barrel jack on the CM1-IO carrier board. When using the CM1 module on its own, its USB-C port accepts 5 V.
+
+### Flashing Options {#selection-of-burning-method}
+
+<FlashOptions model="cm1" />
+
+## Interface and Performance Tests {#interface-usage}
 
 If you are using the CM1 Kit for the first time, please familiarize yourself with each product's [hardware interface](#cm1-io-hardware-interface).
 
@@ -600,24 +623,6 @@ aplay /userdata/t.wav
 ## Product Longevity Statement
 
 ArmSoM-CM1 will be produced until at least July 2035.
-
-## Accessories
-
-Our official accessories designed for the ArmSoM-CM1 Kit aim to help you achieve the best performance from your computer.
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-7-hd</h2>
-        <p>A 7-inch touchscreen display suitable for interactive projects like entertainment systems and information dashboards.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Purchase Samples
 

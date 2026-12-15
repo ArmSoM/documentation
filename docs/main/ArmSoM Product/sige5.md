@@ -9,15 +9,21 @@ image: /img/sige/sige5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Product Introduction: Sige5
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="sige5" title="Product Introduction: Sige5" />
 
 Let's get to know Sige5 in 5 minutes.
 
- ## Overview
+<span id="product-introduction" className="armsom-section-anchor" />
+
+## Overview
 
 ArmSoM-Sige5 adopts the second-generation 8nm high-performance AIOT platform Rockchip RK3576, with a 6 TOPS computing power NPU and support for up to 16GB of large memory. It supports 4K video encoding and decoding, offers rich interfaces including dual gigabit Ethernet ports, WiFi 6 & BT5, and various video outputs. Compatible with multiple operating systems, it is suitable for ARM-based PCs, edge computing devices, personal mobile internet devices, and other digital multimedia applications.
 
@@ -55,8 +61,6 @@ Leveraging a robust ecosystem and a variety of expansion accessories, ArmSoM hel
 - **Dimensions**: 92mm × 62mm x 14.6mm
 
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Getting started</a><a href="#doc-section-2">Hardware</a><a href="#doc-section-3">Resourcess</a><a href="#doc-section-4">Product Certificates</a><a href="#doc-section-5">Supply Statement</a><a href="#doc-section-6">Accessories</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## Getting started
@@ -78,6 +82,8 @@ Leveraging a robust ecosystem and a variety of expansion accessories, ArmSoM hel
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware
 
@@ -435,7 +441,11 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
-## Resourcess
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Resources {#resourcess}
+
+### SDK Source Code {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -489,7 +499,7 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
  
 ### Official Image
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](/getting-start/flash-img)📤
 
 #### Download
 
@@ -571,120 +581,14 @@ Network disk address:
 </a>
 </div>
 
-<span id="doc-section-4" className="armsom-section-anchor" />
-
-## Product Certificates
-
-### CE / FCC / RoHS
-
-![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
-
-<div className="armsom-image-caption">sige5-ce-fc-rohs</div>
-
-
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Supply Statement
-
-The ArmSoM-Sige5 will be produced at least until July 2034.
-
-### Version Change
-
-- Starting from September 25, 2024, orders for ArmSoM-Sige5 will ship with version 1.2, featuring an updated WiFi module (SYN43752 replacing RTL8852BS).
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Accessories
-
-The official accessories designed for the ArmSoM-Sige are intended to help you achieve optimal performance from your computer.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>The camera module 1, compatible with the OV13850 sensor, is a low-power camera module.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-HD</h2>
-        <p>A 10.1-inch touchscreen display, ideal for interactive projects like entertainment systems and information dashboards.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige DIY Case 1</h2>
-        <p>Combining high-quality construction with a clean, minimalist design, the metal casing adds a premium touch.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Active Cooling Kit</h2>
-        <p>The active cooling kit ensures Sige runs smoothly even during the most demanding tasks.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Purchase Samples
-
-ArmSoM Official Website: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
-
-ArmSoM Official AliExpress Store: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html) 
-
-ArmSoM Official Taobao Store: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-For OEM & ODM, please contact: sales@armsom.org
-
-## What do others say about the Sige5 ?
-
-- [morrolinux](https://www.youtube.com/watch?v=VpLqDEx-7H8): It looks like a Raspberry Pi, but with an NPU for AI.
-- [sbc compare](https://sbc.compare/4-armsom-sige5-8gb): Sige5 Benchmark Comparison on sbc.compare
-
-## Notes
-
-:::caution [Electrostatic Protection]
-1. Before handling the device, please ensure you wear an anti-static wrist strap or take electrostatic discharge measures to prevent damage to the development board.
-2. Assembly should be performed in an electrostatic-safe environment, avoiding operations in dry and low-humidity conditions.
-3. When not in use, store the device in an anti-static bag and keep it in a suitably temperature-controlled, low-humidity environment to prevent static electricity buildup.
-4. When handling the device, avoid friction or collisions to prevent the generation of static electricity that could cause damage.
-5. When holding the device, try to avoid direct contact with the chips on the mainboard to prevent static damage.
-6. Do not plug or unplug wires or other devices while the device is operating to avoid damage from electrical surges.
-7. When connecting or disconnecting the GPIO/MIPI expansion interfaces, make sure to turn off the power and disconnect the power cable to prevent damage from electrical current.
-
-:::
-
-:::danger [Heat Management]
-
-Without effective cooling measures, the surface temperature of the main chip may exceed 60 degrees. When handling the device, please avoid direct contact with the SoC and surrounding power inductors to prevent burns. Ensure that the environment is well-ventilated during operation to prevent localized heat buildup, which could lead to overheating. Additionally, do not place the device in direct sunlight. It is recommended to choose between the official [cooling fan](./sige-active-cooling-kit), [heat sink](./sige-diy-case1), or third-party cooling kits based on specific usage conditions to ensure optimal cooling performance.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
 :::note
 The complete Sige family manual is included below. Interfaces vary by model; use the hardware specifications on this page to select the applicable sections. Original model labels and examples are retained.
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige5 User Manual {#sige-manual-sige-family-user-manual}
 
@@ -742,7 +646,7 @@ The Sige user manual helps users understand the basic usage of Sige products and
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Getting Started</a><a href="#sige-manual-doc-section-2">Image Flashing</a><a href="#sige-manual-doc-section-3">Interface Usage</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Getting Started</a><a href="#sige-manual-doc-section-2">Flashing Options</a><a href="#sige-manual-doc-section-3">Interface Usage</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -781,22 +685,66 @@ The table below shows the power specifications required for powering the ArmSoM-
 
 Insert the power supply into the port labeled "PD Only". Please make sure to use the correct port!
 
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Accessories
+
+The official accessories designed for the ArmSoM-Sige are intended to help you achieve optimal performance from your computer.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>The camera module 1, compatible with the OV13850 sensor, is a low-power camera module.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-10-HD</h2>
+        <p>A 10.1-inch touchscreen display, ideal for interactive projects like entertainment systems and information dashboards.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Sige DIY Case 1</h2>
+        <p>Combining high-quality construction with a clean, minimalist design, the metal casing adds a premium touch.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Active Cooling Kit</h2>
+        <p>The active cooling kit ensures Sige runs smoothly even during the most demanding tasks.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Image Flashing {#sige-manual-image-flashing}
+### Flashing Options {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flash System Image</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Interface and Performance Tests {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1560,3 +1508,58 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Product Certificates
+
+### CE / FCC / RoHS
+
+![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
+
+<div className="armsom-image-caption">sige5-ce-fc-rohs</div>
+
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Supply Statement
+
+The ArmSoM-Sige5 will be produced at least until July 2034.
+
+### Version Change
+
+- Starting from September 25, 2024, orders for ArmSoM-Sige5 will ship with version 1.2, featuring an updated WiFi module (SYN43752 replacing RTL8852BS).
+
+## Purchase Samples
+
+ArmSoM Official Website: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
+
+ArmSoM Official AliExpress Store: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
+
+ArmSoM Official Taobao Store: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
+
+For OEM & ODM, please contact: sales@armsom.org
+
+## What do others say about the Sige5 ?
+
+- [morrolinux](https://www.youtube.com/watch?v=VpLqDEx-7H8): It looks like a Raspberry Pi, but with an NPU for AI.
+- [sbc compare](https://sbc.compare/4-armsom-sige5-8gb): Sige5 Benchmark Comparison on sbc.compare
+
+## Notes
+
+:::caution [Electrostatic Protection]
+1. Before handling the device, please ensure you wear an anti-static wrist strap or take electrostatic discharge measures to prevent damage to the development board.
+2. Assembly should be performed in an electrostatic-safe environment, avoiding operations in dry and low-humidity conditions.
+3. When not in use, store the device in an anti-static bag and keep it in a suitably temperature-controlled, low-humidity environment to prevent static electricity buildup.
+4. When handling the device, avoid friction or collisions to prevent the generation of static electricity that could cause damage.
+5. When holding the device, try to avoid direct contact with the chips on the mainboard to prevent static damage.
+6. Do not plug or unplug wires or other devices while the device is operating to avoid damage from electrical surges.
+7. When connecting or disconnecting the GPIO/MIPI expansion interfaces, make sure to turn off the power and disconnect the power cable to prevent damage from electrical current.
+
+:::
+
+:::danger [Heat Management]
+
+Without effective cooling measures, the surface temperature of the main chip may exceed 60 degrees. When handling the device, please avoid direct contact with the SoC and surrounding power inductors to prevent burns. Ensure that the environment is well-ventilated during operation to prevent localized heat buildup, which could lead to overheating. Additionally, do not place the device in direct sunlight. It is recommended to choose between the official [cooling fan](./sige-active-cooling-kit), [heat sink](./sige-diy-case1), or third-party cooling kits based on specific usage conditions to ensure optimal cooling performance.
+
+:::

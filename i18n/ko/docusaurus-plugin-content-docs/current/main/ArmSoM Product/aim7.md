@@ -9,15 +9,21 @@ image: /img/aim/aim7.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 제품소개: AIM7 {#product-introduction-aim7}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#overview">AIM7 개요</a><a href="#doc-section-2">사용설명서</a><a href="#doc-section-3">AIM7 하드웨어</a><a href="#aim-io">AIM-IO 개요</a><a href="#aim-io-doc-section-1">AIM-IO 하드웨어</a><a href="#doc-section-4">자원</a></nav>
+<span id="product-introduction-aim7" className="armsom-section-anchor" />
+
+<ProductIntro model="aim7" title="제품소개: AIM7" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## AIM7 개요 {#overview}
 
@@ -99,6 +105,8 @@ AIM7 ARM PC, 엣지 컴퓨팅, 클라우드 서버, 인공지능, 클라우드 �
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## AIM7 하드웨어 {#hardware}
 
@@ -940,6 +948,8 @@ AIM-IO V1.1 회로도와 비교하여 확인했습니다. 다이어그램의 숫
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 자원 {#resources}
 
 ### 소스 코드 {#source-code}
@@ -1094,6 +1104,8 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 
 <span id="aim-io-doc-section-2" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## AIM7 사용자 매뉴얼 {#aim-io-user-manual}
 
 AIM-IO 사용자 매뉴얼은 사용자가 AIM 제품의 기본 사용법과 ArmSoM-AIM 🚀을 시작하는 데 필요한 준비 사항을 이해하는 데 도움이 됩니다.
@@ -1122,9 +1134,75 @@ ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작�
 
 전원 어댑터는 AIM-IO의 DC 배럴 잭에 연결합니다. 모듈 자체의 전원 사양은 [모듈 전원 공급](#module-power-supply)을 참조하세요.
 
+#### 액세서리 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 7 HD</h2>
+        <p>7인치 MIPI DSI 터치 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#aim7" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · AIM7" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>AIM7용 방열판 및 팬 키트입니다.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
-### 이미지 굽기 옵션 {#aim-io-image-burning-options}
+### 이미지 기록 방법 {#aim-io-image-burning-options}
+
+<FlashOptions model="aim7" />
 
 ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템이 포함되어 있으며 필요에 따라 적절한 이미지를 선택할 수 있습니다.
 
@@ -1146,7 +1224,9 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 
 #### Ubuntu, Armbian 또는 OpenWrt 시스템 굽기 {#aim-io-burning-ubuntu-armbian-or-openwrt-systems}
 
-##### 카드 리더를 사용하여 MicroSD에 굽기 {#aim-io-using-a-card-reader-to-burn-to-microsd}
+<span id="flash-community-sd" className="armsom-section-anchor" />
+
+##### 카드 리더기로 microSD에 이미지 쓰기 {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
 **Etcher를 사용하여 운영 체제 이미지를 MicroSD에 쓰기**
 
@@ -1195,7 +1275,9 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 3. 폴더 아이콘을 클릭하고 쓰고 싶은 이미지를 선택하세요.
 4. 이전 단계를 완료한 후 "쓰기" 버튼을 클릭하여 이미지 쓰기를 시작하고 프로세스가 완료될 때까지 기다립니다.
 
-##### USB 케이블을 사용하여 eMMC에 굽기 {#aim-io-using-usb-cable-to-burn-to-emmc}
+<span id="flash-community-emmc" className="armsom-section-anchor" />
+
+##### USB로 eMMC에 이미지 쓰기 {#aim-io-using-usb-cable-to-burn-to-emmc}
 
 ###### 도구 획득 및 설치 {#aim-io-tool-acquisition-and-installation}
 
@@ -1345,6 +1427,8 @@ RKDevTool 굽기 도구를 열고 제품이 굽기 모드로 들어가도록 설
 물론이죠! 번역은 다음과 같습니다.
 
 ---
+
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
 
@@ -1962,70 +2046,6 @@ armsom@armsom:~$ sudo cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pin
 
 ArmSoM~AIM7은 적어도 8월 2034까지 생산됩니다.
 
-## 액세서리 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 7 HD</h2>
-        <p>7인치 MIPI DSI 터치 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#aim7" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · AIM7" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 능동 냉각 키트</h2>
-        <p>AIM7용 방열판 및 팬 키트입니다.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## 샘플 구매  {#purchase-samples}
 
 크라우드공급: [https://www.crowdsupply.com/armsom/rk3588-ai-module7](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
@@ -2063,4 +2083,3 @@ OEM&ODM, 연락주세요: sales@armsom.org
 효과적인 냉각 조치가 없으면 메인 칩의 표면 온도가 60도를 초과할 수 있습니다. 장치를 취급할 때 화상을 방지하기 위해 SoC 및 주변 전력 인덕터에 직접 닿지 않도록 하십시오. 과열로 이어질 수 있는 국부적인 열 축적을 방지하기 위해 작동 중에 환경의 환기가 잘 되는지 확인하십시오. 또한 직사광선이 닿는 곳에 장치를 두지 마십시오. 공식 중에서 선택하는 것이 좋습니다. [전용 방열판](./sige-active-cooling-kit#aim7)또는 특정 사용 조건에 따라 타사 냉각 키트를 사용하여 최적의 냉각 성능을 보장합니다.
 
 :::
-

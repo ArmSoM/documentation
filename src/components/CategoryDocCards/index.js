@@ -2,53 +2,64 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {filterDocCardListItems, useCurrentSidebarCategory} from '@docusaurus/theme-common';
-import {useDocById} from '@docusaurus/theme-common/internal';
+import {useDoc, useDocById} from '@docusaurus/theme-common/internal';
 import DocCard from '@theme/DocCard';
 import CommunityCards from './CommunityCards';
+import products from '../ProductIntro/products.zh';
 import './overview.css';
 
-const sectionIcons = {
-  products: 'sidebar-products',
-  'getting-start': 'sidebar-start',
-  'interface-usage': 'sidebar-interfaces',
-  'advanced-manual': 'sidebar-manual',
-  'build-system-image': 'sidebar-build',
-  accessories: 'sidebar-accessories',
-  community: 'sidebar-community',
-};
-
 const thumbnails = new Set([
-  'sige1', 'sige3', 'sige5', 'sige6', 'sige7', 'sige7s', 'aim3', 'aim5', 'aim7',
-  'cm1', 'cm3', 'cm5', 'cm7s', 'lm7', 'w3', 'forge1', 'kvm', 'p2pro',
-  'camera-module1', 'camera-module2', 'display-10-hd', 'display-7-hd',
-  'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module',
+  ...Object.keys(products), 'camera-module1', 'camera-module2', 'display-10-hd',
+  'display-7-hd', 'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module',
 ]);
 
-function DirectoryLink({item, showHardware}) {
+const icons = {
+  'cloud-disk': 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  'flash-img': 'M12 2v10m-4-4 4 4 4-4M7 7H5L2 15v6h20v-6l-3-8h-2M2 15h20m-4 3h1',
+  name: 'M14 14a6 6 0 1 0-4-4l-8 8v4h4v-3h3v-3h3zM17 7h.1',
+  'board-startup': 'M12 2v10M6 5a9 9 0 1 0 12 0',
+  'armsom-sdk': 'M2 4h20v16H2zM6 8l4 4-4 4m7 0h5',
+  'android-sdk': 'M6 2h12v20H6zM11 18h2',
+  backup: 'M4 6a8 3 0 0 0 16 0 8 3 0 0 0-16 0v12c0 2 4 3 8 3M4 12c0 2 4 3 8 3M20 6v5m-6 5a4 4 0 1 1 1 5m-1-8v3h3',
+  Deploy_application: 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+};
+
+// The sidebar owns destinations and order. The localized overview owns the short
+// card text, so changing a document's search description cannot change the layout.
+function DirectoryLink({item, entry, layout, index}) {
   const doc = useDocById(item.docId);
   const id = item.docId?.split('/').pop();
-  const hasPhoto = showHardware && thumbnails.has(id);
   const imageRoot = useBaseUrl('/img/catalog/');
-  const description = item.description ?? doc?.description;
+  const photo = (layout === 'products' || layout === 'accessories') && thumbnails.has(id);
+  const chip = layout === 'products' && (entry?.chip ?? products[id]?.chip);
+  const summary = entry?.summary ?? item.description ?? doc?.description;
 
   return (
-    <Link href={item.href} className={`directory-card${hasPhoto ? ' directory-card--hardware' : ''}`}>
-      {hasPhoto ? (
+    <Link to={item.href} className="directory-card">
+      {photo && (
         <span className="directory-card__photo">
-          <img src={`${imageRoot}${id}.webp`} alt="" width="144" height="96" loading="lazy" decoding="async" />
+          <img src={imageRoot + id + '.webp'} alt="" width="144" height="96" loading="lazy" decoding="async" />
         </span>
-      ) : (
-        <span className="directory-card__icon" aria-hidden="true" />
       )}
-      <h3 className="directory-card__title">{item.label}</h3>
-      <span className="directory-card__arrow" aria-hidden="true" />
-      {description && <p className="directory-card__description" title={description}>{description}</p>}
+      {icons[id] && (
+        <span className="directory-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d={icons[id]} />
+          </svg>
+        </span>
+      )}
+      {layout === 'steps' && <span className="directory-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+      <h3 className="directory-card__title">
+        {entry?.label ?? item.label}
+        {chip && <span className="directory-card__chip">{chip}</span>}
+      </h3>
+      {summary && <p className="directory-card__description">{summary}</p>}
+      {layout !== 'steps' && <span className="directory-card__arrow" aria-hidden="true" />}
     </Link>
   );
 }
 
-// Keep titles, descriptions, links and order in the sidebar/document metadata.
-// Unclassified entries appear in the last group so new documents stay visible.
+// Unclassified entries appear in the catch-all group so new documents stay visible.
 const groups = {
   products: {
     sige: /^sige/,
@@ -69,9 +80,9 @@ const groups = {
     management: /.*/,
   },
   'advanced-manual': {
-    system: /^(rockchip-boot|armsom-camera)$/,
+    system: /^rockchip-boot$/,
     ai: /^(rknn-llm|rknn)$/,
-    multimedia: /^(ffmpeg|opencv-mpp-preview|rockchip-video-codec)$/,
+    multimedia: /^(armsom-camera|ffmpeg|opencv-mpp-preview|rockchip-video-codec)$/,
     applications: /.*/,
   },
   'build-system-image': {
@@ -79,7 +90,8 @@ const groups = {
     deployment: /.*/,
   },
   accessories: {
-    imaging: /^(camera-module\d+|display-10-hd|display-7-hd)$/,
+    cameras: /^camera-module\d+$/,
+    displays: /^display-/,
     cooling: /^(sige-active-cooling-kit|sige-diy-case1)$/,
     storage: /.*/,
   },
@@ -90,25 +102,39 @@ const groups = {
   },
 };
 
+const layouts = {
+  products: 'products',
+  accessories: 'accessories',
+  'interface-usage': 'rows',
+  'getting-start': 'rows',
+  'advanced-manual': 'cases',
+  'build-system-image': 'build',
+  community: 'channels',
+};
+
 export default function CategoryDocCards({section, group}) {
   const {items} = useCurrentSidebarCategory();
+  const {frontMatter: {directory = {}}} = useDoc();
+  const layout = group === 'setup' ? 'steps' : layouts[section];
+  const List = layout === 'steps' ? 'ol' : 'ul';
   const rules = Object.entries(groups[section]);
   const selected = items.filter(item => {
     const key = item.docId?.split('/').pop() ?? item.href ?? '';
     return rules.find(([, pattern]) => pattern.test(key))?.[0] === group;
   });
+
   return (
-    <div className={`armsom-category-overview ${sectionIcons[section]}`}>
-      {section === 'community' ? <CommunityCards items={selected} /> : (
-        <ul className="directory-grid" role="list">
-          {filterDocCardListItems(selected).map(item => (
+    <div className="armsom-category-overview" data-layout={layout}>
+      {section === 'community' ? <CommunityCards items={selected} directory={directory} /> : (
+        <List className="directory-grid" role="list">
+          {filterDocCardListItems(selected).map((item, index) => (
             <li key={item.href ?? item.label}>
               {item.type === 'link'
-                ? <DirectoryLink item={item} showHardware={section === 'products' || section === 'accessories'} />
+                ? <DirectoryLink item={item} entry={directory[item.docId?.split('/').pop()]} layout={layout} index={index} />
                 : <DocCard item={item} />}
             </li>
           ))}
-        </ul>
+        </List>
       )}
     </div>
   );

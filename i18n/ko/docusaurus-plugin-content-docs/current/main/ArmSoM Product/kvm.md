@@ -9,14 +9,17 @@ image: /img/link/armsom-kvm-interface.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# 제품소개 {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<ProductIntro model="kvm" title="제품소개" />
 5분 안에 ArmSoM-KVM에 대해 알아봅시다.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">개요</a><a href="#doc-section-2">주요 매개변수</a><a href="#doc-section-3">제품 이미지</a><a href="#doc-section-4">협력</a><a href="#doc-section-5">시스템 이미지</a><a href="#doc-section-6">샘플 구매</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 개요 {#overview}
 ArmSoM-KVM KVM over IP 산업용 제어 게이트웨이 설계(Rockchip RK3568 포함). ArmSoM-KVM은 산업용 장비의 원격 모니터링 및 제어를 위해 설계된 IP KVM 장치입니다. 생산 라인 기계의 산업용 제어 컴퓨터의 비디오, 마우스 및 키보드를 네트워크를 통해 원격 콘솔에 연결하여 기계의 원격 관리를 실현할 수 있습니다. 장치는 로컬 콘솔에 연결하기 위한 포트도 제공합니다. 머신의 로컬 관리를 지원합니다.
@@ -67,6 +70,8 @@ ArmSoM-KVM은 두 개의 RS-232 및 두 개의 RS-485 직렬 통신 인터페이
 
 :::
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ### 하드웨어 사양 {#hardware-spec}
 
 |모델|ArmSoM-KVM|
@@ -113,7 +118,7 @@ ArmSoM ikasinfo와 긴밀히 협력하여 고객에게 토탈 솔루션을 제�
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
-## 협력 {#cooperation}
+### 협력 {#cooperation}
 
 1. 우리는 IKASinfo와 긴밀히 협력하여 고객에게 토탈 솔루션을 제공합니다.
 2. OEM 및 ODM을 원할 경우 다음 연락처로 문의하십시오. sales@armsom.org
@@ -121,9 +126,11 @@ ArmSoM ikasinfo와 긴밀히 협력하여 고객에게 토탈 솔루션을 제�
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 시스템 이미지 {#system-image}
 
-ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미지를 플래시하는 방법](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미지를 플래시하는 방법](/getting-start/flash-img)📤
 
 ### 공식 이미지 {#official-image}
 
@@ -137,6 +144,14 @@ ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미�
 
 펌웨어 위치: 3. Linux 이미지/debian/ArmSoM-P2pro  
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## 사용 설명서 {#user-manual}
+
+보드를 연결하기 전에 [하드웨어 인터페이스](#interface-topology)를 확인하세요.
+
+[시스템 시작](./getting-start/startup#doc-section-1) · [로그인](./getting-start/startup#doc-section-3)
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

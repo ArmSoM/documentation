@@ -9,9 +9,16 @@ slug: /armsom-cm3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# 製品紹介: ArmSoM-CM3 {#product-introduction-armsom-cm3}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
+
+<ProductIntro model="cm3" title="製品紹介: ArmSoM-CM3" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ArmSoM-CM3 はコンピューターモジュールです。 Rockchip RK3568 クアッドコア ARM Cortex-A55 CPU、Mali-G52 1-Core-2EE GPU、2GB LPDDR4/LPDDR4x (8GB まで)、および16GB eMMC フラッシュメモリ (128GB まで)。 Raspberry PiCM4と同様に安定性を高める基板対基板コネクタ設計を採用しています。これは、Raspberry Pi CM4 用に設計されたキャリアボードで動作できる必要があることを意味します。
 
@@ -23,6 +30,8 @@ ArmSoM-CM3 はコンピューターモジュールです。 Rockchip RK3568 ク�
 - Android および Linux システムをサポートします。
 - 寸法: 55 x 40 mm
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ## ハードウェア情報 {#hardware-information}
 ### ハードウェアインターフェース {#hardware-interfaces}
 
@@ -30,3 +39,11 @@ ArmSoM-CM3 はコンピューターモジュールです。 Rockchip RK3568 ク�
 
 <div className="armsom-image-caption">ArmSoM-CM3-前 &amp; 後</div>
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## ユーザーマニュアル {#user-manual}
+
+ボードを接続する前に[ハードウェアインターフェース](#hardware-interfaces)を確認してください。
+
+[システムの起動](./getting-start/startup#doc-section-1) · [ログイン](./getting-start/startup#doc-section-3)

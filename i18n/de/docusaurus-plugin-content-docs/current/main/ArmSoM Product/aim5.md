@@ -9,15 +9,21 @@ image: /img/aim/aim5.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Produkteinführung: AIM5 {#product-introduction-aim5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Übersicht</a><a href="#doc-section-2">Erste Schritte</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Ressourcen</a><a href="#doc-section-5">Produktzertifizierungen</a><a href="#doc-section-6">Liefererklärung</a></nav>
+<span id="product-introduction-aim5" className="armsom-section-anchor" />
+
+<ProductIntro model="aim5" title="Produkteinführung: AIM5" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Übersicht {#overview}
 ArmSoM-AIM5 übernimmt den Rockchip RK3576 8nm-Hochleistungs-AIOT-Plattformprozessor der zweiten Generation und integriert 4 Cortex-A72 und 4 Cortex-A53 sowie unabhängige NEON-Co-Prozessoren; Eingebaut in mehreren leistungsstarken eingebetteten Hardware-Engines, die eine hervorragende Leistung für High-End-Anwendungen bieten und 4K@120fps H.265-, VP9-, AVS2- und AV1-Decoder unterstützen sowie 4k@60fps H.264-Decoder unterstützen; Unterstützt auch 4K@60fps H.264- und H.265-Encoder, integrierte 3D-GPU, vollständig kompatibel mit OpenGL ES1.1/2.0/3.2, OpenCL 2.0 und Vulkan 1.1.
@@ -78,6 +84,8 @@ Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerp
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware {#hardware}
 
@@ -359,6 +367,8 @@ Im Schaltplan AIM5 V1.0 stimmen DP-Netzbezeichnungen und Anschlussfunktionsnamen
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressourcen {#resources}
 
 ### Quellcode {#source-code}
@@ -437,6 +447,7 @@ Google Drive:
 | Logo  | Beschreibung  | Herunterladen|
 |:--------: | :---------: | :--------:  | 
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 für AIM5:** <br/>Debian 12 (Bookworm) System-Images. Öffnen Sie den entsprechenden Produktordner im freigegebenen Laufwerk. Verfügbare Versionen und Desktop-Varianten werden dort aufgelistet. | [Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **Android 14 für AIM5:** <br/>Machen Sie Ihr Gerät mit dem neuesten Betriebssystem-Upgrade persönlicher, geschützter und zugänglicher. Verbesserte Fotoqualität, neue Themen und KI-generierte Hintergrundbilder. Datenschutzaktualisierungen für Ihre Gesundheit, Sicherheit und Daten. Und erweiterte Barrierefreiheitsfunktionen. |[Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 
 ### Systeme von Drittanbietern {#third-party-systems}
 
@@ -481,6 +492,8 @@ Erhalten Sie Hardware-Informationen wie Entwicklungskit-Schaltpläne, Leiterplat
 
 <span id="aim-io-doc-section-2" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## AIM5 Benutzerhandbuch {#aim-io-user-manual}
 
 Das AIM-IO-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von AIM-Produkten und die erforderlichen Vorbereitungen zu verstehen, um mit Ihrem ArmSoM-AIM 🚀 zu beginnen.
@@ -509,9 +522,51 @@ ArmSoM hat folgende SanDisk-Karten getestet: 32 GB microSD für die Entwicklung,
 
 Schließen Sie das Netzteil an die DC-Hohlbuchse der AIM-IO an. Die Anforderungen für das Modul selbst finden Sie unter [Stromversorgung des Moduls](#module-power-supply).
 
+#### Zubehör {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
-### Optionen zum Brennen von Bildern {#aim-io-image-burning-options}
+### Flash-Optionen {#aim-io-image-burning-options}
+
+<FlashOptions model="aim5" />
 
 Die System-Images für die ArmSoM-Serie umfassen verschiedene Root-Dateisysteme, und Sie können das passende Image für Ihre Bedürfnisse auswählen.
 
@@ -533,7 +588,9 @@ Besuchen Sie die Einführungsseite der Google Drive-Ressource, um das Systemabbi
 
 #### Brennen von Ubuntu-, Armbian- oder OpenWrt-Systemen {#aim-io-burning-ubuntu-armbian-or-openwrt-systems}
 
-##### Verwenden eines Kartenlesers zum Brennen auf MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd}
+<span id="flash-community-sd" className="armsom-section-anchor" />
+
+##### Systemabbild mit einem Kartenleser auf microSD schreiben {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
 **Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf MicroSD**
 
@@ -582,7 +639,9 @@ Tipp, wenn das Flashen fehlschlägt
 3. Klicken Sie auf das Ordnersymbol und wählen Sie das Bild aus, das Sie schreiben möchten.
 4. Klicken Sie nach Abschluss der vorherigen Schritte auf die Schaltfläche „Schreiben“, um mit dem Schreiben des Bildes zu beginnen, und warten Sie, bis der Vorgang abgeschlossen ist.
 
-##### Verwenden des USB-Kabels zum Brennen auf eMMC {#aim-io-using-usb-cable-to-burn-to-emmc}
+<span id="flash-community-emmc" className="armsom-section-anchor" />
+
+##### eMMC über USB flashen {#aim-io-using-usb-cable-to-burn-to-emmc}
 
 ###### Werkzeugbeschaffung und -installation {#aim-io-tool-acquisition-and-installation}
 
@@ -732,6 +791,8 @@ Wenn während des Flash-Vorgangs ein „Download Boot Fail“-Fehler auftritt od
 Klar! Hier ist die Übersetzung:
 
 ---
+
+## Schnittstellen- und Leistungstests {#interface-performance-tests}
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
 
@@ -1343,46 +1404,6 @@ Siehe [GPIO Nutzung](<../Interface Usage/2_gpio.md>), [UART Nutzung](<../Interfa
 
 ArmSoM-AIM5 wird mindestens bis August 2034 in Produktion bleiben.
 
-
-## Zubehör {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Kaufen Sie Muster  {#purchase-samples}
 

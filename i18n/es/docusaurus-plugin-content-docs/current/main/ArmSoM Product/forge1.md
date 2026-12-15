@@ -9,17 +9,23 @@ image: /img/forge/forge1-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Forge1 Introducción del producto {#forge1-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="forge1-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="forge1" title="Forge1 Introducción del producto" />
 
 Conozcamos Forge1 en 5 minutos.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Información de hardware</a><a href="#doc-section-3">Recursos de desarrollo</a><a href="#doc-section-4">Manual de usuario</a><a href="#doc-section-5">Imagen parpadeante</a><a href="#doc-section-6">Uso de la interfaz</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Descripción general   {#overview}
 Forge1​​ es un producto de nivel industrial impulsado por el procesador de aplicaciones Cortex-A7 de triple núcleo RK3506J. Operando dentro de un rango de temperatura de -40℃ a 85℃​​, está diseñado específicamente para puertas de enlace industriales, HMI (interfaces hombre-máquina), PLC (controladores lógicos programables), dispositivos POS (punto de venta) portátiles y aplicaciones de visualización/control de electrodomésticos.
@@ -32,8 +38,23 @@ Con un conjunto completo de interfaces periféricas, que incluyen RS485, USB2, R
 
 <div className="armsom-image-caption">ArmSoM-Forge1</div>
 
+## Manual de usuario de Forge1 {#forge1-user-manual}
+
+<a href="#product-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📝</i>
+        </div>
+        <div class="content">
+            <h2>Manual de usuario de Forge1</h2>
+            <p>Cómo empezar con tu Forge1</p>
+        </div>
+    </div>
+</a>
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Información de hardware   {#hardware-information}
 
@@ -182,6 +203,8 @@ Con un conjunto completo de interfaces periféricas, que incluyen RS485, USB2, R
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos de desarrollo   {#development-resources}
 
 ### Código fuente del SDK   {#sdk-source-code}
@@ -199,9 +222,11 @@ Con un conjunto completo de interfaces periféricas, que incluyen RS485, USB2, R
     </a>  
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Imagen oficial {#official-image}
 
-ArmSoM organiza sus imágenes oficiales por tablero. En Google Drive, abra `ArmSoM-Forge1/software` para encontrar las Forge1 imágenes. [Guía de flasheo de imágenes](https://docs.armsom.org/getting-start/flash-img)
+ArmSoM organiza sus imágenes oficiales por tablero. En Google Drive, abra `ArmSoM-Forge1/software` para encontrar las Forge1 imágenes. [Guía de flasheo de imágenes](/getting-start/flash-img)
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" className="btn">
   <span>Enlace de Google Drive</span>
@@ -263,7 +288,11 @@ ArmSoM organiza sus imágenes oficiales por tablero. En Google Drive, abra `ArmS
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Manual de usuario   {#user-manual}
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### Preparación de herramientas {#tools-preparation}
 
@@ -282,26 +311,32 @@ Prepara la placa ArmSoM-Forge1, elige una fuente de alimentación y reúne el ma
 | Depuración por puerto serie | Cable serie USB a TTL para ver el registro de arranque y acceder a la consola. |
 | Red cableada | Cable Ethernet para conectar Forge1 a un rúter o conmutador. |
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Imagen parpadeante {#image-flashing}
+#### Accesorios {#accessories}
+Diseñamos el accesorio oficial ArmSoM-Sige​​ para ayudarte a lograr un rendimiento óptimo desde tu computadora.
 
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagen del sistema flash</h2>
-            </div>
-        </div>
-    </a>
+  <a href="./armsom-display-7-hd" class="card-link">
+    <div class="card">
+      <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
+      </div>
+      <div class="card-content">
+        <h2>Pantalla-7-HD</h2>
+        <p>Una pantalla táctil de 7 pulgadas diseñada para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
+      </div>
+    </div>
+  </a>
 </div>
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+### Opciones de grabación {#image-flashing}
+
+<FlashOptions model="forge1" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 
-## Uso de la interfaz   {#interface-usage}
+## Pruebas de interfaces y rendimiento {#interface-usage}
 
 Si es la primera vez que utiliza el producto ArmSoM-Forge1, familiarícese con sus interfaces de hardware para comprender mejor el contenido posterior.  
 
@@ -457,25 +492,12 @@ ip link set can0 up
   candump can0 &  
   ```  
 
+## Certificado de producto {#product-certificate}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
 ## Disponibilidad   {#availability}
-el **Forge1** permanecerá en producción hasta al menos **Mayo 2035**.  
-
-## Accesorios {#accessories}
-Diseñamos el accesorio oficial ArmSoM-Sige​​ para ayudarte a lograr un rendimiento óptimo desde tu computadora.
-
-<div class="cards">  
-  <a href="./armsom-display-7-hd" class="card-link">  
-    <div class="card">  
-      <div class="card-image">  
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>  
-      <div class="card-content">  
-        <h2>Pantalla-7-HD</h2>  
-        <p>Una pantalla táctil de 7 pulgadas diseñada para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>  
-      </div>  
-    </div>  
-  </a>  
-</div>  
+el **Forge1** permanecerá en producción hasta al menos **Mayo 2035**.
 
 ## Comprar muestras {#purchase-samples}
 ArmSoM Sitio web oficial: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)

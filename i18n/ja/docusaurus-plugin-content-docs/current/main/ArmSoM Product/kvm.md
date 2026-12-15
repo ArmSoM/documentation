@@ -9,14 +9,17 @@ image: /img/link/armsom-kvm-interface.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# 製品紹介 {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<ProductIntro model="kvm" title="製品紹介" />
 ArmSoM-KVM について 5 分で理解しましょう。
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">概要</a><a href="#doc-section-2">主要なパラメータ</a><a href="#doc-section-3">製品イメージ</a><a href="#doc-section-4">協力</a><a href="#doc-section-5">システムイメージ</a><a href="#doc-section-6">サンプルを購入する</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 概要 {#overview}
 ArmSoM-KVM KVM over IP Rockchip RK3568 を備えた産業用制御ゲートウェイ設計。 ArmSoM-KVM は、産業用デバイスのリモート監視および制御用に設計された IP KVM デバイスです。生産ライン機械の産業用制御コンピュータのビデオ、マウス、キーボードをネットワーク経由でリモートコンソールに接続し、機械の遠隔管理を実現します。このデバイスは、ローカル コンソールに接続するためのポートも提供します。マシンのローカル管理をサポートします。
@@ -67,6 +70,8 @@ ArmSoM-KVM は、2 つの RS-232 と 2 つの RS-485 シリアル通信インタ
 
 :::
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ### ハードウェア仕様 {#hardware-spec}
 
 |モデル|ArmSoM-KVM|
@@ -113,7 +118,7 @@ ArmSoMはikasinfoと緊密に連携し、お客様にトータルソリューシ
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
-## 協力 {#cooperation}
+### 協力 {#cooperation}
 
 1. IKASinfo と緊密に連携して、お客様にトータルソリューションを提供します
 2. OEM&ODMをご希望の場合は、ご連絡ください: sales@armsom.org
@@ -121,9 +126,11 @@ ArmSoMはikasinfoと緊密に連携し、お客様にトータルソリューシ
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## システムイメージ {#system-image}
 
-ArmSoM チームは、公式オペレーティング システムとして Debian bullseye を使用しています。[画像をフラッシュする方法](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM チームは、公式オペレーティング システムとして Debian bullseye を使用しています。[画像をフラッシュする方法](/getting-start/flash-img)📤
 
 ### 公式画像 {#official-image}
 
@@ -137,6 +144,14 @@ ArmSoM チームは、公式オペレーティング システムとして Debia
 
 ファームウェアの場所: 3。 Linux 画像/debian/ArmSoM-P2pro  
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## ユーザーマニュアル {#user-manual}
+
+ボードを接続する前に[ハードウェアインターフェース](#interface-topology)を確認してください。
+
+[システムの起動](./getting-start/startup#doc-section-1) · [ログイン](./getting-start/startup#doc-section-3)
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

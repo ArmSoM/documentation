@@ -9,17 +9,23 @@ image: /img/cm/armsom-cm7s.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 5
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM7s 제품소개 {#armsom-cm7s-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="cm7s" title="ArmSoM-CM7s 제품소개" />
 
 5분 안에 ArmSoM-CM7s 및 ArmSoM-CM7s-IO에 대해 알아봅시다.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s 소개</a><a href="#doc-section-2">CM7s 하드웨어 정보</a><a href="#doc-section-3">CM7s-IO 소개</a><a href="#doc-section-4">CM7s-IO 하드웨어 정보</a><a href="#doc-section-5">시작하기</a><a href="#doc-section-6">개발 재료</a><a href="#cm7s-certificates">제품 인증서</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM7s 소개 {#cm7s-introduction}
 
@@ -100,6 +106,8 @@ CM7s는 맞춤형 캐리어 설계를 위해 보드 간 커넥터를 통해 디�
 :::
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM7s 하드웨어 정보 {#cm7s-hardware-info}
 
@@ -232,6 +240,10 @@ CM7s는 맞춤형 캐리어 설계를 위해 보드 간 커넥터를 통해 디�
 </details>
 
 ### 핀 정의 {#pin-definition}
+
+![ArmSoM-cm7s-pinlist](/img/cm/cm7s-pinlist.png)
+
+<div className="armsom-image-caption">ArmSoM-cm7s-pinlist</div>
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
@@ -427,7 +439,7 @@ CM7S-IO V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 �
 
 ## 시작하기 {#getting-started}
 
-<a href="./armsom-cm7s#user-manual" class="card-link">
+<a href="#product-manual" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📝</i>
@@ -440,6 +452,8 @@ CM7S-IO V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 �
 </a>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+<span id="product-resources" className="armsom-section-anchor" />
 
 ## 개발 재료 {#development-materials}
 
@@ -513,7 +527,7 @@ CM7S-IO V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 �
 
 ### 공식 거울 {#official-mirror}
 
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [시스템 이미지를 플래시하려면 어떻게 해야 합니까?](https://docs.armsom.org/zh/getting-start/flash-img)📤📤
+ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [시스템 이미지를 플래시하려면 어떻게 해야 합니까?](/getting-start/flash-img)📤📤
 
 다음 시스템은 ArmSoM에 의해 공식적으로 테스트되고 검증되었습니다.
 
@@ -527,6 +541,8 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 | 로고  | 설명  | 다운로드|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **CM7s-IO의 경우 Armbian:** <br/>  Armbian은 사용자가 다양한 단일 보드 컴퓨터 구성을 기반으로 작동하는 커널을 사용하여 즉시 사용 가능한 이미지를 만들 수 있는 컴퓨팅 빌드 프레임워크입니다. 일반적으로 Debian 또는 Ubuntu를 기반으로 지원되는 일부 단일 보드 컴퓨터에 대해 사전 구축된 다양한 이미지를 제공합니다. | [Armbian 이미지](https://armbian.com/boards/armsom-cm7s-io) |
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## 사용설명서 {#user-manual}
 ### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
@@ -558,19 +574,65 @@ CM7s-IO의 DC 배럴 잭에 중앙이 양극인 12 V DC 어댑터를 연결하�
 | root | root | 
 | armsom | armsom | 
 
-### 2. 굽기 방법 선택 {#2-choose-burning-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>시스템 이미지 플래싱</h2>
-            </div>
-        </div>
-    </a>
+#### 액세서리 {#accessory}
+
+ArmSoM-CM7s-IO용으로 디자인한 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕기 위해 만들어졌습니다.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>디스플레이-10-hd</h2>
+        <p>10.1인치 터치스크린 디스플레이는 엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 사용할 수 있습니다.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>카메라 모듈1</h2>
+        <p>카메라 모듈1은 OV13850과 호환되며 저전력 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>카메라 모듈 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>CM5 / CM7S용 방열판 및 팬 키트입니다.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. 이미지 기록 방법 {#2-choose-burning-method}
+
+<FlashOptions model="cm7s" />
+
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 ### 3. 인터페이스 사용법 {#3-interface-usage}
 
@@ -1201,60 +1263,6 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ## 공급 명세서 {#supply-statement}
 
 ArmSoM-CM7s는 적어도 8월 2034까지는 생산됩니다.
-
-## 액세서리 {#accessory}
-
-ArmSoM-CM7s-IO용으로 디자인한 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕기 위해 만들어졌습니다.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>디스플레이-10-hd</h2>
-        <p>10.1인치 터치스크린 디스플레이는 엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 사용할 수 있습니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>카메라 모듈1</h2>
-        <p>카메라 모듈1은 OV13850과 호환되며 저전력 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>카메라 모듈 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 능동 냉각 키트</h2>
-        <p>CM5 / CM7S용 방열판 및 팬 키트입니다.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 샘플 구매 {#purchase-samples}
 

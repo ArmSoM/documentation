@@ -9,15 +9,23 @@ image: /img/cm/cm5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Introdução do produto: ArmSoM-CM5 {#product-introduction-armsom-cm5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Visão geral</a><a href="#doc-section-2">Manual do usuário</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">Visão geral de CM5-IO</a><a href="#cm5-io-doc-section-1">CM5-IO Hardware</a><a href="#doc-section-4">Recursos</a><a href="#cm5-certificates">Certificados do produto</a></nav>
+<span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
+
+<ProductIntro model="cm5" title="Introdução do produto: ArmSoM-CM5" />
+
+Conheça o ArmSoM-CM5 em 5 minutos.
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM5 Visão geral {#overview}
 
@@ -96,6 +104,8 @@ As correntes do teste de esforço da CPU correspondem às condições medidas, n
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM5 Hardware {#hardware}
 
@@ -407,7 +417,11 @@ Fixar 28 ações `PWM2_CH6_M2 / SAI3_MCLK_M2` com controle de ventilador; estas 
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
+
+### Código-fonte do SDK {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -471,7 +485,7 @@ Fixar 28 ações `PWM2_CH6_M2 / SAI3_MCLK_M2` com controle de ventilador; estas 
 
 ### Imagem Oficial {#official-image}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](/getting-start/flash-img)📤
 
 #### Baixar {#download}
 
@@ -544,6 +558,8 @@ Endereço do disco de rede:
 <span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
 
 ### CM5-IO Recursos {#cm5-io-resources}
+
+#### Código-fonte do SDK {#cm5-io-sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -620,7 +636,7 @@ Endereço do disco de rede:
 
 #### Imagens Oficiais {#cm5-io-official-images}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](/getting-start/flash-img)📤
 
 ##### Baixar {#cm5-io-download}
 
@@ -694,6 +710,8 @@ Obtenha esquemas, PCB, DXF e outras documentações de hardware para o kit de de
 </div>
 
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## CM5 Manual do usuário {#cm5-manual}
 
 <span id="cm5-io-doc-section-3" className="armsom-section-anchor" />
@@ -727,19 +745,68 @@ A ArmSoM testou estes cartões SanDisk: microSD de 32 GB para desenvolvimento, c
 
 Conecte a fonte de 12 V CC ao conector cilíndrico de CM5-IO, com polo positivo no centro.
 
-#### Escolhendo um método de flash {#cm5-io-choosing-a-flashing-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Piscando a imagem do sistema</h2>
-            </div>
-        </div>
-    </a>
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Acessórios {#accessories}
+
+Os acessórios oficiais projetados para ArmSoM-CM5-IO destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
+
+<div class="cards cards--two-column">
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Tela-10-HD</h2>
+        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Módulo de câmera 1</h2>
+        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Módulo de câmera 2</h2>
+        <p>Módulo de câmera MIPI CSI-2 de 8 megapixels com sensor Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Kit de refrigeração ativa ArmSoM · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de refrigeração ativa ArmSoM</h2>
+        <p>Kit com dissipador de calor e ventilador para CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+#### Opções de gravação {#cm5-io-choosing-a-flashing-method}
+
+<FlashOptions model="cm5" />
+
+## Testes de interfaces e desempenho {#interface-performance-tests}
 
 <span id="cm5-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -791,7 +858,7 @@ armsom@armsom:~$ ip a
 Após a inicialização do Kit CM5, existem três maneiras de verificar o endereço IP:
 
 - Conecte um monitor HDMI, faça login no sistema e use o terminal para entrar no `ip a` comando para verificar o endereço IP.
-- Conecte um [depurar porta serial](#Debugging Serial Port) e use o terminal para entrar no `ip a` comando para verificar o endereço IP.
+- Conecte um [depurar porta serial](#cm5-io-debugging-serial-port) e use o terminal para entrar no `ip a` comando para verificar o endereço IP.
 - Se você não possui uma porta serial de depuração ou um monitor HDMI, você também pode verificar o endereço IP da porta Ethernet do kit CM5 através da interface de gerenciamento do roteador. No entanto, às vezes o endereço IP pode não estar visível no roteador. Se o endereço IP não estiver visível, solucione o problema da seguinte forma:
     - Primeiro, verifique se o sistema Linux iniciou normalmente. Se a luz verde no Kit CM5 estiver constante, geralmente ele iniciou corretamente.
     - Verifique se o cabo Ethernet está conectado corretamente ou tente um cabo diferente.
@@ -1424,63 +1491,6 @@ Reinicie o dispositivo para aplicar as configurações de sobreposições e ativ
 
 ArmSoM-CM5 permanecerá em produção pelo menos até agosto 2034.
 
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Acessórios {#accessories}
-
-Os acessórios oficiais projetados para ArmSoM-CM5-IO destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Tela-10-HD</h2>
-        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 1</h2>
-        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 2</h2>
-        <p>Módulo de câmera MIPI CSI-2 de 8 megapixels com sensor Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Kit de refrigeração ativa ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refrigeração ativa ArmSoM</h2>
-        <p>Kit com dissipador de calor e ventilador para CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## Comprar amostras {#purchase-samples}
 
 ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1560,4 +1570,3 @@ perigo [Gerenciamento de calor]
 Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [dissipador de calor dedicado](./sige-active-cooling-kit#cm5-cm7s), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
 
 :::
-

@@ -6,38 +6,44 @@ keywords: [ArmSoM, Rockchip SBC, system on module, RK3588, RK3576, embedded Linu
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">OFFENE HARDWARE · EINGEBETTETE KI · ROCKCHIP</p>
-    <h1>Entwickeln Sie Ihr nächstes Embedded-Produkt schneller.</h1>
-    <p class="armsom-hero__lead">Entdecken Sie Rockchip-Einplatinencomputer, System-on-Modules, Linux-Bilder und praktische technische Dokumentation – vom ersten Booten bis zur Produktionshardware.</p>
-    <div class="armsom-hero__actions">
-      <a class="armsom-button armsom-button--primary" href="#choose-your-platform">Wählen Sie eine Plattform <span>→</span></a>
-      <a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">Mit der Entwicklung beginnen</a>
-    </div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> Edge-AI</span><span><strong>8K</strong> Multimedia</span><span><strong>Offen</strong> Hardware-Ressourcen</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow"><span>ArmSoM</span>Entwicklerzentrum für Open-Source-Hardware</p>
+  <h1>Entwickeln Sie Ihr nächstes Embedded-Produkt schneller.</h1>
+  <p className="docs-intro__lead">Entdecken Sie Rockchip-Einplatinencomputer, System-on-Modules, Linux-Images und Anleitungen für die Praxis, vom ersten Start bis zur Serienproduktion.</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> Edge-KI</span>
+    <span><strong>8K</strong> Multimedia</span>
+    <span>Offene Hardwareunterlagen</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <HomeTasks
+    label="Bereiche der Dokumentation"
+    products={["Produkte", "Modelle vergleichen"]}
+    start={["Erste Schritte", "Image flashen und starten"]}
+    interfaces={["Schnittstellen", "Peripherie einrichten"]}
+    projects={["Praxis", "KI und Multimedia"]}
+    community={["Community", "Forum und Support"]}
+  />
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="Offene Hardwareplattformen von ArmSoM" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="Quick resources"><a href="/de/getting-start/cloud-disk"><strong>System-Images <span>↗</span></strong><small>Herunterladen und loslegen</small></a><a href="/de/getting-start/flash-img"><strong>Flash-Anleitung <span>↗</span></strong><small>Bereiten Sie Ihren ersten Start vor</small></a><a href="/de/armsom-faqs"><strong>Technischer Support <span>↗</span></strong><small>Finden Sie Antworten auf häufig gestellte Fragen</small></a></nav>
-
 
 ## Wählen Sie Ihre Plattform {#choose-your-platform}
 
 <p class="armsom-section-lead">Beginnen Sie mit dem gewünschten Ergebnis. Zu jeder Plattform gehören Spezifikationen, Schnittstellenreferenzen, Softwareressourcen und Einrichtungsanleitungen.</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>HOHE LEISTUNG</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K Multimedia, NAS und leistungsstarkes Linux.</p><strong>6 TOPS · Dual 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>AUSGEWOGENE KI</small><h3>Sige5 · RK3576</h3><p>Eine praktische Plattform für KI, Vernetzung und schnelle Prototypen.</p><strong>6 TOPS · WLAN 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>KUNDENSPEZIFISCHE HARDWARE</small><h3>CM5 · RK3576</h3><p>Rechenmodul- und Trägerplatinendesign für Produktionsprodukte.</p><strong>SoM · Trägerdesign →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>INDUSTRIELLE STEUERUNG</small><h3>Forge1 · RK3506J</h3><p>Industrielle HMI, Gateways und langlebige Steuerungssysteme.</p><strong>Industriequalität →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>HOHE LEISTUNG</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K Multimedia, NAS und leistungsstarkes Linux.</p><strong>6 TOPS · Dual 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>AUSGEWOGENE KI</small><h3>Sige5 · RK3576</h3><p>Eine praktische Plattform für KI, Vernetzung und schnelle Prototypen.</p><strong>6 TOPS · WLAN 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>KUNDENSPEZIFISCHE HARDWARE</small><h3>CM5 · RK3576</h3><p>Rechenmodul und Trägerplatine für die Serienfertigung.</p><strong>SoM · Trägerdesign →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>INDUSTRIELLE STEUERUNG</small><h3>Forge1 · RK3506J</h3><p>Industrielle HMI, Gateways und langlebige Steuerungssysteme.</p><strong>Industriequalität →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>Welche ArmSoM-Familie passt zu Ihrem Projekt?</strong><span>Vergleichen Sie Baureihen und Integrationsmöglichkeiten →</span></a><a href="#product-catalog-table"><strong>Benötigen Sie einen vollständigen Vergleich?</strong><span>Durchsuchen Sie den Produktkatalog →</span></a></div>
@@ -46,13 +52,17 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 Wählen Sie zuerst Ihren Entwicklungsansatz, dann Rechenleistung und Konnektivität. Vergleichen Sie unten Einplatinencomputer, Rechenmodule und Industrieplattformen.
 
-| Familie | Formfaktor | Hauptmerkmale | Typische Bedürfnisse |
+<div className="series-compare">
+
+| Serie | Formfaktor | Hauptmerkmale | Typische Bedürfnisse |
 | --- | --- | --- | --- |
 | **Sige** | Einplatinencomputer (SBC) | Computer- und gängige Peripherieschnittstellen auf einer Platine | Lernen, schnelle Prototypen, Vernetzung, Multimedia und Edge-KI |
 | **CM** | Board-to-Board-Rechenmodul | Kompaktes Modul mit Träger für individuelle Schnittstellen und Abmessungen | Eingebettete Terminals, kundenspezifische Hardware und Produktionsgeräte |
 | **AIM** | Socket-basiertes Rechenmodul | Modulsockel verbindet sich mit einem Träger; auf KI und Multimedia ausgerichtet, wobei die Funktionen je nach Modell variieren | Modulare Systeme, Smart Terminals und Machine Vision |
 | **LM** | Gelötetes LGA-Rechenmodul | Für ein festes Hardware-Design auf einen Träger gelötet | Tiefe Integration und eingebettete Produktionsgeräte |
 | **Forge** | Entwicklungsboard für industrielle Steuerungen | Fokus auf industrielle Kommunikation, Steuerung und HMI | Industrielle Gateways, HMI und Datenerfassung |
+
+</div>
 
 Hierbei handelt es sich um Auswahlprioritäten, nicht um exklusive Anwendungsfälle. Überprüfen Sie das jeweilige Modell und die Hardwareversion auf Temperaturwerte, Schnittstellenanzahl und Softwareunterstützung.
 
@@ -67,11 +77,11 @@ Alle drei stellen die wichtigsten Rechenfunktionen bereit. Die wichtigsten Unter
 | Verbindung | Board-to-Board-Steckverbinder | Modulsockel; AIM7 verwendet 260-poliges SO-DIMM | LGA-Löten; LM7 verwendet 506 Pins |
 | Integrationspriorität | Kompakte Abmessungen und individuelle Träger | Abnehmbares Modul mit mechanischer Halterung | Gelötete Integration in ein festes Design |
 | Ersatz | Bei ausgeschaltetem Gerät entfernen; Konto für die Montage von Hardware | Bei ausgeschaltetem Gerät entfernen; Konto für Socket und Retention | Erfordert eine Nacharbeit des Lötmittels |
-| Beispiele | [CM1](./armsom-cm1), [CM3](./armsom-cm3), [CM5](./armsom-cm5), [CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3), [AIM5](./armsom-aim5), [AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| Beispiele | [CM1](/armsom-cm1), [CM3](/armsom-cm3), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3), [AIM5](/armsom-aim5), [AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note
  Überprüfen Sie die Kompatibilität
-Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie die Pinbelegung, den Strombedarf, die Abmessungen, das Schnittstellen-Multiplexing und die Softwareunterstützung, bevor Sie ein Modul austauschen oder einen Träger eines Drittanbieters verwenden. Die KI-Fähigkeit hängt auch vom Modell ab, nicht nur vom Familiennamen.
+Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie die Pinbelegung, den Strombedarf, die Abmessungen, das Schnittstellen-Multiplexing und die Softwareunterstützung, bevor Sie ein Modul austauschen oder einen Träger eines Drittanbieters verwenden. Die KI-Fähigkeit hängt auch vom Modell ab, nicht nur vom Namen der Produktreihe.
 
 :::
 
@@ -86,10 +96,10 @@ Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie di
 
 | Modul | Passende Entwicklungsplattform | Zweck |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) | Industrielle Steuerung und Schnittstellenauswertung |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | Referenz für eingebettete Entwicklung und Trägerdesign |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | KI, Multimedia und Peripherieauswertung |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | Entwicklungsplattform basierend auf LM7 |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) | Industrielle Steuerung und Schnittstellenauswertung |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | Referenz für eingebettete Entwicklung und Trägerdesign |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | KI, Multimedia und Peripherieauswertung |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | Entwicklungsplattform basierend auf LM7 |
 
 **W3 ist eine LM7-basierte Entwicklungsplattform. Ein IO-Carrier ist keine weitere Rechenleistungsstufe.** Nach der Evaluierung können Sie einen speziellen Träger für Ihr Produkt entwerfen.
 
@@ -100,12 +110,12 @@ Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie di
 
 | Modell | Prozessor | Auswahlpriorität |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | Einstiegsmodell Linux, grundlegende Netzwerkfunktionen und einfache Anwendungen |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | Allgemeine Embedded-Entwicklung, Vernetzung und Peripherieerweiterung |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | Allgemeines Computing und Edge-KI mit einer 6 TOPS NPU |
-| [Sige6](./armsom-sige6) | Allwinner A733 | Eine Allwinner-Plattform, die unter Berücksichtigung ihres Software-Ökosystems ausgewählt wurde |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | Hochleistungsrechnen und KI im kompakten Format |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | Leistung und Hochgeschwindigkeitserweiterung, einschließlich dualem 2.5GbE- und PCIe 3.0-Speicher |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | Einstiegsmodell Linux, grundlegende Netzwerkfunktionen und einfache Anwendungen |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | Allgemeine Embedded-Entwicklung, Vernetzung und Peripherieerweiterung |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | Allgemeines Computing und Edge-KI mit einer 6 TOPS NPU |
+| [Sige6](/armsom-sige6) | Allwinner A733 | Eine Allwinner-Plattform, die unter Berücksichtigung ihres Software-Ökosystems ausgewählt wurde |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | Hochleistungsrechnen und KI im kompakten Format |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | Leistung und Hochgeschwindigkeitserweiterung, einschließlich dualem 2.5GbE- und PCIe 3.0-Speicher |
 
 **Modellnummern sind kein plattformübergreifendes Leistungsranking.** Sige6 verwendet Allwinner-Silizium und ist nicht einfach eine Leistungsstufe zwischen Sige5 und Sige7. Vergleichen Sie Abmessungen, Vernetzung und Erweiterung bei der Wahl zwischen Sige7S und Sige7. TOPS beschreibt theoretische Berechnungen mit einer bestimmten Genauigkeit; Die tatsächliche KI-Leistung hängt vom Modell, den unterstützten Operatoren, dem Speicher und der Bereitstellung ab.
 
@@ -114,9 +124,9 @@ Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie di
 <details>
 <summary>Industrielle und spezialisierte Anwendungen</summary>
 
-- **[Forge1](./armsom-forge1)**: RK3506J-basierte Plattform für HMI, Industrie-Gateways und Steuerterminals. Enthält RS485- und CAN-Schnittstellen; In der Dokumentation ist ein Betriebsbereich von −40°C bis 85°C angegeben.
-- **[P2pro](./armsom-p2pro)**: RK3308-basierte Plattform mit Schwerpunkt auf Audioschnittstellen, Sprach- und IoT-Anwendungen.
-- **[KVM](./armsom-kvm)**: Entwickelt für den netzwerkbasierten Tastatur-, Maus- und Videozugriff sowie die Fernverwaltung von Geräten.
+- **[Forge1](/armsom-forge1)**: RK3506J-basierte Plattform für HMI, Industrie-Gateways und Steuerterminals. Enthält RS485- und CAN-Schnittstellen; In der Dokumentation ist ein Betriebsbereich von −40°C bis 85°C angegeben.
+- **[P2pro](/armsom-p2pro)**: RK3308-basierte Plattform mit Schwerpunkt auf Audioschnittstellen, Sprach- und IoT-Anwendungen.
+- **[KVM](/armsom-kvm)**: Entwickelt für den netzwerkbasierten Tastatur-, Maus- und Videozugriff sowie die Fernverwaltung von Geräten.
 
 </details>
 
@@ -148,7 +158,7 @@ Eine passende Steckerform garantiert keine Austauschbarkeit. Überprüfen Sie di
 
 - **Lernen und Prototyping**: Linux Entwicklung, Programmierausbildung, Sensoren und Anwendungsbewertung.
 - **Networking und Multimedia**: Wählen Sie Ethernet-, Speicher- und Anzeigeschnittstellen für Gateways, Heimserver oder Digital Signage.
-- **Edge-KI**: Wählen Sie ein mit NPU ausgestattetes Modell für Ihre Arbeitslast aus und prüfen Sie dann die Betreiberunterstützung und Bereitstellungstools.
+- **Edge-KI**: Wählen Sie ein mit NPU ausgestattetes Modell für Ihre Arbeitslast aus und prüfen Sie dann die Unterstützung der Modelloperatoren und Bereitstellungstools.
 
 Sige1 und Sige3 decken Einstiegs- und allgemeine Embedded-Entwicklung ab. Sige5 kombiniert allgemeines Computing mit KI, während Sige6 die Allwinner A733-Plattform bietet. Sige7S betont kompakte Abmessungen; Sige7 bietet mehr Hochgeschwindigkeitsnetzwerke und Speichererweiterung.
 

@@ -9,18 +9,22 @@ image: /img/sige/sige7s-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Product Introduction: Sige7s 
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-Let's get to know Sige7s in 5 minutes.
+<ProductIntro model="sige7s" title="Product Introduction: Sige7s" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Overview</a><a href="#doc-section-2">Getting started</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Resources</a><a href="#doc-section-5">User manual</a><a href="#doc-section-6">Product Certificate</a></nav>
+Rockchip RK3588S octa-core processor · 6 TOPS NPU · Up to 32 GB of RAM
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Overview
 
@@ -57,24 +61,9 @@ The SoC supports up to 8K video decoding and 8K@30fps H.264/H.265 encoding; actu
 - **Weight**: 46.6g
 - **Size**: 92mm × 62mm x 14.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## Getting started
-
-<a href="./armsom-sige7s#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s User Manual</h2>
-            <p>How to get started with your Sige7s</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware
 
@@ -324,6 +313,8 @@ Pins 3/5 pass through U34, pins 32/40 through U35, and pins 8/10 through U36 (RS
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Resources
 
 ### Source Code
@@ -407,9 +398,11 @@ Pins 3/5 pass through U34, pins 32/40 through U35, and pins 8/10 through U36 (RS
   <span>Google Drive link</span>
 </a>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Official mirror
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](#2-programming-method-selection)📤
+ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](#2-choose-burning-method)📤
 
 #### Download
 
@@ -441,8 +434,15 @@ V1.1
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## User manual
-### 1. Preparation for getting started
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. Getting started {#1-preparation-for-getting-started}
 
 If a bootable system is already installed, prepare the power supply and choose how to access the board. To install a new system, choose eMMC or microSD and download the image for your board.
 
@@ -480,12 +480,56 @@ Plug the power into the port labeled "POWER IN", and make sure to use the correc
 | root | root | 
 | armsom | armsom | 
 
-### 2. Choose Burning Method
+#### Accessories {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Removable 64 GB eMMC module for Sige7S.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>Wiring and configuration for the 800 × 480 DSI display.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Flashing Options {#2-choose-burning-method}
+
+<FlashOptions model="sige7s" />
 ArmSoM-sige7s supports booting from eMMC or SD card. Below, we'll introduce two ways to flash the firmware onto eMMC or SD card, and how to erase the SPI Flash.
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
-#### 2.1 Flash the firmware to the eMMC
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.1 Flash eMMC via USB {#21-flash-the-firmware-to-the-emmc}
 - For Maskrom mode, use a jumper cap or a female-to-female Dupont wire to connect Maskrom to GND. For Loader mode, connect Recovery to GND the same way.
 - Connect the computer to the **upper port of the blue USB 3.0 stack** (the port farther from the circuit board) with a USB-A to USB-A data cable. Connect power to the USB-C port marked POWER IN.
 
@@ -529,7 +573,9 @@ ArmSoM-sige7s supports booting from eMMC or SD card. Below, we'll introduce two 
 </div>
 
 
-#### 2.2 Flash the firmware to the SD card
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2 Write the image to microSD using a card reader {#22-flash-the-firmware-to-the-sd-card}
 - Insert the SD card into the SD card reader, connect it to the computer, then double-click to run SD_Firmware_Tool.exe and follow steps ①②③:                                             
 
 <div className="sige7s-flash-figure">
@@ -541,7 +587,9 @@ ArmSoM-sige7s supports booting from eMMC or SD card. Below, we'll introduce two 
 </div>
 
 
-#### 2.3 Erase SPI Flash
+<span id="flash-erase" className="armsom-section-anchor" />
+
+#### 2.3 Erase SPI flash {#23-erase-spi-flash}
 - Sometimes you might encounter firmware upgrade failures or anomalies, or leftover boot data in the eMMC or SPI Nor Flash interfering with the startup of the new system. In such cases, we can try erasing the Flash data first to force the device into Maskrom mode, and then reload the firmware. You can do it as follows:                                         
 
 1. ① Open the burning tool RKDevTool, ② select Advanced Features, ③ choose the MiniLoaderAll.bin firmware, ④ click Download and wait for it to finish.
@@ -566,6 +614,8 @@ ArmSoM-sige7s supports booting from eMMC or SD card. Below, we'll introduce two 
 </div>
 
 
+
+## Interface and Performance Tests {#interface-performance-tests}
 
 ### 3. Interface usage
 
@@ -1513,46 +1563,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ## Supply Statement
 
 The ArmSoM-Sige7s will be produced at least until January 2034.
-
-## Accessories {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>Removable 64 GB eMMC module for Sige7S.</p>
-    </div>
-</div>
-</a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Wiring and configuration for the 800 × 480 DSI display.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Purchase Samples
 ArmSoM online shop: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

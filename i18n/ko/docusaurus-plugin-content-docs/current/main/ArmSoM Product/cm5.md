@@ -9,15 +9,23 @@ image: /img/cm/cm5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 제품 소개: ArmSoM-CM5 {#product-introduction-armsom-cm5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 개요</a><a href="#doc-section-2">사용설명서</a><a href="#doc-section-3">CM5 하드웨어</a><a href="#cm5-io">CM5-IO 개요</a><a href="#cm5-io-doc-section-1">CM5-IO 하드웨어</a><a href="#doc-section-4">자원</a><a href="#cm5-certificates">제품 인증서</a></nav>
+<span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
+
+<ProductIntro model="cm5" title="제품 소개: ArmSoM-CM5" />
+
+5분 안에 ArmSoM-CM5를 살펴보세요.
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM5 개요 {#overview}
 
@@ -96,6 +104,8 @@ ArmSoM-CM5 v1.2의 핀 21에 문제가 있는데 v1.3에서는 수정되었습�
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM5 하드웨어 {#hardware}
 
@@ -407,7 +417,11 @@ cm5-io 보드는 12V DC 전원 공급 장치를 사용합니다.
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 자원 {#resources}
+
+### SDK 소스 코드 {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -471,7 +485,7 @@ cm5-io 보드는 12V DC 전원 공급 장치를 사용합니다.
 
 ### 공식 이미지 {#official-image}
 
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](/getting-start/flash-img)📤
 
 #### 다운로드 {#download}
 
@@ -544,6 +558,8 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 <span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
 
 ### CM5-IO 리소스 {#cm5-io-resources}
+
+#### SDK 소스 코드 {#cm5-io-sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -620,7 +636,7 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 
 #### 공식 이미지 {#cm5-io-official-images}
 
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](/getting-start/flash-img)📤
 
 ##### 다운로드 {#cm5-io-download}
 
@@ -694,6 +710,8 @@ cm5-io 개발 키트에 대한 회로도, PCB, DXF 및 기타 하드웨어 문�
 </div>
 
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## CM5 사용자 매뉴얼 {#cm5-manual}
 
 <span id="cm5-io-doc-section-3" className="armsom-section-anchor" />
@@ -727,19 +745,68 @@ ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작�
 
 CM5-IO의 DC 배럴 잭에 중앙이 양극인 12 V DC 어댑터를 연결하세요.
 
-#### 깜박이는 방법 선택 {#cm5-io-choosing-a-flashing-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>시스템 이미지 플래싱</h2>
-            </div>
-        </div>
-    </a>
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### 액세서리 {#accessories}
+
+ArmSoM-CM5-IO용으로 설계된 공식 액세서리는 컴퓨터에서 최적의 성능을 얻을 수 있도록 돕기 위해 만들어졌습니다.
+
+<div class="cards cards--two-column">
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>디스플레이-10-HD</h2>
+        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 이상적인 10.1인치 터치스크린 디스플레이입니다.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>카메라 모듈 1</h2>
+        <p>OV13850 센서와 호환되는 카메라 모듈 1은 저전력 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>카메라 모듈 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>CM5 / CM7S용 방열판 및 팬 키트입니다.</p>
+    </div>
+</div>
+</a>
+</div>
+
+#### 이미지 기록 방법 {#cm5-io-choosing-a-flashing-method}
+
+<FlashOptions model="cm5" />
+
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 <span id="cm5-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -791,7 +858,7 @@ armsom@armsom:~$ ip a
 CM5 키트가 시작된 후 IP 주소를 확인하는 세 가지 방법이 있습니다.
 
 - HDMI 모니터를 연결하고 시스템에 로그인한 뒤 터미널을 이용해 `ip a` IP 주소를 확인하는 명령입니다.
-- 연결하다 [디버그 직렬 포트](#디버깅 직렬 포트) 터미널을 사용하여 `ip a` IP 주소를 확인하는 명령입니다.
+- 연결하다 [디버그 직렬 포트](#cm5-io-debugging-serial-port) 터미널을 사용하여 `ip a` IP 주소를 확인하는 명령입니다.
 - 디버그 직렬 포트나 HDMI 모니터가 없는 경우 라우터의 관리 인터페이스를 통해 CM5 키트의 이더넷 포트의 IP 주소를 확인할 수도 있습니다. 그러나 때로는 IP 주소가 라우터에 표시되지 않을 수도 있습니다. IP 주소가 표시되지 않으면 다음과 같이 문제를 해결하십시오.
     - 먼저 Linux 시스템이 정상적으로 시작되었는지 확인하세요. CM5 키트의 녹색 표시등이 계속 켜져 있으면 일반적으로 올바르게 시작된 것입니다.
     - 이더넷 케이블이 제대로 연결되어 있는지 확인하거나 다른 케이블을 사용해 보십시오.
@@ -1424,63 +1491,6 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 
 ArmSoM-CM5는 적어도 8월 2034까지 생산됩니다.
 
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## 액세서리 {#accessories}
-
-ArmSoM-CM5-IO용으로 설계된 공식 액세서리는 컴퓨터에서 최적의 성능을 얻을 수 있도록 돕기 위해 만들어졌습니다.
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>디스플레이-10-HD</h2>
-        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 이상적인 10.1인치 터치스크린 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>카메라 모듈 1</h2>
-        <p>OV13850 센서와 호환되는 카메라 모듈 1은 저전력 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>카메라 모듈 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 능동 냉각 키트</h2>
-        <p>CM5 / CM7S용 방열판 및 팬 키트입니다.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## 샘플 구매 {#purchase-samples}
 
 ArmSoM 공식 웹사이트: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1558,4 +1568,3 @@ OEM 및 ODM의 경우 다음 연락처로 문의하세요. sales@armsom.org
 효과적인 냉각 조치가 없으면 메인 칩의 표면 온도가 60도를 초과할 수 있습니다. 장치를 취급할 때 화상을 방지하기 위해 SoC 및 주변 전력 인덕터에 직접 닿지 않도록 하십시오. 과열로 이어질 수 있는 국부적인 열 축적을 방지하기 위해 작동 중에 환경의 환기가 잘 되는지 확인하십시오. 또한 직사광선이 닿는 곳에 장치를 두지 마십시오. 공식 중에서 선택하는 것이 좋습니다. [전용 방열판](./sige-active-cooling-kit#cm5-cm7s)또는 특정 사용 조건에 따라 타사 냉각 키트를 사용하여 최적의 냉각 성능을 보장합니다.
 
 :::
-

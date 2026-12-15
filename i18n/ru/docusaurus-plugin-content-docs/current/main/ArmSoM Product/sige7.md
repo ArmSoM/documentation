@@ -9,18 +9,24 @@ image: /img/sige/sige7-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Введение продукта: Sige7  {#product-introduction-sige7}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige7" className="armsom-section-anchor" />
+
+<ProductIntro model="sige7" title="Введение продукта: Sige7" />
 
 Давайте познакомимся с Sige7 за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Сертификат продукта</a><a href="#doc-section-6">Заявление о поставках</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор {#overview}
 
@@ -86,6 +92,8 @@ Sige 7 применяется для различных приложений, т
 
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -426,6 +434,8 @@ Sige 7 применяется для различных приложений, т
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### готовая система рук {#arm-systemready}
@@ -509,7 +519,7 @@ Sige 7 применяется для различных приложений, т
 
 ### Официальное изображение {#official-image}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](/getting-start/flash-img)📤
 
 #### Скачать {#download}
 
@@ -612,123 +622,6 @@ V1.1
 
 :::
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Сертификат продукта {#product-certificate}
-
-### CE/FCC/РоХС {#ce--fcc--rohs}
-
-![sige7-sige7-ce-fc-rohs](/img/sige/sige7-ce-fc-rohs.jpeg)
-
-<div className="armsom-image-caption">sige7-sige7-ce-fc-rohs</div>
-
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Заявление о поставках {#supply-statement}
-
-ArmSoM-Sige7 будут производиться как минимум до 2034 января.
-
-## Аксессуары {#accessories}
-
-Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 1</h2>
-        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-HD</h2>
-        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Чехол Sige DIY 1</h2>
-        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения</h2>
-        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Приобретение образцов  {#purchase-samples}
-ArmSoM интернет-магазин: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
- 
-ArmSoM Интернет-магазин Алиэкспресс: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html) 
-
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
-
-## Что другие говорят о Sige7? {#what-do-others-say-about-the-sige7}
-
-- [рука](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR адаптирован для удовлетворения потребностей встроенной экосистемы Linux/BSD в системах на базе встроенных SoC Arm.
-- [cnx-программное обеспечение](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 — тонкий Rockchip RK3588 SBC с двумя 2.5GbE, M.2 NVMe хранилищем, HDMI 2.1 и другими
-- [блокнотпроверка](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 дебютирует как новый одноплатный компьютер размера Pico-ITX с видеовыходами 8K
-- [лилипутация](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): плата маршрутизатора ArmSoM-Sige7 теперь доступна по цене 165 долларов США (процессор RK3588, двойной Ethernet 2.5 Gb, WiFi 6 и BT 5.2)
-- [Итсфосс](https://itsfoss.com/arosom-sige7-review/): Этот SBC посрамляет Raspberry Pi 5
-- [лаборатория электроники](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Обзор ArmSom Sige7 — A Rockchip RK3588 SBC с двумя 2.5GbE Ethernet, NVMe хранилищем и тройным выходом дисплея
-- [магазинМехатроника](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Армсом Sige7 рецензия
-- [ск](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Армсом Sige7 
-- [Технически не уверен](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 против Raspberry Pi 5: Великая битва за одиночную плату – кто правит верховно?
-- [хабр](https://habr.com/ru/companies/selectel/articles/774782/): одна плата, поддерживающая 32 GB ОЗУ. Что это за устройство?
-- [Платима Тинкерс](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 и Sige7 — лучший ARM SBC, который я когда-либо тестировал!
-- [sbc сравнить](https://sbc.compare/18-armsom-sige7-8gb): Sige7 Сравнение эталонов на sbc.compare
-
-## Вариант использования {#use-case}
-
-- [Оптимизация Rockchip RK3588 SBC для Frigate NVR: разгрузка CPU, GPU, NPU и VPU.](https://medium.com/@beegeenz/optimising-the-rockchip-rk3588-sbc-for-frigate-nvr-cpu-gpu-npu-and-vpu-offloading-ee226ee85cf1): Оптимизация Rockchip RK3588 SBC для Frigate NVR: разгрузка CPU, GPU, NPU и VPU.
-
-
-## Примечания {#notes}
-
-:::caution
-осторожно [Электростатическая защита]
-1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
-2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
-3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
-4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
-5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
-6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
-7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
-
-:::
-
-:::danger [Управление теплом]
-
-Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -737,6 +630,8 @@ OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
 Полное руководство по семейству Sige приведено ниже. Интерфейсы различаются в зависимости от модели; используйте характеристики оборудования на этой странице, чтобы выбрать соответствующие разделы. Оригинальные этикетки моделей и примеры сохраняются.
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige7 Руководство пользователя {#sige-manual-sige-family-user-manual}
 
@@ -794,7 +689,7 @@ OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Изображение мигает</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Способы записи образа</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -833,22 +728,64 @@ OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
 
 Вставьте источник питания в порт с надписью «PD Only». Пожалуйста, убедитесь, что используете правильный порт!
 
+#### Аксессуары {#accessories}
+
+Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 1</h2>
+        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-HD</h2>
+        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Чехол Sige DIY 1</h2>
+        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения</h2>
+        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Изображение мигает {#sige-manual-image-flashing}
+### Способы записи образа {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1597,3 +1534,69 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Сертификат продукта {#product-certificate}
+
+### CE/FCC/РоХС {#ce--fcc--rohs}
+
+![sige7-sige7-ce-fc-rohs](/img/sige/sige7-ce-fc-rohs.jpeg)
+
+<div className="armsom-image-caption">sige7-sige7-ce-fc-rohs</div>
+
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Заявление о поставках {#supply-statement}
+
+ArmSoM-Sige7 будут производиться как минимум до 2034 января.
+
+## Приобретение образцов  {#purchase-samples}
+ArmSoM интернет-магазин: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
+
+ArmSoM Интернет-магазин Алиэкспресс: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html)
+
+ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+
+## Что другие говорят о Sige7? {#what-do-others-say-about-the-sige7}
+
+- [рука](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR адаптирован для удовлетворения потребностей встроенной экосистемы Linux/BSD в системах на базе встроенных SoC Arm.
+- [cnx-программное обеспечение](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 — тонкий Rockchip RK3588 SBC с двумя 2.5GbE, M.2 NVMe хранилищем, HDMI 2.1 и другими
+- [блокнотпроверка](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 дебютирует как новый одноплатный компьютер размера Pico-ITX с видеовыходами 8K
+- [лилипутация](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): плата маршрутизатора ArmSoM-Sige7 теперь доступна по цене 165 долларов США (процессор RK3588, двойной Ethernet 2.5 Gb, WiFi 6 и BT 5.2)
+- [Итсфосс](https://itsfoss.com/arosom-sige7-review/): Этот SBC посрамляет Raspberry Pi 5
+- [лаборатория электроники](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Обзор ArmSom Sige7 — A Rockchip RK3588 SBC с двумя 2.5GbE Ethernet, NVMe хранилищем и тройным выходом дисплея
+- [магазинМехатроника](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Армсом Sige7 рецензия
+- [ск](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Армсом Sige7
+- [Технически не уверен](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 против Raspberry Pi 5: Великая битва за одиночную плату – кто правит верховно?
+- [хабр](https://habr.com/ru/companies/selectel/articles/774782/): одна плата, поддерживающая 32 GB ОЗУ. Что это за устройство?
+- [Платима Тинкерс](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 и Sige7 — лучший ARM SBC, который я когда-либо тестировал!
+- [sbc сравнить](https://sbc.compare/18-armsom-sige7-8gb): Sige7 Сравнение эталонов на sbc.compare
+
+## Вариант использования {#use-case}
+
+- [Оптимизация Rockchip RK3588 SBC для Frigate NVR: разгрузка CPU, GPU, NPU и VPU.](https://medium.com/@beegeenz/optimising-the-rockchip-rk3588-sbc-for-frigate-nvr-cpu-gpu-npu-and-vpu-offloading-ee226ee85cf1): Оптимизация Rockchip RK3588 SBC для Frigate NVR: разгрузка CPU, GPU, NPU и VPU.
+
+
+## Примечания {#notes}
+
+:::caution
+осторожно [Электростатическая защита]
+1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
+2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
+3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
+4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
+5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
+6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
+7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
+
+:::
+
+:::danger [Управление теплом]
+
+Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
+
+:::

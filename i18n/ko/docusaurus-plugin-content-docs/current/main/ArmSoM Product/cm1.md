@@ -9,13 +9,19 @@ slug: /armsom-cm1
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM1 및 CM1-IO 개발 키트 {#armsom-cm1-and-cm1-io-development-kit}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Page shortcuts"><a href="#hardware-information">사양</a><a href="#development-resources">다운로드</a><a href="#user-manual">시작하기</a><a href="#interface-usage">인터페이스</a></nav>
+<span id="armsom-cm1-and-cm1-io-development-kit" className="armsom-section-anchor" />
+
+<ProductIntro model="cm1" title="ArmSoM-CM1 및 CM1-IO 개발 키트" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 제품소개 {#11-product-introduction}
 
@@ -44,6 +50,8 @@ ArmSoM-CM1 키트 개발 제품군은 다음을 제공합니다. **풀스택 Lin
 ## 응용 분야 {#12-application-areas}
 
 RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Machine Interface), 산업 정보 및 데이터 처리 등 다양한 분야에 걸쳐 폭넓게 적용됩니다.
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## 하드웨어 정보 {#hardware-information}
 
@@ -239,6 +247,8 @@ RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Mac
 우리는 최고의 제품은 사용자와의 깊은 대화에서 나온다고 늘 믿어왔습니다. ArmSoM-CM1 문서에서 개선이 필요한 부분을 예리하게 찾아내고 적극적으로 구축한 오픈 소스 커뮤니티의 실무자에게 감사드립니다. 
 [ArmSoM CM1 — 클로드 코드 플러그인](https://github.com/savaughn/armsom) 이를 통해 사용자는 ArmSoM-CM1의 FLEXBUS 매핑을 더 쉽게 명확하게 이해할 수 있습니다.
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 개발 리소스 {#development-resources}
 
 ### SDK 소스 코드 {#sdk-source-code}
@@ -256,9 +266,11 @@ RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Mac
     </a>
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### 공식 이미지 {#official-images}
 
-ArmSoM 팀은 공식 CM1 운영 체제의 기반으로 Buildroot를 사용합니다. [시스템 이미지를 플래시하는 방법은 무엇입니까?](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM 팀은 공식 CM1 운영 체제의 기반으로 Buildroot를 사용합니다. [시스템 이미지를 플래시하는 방법은 무엇입니까?](/getting-start/flash-img)📤
 
 다음 시스템은 ArmSoM에 의해 테스트되고 검증되었습니다.
 
@@ -314,6 +326,8 @@ CM1 회로도, DXF 파일 및 기타 하드웨어 리소스를 받으세요.
 </a>
 </div>
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## 사용설명서 {#user-manual}
 
 :::tip
@@ -321,6 +335,8 @@ CM1 회로도, DXF 파일 및 기타 하드웨어 리소스를 받으세요.
 다음 텍스트는 CM1 키트를 사용하여 CM1+CM1-IO를 나타냅니다.
 
 :::
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### 도구 준비 {#tool-preparation}
 
@@ -335,24 +351,33 @@ CM1 회로도, DXF 파일 및 기타 하드웨어 리소스를 받으세요.
 
 ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
 
-CM1 모듈만 사용하는 경우에는 모듈의 USB-C 포트에 5 V를 공급할 수 있습니다.
+#### 액세서리 {#accessories}
 
-### 연소방식 선택 {#selection-of-burning-method}
+ArmSoM-CM1 키트용으로 디자인된 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕는 것을 목표로 합니다.
+
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>시스템 이미지</h2>
-            </div>
-        </div>
-    </a>
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
+    </div>
+    <div class="card-content">
+        <h2>디스플레이-7-hd</h2>
+        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 적합한 7인치 터치스크린 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
 </div>
 
+### 전원 {#power-supply}
 
-## 인터페이스 사용법 {#interface-usage}
+키트를 사용할 때는 CM1-IO 캐리어 보드의 DC 배럴 잭에 12 V 직류 전원을 연결합니다. CM1 모듈만 사용하는 경우에는 모듈의 USB-C 포트에 5 V를 공급할 수 있습니다.
+
+### 이미지 기록 방법 {#selection-of-burning-method}
+
+<FlashOptions model="cm1" />
+
+## 인터페이스 및 성능 테스트 {#interface-usage}
 
 CM1 키트를 처음 사용하시는 경우, 각 제품의 사용법을 숙지하시기 바랍니다. [하드웨어 인터페이스](#cm1-io-hardware-interface).
 
@@ -602,24 +627,6 @@ aplay /userdata/t.wav
 ## 제품 수명 설명 {#product-longevity-statement}
 
 ArmSoM~CM1는 최소 7월 2035까지 생산됩니다.
-
-## 액세서리 {#accessories}
-
-ArmSoM-CM1 키트용으로 디자인된 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕는 것을 목표로 합니다.
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>디스플레이-7-hd</h2>
-        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 적합한 7인치 터치스크린 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 샘플 구매 {#purchase-samples}
 

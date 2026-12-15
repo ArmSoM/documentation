@@ -7,6 +7,8 @@ description: "Sige Family ユーザー マニュアルの公式 ArmSoM 技術文
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Sige ファミリー ユーザーマニュアル  {#sige-family-user-manual}
 
 Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的な使用法と、ArmSoM-Sige🚀 の使用を開始するために必要な準備を理解するのに役立ちます。
@@ -63,7 +65,7 @@ Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的�
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">はじめに</a><a href="#doc-section-2">画像の書き込み</a><a href="#doc-section-3">インターフェースの使用法</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">はじめに</a><a href="#doc-section-2">書き込み方法の選択</a><a href="#doc-section-3">インターフェースの使用法</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ Class 10 の 8 GB カード、開発用の 32 GB カード、連続運転用の�
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## 画像の書き込み {#image-flashing}
+## 書き込み方法の選択 {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>フラッシュ システム イメージ</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

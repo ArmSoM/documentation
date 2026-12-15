@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# 제품소개 {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="P2pro 제품 소개" />
 
 5분 안에 P2pro에 대해 알아보세요.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">개요</a><a href="#doc-section-2">하드웨어</a><a href="#doc-section-3">자원</a><a href="#doc-section-4">사용설명서</a><a href="#doc-section-5">샘플 구매</a><a href="#doc-section-6">다른 사람들은 P2 pro에 대해 뭐라고 말합니까?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## 개요 {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### 개요 {#overview}
 
 ArmSoM-P2pro는 64비트 쿼드 코어 ARM Cortex-A35 프로세서, USB, 이더넷, 블루투스, 무선 연결 및 음성 감지 엔진이 탑재된 Rockchip RK3308B-S로 구동됩니다. 풍부한 오디오 인터페이스(예: MIC/PDM/SPDIF/I2S),RK3308는 IoT 및 음성 애플리케이션에 이상적인 제품입니다. ArmSoM-p2pro는 512MB DDR3 RAM을 사용하고 운영 체제 저장소로 eMMC(옵션) 또는 SD 카드를 사용합니다.
 
@@ -44,6 +48,8 @@ ArmSoM-P2pro는 64비트 쿼드 코어 ARM Cortex-A35 프로세서, USB, 이더�
 - **크기**: 52.5mm × 65mm 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## 하드웨어 {#hardware}
 
@@ -157,6 +163,8 @@ P2pro의 PoE 모듈과 eMMC 모듈은 옵션 액세서리입니다.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 자원 {#resources}
 
 ### 소스 코드 {#source-code}
@@ -177,7 +185,7 @@ P2pro의 PoE 모듈과 eMMC 모듈은 옵션 액세서리입니다.
 
 ### 공식 이미지 {#official-image}
 
-ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미지를 플래시하는 방법](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미지를 플래시하는 방법](/getting-start/flash-img)📤
 
 #### 다운로드 {#download}
 
@@ -253,6 +261,8 @@ v1.0은 내부 버전입니다(지금은 공개하지 않음)
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## 사용설명서 {#user-manual}
 
 P2pro 사용자 매뉴얼은 사용자가 P2pro에 필요한 기본적인 사용법과 준비 작업을 이해할 수 있도록 도와줍니다. 
@@ -283,25 +293,15 @@ ArmSoM이 시험한 SanDisk 카드는 8 GB Class 10, 개발용 32 GB microSD, �
 | Wi-Fi / Bluetooth | 내장 AP6256이 802.11a/b/g/n/ac 및 Bluetooth 5.0을 지원합니다. |
 | 오디오 출력 | 3.5 mm 헤드폰 또는 오디오 케이블과 앰프 내장 스피커. |
 
-### 이미지 깜박임  {#image-flashing}
+### 이미지 기록 방법 {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>플래시 시스템 이미지</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 ### 인터페이스 설정  {#interface-setup}
 
-ArmSoM-P2pro를 처음 사용하는 경우 다음 사항을 숙지하세요. [주변기기 인터페이스](#하드웨어 인터페이스) 먼저 다음 내용을 더 잘 이해하세요.
+ArmSoM-P2pro를 처음 사용하는 경우 다음 사항을 숙지하세요. [주변기기 인터페이스](#hardware-interface) 먼저 다음 내용을 더 잘 이해하세요.
 
 #### 100M 이더넷   {#100m-ethernet}
 

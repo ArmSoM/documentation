@@ -20,7 +20,10 @@
   border: 1px solid var(--flash-border);
   border-radius: .75rem;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
+.panel { display: flex; flex-direction: column; }
+.panel .heading { flex: 1; }
 .heading, .options a {
   display: flex;
   align-items: center;
@@ -54,7 +57,7 @@
   color: var(--flash-accent);
   flex: none;
 }
-.text { line-height: 1.4; }
+.text { min-width: 0; line-height: 1.4; }
 .text strong {
   font-size: 1.025rem;
   color: var(--ifm-heading-color);

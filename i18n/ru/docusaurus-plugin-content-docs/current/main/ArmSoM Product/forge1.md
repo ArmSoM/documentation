@@ -9,17 +9,23 @@ image: /img/forge/forge1-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Forge1 Знакомство с продуктом {#forge1-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="forge1-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="forge1" title="Forge1 Знакомство с продуктом" />
 
 Давайте познакомимся с Forge1 за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Информация об оборудовании</a><a href="#doc-section-3">Ресурсы для разработки</a><a href="#doc-section-4">Руководство пользователя</a><a href="#doc-section-5">Изображение мигает</a><a href="#doc-section-6">Использование интерфейса</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор   {#overview}
 Forge1​​ — это продукт промышленного уровня, работающий на базе трёхъядерного прикладного процессора RK3506J Cortex-A7​​. Работая в диапазоне температур от -40℃ до 85℃​​, он специально разработан для промышленных шлюзов, HMI (человеко-машинных интерфейсов), ПЛК (программируемых логических контроллеров), портативных POS-устройств (точек продаж) и приложений отображения/управления бытовой техникой.
@@ -32,8 +38,23 @@ Forge1​​ — это продукт промышленного уровня, 
 
 <div className="armsom-image-caption">ArmSoM-Forge1</div>
 
+## Руководство пользователя Forge1 {#forge1-user-manual}
+
+<a href="#product-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📝</i>
+        </div>
+        <div class="content">
+            <h2>Руководство пользователя Forge1</h2>
+            <p>Как начать работу со своим Forge1</p>
+        </div>
+    </div>
+</a>
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Информация об оборудовании   {#hardware-information}
 
@@ -182,6 +203,8 @@ Forge1​​ — это продукт промышленного уровня, 
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы для разработки   {#development-resources}
 
 ### Исходный код SDK   {#sdk-source-code}
@@ -199,9 +222,11 @@ Forge1​​ — это продукт промышленного уровня, 
     </a>  
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Официальное изображение {#official-image}
 
-ArmSoM упорядочивает свои официальные изображения по доскам. На Google Диске откройте `ArmSoM-Forge1/software` чтобы найти Forge1 изображений. [Руководство по перепрошивке изображения](https://docs.armsom.org/getting-start/flash-img)
+ArmSoM упорядочивает свои официальные изображения по доскам. На Google Диске откройте `ArmSoM-Forge1/software` чтобы найти Forge1 изображений. [Руководство по перепрошивке изображения](/getting-start/flash-img)
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" className="btn">
   <span>Ссылка на Google Диск</span>
@@ -263,7 +288,11 @@ ArmSoM упорядочивает свои официальные изображ
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Руководство пользователя   {#user-manual}
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### Подготовка инструментов {#tools-preparation}
 
@@ -282,26 +311,32 @@ ArmSoM упорядочивает свои официальные изображ
 | Последовательная консоль | Кабель USB–TTL для просмотра журнала загрузки и доступа к консоли. |
 | Проводная сеть | Кабель Ethernet для подключения Forge1 к маршрутизатору или коммутатору. |
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Изображение мигает {#image-flashing}
+#### Аксессуары {#accessories}
+Мы разработали официальный аксессуар ArmSoM-Sige​​, который поможет вам добиться оптимальной производительности вашего компьютера.
 
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
+  <a href="./armsom-display-7-hd" class="card-link">
+    <div class="card">
+      <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
+      </div>
+      <div class="card-content">
+        <h2>Дисплей-7-HD</h2>
+        <p>Сенсорный дисплей размером 7 дюймов, предназначенный для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+      </div>
+    </div>
+  </a>
 </div>
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+### Способы записи образа {#image-flashing}
+
+<FlashOptions model="forge1" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 
-## Использование интерфейса   {#interface-usage}
+## Проверка интерфейсов и производительности {#interface-usage}
 
 Если вы впервые используете продукт ArmSoM-Forge1, ознакомьтесь с его аппаратными интерфейсами, чтобы лучше понять последующее содержимое.  
 
@@ -457,25 +492,12 @@ ip link set can0 up
   candump can0 &  
   ```  
 
+## Сертификат продукта {#product-certificate}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
 ## Доступность   {#availability}
-Модель **Forge1** будет оставаться в производстве, по крайней мере, до тех пор, пока **Май 2035**.  
-
-## Аксессуары {#accessories}
-Мы разработали официальный аксессуар ArmSoM-Sige​​, который поможет вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards">  
-  <a href="./armsom-display-7-hd" class="card-link">  
-    <div class="card">  
-      <div class="card-image">  
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>  
-      <div class="card-content">  
-        <h2>Дисплей-7-HD</h2>  
-        <p>Сенсорный дисплей размером 7 дюймов, предназначенный для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>  
-      </div>  
-    </div>  
-  </a>  
-</div>  
+Модель **Forge1** будет оставаться в производстве, по крайней мере, до тех пор, пока **Май 2035**.
 
 ## Приобретение образцов {#purchase-samples}
 ArmSoM Официальный сайт: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)

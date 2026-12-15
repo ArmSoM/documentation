@@ -9,15 +9,23 @@ image: /img/cm/cm5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Введение продукта: ArmSoM-CM5 {#product-introduction-armsom-cm5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Обзор</a><a href="#doc-section-2">Руководство пользователя</a><a href="#doc-section-3">CM5 Аппаратное обеспечение</a><a href="#cm5-io">Обзор CM5-IO</a><a href="#cm5-io-doc-section-1">CM5-IO Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#cm5-certificates">Сертификаты продукции</a></nav>
+<span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
+
+<ProductIntro model="cm5" title="Введение продукта: ArmSoM-CM5" />
+
+Познакомьтесь с ArmSoM-CM5 за 5 минут.
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM5 Обзор {#overview}
 
@@ -96,6 +104,8 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM5 Аппаратное обеспечение {#hardware}
 
@@ -407,7 +417,11 @@ CM5-IO — это плата ввода-вывода для ArmSoM CM5 разм�
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
+
+### Исходный код SDK {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -471,7 +485,7 @@ CM5-IO — это плата ввода-вывода для ArmSoM CM5 разм�
 
 ### Официальное изображение {#official-image}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](/getting-start/flash-img)📤
 
 #### Скачать {#download}
 
@@ -544,6 +558,8 @@ ArmSoM предоставляет следующие официальные об
 <span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
 
 ### CM5-IO Ресурсы {#cm5-io-resources}
+
+#### Исходный код SDK {#cm5-io-sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -620,7 +636,7 @@ ArmSoM предоставляет следующие официальные об
 
 #### Официальные изображения {#cm5-io-official-images}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](/getting-start/flash-img)📤
 
 ##### Скачать {#cm5-io-download}
 
@@ -694,6 +710,8 @@ ArmSoM предоставляет следующие официальные об
 </div>
 
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## CM5 Руководство пользователя {#cm5-manual}
 
 <span id="cm5-io-doc-section-3" className="armsom-section-anchor" />
@@ -727,19 +745,68 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 Подключите блок питания 12 В постоянного тока к круглому разъёму на CM5-IO. Центральный контакт — положительный.
 
-#### Выбор метода перепрошивки {#cm5-io-choosing-a-flashing-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Перепрошивка образа системы</h2>
-            </div>
-        </div>
-    </a>
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Аксессуары {#accessories}
+
+Официальные аксессуары, разработанные для ArmSoM-CM5-IO, призваны помочь вам добиться оптимальной производительности вашего компьютера.
+
+<div class="cards cards--two-column">
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-HD</h2>
+        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 1</h2>
+        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 2</h2>
+        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения ArmSoM</h2>
+        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+#### Способы записи образа {#cm5-io-choosing-a-flashing-method}
+
+<FlashOptions model="cm5" />
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 <span id="cm5-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -791,7 +858,7 @@ armsom@armsom:~$ ip a
 После запуска комплекта CM5 есть три способа проверить IP-адрес:
 
 - Подключите монитор HDMI, войдите в систему и используйте терминал для входа в систему. `ip a` Команда для проверки IP-адреса.
-- Подключите [отладка последовательного порта](#Debugging Serial Port) и используйте терминал для входа в `ip a` Команда для проверки IP-адреса.
+- Подключите [отладка последовательного порта](#cm5-io-debugging-serial-port) и используйте терминал для входа в `ip a` Команда для проверки IP-адреса.
 - Если у вас нет последовательного порта отладки или монитора HDMI, вы также можете проверить IP-адрес Ethernet-порта комплекта CM5 через интерфейс управления маршрутизатора. Однако иногда IP-адрес может быть не виден на маршрутизаторе. Если IP-адрес не отображается, устраните неполадку следующим образом:
     - Сначала проверьте, нормально ли запустилась система Linux. Если зеленый свет на комплекте CM5 горит постоянно, в целом он запустился правильно.
     - Проверьте надежность подключения кабеля Ethernet или попробуйте другой кабель.
@@ -1424,63 +1491,6 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 
 ArmSoM-CM5 будут производиться как минимум до августа 2034.
 
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Аксессуары {#accessories}
-
-Официальные аксессуары, разработанные для ArmSoM-CM5-IO, призваны помочь вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-HD</h2>
-        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 1</h2>
-        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 2</h2>
-        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения ArmSoM</h2>
-        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## Приобретение образцов {#purchase-samples}
 
 ArmSoM Официальный сайт: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1560,4 +1570,3 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [выделенный радиатор](./sige-active-cooling-kit#cm5-cm7s)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
 
 :::
-

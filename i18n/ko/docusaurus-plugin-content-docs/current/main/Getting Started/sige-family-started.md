@@ -7,6 +7,8 @@ description: "Sige 제품군 사용자 설명서에 대한 공식 ArmSoM 기술 
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Sige 제품군 사용 설명서  {#sige-family-user-manual}
 
 Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmSoM-Sige🚀 사용을 시작하는 데 필요한 준비 사항을 이해하는 데 도움이 됩니다.
@@ -63,7 +65,7 @@ Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmS
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">시작하기</a><a href="#doc-section-2">이미지 깜박임</a><a href="#doc-section-3">인터페이스 사용법</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">시작하기</a><a href="#doc-section-2">이미지 기록 방법</a><a href="#doc-section-3">인터페이스 사용법</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmS
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## 이미지 깜박임 {#image-flashing}
+## 이미지 기록 방법 {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>플래시 시스템 이미지</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

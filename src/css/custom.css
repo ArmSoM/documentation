@@ -631,7 +631,8 @@
 .navbar-sidebar__items { padding: .75rem; }
 @media (min-width:997px) and (max-width:1200px) {
  .navbar { padding-left: .75rem; padding-right: .75rem; }
- .navbar__brand { margin-right: .4rem; }
+ .navbar__brand { flex-shrink: 0; margin-right: .4rem; }
+ .navbar .DocSearch-Button-Keys { display: none; }
  .navbar__logo { width: 116px; }
  .navbar__link { padding: .5rem .45rem; font-size: .85rem; }
  .navbar__items--right { gap: .15rem; }
@@ -813,8 +814,8 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
 .sige5-dsi-wiring { max-width: 720px; margin: 1.25rem auto; }
 .sige5-dsi-wiring img { display: block; width: 100%; height: auto; border-radius: 6px; }
 
-/* A single route into each task on the Chinese home page. */
-.docs-intro { container-type: inline-size; }
+/* Shared homepage introduction and navigation. */
+.docs-intro { container-type: inline-size; padding-block: .25rem; overflow-wrap: anywhere; }
 .docs-intro h1 {
   margin: .5rem 0 .65rem;
   font-size: clamp(1.75rem, 1.2rem + 1.45vw, 2.625rem);
@@ -827,6 +828,7 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
   font-weight: 650;
   line-height: 1.5;
   letter-spacing: .04em;
+  text-wrap: balance;
 }
 .docs-intro .armsom-eyebrow span {
   margin-inline-end: .4em;
@@ -854,6 +856,10 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
   .docs-intro__highlights { font-size: .8125rem; column-gap: .65rem; }
   .docs-intro__highlights > span + span { padding-inline-start: .65rem; }
 }
+@container (max-width: 39rem) {
+  .docs-intro__highlights:not(:lang(zh)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .docs-intro__highlights:not(:lang(zh)) > span + span { border: 0; padding: 0; }
+}
 @container (max-width: 21rem) {
   .docs-intro h1 { font-size: clamp(1.45rem, 8.1cqi, 1.75rem); }
   .docs-intro__highlights { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; }
@@ -862,7 +868,7 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
 .docs-tasks {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 1.4rem 0;
+  margin: .75rem 0;
   gap: .75rem;
 }
 @container (max-width: 43rem) {
@@ -872,8 +878,11 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
 }
 .docs-tasks a {
   display: grid;
+  align-content: start;
+  min-width: 0;
+  hyphens: auto;
   gap: .2rem;
-  padding: 1rem;
+  padding: .625rem 1rem;
   border-radius: .75rem;
   border: 1px solid var(--preview-edge);
   color: var(--ifm-heading-color);
@@ -890,19 +899,25 @@ body:has(.theme-doc-markdown) .markdown :is(details,blockquote,.alert) {overflow
   stroke-linejoin: round;
 }
 .docs-tasks small { color: var(--ifm-color-emphasis-700); font-size: .8375rem; }
+.docs-tasks strong { line-height: 1.35; }
+.docs-tasks:not(:lang(zh)) a { padding-inline: clamp(.5rem, 1.5cqi, 1rem); }
 @container (max-width: 27rem) {
-  .docs-intro .docs-tasks { margin-block: 1rem; gap: .5rem; }
+  .docs-intro .docs-tasks { gap: .5rem; }
   .docs-intro .docs-tasks a {
     justify-items: center;
+    text-align: center;
     gap: .375rem;
-    padding: .75rem .25rem;
+    padding: .625rem .25rem;
     font-size: .9rem;
   }
   .docs-intro .docs-tasks svg { margin: 0; }
   .docs-intro .docs-tasks small { display: none; }
 }
 .docs-tasks a:is(:hover, :focus-visible) { text-decoration: none; border-color: var(--ifm-link-color); color: var(--ifm-link-color); }
-.docs-intro .armsom-hero__visual { margin-bottom: 1.75rem; }
+.docs-intro .armsom-hero__visual {
+  max-width: clamp(34rem, 77%, 650px);
+  margin: .75rem auto 0;
+}
 body:has(.theme-doc-markdown) .docs-intro + h2 { margin-top: 0; padding-top: 0; border: 0; }
 .series-compare table :is(td, th) { vertical-align: top; text-align: start; }
 
@@ -965,7 +980,7 @@ body:has(.theme-doc-markdown) .docs-intro + h2 { margin-top: 0; padding-top: 0; 
   }
 
   .docs-tasks { gap: .625rem; }
-  .docs-tasks a { padding: .8125rem; }
+  .docs-tasks a { padding-inline: .8125rem; }
   .docs-tasks svg { margin-bottom: .2rem; width: 1.25rem; height: 1.25rem; }
   .docs-tasks small { font-size: .8rem; }
   /* Stack only the series comparison. Pinout tables keep their column layout. */
@@ -981,11 +996,19 @@ body:has(.theme-doc-markdown) .docs-intro + h2 { margin-top: 0; padding-top: 0; 
     background: transparent;
   }
   .series-compare tbody tr + tr { border-top: 1px solid var(--preview-edge); }
-  .series-compare tbody td { padding: 0; border: 0; line-height: 1.65; }
+  .series-compare tbody td { padding: 0; border: 0; line-height: 1.65; overflow-wrap: anywhere; }
   .series-compare tbody td:first-child { color: var(--ifm-link-color); font-size: 1.1rem; }
   .series-compare tbody td:nth-child(2) { color: var(--ifm-heading-color); font-weight: 600; }
   .series-compare tbody td:nth-child(n+3) { grid-column: 1 / -1; }
   .series-compare tbody td:last-child { color: var(--ifm-color-emphasis-700); font-size: .875rem; }
-  .series-compare tbody td:last-child::before { content: "适合"; margin-right: .45em; font-weight: 600; }
+  .series-compare:lang(zh) { --series-use: "适合"; }
+  .series-compare:lang(de) { --series-use: "Einsatz"; }
+  .series-compare:lang(es) { --series-use: "Uso"; }
+  .series-compare:lang(fr) { --series-use: "Usage"; }
+  .series-compare:lang(ja) { --series-use: "用途"; }
+  .series-compare:lang(ko) { --series-use: "용도"; }
+  .series-compare:lang(pt) { --series-use: "Uso"; }
+  .series-compare:lang(ru) { --series-use: "Применение"; }
+  .series-compare tbody td:last-child::before { content: var(--series-use, "Best for"); margin-right: .45em; font-weight: 600; }
 }
 @media print { .preview-contact { display: none; } }

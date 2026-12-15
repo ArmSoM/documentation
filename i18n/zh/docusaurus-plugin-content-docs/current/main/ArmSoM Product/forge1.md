@@ -210,7 +210,7 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
 
 ### 官方镜像
 
-ArmSoM 官方系统镜像按产品型号存放。请在百度网盘的 Forge1 产品目录中选择所需镜像。[系统镜像烧录指南](https://docs.armsom.org/zh/getting-start/flash-img)
+ArmSoM 官方系统镜像按产品型号存放。请在百度网盘的 Forge1 产品目录中选择所需镜像。[系统镜像烧录指南](/getting-start/flash-img)
 
 <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" className="btn">
   <span>百度网盘链接</span>

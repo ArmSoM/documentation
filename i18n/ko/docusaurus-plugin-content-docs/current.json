@@ -4,7 +4,7 @@
     "description": "The label for version current"
   },
   "sidebar.main.category.ArmSoM Product": {
-    "message": "ArmSoM 제품",
+    "message": "제품",
     "description": "The label for category ArmSoM Product in sidebar main"
   },
   "sidebar.main.category.Getting Started": {
@@ -12,7 +12,7 @@
     "description": "The label for category Getting Started in sidebar main"
   },
   "sidebar.main.category.Interface Usage": {
-    "message": "인터페이스 사용법",
+    "message": "주변기기 및 인터페이스",
     "description": "The label for category Interface Usage in sidebar main"
   },
   "sidebar.main.category.Advanced Manual": {
@@ -20,7 +20,7 @@
     "description": "The label for category Advanced Manual in sidebar main"
   },
   "sidebar.main.category.Build & Deploy": {
-    "message": "구축 및 배포",
+    "message": "빌드 및 배포",
     "description": "The label for category Build & Deploy in sidebar main"
   },
   "sidebar.main.category.Accessories": {

@@ -9,13 +9,18 @@ slug: /armsom-aim3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# AIM3 Produktübersicht {#aim3-product-overview}
+import ProductIntro from '@site/src/components/ProductIntro';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Übersicht</a><a href="#doc-section-2">Erste Schritte</a><a href="#doc-section-3">Hardware-Spezifikationen</a><a href="#doc-section-4">Entwicklungsressourcen</a><a href="#doc-section-5">Zertifizierungen</a><a href="#doc-section-6">Verfügbarkeit</a></nav>
+<span id="aim3-product-overview" className="armsom-section-anchor" />
+
+<ProductIntro model="aim3" title="AIM3 Produktübersicht" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Übersicht {#overview}
 ArmSoM-AIM3 ist ein Allzweck-System-on-Chip (SoC) der mittleren bis oberen Preisklasse mit hoher Leistung und geringem Stromverbrauch. Es basiert auf der 22nm-Prozesstechnologie und integriert:
@@ -54,7 +59,9 @@ Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerp
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Erste Schritte {#getting-started}
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Benutzerhandbuch {#getting-started}
 <a href="./armsom-aim7#aim-io-user-manual" class="card-link">
     <div class="card">
         <div class="icon">
@@ -68,6 +75,8 @@ Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerp
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware-Spezifikationen {#hardware-specifications}
 
@@ -88,7 +97,13 @@ Alle GPIO-Pins bleiben mit den NVIDIA Jetson TX2- und Nano-Entwicklungsboards mi
 :::
 
 ### Blockdiagramm {#block-diagram}
-(Originalpfad des Diagramms beibehalten)
+
+<details>
+    <summary>Rockchip RK3568B2 (SoC)</summary>
+
+![Rockchip RK3568B2](/img/sige/rk3568b2.png)
+
+</details>
 
 ### Detaillierte Spezifikationen {#detailed-specifications}
 <details>
@@ -142,10 +157,61 @@ Alle GPIO-Pins bleiben mit den NVIDIA Jetson TX2- und Nano-Entwicklungsboards mi
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Entwicklungsressourcen {#development-resources}
 
 ### SDK-Quellen {#sdk-sources}
-(Gleiche Kartenstruktur mit englischen Titeln)
+
+<div class="cards">
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian</h2>
+            <p>Build-System für Armbian Linux</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 Linux</h2>
+            <p>Linux-Kernel für Rockchip</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 U-Boot</h2>
+            <p>Quellcode des Bootloaders</p>
+        </div>
+    </div>
+</a>
+
+<a href="./advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>KI-Modelle auf Rockchip ausführen</p>
+        </div>
+    </div>
+</a>
+</div>
 
 ### Offizielle Bilder {#official-images}
 ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus.
@@ -155,10 +221,40 @@ ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den p
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 für AIM3:** <br/>Debian 12 (Bookworm) System-Images. Öffnen Sie den entsprechenden Produktordner im freigegebenen Laufwerk. Verfügbare Versionen und Desktop-Varianten werden dort aufgelistet. | [Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![android](/img/sige/android.png) | **Android 12 für AIM3:**  Erweiterte Datenschutzkontrollen und KI-gestützte Funktionen | Demnächst erhältlich |
 
+[Systemabbild flashen](./getting-start/flash-img)
+
 ### Community-Bilder {#community-images}
 | OS | Beschreibung | Herunterladen |
 |:---:|:---|:---:|
 | ![armbian](/img/armbian-logo.png) | **Armbian für AIM3:**  Anpassbare Linux Builds für SBCs | [Armbian Bild](https://armbian.com/boards?vendor=armsom) |
+
+### Hardwareunterlagen {#hardware-resources}
+
+Öffnen Sie den Ordner AIM3 in Google Drive.
+
+<div class="cards">
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📦</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · Schaltpläne</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📐</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 2D-Zeichnungen</h2>
+        </div>
+    </div>
+</a>
+</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

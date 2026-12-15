@@ -511,7 +511,7 @@ CM7s-IO Board 使用12V DC供电。
 
 ### 官方镜像
 
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](https://docs.armsom.org/zh/getting-start/flash-img)📤📤
+ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤📤
 
 以下系统已由ArmSoM官方测试验证：
 

@@ -9,18 +9,24 @@ image: /img/sige/sige6-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Produkteinführung: Sige6 {#product-introduction-sige6}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-Lernen wir Sige6 in 5 Minuten kennen.
+<span id="product-introduction-sige6" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Einführung</a><a href="#doc-section-2">Erste Schritte</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Ressourcen</a><a href="#doc-section-5">Benutzerhandbuch</a><a href="#doc-section-6">Produktzertifikat</a></nav>
+<ProductIntro model="sige6" title="Produkteinführung: Sige6" />
+
+Allwinner A733 mit acht Kernen · 3 TOPS NPU · Imagination BXM-4-64 MC1 GPU
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Einführung {#introduction}
 
@@ -54,24 +60,9 @@ Es ist ideal für ARM-PCs, Edge Computing, Cloud-Server, künstliche Intelligenz
 - **Gewicht**: 47.2g
 - **Abmessungen**: 89mm x 56mm x 21.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## Erste Schritte {#getting-started}
-
-<a href="./armsom-sige6#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige6 Benutzerhandbuch</h2>
-            <p>So starten Sie mit Ihrem Sige6</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware {#hardware}
 
@@ -424,6 +415,8 @@ Die Richtungen beziehen sich auf die Platine/SoC: I = Eingang, O = Ausgang, P = 
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressourcen {#resources}
 
 ### Quellcode {#source-code}
@@ -536,7 +529,9 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
   <span>Google Drive-Link</span>
 </a>
 
-### Offizieller Spiegel {#official-mirror}
+<span id="flash-images" className="armsom-section-anchor" />
+
+### Offizielle Systemabbilder {#official-mirror}
 
 Das ArmSoM-Team verwendet Debian Bullseye als offizielles Betriebssystem.[So flashen Sie ein Bild](./armsom-sige6#2-programming-method-selection)📤
 
@@ -566,9 +561,15 @@ Holen Sie sich Tools für ADB-Debugging, Flashen, serielle Anschlüsse und SD-Ka
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Benutzerhandbuch {#user-manual}
 
-### 1. Vorbereitung für den Einstieg {#1-preparation-for-getting-started}
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. Erste Schritte {#1-preparation-for-getting-started}
 
 Ist bereits ein startfähiges System installiert, benötigen Sie ein Netzteil und das Zubehör für den gewünschten Zugriff. Für eine Neuinstallation wählen Sie eMMC oder microSD und laden das Image für Ihr Board herunter.
 
@@ -605,7 +606,64 @@ Stecken Sie den Strom in den mit „PWR IN“ gekennzeichneten Anschluss und ach
 | :----: | :----: |
 | root | root | 
 
-### 2. Auswahl der Programmiermethode {#2-programming-method-selection}
+#### Zubehör {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#sige6" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM Aktiver Kühlsatz · Sige6" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Aktiver Kühlsatz</h2>
+        <p>Kühlkörper und Lüfter für Sige6.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Flash-Optionen {#2-programming-method-selection}
+
+<FlashOptions model="sige6" />
+
+<span id="flash-tools" className="armsom-section-anchor" />
+
 #### 2.1 Flash-Tools {#21-flashing-tools}
 | Werkzeuge | Betriebssystem  | Beschreibung
 | :----: | :---: | --- |
@@ -615,7 +673,9 @@ Stecken Sie den Strom in den mit „PWR IN“ gekennzeichneten Anschluss und ach
 
 #### 2.2 Brennmethode {#22-burning-method}
 Es gibt zwei Möglichkeiten zum Flashen: Verwenden eines USB-Kabels zum Flashen auf eMMC oder Verwenden eines Kartenlesers zum Flashen auf MicroSD. Sie können eines davon auswählen.
-#### 2.2.1 Brennen auf eMMC über USB-Kabel {#221-burning-to-emmc-via-usb-cable}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.2.1 eMMC über USB flashen {#221-burning-to-emmc-via-usb-cable}
 Das Flashen eines Images auf eMMC erfordert die Verwendung des PhoenixSuit-Flash-Tools und des USB-Treibers (InstallUSBDrv.bat).
 1. Installieren Sie zunächst den USB-Treiber, indem Sie darauf doppelklicken und InstallUSBDrv.bat ausführen.
 ![armsom-sige6-USBDRV](/img/general-tutorial/armsom-sige6-USBDRV.png)
@@ -647,7 +707,9 @@ Das Flashen eines Images auf eMMC erfordert die Verwendung des PhoenixSuit-Flash
 <div className="armsom-image-caption">armsom-sige6-Flashing</div>
 
 
-#### 2.2.2 Programmieren Sie den Kartenleser auf MiroSD {#222-program-the-card-reader-to-mirosd}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2.2 Systemabbild mit einem Kartenleser auf microSD schreiben {#222-program-the-card-reader-to-mirosd}
 1. Öffnen Sie das bootfähige SD-Karten-Erstellungstool und doppelklicken Sie auf PhoenixCard.exe, um es auszuführen.
 ![armsom-sige6-SDFlashing](/img/general-tutorial/armsom-sige6-SDFlashing.png)
 
@@ -659,6 +721,8 @@ Das Flashen eines Images auf eMMC erfordert die Verwendung des PhoenixSuit-Flash
 <div className="armsom-image-caption">armsom-sige6-FlashSD</div>
 
 3. Stecken Sie die vorbereitete SD-Karte in den TF-Kartensteckplatz des Entwicklungsboards und schalten Sie das Board ein, um von der SD-Karte zu booten.
+
+## Schnittstellen- und Leistungstests {#interface-performance-tests}
 
 ### 3. Schnittstellennutzung {#3-interface-usage}
 
@@ -1645,58 +1709,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 ## Liefererklärung {#supply-statement}
 
 Die ArmSoM-Sige6 werden mindestens bis Januar 2036 produziert.
-
-## Zubehör {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#sige6" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM Aktiver Kühlsatz · Sige6" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM Aktiver Kühlsatz</h2>
-        <p>Kühlkörper und Lüfter für Sige6.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Kaufen Sie Muster  {#purchase-samples}
 ArmSoM Onlineshop: 

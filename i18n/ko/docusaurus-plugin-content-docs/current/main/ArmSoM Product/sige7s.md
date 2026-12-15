@@ -9,18 +9,24 @@ image: /img/sige/sige7s-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# 제품소개: Sige7s  {#product-introduction-sige7s}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-5분 안에 Sige7s에 대해 알아봅시다.
+<span id="product-introduction-sige7s" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">개요</a><a href="#doc-section-2">시작하기</a><a href="#doc-section-3">하드웨어</a><a href="#doc-section-4">자원</a><a href="#doc-section-5">사용설명서</a><a href="#doc-section-6">제품 인증서</a></nav>
+<ProductIntro model="sige7s" title="제품소개: Sige7s" />
+
+Rockchip RK3588S 옥타코어 프로세서 · 6 TOPS NPU · 최대 32 GB 메모리
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 개요 {#overview}
 
@@ -57,24 +63,9 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
 - **무게**: 46.6g
 - **크기**: 92mm × 62mm x 14.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## 시작하기 {#getting-started}
-
-<a href="./armsom-sige7s#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s 사용자 매뉴얼</h2>
-            <p>Sige7s를 시작하는 방법</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## 하드웨어 {#hardware}
 
@@ -324,6 +315,8 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 자원 {#resources}
 
 ### 소스 코드 {#source-code}
@@ -407,9 +400,11 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
   <span>구글 드라이브 링크</span>
 </a>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### 공식 거울 {#official-mirror}
 
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](#2-programming-method-selection)📤
+ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](#2-choose-burning-method)📤
 
 #### 다운로드 {#download}
 
@@ -443,8 +438,15 @@ V1.1
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## 사용설명서 {#user-manual}
-### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. 시작하기 {#1-preparation-for-getting-started}
 
 부팅 가능한 시스템이 이미 설치되어 있다면 전원과 접속 방식에 맞는 장비를 준비합니다. 새로 설치할 때는 eMMC 또는 microSD를 선택하고 보드 모델에 맞는 이미지를 내려받습니다.
 
@@ -482,12 +484,56 @@ V1.1
 | root | root | 
 | armsom | armsom | 
 
-### 2. 굽기 방법 선택 {#2-choose-burning-method}
+#### 액세서리 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Sige7S용 탈착식 64 GB eMMC 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>800 × 480 DSI 디스플레이 연결 및 설정 방법입니다.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. 이미지 기록 방법 {#2-choose-burning-method}
+
+<FlashOptions model="sige7s" />
 ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아래에서는 펌웨어를 eMMC 또는 SD 카드에 플래시하는 두 가지 방법과 SPI 플래시를 삭제하는 방법을 소개합니다.
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
-#### 2.1 펌웨어를 eMMC로 플래시하세요. {#21-flash-the-firmware-to-the-emmc}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.1 USB로 eMMC에 이미지 쓰기 {#21-flash-the-firmware-to-the-emmc}
 - Maskrom 모드로 진입하려면 점퍼 캡이나 양쪽이 암단자인 듀폰 케이블로 Maskrom과 GND 핀을 연결합니다. Loader 모드에서는 같은 방법으로 Recovery와 GND 핀을 연결합니다.
 - USB-A 수–수 데이터 케이블로 컴퓨터와 **파란색 USB 3.0 단자의 위쪽 포트**(기판에서 더 먼 쪽)를 연결합니다. 전원은 POWER IN이라고 표시된 USB-C 포트에 연결합니다.
 
@@ -531,7 +577,9 @@ ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아�
 </div>
 
 
-#### 2.2 SD 카드에 펌웨어 플래시 {#22-flash-the-firmware-to-the-sd-card}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2 카드 리더기로 microSD에 이미지 쓰기 {#22-flash-the-firmware-to-the-sd-card}
 - SD 카드를 SD 카드 리더기에 삽입하고 컴퓨터에 연결한 다음 두 번 클릭하여 SD_Firmware_Tool.exe를 실행하고 ① ② ③ 단계를 따르십시오.                                             
 
 <div className="sige7s-flash-figure">
@@ -543,7 +591,9 @@ ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아�
 </div>
 
 
-#### 2.3 지우기 SPI 플래시 {#23-erase-spi-flash}
+<span id="flash-erase" className="armsom-section-anchor" />
+
+#### 2.3 SPI 플래시 지우기 {#23-erase-spi-flash}
 - 때로는 펌웨어 업그레이드 실패 또는 이상 현상이 발생하거나 eMMC 또는 SPI에 남은 부팅 데이터가 발생하거나 플래시가 새 시스템의 시작을 방해할 수도 있습니다. 이러한 경우 먼저 플래시 데이터를 삭제하여 장치를 Maskrom 모드로 강제 전환한 다음 펌웨어를 다시 로드해 볼 수 있습니다. 다음과 같이 할 수 있습니다:                                         
 
 1. ① 굽기 도구 RKDevTool을 열고, ② 고급 기능을 선택하고, ③ MiniLoaderAll.bin 펌웨어를 선택하고, ④ 다운로드를 클릭하고 완료될 때까지 기다립니다.
@@ -568,6 +618,8 @@ ArmSoM-sige7s는 eMMC 또는 SD 카드에서의 부팅을 지원합니다. 아�
 </div>
 
 
+
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 ### 3. 인터페이스 사용법 {#3-interface-usage}
 
@@ -1526,46 +1578,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ## 공급 명세서 {#supply-statement}
 
 ArmSoM~Sige7s은 적어도 1월 2034까지 생산됩니다.
-
-## 액세서리 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>Sige7S용 탈착식 64 GB eMMC 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>800 × 480 DSI 디스플레이 연결 및 설정 방법입니다.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 샘플 구매 {#purchase-samples}
 ArmSoM 온라인 상점: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

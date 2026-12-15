@@ -9,13 +9,16 @@ slug: /armsom-aim3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# AIM3 Product Overview
+import ProductIntro from '@site/src/components/ProductIntro';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Overview</a><a href="#doc-section-2">Getting Started</a><a href="#doc-section-3">Hardware Specifications</a><a href="#doc-section-4">Development Resources</a><a href="#doc-section-5">Certifications</a><a href="#doc-section-6">Availability</a></nav>
+<ProductIntro model="aim3" title="AIM3 Product Overview" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Overview
 ArmSoM-AIM3 is a mid-to-high-end general-purpose System-on-Chip (SoC) featuring high performance and low power consumption. Built on 22nm process technology, it integrates:
@@ -54,7 +57,9 @@ The supply must support the module’s 3A peak input current, with additional al
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Getting Started
+<span id="product-manual" className="armsom-section-anchor" />
+
+## User Manual {#getting-started}
 <a href="./armsom-aim7#aim-io-user-manual" class="card-link">
     <div class="card">
         <div class="icon">
@@ -68,6 +73,8 @@ The supply must support the module’s 3A peak input current, with additional al
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware Specifications
 
@@ -86,7 +93,13 @@ All GPIO pins maintain compatibility with NVIDIA Jetson TX2 & Nano development b
 :::
 
 ### Block Diagram
-(Retain original diagram path)
+
+<details>
+    <summary>Rockchip RK3568B2 (SoC)</summary>
+
+![Rockchip RK3568B2](/img/sige/rk3568b2.png)
+
+</details>
 
 ### Detailed Specifications
 <details>
@@ -140,10 +153,61 @@ All GPIO pins maintain compatibility with NVIDIA Jetson TX2 & Nano development b
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Development Resources
 
 ### SDK Sources
-(Same card structure with English titles)
+
+<div class="cards">
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian</h2>
+            <p>Armbian Linux build framework</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 Linux</h2>
+            <p>Rockchip Linux kernel</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 U-Boot</h2>
+            <p>Bootloader source code</p>
+        </div>
+    </div>
+</a>
+
+<a href="./advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>Deploy AI models on Rockchip</p>
+        </div>
+    </div>
+</a>
+</div>
 
 ### Official Images
 ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive.
@@ -153,10 +217,40 @@ ArmSoM provides the following official system images. Select the matching produc
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 for AIM3:** <br/>Debian 12 (Bookworm) system images. Open the matching product folder in the shared drive; available versions and desktop variants are listed there. | [Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![android](/img/sige/android.png) | **Android 12 for AIM3:**  Enhanced privacy controls & AI-powered features | Coming Soon |
 
+[Flash a system image](./getting-start/flash-img)
+
 ### Community Images
 | OS | Description | Download |
 |:---:|:---|:---:|
 | ![armbian](/img/armbian-logo.png) | **Armbian for AIM3:**  Customizable Linux builds for SBCs | [Armbian Image](https://armbian.com/boards?vendor=armsom) |
+
+### Hardware Resources {#hardware-resources}
+
+Open the AIM3 folder in Google Drive.
+
+<div class="cards">
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📦</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · Schematics</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📐</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 2D drawings</h2>
+        </div>
+    </div>
+</a>
+</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

@@ -9,11 +9,14 @@ image: /img/lm/lm7.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Product Introduction: LM7
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<ProductIntro model="lm7" title="Product Introduction: LM7" />
 
 <div className="armsom-design-preview" data-page="lm7" />
 
@@ -21,9 +24,9 @@ Let's get to know LM7 in 5 minutes.
 
 <section className="preview-product"><div className="preview-product__visual"><img src={require('@site/static/img/lm/lm7.png').default} alt="ArmSoM-lm7" width="636" style={{display: 'block', width: '636px', maxWidth: '100%', height: 'auto', margin: '1.25rem auto'}} /><div className="armsom-image-caption">ArmSoM-lm7</div></div><div className="preview-product__facts"><span className="preview-kicker">LGA SYSTEM ON MODULE</span><h2>Rockchip RK3588</h2><p>Core computing. Your next product.</p><dl><div><dt>CPU</dt><dd>8 cores</dd></div><div><dt>NPU</dt><dd>6 TOPS</dd></div><div><dt>LGA</dt><dd>506 PIN</dd></div><div><dt>PCB</dt><dd>45 × 50 mm</dd></div></dl><a className="armsom-button armsom-button--primary" href="#doc-section-4">Explore resources ↗</a><a className="preview-text-link" href="#doc-section-2">Read the user manual →</a></div></section>
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Overview</a><a href="#doc-section-2">Getting started</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Resources</a><a href="#doc-section-5">Product Certificate</a><a href="#supply-statement">Supply Statement</a><a href="#doc-section-6">Purchase Samples</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Overview
 
@@ -88,7 +91,9 @@ The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the reco
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Getting started
+<span id="product-manual" className="armsom-section-anchor" />
+
+## User Manual {#getting-started}
 
 <a href="./armsom-w3#user-manual" class="card-link">
     <div class="card">
@@ -111,7 +116,41 @@ LM7 uses the OV13850 camera through the W3 carrier.
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+### Accessories {#accessories}
+
+These accessories connect to the LM7 through the W3 carrier board.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1-inch MIPI DSI touch display.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 camera module with a MIPI CSI-2 interface.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware
 
@@ -331,6 +370,8 @@ Other UART, SPI and I2C interfaces must be selected according to the LM7 LGA pin
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Resources
 
 ### Source Code
@@ -546,43 +587,9 @@ Here are some tips for your design reference:
 
 
 
-<span id="supply-statement" className="armsom-section-anchor" />
-
-## Supply Statement
+## Supply Statement {#supply-statement}
 
 ArmSoM-LM7 will remain in production until at least January 2035.
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Accessories {#accessories}
-
-These accessories connect to the LM7 through the W3 carrier board.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1-inch MIPI DSI touch display.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 camera module with a MIPI CSI-2 interface.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Purchase Samples 
 ArmSoM online shop: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)

@@ -4,18 +4,23 @@ description: "Build Linux and Android images with the ArmSoM SDKs, then back up 
 image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
+directory:
+  armsom-sdk: {label: "Build Linux images", summary: "Configure the board and compile an image with the ArmSoM SDK."}
+  android-sdk: {label: "Build Android images", summary: "Compile Android 14 firmware for RK3576."}
+  backup: {label: "Back up the system", summary: "Save the board’s Debian system as a restorable image."}
+  Deploy_application: {label: "Deploy an app", summary: "Start an app at boot or create a deb package."}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
 
 # Build and Deploy
 
-Build Linux and Android images with the ArmSoM SDKs, then back up systems and deploy applications. Select a guide for the system and deployment workflow you need.
+Build an image for your target system, back up a running system or deploy an application.
 
-## 1. SDKs and Image Builds
+## SDKs and image builds {#1-sdks-and-image-builds}
 
 <CategoryDocCards section="build-system-image" group="sdk" />
 
-## 2. Backup and Application Deployment
+## Backup and app deployment {#2-backup-and-application-deployment}
 
 <CategoryDocCards section="build-system-image" group="deployment" />

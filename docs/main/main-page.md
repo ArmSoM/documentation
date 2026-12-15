@@ -6,38 +6,44 @@ keywords: [ArmSoM, Rockchip SBC, system on module, RK3588, RK3576, embedded Linu
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">OPEN HARDWARE · EMBEDDED AI · ROCKCHIP</p>
-    <h1>Build the next embedded product, faster.</h1>
-    <p class="armsom-hero__lead">Explore Rockchip single-board computers, system-on-modules, Linux images, and practical engineering documentation—from your first boot to production hardware.</p>
-    <div class="armsom-hero__actions">
-      <a class="armsom-button armsom-button--primary" href="#choose-your-platform">Choose a platform <span>→</span></a>
-      <a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">Start building</a>
-    </div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> edge AI</span><span><strong>8K</strong> multimedia</span><span><strong>Open</strong> hardware resources</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow"><span>ArmSoM</span>Open Source Hardware Developer Center</p>
+  <h1>Build the next embedded product, faster.</h1>
+  <p className="docs-intro__lead">Explore Rockchip single-board computers, system-on-modules, Linux images, and engineering guides, from your first boot to production hardware.</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> edge AI</span>
+    <span><strong>8K</strong> multimedia</span>
+    <span>Open hardware resources</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <HomeTasks
+    label="Documentation sections"
+    products={["Products", "Compare boards and specs"]}
+    start={["Quick start", "Flash and boot a board"]}
+    interfaces={["Interfaces", "Connect peripherals"]}
+    projects={["Projects", "Explore AI and media"]}
+    community={["Community", "Get help and share ideas"]}
+  />
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="Quick resources"><a href="/getting-start/cloud-disk"><strong>System images <span>↗</span></strong><small>Download & get started</small></a><a href="/getting-start/flash-img"><strong>Flashing guide <span>↗</span></strong><small>Prepare your first boot</small></a><a href="/armsom-faqs"><strong>Technical support <span>↗</span></strong><small>Find answers to common questions</small></a></nav>
-
 
 ## Choose your platform
 
 <p class="armsom-section-lead">Start from the outcome you want. Every platform includes specifications, interface references, software resources, and setup guidance.</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>HIGH PERFORMANCE</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K multimedia, NAS, and high-performance Linux.</p><strong>6 TOPS · dual 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>BALANCED AI</small><h3>Sige5 · RK3576</h3><p>A practical platform for AI, networking, and rapid prototypes.</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>CUSTOM HARDWARE</small><h3>CM5 · RK3576</h3><p>Compute module and carrier-board design for production products.</p><strong>SoM · carrier design →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>INDUSTRIAL CONTROL</small><h3>Forge1 · RK3506J</h3><p>Industrial HMI, gateways, and long-running control systems.</p><strong>Industrial-grade →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>HIGH PERFORMANCE</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K multimedia, NAS, and high-performance Linux.</p><strong>6 TOPS · dual 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>BALANCED AI</small><h3>Sige5 · RK3576</h3><p>A practical platform for AI, networking, and rapid prototypes.</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>CUSTOM HARDWARE</small><h3>CM5 · RK3576</h3><p>Compute module and carrier-board design for production products.</p><strong>SoM · carrier design →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>INDUSTRIAL CONTROL</small><h3>Forge1 · RK3506J</h3><p>Industrial HMI, gateways, and long-running control systems.</p><strong>Industrial-grade →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>Which ArmSoM family fits your project?</strong><span>Compare series and integration options →</span></a><a href="#product-catalog-table"><strong>Need a full comparison?</strong><span>Browse the product catalog →</span></a></div>
@@ -46,13 +52,17 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 Choose your development approach first, then compute and connectivity. Compare single-board computers, compute modules and industrial platforms below.
 
-| Family | Form factor | Main characteristics | Typical needs |
+<div className="series-compare">
+
+| Series | Form factor | Main characteristics | Typical needs |
 | --- | --- | --- | --- |
 | **Sige** | Single-board computer (SBC) | Computing and common peripheral interfaces on one board | Learning, rapid prototypes, networking, multimedia and edge AI |
 | **CM** | Board-to-board compute module | Compact module with a carrier for custom interfaces and dimensions | Embedded terminals, custom hardware and production devices |
 | **AIM** | Socket-based compute module | Module socket connects to a carrier; oriented toward AI and multimedia, with capabilities varying by model | Modular systems, smart terminals and machine vision |
 | **LM** | Soldered LGA compute module | Soldered onto a carrier for a fixed hardware design | Deep integration and embedded production devices |
 | **Forge** | Industrial control development board | Focus on industrial communication, control and HMI | Industrial gateways, HMI and data acquisition |
+
+</div>
 
 These are selection priorities, not exclusive use cases. Check the specific model and hardware revision for temperature ratings, interface counts and software support.
 
@@ -67,7 +77,7 @@ All three provide the main computing functions. The key differences are **how th
 | Connection | Board-to-board connectors | Module socket; AIM7 uses 260-pin SO-DIMM | LGA soldering; LM7 uses 506 pins |
 | Integration priority | Compact dimensions and custom carriers | Removable module with mechanical retention | Soldered integration into a fixed design |
 | Replacement | Remove with power off; account for mounting hardware | Remove with power off; account for socket and retention | Requires solder rework |
-| Examples | [CM1](./armsom-cm1), [CM3](./armsom-cm3), [CM5](./armsom-cm5), [CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3), [AIM5](./armsom-aim5), [AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| Examples | [CM1](/armsom-cm1), [CM3](/armsom-cm3), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3), [AIM5](/armsom-aim5), [AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note Verify compatibility
 A matching connector shape does not guarantee interchangeability. Check pin assignments, power requirements, dimensions, interface multiplexing and software support before replacing a module or using a third-party carrier. AI capability also depends on the model, not just the family name.
@@ -84,10 +94,10 @@ A matching connector shape does not guarantee interchangeability. Check pin assi
 
 | Module | Matching development platform | Purpose |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) | Industrial control and interface evaluation |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | Embedded development and carrier design reference |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | AI, multimedia and peripheral evaluation |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | Development platform based on LM7 |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) | Industrial control and interface evaluation |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | Embedded development and carrier design reference |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | AI, multimedia and peripheral evaluation |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | Development platform based on LM7 |
 
 **W3 is an LM7-based development platform. An IO carrier is not another computing performance tier.** After evaluation, you can design a dedicated carrier for your product.
 
@@ -98,12 +108,12 @@ A matching connector shape does not guarantee interchangeability. Check pin assi
 
 | Model | Processor | Selection priority |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | Entry-level Linux, basic networking and lightweight applications |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | General embedded development, networking and peripheral expansion |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | General computing and edge AI with a 6 TOPS NPU |
-| [Sige6](./armsom-sige6) | Allwinner A733 | An Allwinner platform, selected with its software ecosystem in mind |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | High-performance computing and AI in a compact format |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | Performance and high-speed expansion, including dual 2.5GbE and PCIe 3.0 storage |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | Entry-level Linux, basic networking and lightweight applications |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | General embedded development, networking and peripheral expansion |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | General computing and edge AI with a 6 TOPS NPU |
+| [Sige6](/armsom-sige6) | Allwinner A733 | An Allwinner platform, selected with its software ecosystem in mind |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | High-performance computing and AI in a compact format |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | Performance and high-speed expansion, including dual 2.5GbE and PCIe 3.0 storage |
 
 **Model numbers are not a cross-platform performance ranking.** Sige6 uses Allwinner silicon and is not simply a performance tier between Sige5 and Sige7. Compare dimensions, networking and expansion when choosing between Sige7S and Sige7. TOPS describes theoretical compute at a specified precision; real AI performance depends on the model, supported operators, memory and deployment.
 
@@ -112,9 +122,9 @@ A matching connector shape does not guarantee interchangeability. Check pin assi
 <details>
 <summary>Industrial and specialized applications</summary>
 
-- **[Forge1](./armsom-forge1)**: RK3506J-based platform for HMI, industrial gateways and control terminals. Includes RS485 and CAN interfaces; its documentation specifies a −40°C to 85°C operating range.
-- **[P2pro](./armsom-p2pro)**: RK3308-based platform focused on audio interfaces, voice and IoT applications.
-- **[KVM](./armsom-kvm)**: designed for network-based keyboard, mouse and video access and remote equipment management.
+- **[Forge1](/armsom-forge1)**: RK3506J-based platform for HMI, industrial gateways and control terminals. Includes RS485 and CAN interfaces; its documentation specifies a −40°C to 85°C operating range.
+- **[P2pro](/armsom-p2pro)**: RK3308-based platform focused on audio interfaces, voice and IoT applications.
+- **[KVM](/armsom-kvm)**: designed for network-based keyboard, mouse and video access and remote equipment management.
 
 </details>
 

@@ -9,18 +9,24 @@ image: /img/sige/sige7-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Introducción del producto: Sige7  {#product-introduction-sige7}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige7" className="armsom-section-anchor" />
+
+<ProductIntro model="sige7" title="Introducción del producto: Sige7" />
 
 Conozcamos Sige7 en 5 minutos.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Empezando</a><a href="#doc-section-3">Ferretería</a><a href="#doc-section-4">Recursos</a><a href="#doc-section-5">Certificado de producto</a><a href="#doc-section-6">Declaración de suministro</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Descripción general {#overview}
 
@@ -87,7 +93,9 @@ Sige 7 se aplica a diversas aplicaciones, como PC ARM, informática de punta, se
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
-## Ferretería {#hardware}
+<span id="product-hardware" className="armsom-section-anchor" />
+
+## Información de hardware {#hardware}
 
 ### Interfaz de hardware {#hardware-interface}
 
@@ -426,6 +434,8 @@ Conector 0.8mm(CN32)
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
 
 ### sistema de brazo listo {#arm-systemready}
@@ -509,7 +519,7 @@ github: [Sistema listo](https://github.com/ArmSoM/SystemReady)
 
 ### Imagen oficial {#official-image}
 
-ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida. [Cómo flashear una imagen](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida. [Cómo flashear una imagen](/getting-start/flash-img)📤
 
 #### Descargar {#download}
 
@@ -612,123 +622,6 @@ V1.1
 
 :::
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Certificado de producto {#product-certificate}
-
-### CE/FCC/RoHS {#ce--fcc--rohs}
-
-![sige7-sige7-ce-fc-rohs](/img/sige/sige7-ce-fc-rohs.jpeg)
-
-<div className="armsom-image-caption">sige7-sige7-ce-fc-rohs</div>
-
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Declaración de suministro {#supply-statement}
-
-El ArmSoM-Sige7 se producirá al menos hasta el 2034 de enero.
-
-## Accesorios {#accessories}
-
-Los accesorios oficiales diseñados para el ArmSoM-Sige están destinados a ayudarte a lograr un rendimiento óptimo de tu computadora.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de cámara 1</h2>
-        <p>El módulo de cámara 1, compatible con el sensor OV13850, es un módulo de cámara de bajo consumo.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Pantalla-10-HD</h2>
-        <p>Una pantalla táctil de 10.1 pulgadas, ideal para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Estuche DIY Sige 1</h2>
-        <p>Al combinar una construcción de alta calidad con un diseño limpio y minimalista, la carcasa de metal agrega un toque premium.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refrigeración activa</h2>
-        <p>El kit de refrigeración activa garantiza que Sige funcione sin problemas incluso durante las tareas más exigentes.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Comprar muestras  {#purchase-samples}
-ArmSoM tienda online: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
- 
-ArmSoM Tienda online Aliexpress: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html) 
-
-ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM y ODM, póngase en contacto con: sales@armsom.org
-
-## ¿Qué dicen los demás sobre el Sige7? {#what-do-others-say-about-the-sige7}
-
-- [brazo](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR está diseñado para satisfacer las necesidades del ecosistema Linux/BSD integrado en sistemas basados en Arm SoC integrados.
-- [software-cnx](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 – Un Rockchip RK3588 SBC delgado con almacenamiento dual 2.5GbE, M.2 NVMe, HDMI 2.1 y más
-- [chequeo de cuaderno](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 debuta como una nueva computadora de placa única de tamaño Pico-ITX con salidas de video 8K
-- [liliputando](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 placa de enrutador ahora disponible por $165 (procesador RK3588, Ethernet dual de 2.5 Gb, WiFi 6 y BT 5.2)
-- [susfoss](https://itsfoss.com/arosom-sige7-review/): Este SBC avergüenza a Raspberry Pi 5
-- [laboratorio-de-electrónica](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Revisión de ArmSom Sige7: A Rockchip RK3588 SBC con Ethernet dual 2.5GbE, almacenamiento NVMe y salida de pantalla triple
-- [revistamehatronika](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Armsom Sige7 recenzija
-- [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Armsom Sige7 
-- [Técnicamente inseguro](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 vs Raspberry Pi 5: La batalla definitiva en una sola placa: ¿quién reina de forma suprema?
-- [habr](https://habr.com/ru/companies/selectel/articles/774782/): Una única placa que admite 32 GB de RAM. ¿Qué tipo de dispositivo es este?
-- [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 y Sige7 - ¡El mejor SBC ARM que he probado!
-- [comparar sbc](https://sbc.compare/18-armsom-sige7-8gb): Sige7 Comparación de puntos de referencia en sbc.compare
-
-## Caso de uso {#use-case}
-
-- [Optimización del Rockchip RK3588 SBC para Frigate NVR: descarga de CPU, GPU, NPU y VPU.](https://medium.com/@beegeenz/optimising-the-rockchip-rk3588-sbc-for-frigate-nvr-cpu-gpu-npu-and-vpu-offloading-ee226ee85cf1): Optimización del Rockchip RK3588 SBC para Frigate NVR: descarga de CPU, GPU, NPU y VPU.
-
-
-## Notas {#notes}
-
-:::caution
-precaución [Protección electrostática]
-1. Antes de manipular el dispositivo, asegúrese de usar una muñequera antiestática o tome medidas de descarga electrostática para evitar daños a la placa de desarrollo.
-2. El montaje debe realizarse en un entorno electrostático seguro, evitando operaciones en condiciones secas y de baja humedad.
-3. Cuando no esté en uso, guarde el dispositivo en una bolsa antiestática y manténgalo en un ambiente con temperatura controlada y baja humedad para evitar la acumulación de electricidad estática.
-4. Al manipular el dispositivo, evite fricciones o colisiones para evitar la generación de electricidad estática que podría causar daños.
-5. Al sostener el dispositivo, trate de evitar el contacto directo con los chips de la placa base para evitar daños por estática.
-6. No enchufe ni desenchufe cables u otros dispositivos mientras el dispositivo esté en funcionamiento para evitar daños por sobretensiones eléctricas.
-7. Al conectar o desconectar las interfaces de expansión GPIO/MIPI, asegúrese de apagar la alimentación y desconectar el cable de alimentación para evitar daños causados por la corriente eléctrica.
-
-:::
-
-:::danger [Gestión del calor]
-
-Sin medidas de enfriamiento efectivas, la temperatura de la superficie del chip principal puede exceder los 60 grados. Al manipular el dispositivo, evite el contacto directo con el SoC y los inductores de potencia circundantes para evitar quemaduras. Asegúrese de que el ambiente esté bien ventilado durante el funcionamiento para evitar la acumulación de calor localizada, que podría provocar un sobrecalentamiento. Además, no coloque el dispositivo bajo la luz solar directa. Se recomienda elegir entre el oficial [ventilador de refrigeración](./sige-active-cooling-kit), [disipador de calor](./sige-diy-case1)o kits de refrigeración de terceros basados en condiciones de uso específicas para garantizar un rendimiento de refrigeración óptimo.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -737,6 +630,8 @@ Sin medidas de enfriamiento efectivas, la temperatura de la superficie del chip 
 A continuación se incluye el manual completo de la familia Sige. Las interfaces varían según el modelo; utilice las especificaciones de hardware en esta página para seleccionar las secciones correspondientes. Se conservan las etiquetas y ejemplos originales del modelo.
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige7 Manual de usuario {#sige-manual-sige-family-user-manual}
 
@@ -794,7 +689,7 @@ El manual de usuario de Sige ayuda a los usuarios a comprender el uso básico de
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Empezando</a><a href="#sige-manual-doc-section-2">Imagen parpadeante</a><a href="#sige-manual-doc-section-3">Uso de la interfaz</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Empezando</a><a href="#sige-manual-doc-section-2">Opciones de grabación</a><a href="#sige-manual-doc-section-3">Uso de la interfaz</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -833,22 +728,64 @@ La siguiente tabla muestra las especificaciones de energía necesarias para alim
 
 Inserte la fuente de alimentación en el puerto denominado "PD Only". ¡Asegúrese de utilizar el puerto correcto!
 
+#### Accesorios {#accessories}
+
+Los accesorios oficiales diseñados para el ArmSoM-Sige están destinados a ayudarte a lograr un rendimiento óptimo de tu computadora.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Módulo de cámara 1</h2>
+        <p>El módulo de cámara 1, compatible con el sensor OV13850, es un módulo de cámara de bajo consumo.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Pantalla-10-HD</h2>
+        <p>Una pantalla táctil de 10.1 pulgadas, ideal para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Estuche DIY Sige 1</h2>
+        <p>Al combinar una construcción de alta calidad con un diseño limpio y minimalista, la carcasa de metal agrega un toque premium.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de refrigeración activa</h2>
+        <p>El kit de refrigeración activa garantiza que Sige funcione sin problemas incluso durante las tareas más exigentes.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Imagen parpadeante {#sige-manual-image-flashing}
+### Opciones de grabación {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagen del sistema flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Pruebas de interfaces y rendimiento {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1597,3 +1534,69 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Certificado de producto {#product-certificate}
+
+### CE/FCC/RoHS {#ce--fcc--rohs}
+
+![sige7-sige7-ce-fc-rohs](/img/sige/sige7-ce-fc-rohs.jpeg)
+
+<div className="armsom-image-caption">sige7-sige7-ce-fc-rohs</div>
+
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Declaración de suministro {#supply-statement}
+
+El ArmSoM-Sige7 se producirá al menos hasta el 2034 de enero.
+
+## Comprar muestras  {#purchase-samples}
+ArmSoM tienda online: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
+
+ArmSoM Tienda online Aliexpress: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html)
+
+ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+OEM y ODM, póngase en contacto con: sales@armsom.org
+
+## ¿Qué dicen los demás sobre el Sige7? {#what-do-others-say-about-the-sige7}
+
+- [brazo](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR está diseñado para satisfacer las necesidades del ecosistema Linux/BSD integrado en sistemas basados en Arm SoC integrados.
+- [software-cnx](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 – Un Rockchip RK3588 SBC delgado con almacenamiento dual 2.5GbE, M.2 NVMe, HDMI 2.1 y más
+- [chequeo de cuaderno](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 debuta como una nueva computadora de placa única de tamaño Pico-ITX con salidas de video 8K
+- [liliputando](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 placa de enrutador ahora disponible por $165 (procesador RK3588, Ethernet dual de 2.5 Gb, WiFi 6 y BT 5.2)
+- [susfoss](https://itsfoss.com/arosom-sige7-review/): Este SBC avergüenza a Raspberry Pi 5
+- [laboratorio-de-electrónica](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Revisión de ArmSom Sige7: A Rockchip RK3588 SBC con Ethernet dual 2.5GbE, almacenamiento NVMe y salida de pantalla triple
+- [revistamehatronika](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Armsom Sige7 recenzija
+- [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Armsom Sige7
+- [Técnicamente inseguro](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 vs Raspberry Pi 5: La batalla definitiva en una sola placa: ¿quién reina de forma suprema?
+- [habr](https://habr.com/ru/companies/selectel/articles/774782/): Una única placa que admite 32 GB de RAM. ¿Qué tipo de dispositivo es este?
+- [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 y Sige7 - ¡El mejor SBC ARM que he probado!
+- [comparar sbc](https://sbc.compare/18-armsom-sige7-8gb): Sige7 Comparación de puntos de referencia en sbc.compare
+
+## Caso de uso {#use-case}
+
+- [Optimización del Rockchip RK3588 SBC para Frigate NVR: descarga de CPU, GPU, NPU y VPU.](https://medium.com/@beegeenz/optimising-the-rockchip-rk3588-sbc-for-frigate-nvr-cpu-gpu-npu-and-vpu-offloading-ee226ee85cf1): Optimización del Rockchip RK3588 SBC para Frigate NVR: descarga de CPU, GPU, NPU y VPU.
+
+
+## Notas {#notes}
+
+:::caution
+precaución [Protección electrostática]
+1. Antes de manipular el dispositivo, asegúrese de usar una muñequera antiestática o tome medidas de descarga electrostática para evitar daños a la placa de desarrollo.
+2. El montaje debe realizarse en un entorno electrostático seguro, evitando operaciones en condiciones secas y de baja humedad.
+3. Cuando no esté en uso, guarde el dispositivo en una bolsa antiestática y manténgalo en un ambiente con temperatura controlada y baja humedad para evitar la acumulación de electricidad estática.
+4. Al manipular el dispositivo, evite fricciones o colisiones para evitar la generación de electricidad estática que podría causar daños.
+5. Al sostener el dispositivo, trate de evitar el contacto directo con los chips de la placa base para evitar daños por estática.
+6. No enchufe ni desenchufe cables u otros dispositivos mientras el dispositivo esté en funcionamiento para evitar daños por sobretensiones eléctricas.
+7. Al conectar o desconectar las interfaces de expansión GPIO/MIPI, asegúrese de apagar la alimentación y desconectar el cable de alimentación para evitar daños causados por la corriente eléctrica.
+
+:::
+
+:::danger [Gestión del calor]
+
+Sin medidas de enfriamiento efectivas, la temperatura de la superficie del chip principal puede exceder los 60 grados. Al manipular el dispositivo, evite el contacto directo con el SoC y los inductores de potencia circundantes para evitar quemaduras. Asegúrese de que el ambiente esté bien ventilado durante el funcionamiento para evitar la acumulación de calor localizada, que podría provocar un sobrecalentamiento. Además, no coloque el dispositivo bajo la luz solar directa. Se recomienda elegir entre el oficial [ventilador de refrigeración](./sige-active-cooling-kit), [disipador de calor](./sige-diy-case1)o kits de refrigeración de terceros basados en condiciones de uso específicas para garantizar un rendimiento de refrigeración óptimo.
+
+:::

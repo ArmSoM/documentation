@@ -10,6 +10,7 @@ hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
@@ -23,28 +24,14 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
     <span><strong>8K</strong> 多媒体</span>
     <span>开放硬件资料</span>
   </div>
-  <nav className="docs-tasks" aria-label="文档分类导航">
-    <a href={useBaseUrl("/products")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
-      <strong>产品选型</strong><small>比较型号与规格</small>
-    </a>
-    <a href={useBaseUrl("/getting-start")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-3-3C9 6 14 3 21 3c0 7-3 12-9 15l-3-3Zm-1-6H4l-2 4 5-.5M15 16v4l-4 2 .5-5M6 16c-2.5.5-3.5 2-4 6 4-.5 5.5-1.5 6-4"/><circle cx="15" cy="9" r="2"/></svg>
-      <strong>快速入门</strong><small>烧录与首次启动</small>
-    </a>
-    <a href={useBaseUrl("/interface-usage")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0V8Zm7 10v4M3 8h18"/></svg>
-      <strong>接口使用</strong><small>连接与配置外设</small>
-    </a>
-    <a href={useBaseUrl("/advanced-manual")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m7 0h5"/></svg>
-      <strong>应用实战</strong><small>AI 与多媒体开发</small>
-    </a>
-    <a href={useBaseUrl("/community")}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2Zm12 5h2a2 2 0 0 1 2 2v10l-5-3h-4a2 2 0 0 1-2-2v-2M7 9h6"/></svg>
-      <strong>社区交流</strong><small>论坛与技术支持</small>
-    </a>
-  </nav>
+  <HomeTasks
+    label="文档分类导航"
+    products={["产品选型", "比较型号与规格"]}
+    start={["快速入门", "烧录与首次启动"]}
+    interfaces={["接口使用", "连接与配置外设"]}
+    projects={["应用实战", "AI 与多媒体开发"]}
+    community={["社区交流", "论坛与技术支持"]}
+  />
   <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM 开源硬件平台" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
 
@@ -53,10 +40,10 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 <p class="armsom-section-lead">从你的项目目标出发。每个产品页面均提供规格、接口资料、软件资源与上手指引。</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>高性能平台</small><h3>Sige7 · RK3588</h3><p>边缘 AI、8K 多媒体、NAS 与高性能 Linux。</p><strong>6 TOPS · 双 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>均衡 AI</small><h3>Sige5 · RK3576</h3><p>适合 AI、网络与快速原型开发的实用平台。</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>定制硬件</small><h3>CM5 · RK3576</h3><p>核心板与载板分离设计，适用于量产产品开发。</p><strong>核心板 · 载板设计 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>工业控制</small><h3>Forge1 · RK3506J</h3><p>工业 HMI、网关与长期稳定运行的控制系统。</p><strong>工业级平台 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>高性能平台</small><h3>Sige7 · RK3588</h3><p>边缘 AI、8K 多媒体、NAS 与高性能 Linux。</p><strong>6 TOPS · 双 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>均衡 AI</small><h3>Sige5 · RK3576</h3><p>适合 AI、网络与快速原型开发的实用平台。</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>定制硬件</small><h3>CM5 · RK3576</h3><p>核心板与载板分离设计，适用于量产产品开发。</p><strong>核心板 · 载板设计 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>工业控制</small><h3>Forge1 · RK3506J</h3><p>工业 HMI、网关与长期稳定运行的控制系统。</p><strong>工业级平台 →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>不知道选哪个系列？</strong><span>了解系列区别与选型建议 →</span></a><a href="#产品目录表"><strong>需要完整对比？</strong><span>浏览产品目录 →</span></a></div>
@@ -90,7 +77,7 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 | 连接方式 | 板对板连接器 | 插槽式连接；AIM7 为 260-pin SO-DIMM | LGA 焊接；LM7 为 506Pin |
 | 集成侧重点 | 紧凑尺寸与底板定制 | 模块插拔与结构固定 | 焊接集成与固定式产品设计 |
 | 更换方式 | 断电后拆装模块，需考虑固定结构 | 断电后拆装模块，需考虑插槽与固定结构 | 需要焊接返修工艺 |
-| 代表产品 | [CM1](./armsom-cm1)、[CM3](./armsom-cm3)、[CM5](./armsom-cm5)、[CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3)、[AIM5](./armsom-aim5)、[AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| 代表产品 | [CM1](/armsom-cm1)、[CM3](/armsom-cm3)、[CM5](/armsom-cm5)、[CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3)、[AIM5](/armsom-aim5)、[AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note 兼容性需要逐项确认
 连接器外形相同不代表可以直接替换。更换核心板或使用第三方底板前，需要确认引脚定义、供电、机械尺寸、接口复用及软件适配。不同型号的 AI 能力也不能仅凭系列名称判断。
@@ -107,10 +94,10 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | 核心板 | 配套开发平台 | 用途 |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-硬件接口) | 工业控制与接口验证 |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | 嵌入式应用开发与底板设计参考 |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | AI、多媒体及外设功能验证 |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | 基于 LM7 的开发平台 |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-硬件接口) | 工业控制与接口验证 |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | 嵌入式应用开发与底板设计参考 |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | AI、多媒体及外设功能验证 |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | 基于 LM7 的开发平台 |
 
 **W3 是基于 LM7 的开发平台；IO 底板不是另一个计算性能等级。** 完成验证后，可以按产品需要设计专用底板。
 
@@ -121,12 +108,12 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | 型号 | 处理器 | 选型侧重点 |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | 入门级 Linux、基础网络与轻量应用 |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | 通用嵌入式开发、网络与外设扩展 |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | 通用计算与边缘 AI，配备 6 TOPS NPU |
-| [Sige6](./armsom-sige6) | Allwinner A733 | 全志平台方案，结合其软件生态选型 |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | 紧凑尺寸下的高性能计算与 AI |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | 高性能与高速扩展，例如双 2.5G 网口、PCIe 3.0 存储 |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | 入门级 Linux、基础网络与轻量应用 |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | 通用嵌入式开发、网络与外设扩展 |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | 通用计算与边缘 AI，配备 6 TOPS NPU |
+| [Sige6](/armsom-sige6) | Allwinner A733 | 全志平台方案，结合其软件生态选型 |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | 紧凑尺寸下的高性能计算与 AI |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | 高性能与高速扩展，例如双 2.5G 网口、PCIe 3.0 存储 |
 
 **型号数字不是跨平台性能排名。** Sige6 使用全志平台，不能简单视为 Sige5 与 Sige7 之间的性能档位；Sige7S 和 Sige7 应重点比较尺寸、网络与扩展接口。TOPS 是特定精度下的理论算力，实际 AI 性能取决于模型、算子支持、内存和部署方式。
 
@@ -135,9 +122,9 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 <details>
 <summary>工业与专用应用如何选择？</summary>
 
-- **[Forge1](./armsom-forge1)**：基于 RK3506J，面向 HMI、工业网关和控制终端。提供 RS485、CAN 等接口，文档标注工作温度为 −40℃～85℃。
-- **[P2pro](./armsom-p2pro)**：基于 RK3308，侧重音频接口、语音与物联网应用。
-- **[KVM](./armsom-kvm)**：面向通过网络进行键鼠、视频访问及设备远程管理的专用场景。
+- **[Forge1](/armsom-forge1)**：基于 RK3506J，面向 HMI、工业网关和控制终端。提供 RS485、CAN 等接口，文档标注工作温度为 −40℃～85℃。
+- **[P2pro](/armsom-p2pro)**：基于 RK3308，侧重音频接口、语音与物联网应用。
+- **[KVM](/armsom-kvm)**：面向通过网络进行键鼠、视频访问及设备远程管理的专用场景。
 
 </details>
 

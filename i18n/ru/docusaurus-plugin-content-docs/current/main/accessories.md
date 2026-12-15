@@ -4,22 +4,36 @@ description: "Изучите ArmSoM модулей камер, дисплеев,
 image: /img/armsom-social-card.png
 slug: /accessories
 toc_max_heading_level: 2
+directory:
+  camera-module1: {label: "ArmSoM Camera Module 1", summary: "OV13850 · 13 Мп"}
+  camera-module2: {label: "ArmSoM Camera Module 2", summary: "IMX219 · 8 Мп"}
+  display-10-hd: {label: "ArmSoM Display 10 HD", summary: "10,1″ · 1200 × 1920"}
+  display-7-hd: {label: "ArmSoM Display 7 HD", summary: "7″ · 800 × 1280"}
+  sige-active-cooling-kit: {label: "Активное охлаждение ArmSoM", summary: "4 варианта под разные платы"}
+  sige-diy-case1: {label: "Sige DIY Case 1", summary: "Алюминий · Защита и охлаждение"}
+  emmc-module: {label: "Модуль eMMC ArmSoM", summary: "64 ГБ · Для Sige7S"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
 
 # Аксессуары {#accessories}
 
-Изучите ArmSoM модулей камер, дисплеев, комплектов охлаждения, чехлов и модулей хранения. На каждой странице продукта указаны характеристики, совместимые платы и руководство по установке.
+Сравните характеристики. Перед покупкой проверьте совместимость и подключение в руководстве к аксессуару.
 
-## 1. Камеры и дисплеи {#1-cameras-and-displays}
+## Камеры {#1-cameras-and-displays}
 
-<CategoryDocCards section="accessories" group="imaging" />
+<CategoryDocCards section="accessories" group="cameras" />
 
-## 2. Охлаждение и корпуса {#2-cooling-and-cases}
+## Дисплеи {#displays}
+
+<CategoryDocCards section="accessories" group="displays" />
+
+## Охлаждение и корпуса {#2-cooling-and-cases}
 
 <CategoryDocCards section="accessories" group="cooling" />
 
-## 3. Хранение и расширение {#3-storage-and-expansion}
+<p className="directory-note">Корпус Sige DIY Case 1 и комплект активного охлаждения нельзя установить одновременно.</p>
+
+## Хранение и расширение {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />

@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Présentation du produit {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="Présentation du P2pro" />
 
 Voyons le P2pro en 5 quelques minutes.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Aperçu général</a><a href="#doc-section-2">Matériel</a><a href="#doc-section-3">Ressources</a><a href="#doc-section-4">Manuel de l'utilisateur</a><a href="#doc-section-5">Acheter des échantillons</a><a href="#doc-section-6">Que disent les autres sur le P2 pro ?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Aperçu général {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### Aperçu général {#overview}
 
 Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livré avec un processeur quad-core 64-bit ARM Cortex-A35, USB, Ethernet, Bluetooth, connectivité sans fil et un moteur de détection de la voix.Avec de riches interfaces audio (comme MIC/PDM/SPDIF/I2S), RK3308 est le produit idéal pour Applications IoT et vocaux. Le ArmSoM-p2pro utilise la RAM de 512MB DDR3 et utilise la carte eMMC (facultatif) ou SD comme système de stockage.
 
@@ -44,6 +48,8 @@ Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livr
 - **Taille**: 52.5mm × 65mm 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Matériel {#hardware}
 
@@ -155,6 +161,8 @@ Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livr
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressources {#resources}
 
 ### Code source {#source-code}
@@ -175,7 +183,7 @@ Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livr
 
 ### Image officielle {#official-image}
 
-L'équipe ArmSoM utilise Debian Bullseye comme système d'exploitation officiel.[Comment faire pour flasher l'image](https://docs.armsom.org/getting-start/flash-img)📤
+L'équipe ArmSoM utilise Debian Bullseye comme système d'exploitation officiel.[Comment faire pour flasher l'image](/getting-start/flash-img)📤
 
 #### Télécharger {#download}
 
@@ -250,6 +258,8 @@ Adresse du disque réseau :
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Manuel de l'utilisateur {#user-manual}
 
 Le manuel d'utilisation de P2pro aide les utilisateurs à comprendre l'utilisation et la préparation de base nécessaires pour P2pro. 
@@ -280,25 +290,15 @@ ArmSoM a testé les cartes SanDisk suivantes : 8 Go classe 10, microSD 32 Go pou
 | Wi-Fi / Bluetooth | L’AP6256 intégré prend en charge le 802.11a/b/g/n/ac et le Bluetooth 5.0. |
 | Sortie audio | Casque avec prise jack 3,5 mm ou enceintes amplifiées avec câble audio. |
 
-### Image de flashage  {#image-flashing}
+### Modes de flashage {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Image du système Flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## Tests des interfaces et des performances {#interface-performance-tests}
 
 ### Configuration de l'interface  {#interface-setup}
 
-Si c'est votre première utilisation du ArmSoM-P2pro, veuillez vous familiariser avec le [Interfaces périphériques](#Interface de logiciels) d'abord pour mieux comprendre ce qui suit.
+Si c'est votre première utilisation du ArmSoM-P2pro, veuillez vous familiariser avec le [Interfaces périphériques](#hardware-interface) d'abord pour mieux comprendre ce qui suit.
 
 #### 100M Ethernet   {#100m-ethernet}
 

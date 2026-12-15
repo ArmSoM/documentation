@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Введение продукта {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="Знакомство с P2pro" />
 
 Давайте познакомимся с P2pro за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Аппаратное обеспечение</a><a href="#doc-section-3">Ресурсы</a><a href="#doc-section-4">Руководство пользователя</a><a href="#doc-section-5">Приобретение образцов</a><a href="#doc-section-6">Что другие говорят о P2 pro?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Обзор {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### Обзор {#overview}
 
 ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, который оснащен 64-битным четырехъядерным процессором ARM Cortex-A35, USB, Ethernet, Bluetooth, беспроводной связью и механизмом обнаружения голоса. Благодаря богатым аудиоинтерфейсам (таким как MIC/PDM/SPDIF/I2S),RK3308 — идеальный продукт для IoT и голосовых приложений. ArmSoM-p2pro использует 512MB ОЗУ DDR3 и использует eMMC (опционально) или SD-карту в качестве хранилища операционной системы.
 
@@ -44,6 +48,8 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 - **Размер**: 52.5mm × 65mm 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -157,6 +163,8 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### Исходный код {#source-code}
@@ -177,7 +185,7 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 
 ### Официальное изображение {#official-image}
 
-Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](/getting-start/flash-img)📤
 
 #### Скачать {#download}
 
@@ -253,6 +261,8 @@ v1.0 — внутренняя версия (сейчас не разглашае
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Руководство пользователя {#user-manual}
 
 Руководство пользователя P2pro помогает пользователям понять основные принципы использования и подготовительные работы, необходимые для P2pro. 
@@ -283,25 +293,15 @@ ArmSoM проверила карты SanDisk: 8 ГБ Class 10, microSD 32 ГБ �
 | Wi-Fi / Bluetooth | Встроенный AP6256 поддерживает 802.11a/b/g/n/ac и Bluetooth 5.0. |
 | Вывод звука | Наушники со штекером 3,5 мм или активные колонки с аудиокабелем. |
 
-### Изображение мигает  {#image-flashing}
+### Способы записи образа {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 ### Настройка интерфейса  {#interface-setup}
 
-Если вы впервые используете ArmSoM-P2pro, ознакомьтесь с [Периферийные интерфейсы](#Аппаратный интерфейс), чтобы лучше понять следующее.
+Если вы впервые используете ArmSoM-P2pro, ознакомьтесь с [Периферийные интерфейсы](#hardware-interface), чтобы лучше понять следующее.
 
 #### 100M Ethernet   {#100m-ethernet}
 

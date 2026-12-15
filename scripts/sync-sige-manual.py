@@ -1,62 +1,114 @@
+"""Refresh embedded Sige guides without moving board-specific manual sections."""
 from pathlib import Path
-import re,unicodedata
-ROOT=Path(__file__).resolve().parents[1]
-preparation = re.compile(
- r'^<span id="sige-manual-doc-section-1" [^\n]*\n.*?(?=^<span id="sige-manual-doc-section-2" )',
- re.MULTILINE | re.DOTALL,
+import re
+import sys
+import unicodedata
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCALES = ('en', 'zh', 'de', 'es', 'fr', 'ja', 'ko', 'pt', 'ru')
+START = '<!-- SIGE_MANUAL_START -->'
+END = '<!-- SIGE_MANUAL_END -->'
+INTERFACES = '<span id="sige-manual-doc-section-3"'
+PREPARATION = re.compile(
+    r'^<span id="sige-manual-doc-section-1" [^\n]*\n.*?(?=^<span id="sige-manual-doc-section-2" )',
+    re.MULTILINE | re.DOTALL,
 )
-audio = re.compile(
- r'^#### [^\n]*\{#sige-manual-(?:audio|音频)\}\n.*?'
- r'(?=^#{1,4} [^\n]*\{#sige-manual-|^<!-- SIGE_MANUAL_END -->)',
- re.MULTILINE | re.DOTALL,
-)
-def slug(s):
- s=re.sub(r'<[^>]*>','',s).lower();return ''.join(c for c in s if c in '-_ ' or unicodedata.category(c)[0] in 'LN').replace(' ','-')
-for lang,base in [('en','docs'),('zh','i18n/zh/docusaurus-plugin-content-docs/current')]:
- root=ROOT/base
- source=(root/'main/Getting Started/sige-family-started.md').read_text(encoding='utf-8')
- body=source[source.index('\n# ')+1:];lines=body.splitlines(keepends=True);fence=False;counts={};mapping={};out=[]
- for line in lines:
-  if line.startswith('```'):fence=not fence
-  m=re.match(r'^(#{1,6})\s+(.+?)\s*$',line) if not fence else None
-  if m:
-   title=m[2];old=slug(title);n=counts.get(old,0);counts[old]=n+1;old=old+('-'+str(n) if n else '');new='sige-manual-'+old;mapping[old]=new
-   line='#'*min(6,len(m[1])+1)+' '+title+' {#'+new+'}\n'
-  out.append(line)
- body=''.join(out).replace('id="doc-section-','id="sige-manual-doc-section-').replace('href="#doc-section-','href="#sige-manual-doc-section-')
- for old,new in mapping.items():body=body.replace('](#'+old+')','](#'+new+')').replace('href="#'+old+'"','href="#'+new+'"')
- note=('以下为 Sige 系列完整使用手册。各型号接口配置不同，请结合本页硬件规格选择对应章节；原手册中的型号标注和示例保持不变。' if lang=='zh' else 'The complete Sige family manual is included below. Interfaces vary by model; use the hardware specifications on this page to select the applicable sections. Original model labels and examples are retained.')
- block='<!-- SIGE_MANUAL_START -->\n<span id="sige-manual" />\n\n:::note\n'+note+'\n:::\n\n'+body+'\n<!-- SIGE_MANUAL_END -->\n\n'
- for model in [1,3,5,7]:
-  p=root/f'main/ArmSoM Product/sige{model}.md';s=p.read_text(encoding='utf-8')
-  board_sections = (preparation, audio) if model in (5, 7) else (preparation,)
-  model_block=block.replace('## Sige 使用手册 {', f'## Sige{model} 使用手册 {{').replace('## Sige Family User Manual {', f'## Sige{model} User Manual {{')
-  if lang == 'zh':
-   # Preparation includes the board-specific accessory cards.
-   boundary = '<span id="sige-manual-doc-section-3"'
-   if boundary not in model_block:
-    raise ValueError('Missing Sige interface chapter')
-   model_block = model_block.replace(boundary, '## 接口与性能测试\n\n' + boundary, 1)
-  for section in board_sections:
-   original = section.search(s)
-   if original:
-    model_block = section.sub(lambda _: original[0], model_block, count=1)
-  card=re.search(r'<a href="(?:\./sige-family-started|#sige-manual)".*?</a>',s,re.S)
-  if not card:raise RuntimeError(str(p))
-  if model == 5:
-   model_block = re.sub(
-    r'^(!\[[^\]\n]*\]\((/img/general-tutorial/display-10-hd\.png)\))[ \t]*$',
-    r'<div className="sige5-dsi-wiring">\n\n[\1](\2)\n\n</div>',
-    model_block, flags=re.M,
-   )
-  s=s[:card.start()]+card[0].replace('./sige-family-started','#sige-manual')+s[card.end():]
-  manual = r'<!-- SIGE_MANUAL_START -->.*?<!-- SIGE_MANUAL_END -->'
-  if lang == 'zh':
-   # Keep the manual and tests between the development resources and certificates.
-   if s.count('<!-- SIGE_MANUAL_START -->') != 1 or s.count('<!-- SIGE_MANUAL_END -->') != 1:
-    raise ValueError(f'Expected one Sige manual block in {p}')
-   s = re.sub(manual, lambda _: model_block.rstrip(), s, flags=re.S)
-  else:
-   s = re.sub(manual + r'\s*', '', s, flags=re.S).rstrip()+'\n\n'+model_block
-  s=s.replace('<h2>Sige使用手册</h2>', f'<h2>Sige{model} 使用手册</h2>').replace('<h2>Sige User Manual</h2>', f'<h2>Sige{model} User Manual</h2>')
-  p.write_text(s,encoding='utf-8');print(p.name,lang)
+
+
+def board_section(slug, level):
+    return re.compile(
+        rf'^#{{{level}}} [^\n]*\{{#sige-manual-(?:{slug})\}}\n.*?'
+        rf'(?=^#{{1,{level}}} [^\n]*\{{#sige-manual-|^{END})',
+        re.MULTILINE | re.DOTALL,
+    )
+
+
+CAMERA = board_section('usb-camera|usb-摄像头', 5)
+AUDIO = board_section('audio|音频', 4)
+FAN = board_section('fan', 4)
+WIRING = board_section('wiring-armbian-instructions|wiring-armbian-的方法', 5)
+
+
+def slug(title):
+    title = re.sub(r'<[^>]*>', '', title).lower()
+    return ''.join(c for c in title if c in '-_ ' or unicodedata.category(c)[0] in 'LN').replace(' ', '-')
+
+
+def embedded_guide(source):
+    body = source[source.index('\n# ') + 1:]
+    fence = False
+    counts = {}
+    mapping = {}
+    lines = []
+    for line in body.splitlines(keepends=True):
+        if line.startswith('```'):
+            fence = not fence
+        match = re.match(r'^(#{1,6})\s+(.+?)(?:\s+\{#([^}]+)\})?\s*$', line) if not fence else None
+        if match:
+            level, title, explicit_id = match.groups()
+            key = explicit_id or slug(title)
+            index = counts.get(key, 0)
+            counts[key] = index + 1
+            old = key + (f'-{index}' if index else '')
+            mapping[old] = 'sige-manual-' + old
+            line = '#' * min(6, len(level) + 1) + ' ' + title + ' {#' + mapping[old] + '}\n'
+        lines.append(line)
+    body = ''.join(lines).replace('id="doc-section-', 'id="sige-manual-doc-section-')
+    body = body.replace('href="#doc-section-', 'href="#sige-manual-doc-section-')
+    for old, new in mapping.items():
+        body = body.replace('](#' + old + ')', '](#' + new + ')').replace('href="#' + old + '"', 'href="#' + new + '"')
+    if body.count(INTERFACES) != 1:
+        raise ValueError('Missing Sige interface chapter')
+    # Preserve the local title, introductory note and product navigation anchor.
+    return body.split('\n', 1)[1].rstrip() + '\n\n' + END
+
+
+def sync_board(path, model, guide):
+    text = path.read_text(encoding='utf-8')
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError(f'Expected one Sige manual block in {path}')
+    prefix, rest = text.split(START)
+    manual, suffix = rest.split(END)
+    header = re.search(r'^## [^\n]*\{#sige-manual-[^}]+\}\n', manual, re.M)
+    tests = re.search(r'^## [^\n]*\n\n(?=<span id="sige-manual-doc-section-3")', manual, re.M)
+    if not header or not tests:
+        raise ValueError(f'Missing localized manual or test heading in {path}')
+    block = manual[:header.end()] + guide.replace(INTERFACES, tests[0] + INTERFACES, 1)
+    sections = [PREPARATION, CAMERA]
+    if model in (5, 7):
+        sections.append(AUDIO)
+    if model in (1, 5):
+        sections.append(WIRING)
+    if model == 5:
+        sections.append(FAN)
+        block = re.sub(
+            r'^(!\[[^\]\n]*\]\((/img/general-tutorial/display-10-hd\.png)\))[ \t]*$',
+            r'<div className="sige5-dsi-wiring">\n\n[\1](\2)\n\n</div>',
+            block, flags=re.M,
+        )
+    for section in sections:
+        original = section.search(manual + END)
+        if not original or not section.search(block):
+            raise ValueError(f'Missing board-specific section in {path}: {section.pattern}')
+        block = section.sub(lambda _: original[0], block, count=1)
+    updated = prefix + START + block + suffix
+    if text != updated:
+        path.write_text(updated, encoding='utf-8')
+
+
+def sync(lang):
+    if lang not in LOCALES:
+        raise ValueError(f'Unknown locale: {lang}')
+    root = ROOT / ('docs' if lang == 'en' else f'i18n/{lang}/docusaurus-plugin-content-docs/current') / 'main'
+    guide = embedded_guide((root / 'Getting Started/sige-family-started.md').read_text(encoding='utf-8'))
+    for model in (1, 3, 5, 7):
+        path = root / f'ArmSoM Product/sige{model}.md'
+        sync_board(path, model, guide)
+        print(path.name, lang)
+
+
+if __name__ == '__main__':
+    # An optional list of locale codes limits the refresh to their local sources.
+    for locale in sys.argv[1:] or LOCALES:
+        sync(locale)

@@ -9,17 +9,23 @@ image: /img/forge/forge1-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Forge1 製品紹介 {#forge1-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="forge1-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="forge1" title="Forge1 製品紹介" />
 
 5 分で Forge1 について知りましょう。
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">概要</a><a href="#doc-section-2">ハードウェア情報</a><a href="#doc-section-3">開発リソース</a><a href="#doc-section-4">ユーザーマニュアル</a><a href="#doc-section-5">画像の書き込み</a><a href="#doc-section-6">インターフェースの使用法</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 概要   {#overview}
 Forge1 は、RK3506J トリプルコア Cortex-A7 アプリケーション プロセッサーを搭載した産業グレードの製品です。 -40℃ ～ 85℃ の温度範囲内で動作し、産業用ゲートウェイ、HMI (ヒューマン マシン インターフェイス)、PLC (プログラマブル ロジック コントローラー)、ハンドヘルド POS (販売時点情報管理) デバイス、家電ディスプレイ/制御アプリケーション向けに特別に設計されています。
@@ -32,8 +38,23 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
 
 <div className="armsom-image-caption">ArmSoM-Forge1</div>
 
+## Forge1 ユーザーマニュアル {#forge1-user-manual}
+
+<a href="#product-manual" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📝</i>
+        </div>
+        <div class="content">
+            <h2>Forge1 ユーザーマニュアル</h2>
+            <p>Forge1 の使用を開始する方法</p>
+        </div>
+    </div>
+</a>
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## ハードウェア情報   {#hardware-information}
 
@@ -182,6 +203,8 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 開発リソース   {#development-resources}
 
 ### SDKソースコード   {#sdk-source-code}
@@ -199,9 +222,11 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
     </a>  
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### 公式画像 {#official-image}
 
-ArmSoM では公式画像をボードごとに整理しています。 Googleドライブで開きます `ArmSoM-Forge1/software` Forge1 の画像を見つけます。 [画像書き込みガイド](https://docs.armsom.org/getting-start/flash-img)
+ArmSoM では公式画像をボードごとに整理しています。 Googleドライブで開きます `ArmSoM-Forge1/software` Forge1 の画像を見つけます。 [画像書き込みガイド](/getting-start/flash-img)
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" className="btn">
   <span>Googleドライブのリンク</span>
@@ -263,7 +288,11 @@ ArmSoM では公式画像をボードごとに整理しています。 Googleド
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## ユーザーマニュアル   {#user-manual}
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### ツールの準備 {#tools-preparation}
 
@@ -282,26 +311,32 @@ ArmSoM-Forge1 本体を用意し、電源を1種類選びます。起動に使�
 | シリアルデバッグ | 起動ログの確認やコンソール接続に使う USB–TTL シリアルケーブル。 |
 | 有線ネットワーク | Forge1 をルーターやスイッチに接続する Ethernet ケーブル。 |
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## 画像の書き込み {#image-flashing}
+#### 付属品 {#accessories}
+私たちは、コンピューターから最適なパフォーマンスを達成できるように、公式アクセサリ ArmSoM-Sige を設計しました。
 
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>フラッシュ システム イメージ</h2>
-            </div>
-        </div>
-    </a>
+  <a href="./armsom-display-7-hd" class="card-link">
+    <div class="card">
+      <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
+      </div>
+      <div class="card-content">
+        <h2>ディスプレイ-7-HD</h2>
+        <p>エンターテイメント システムや情報ダッシュボードなどのインタラクティブ プロジェクト向けに設計された 7 インチのタッチスクリーン ディスプレイ。</p>
+      </div>
+    </div>
+  </a>
 </div>
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+### 書き込み方法の選択 {#image-flashing}
+
+<FlashOptions model="forge1" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 
-## インターフェースの使用法   {#interface-usage}
+## インターフェースと性能のテスト {#interface-usage}
 
 ArmSoM-Forge1 製品を初めて使用する場合は、以降のコンテンツをよりよく理解できるよう、ハードウェア インターフェイスに慣れてください。  
 
@@ -457,25 +492,12 @@ ip link set can0 up
   candump can0 &  
   ```  
 
+## 製品証明書 {#product-certificate}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
 ## 可用性   {#availability}
-の **Forge1** 少なくとも次の期間まで運用が継続されます **5月2035**.  
-
-## 付属品 {#accessories}
-私たちは、コンピューターから最適なパフォーマンスを達成できるように、公式アクセサリ ArmSoM-Sige を設計しました。
-
-<div class="cards">  
-  <a href="./armsom-display-7-hd" class="card-link">  
-    <div class="card">  
-      <div class="card-image">  
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>  
-      <div class="card-content">  
-        <h2>ディスプレイ-7-HD</h2>  
-        <p>エンターテイメント システムや情報ダッシュボードなどのインタラクティブ プロジェクト向けに設計された 7 インチのタッチスクリーン ディスプレイ。</p>  
-      </div>  
-    </div>  
-  </a>  
-</div>  
+の **Forge1** 少なくとも次の期間まで運用が継続されます **5月2035**.
 
 ## サンプルを購入する {#purchase-samples}
 ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)

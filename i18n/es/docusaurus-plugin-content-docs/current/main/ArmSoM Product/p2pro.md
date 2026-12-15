@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Introducción del producto {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="Introducción al P2pro" />
 
 Conozcamos el P2pro en 5 minutos.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Ferretería</a><a href="#doc-section-3">Recursos</a><a href="#doc-section-4">Manual de usuario</a><a href="#doc-section-5">Comprar muestras</a><a href="#doc-section-6">¿Qué dicen otros sobre el P2 pro?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Descripción general {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### Descripción general {#overview}
 
 El ArmSoM-P2pro funciona con el Rockchip RK3308B-S, que viene con un procesador ARM Cortex-A35 de cuatro núcleos 64-bit, USB, Ethernet, Bluetooth, conectividad inalámbrica y un motor de detección de voz. Con interfaces de audio enriquecidas (como MIC/PDM/SPDIF/I2S),RK3308 es un producto ideal para aplicaciones de voz y IoT. El ArmSoM-p2pro usa 512MB RAM DDR3 y usa eMMC (opcional) o una tarjeta SD como almacenamiento del sistema operativo.
 
@@ -45,7 +49,9 @@ El ArmSoM-P2pro funciona con el Rockchip RK3308B-S, que viene con un procesador 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Ferretería {#hardware}
+<span id="product-hardware" className="armsom-section-anchor" />
+
+## Información de hardware {#hardware}
 
 ### Interfaz de hardware {#hardware-interface}
 
@@ -157,6 +163,8 @@ El módulo PoE y el módulo eMMC de P2pro son accesorios opcionales.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
 
 ### Código fuente {#source-code}
@@ -177,7 +185,7 @@ El módulo PoE y el módulo eMMC de P2pro son accesorios opcionales.
 
 ### Imagen oficial {#official-image}
 
-El equipo ArmSoM utiliza Debian bullseye como sistema operativo oficial.[Cómo flashear una imagen](https://docs.armsom.org/getting-start/flash-img)📤
+El equipo ArmSoM utiliza Debian bullseye como sistema operativo oficial.[Cómo flashear una imagen](/getting-start/flash-img)📤
 
 #### Descargar {#download}
 
@@ -253,6 +261,8 @@ v1.0 es una versión interna (no revelarla ahora)
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Manual de usuario {#user-manual}
 
 El manual del usuario de P2pro ayuda a los usuarios a comprender el uso básico y el trabajo de preparación necesario para P2pro. 
@@ -283,25 +293,15 @@ ArmSoM ha probado las siguientes tarjetas SanDisk: 8 GB clase 10, microSD de 32 
 | Wi-Fi / Bluetooth | El AP6256 integrado admite 802.11a/b/g/n/ac y Bluetooth 5.0. |
 | Salida de audio | Auriculares de 3,5 mm o altavoces activos con cable de audio. |
 
-### Imagen parpadeante  {#image-flashing}
+### Opciones de grabación {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagen del sistema flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## Pruebas de interfaces y rendimiento {#interface-performance-tests}
 
 ### Configuración de la interfaz  {#interface-setup}
 
-Si es la primera vez que utiliza el ArmSoM-P2pro, familiarícese con las [Interfaces periféricas](#Interfaz de hardware) primero para comprender mejor lo siguiente.
+Si es la primera vez que utiliza el ArmSoM-P2pro, familiarícese con las [Interfaces periféricas](#hardware-interface) primero para comprender mejor lo siguiente.
 
 #### 100M Ethernet   {#100m-ethernet}
 

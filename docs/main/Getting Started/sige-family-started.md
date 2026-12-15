@@ -7,6 +7,8 @@ description: "Official ArmSoM technical documentation for Sige Family User Manua
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Sige Family User Manual 
 
 The Sige user manual helps users understand the basic usage of Sige products and the necessary preparations to start using your ArmSoM-Sige🚀
@@ -63,7 +65,7 @@ The Sige user manual helps users understand the basic usage of Sige products and
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Getting Started</a><a href="#doc-section-2">Image Flashing</a><a href="#doc-section-3">Interface Usage</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Getting Started</a><a href="#doc-section-2">Flashing Options</a><a href="#doc-section-3">Interface Usage</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ Connect the power supply to the USB-C port marked `DC IN` on Sige1 and Sige3, or
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Image Flashing
+## Flashing Options {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flash System Image</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

@@ -9,15 +9,23 @@ image: /img/sige/sige5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Введение продукта: Sige5 {#product-introduction-sige5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige5" className="armsom-section-anchor" />
+
+<ProductIntro model="sige5" title="Введение продукта: Sige5" />
 
 Давайте познакомимся с Sige5 за 5 минут.
 
- ## Обзор {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+## Обзор {#overview}
 
 ArmSoM-Sige5 использует высокопроизводительную платформу AIOT второго поколения 8нм Rockchip RK3576 с NPU вычислительной мощности 6 TOPS и поддержкой до 16GB большой памяти. Он поддерживает кодирование и декодирование видео 4K, предлагает богатые интерфейсы, включая два порта Gigabit Ethernet, Wi-Fi 6 и BT5, а также различные видеовыходы. Совместимый с несколькими операционными системами, он подходит для ПК на базе ARM, периферийных вычислительных устройств, персональных мобильных интернет-устройств и других цифровых мультимедийных приложений.
 
@@ -57,8 +65,6 @@ ArmSoM-Sige5 использует высокопроизводительную �
 - **Размеры**: 92mm × 62mm x 14.6mm
 
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Начало работы</a><a href="#doc-section-2">Аппаратное обеспечение</a><a href="#doc-section-3">Ресурсный</a><a href="#doc-section-4">Сертификаты продукции</a><a href="#doc-section-5">Заявление о поставках</a><a href="#doc-section-6">Аксессуары</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## Начало работы {#getting-started}
@@ -80,6 +86,8 @@ ArmSoM-Sige5 использует высокопроизводительную �
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -439,7 +447,11 @@ ArmSoM-Sige5 использует высокопроизводительную �
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
-## Ресурсный {#resourcess}
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Материалы для разработки {#resourcess}
+
+### Исходный код SDK {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -493,7 +505,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
  
 ### Официальное изображение {#official-image}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](/getting-start/flash-img)📤
 
 #### Скачать {#download}
 
@@ -575,115 +587,6 @@ ArmSoM предоставляет следующие официальные об
 </a>
 </div>
 
-<span id="doc-section-4" className="armsom-section-anchor" />
-
-## Сертификаты продукции {#product-certificates}
-
-### CE/FCC/РоХС {#ce--fcc--rohs}
-
-![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
-
-<div className="armsom-image-caption">sige5-ce-fc-rohs</div>
-
-
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Заявление о поставках {#supply-statement}
-
-ArmSoM-Sige5 будут производиться как минимум до 2034 июля.
-
-### Изменение версии {#version-change}
-
-- Начиная с сентября 25, 2024, заказы на ArmSoM-Sige5 будут поставляться с версией 1.2 с обновленным модулем Wi-Fi (SYN43752 заменяет RTL8852BS).
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Аксессуары {#accessories}
-
-Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 1</h2>
-        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-HD</h2>
-        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Чехол Sige DIY 1</h2>
-        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения</h2>
-        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Приобретение образцов {#purchase-samples}
-
-ArmSoM Официальный сайт: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
-
-ArmSoM Официальный магазин AliExpress: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html) 
-
-ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
-
-## Что другие говорят о Sige5? {#what-do-others-say-about-the-sige5-}
-
-- [Морролинукс](https://www.youtube.com/watch?v=VpLqDEx-7H8): Похоже на Raspberry Pi, но с NPU для AI.
-- [sbc сравнить](https://sbc.compare/4-armsom-sige5-8gb): Sige5 Сравнение эталонов на sbc.compare
-
-## Примечания {#notes}
-
-:::caution
-осторожно [Электростатическая защита]
-1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
-2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
-3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
-4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
-5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
-6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
-7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
-
-:::
-
-:::danger [Управление теплом]
-
-Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -692,6 +595,8 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 Полное руководство по семейству Sige приведено ниже. Интерфейсы различаются в зависимости от модели; используйте характеристики оборудования на этой странице, чтобы выбрать соответствующие разделы. Оригинальные этикетки моделей и примеры сохраняются.
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige5 Руководство пользователя {#sige-manual-sige-family-user-manual}
 
@@ -749,7 +654,7 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Изображение мигает</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Способы записи образа</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -788,22 +693,66 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 
 Вставьте источник питания в порт с надписью «PD Only». Пожалуйста, убедитесь, что используете правильный порт!
 
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Аксессуары {#accessories}
+
+Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 1</h2>
+        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-HD</h2>
+        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Чехол Sige DIY 1</h2>
+        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения</h2>
+        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Изображение мигает {#sige-manual-image-flashing}
+### Способы записи образа {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1577,3 +1526,59 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Сертификаты продукции {#product-certificates}
+
+### CE/FCC/РоХС {#ce--fcc--rohs}
+
+![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
+
+<div className="armsom-image-caption">sige5-ce-fc-rohs</div>
+
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Заявление о поставках {#supply-statement}
+
+ArmSoM-Sige5 будут производиться как минимум до 2034 июля.
+
+### Изменение версии {#version-change}
+
+- Начиная с сентября 25, 2024, заказы на ArmSoM-Sige5 будут поставляться с версией 1.2 с обновленным модулем Wi-Fi (SYN43752 заменяет RTL8852BS).
+
+## Приобретение образцов {#purchase-samples}
+
+ArmSoM Официальный сайт: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
+
+ArmSoM Официальный магазин AliExpress: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
+
+ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
+
+Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+
+## Что другие говорят о Sige5? {#what-do-others-say-about-the-sige5-}
+
+- [Морролинукс](https://www.youtube.com/watch?v=VpLqDEx-7H8): Похоже на Raspberry Pi, но с NPU для AI.
+- [sbc сравнить](https://sbc.compare/4-armsom-sige5-8gb): Sige5 Сравнение эталонов на sbc.compare
+
+## Примечания {#notes}
+
+:::caution
+осторожно [Электростатическая защита]
+1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
+2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
+3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
+4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
+5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
+6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
+7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
+
+:::
+
+:::danger [Управление теплом]
+
+Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
+
+:::

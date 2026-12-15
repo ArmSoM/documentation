@@ -9,17 +9,23 @@ image: /img/sige/sige3-bananer.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Introdução do produto: Sige3 {#product-introduction-sige3}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige3" className="armsom-section-anchor" />
+
+<ProductIntro model="sige3" title="Introdução do produto: Sige3" />
 
 Vamos conhecer Sige3 em 5 minutos.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Visão geral</a><a href="#doc-section-2">Primeiros passos</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Recursos</a><a href="#doc-section-5">Certificados de produto</a><a href="#doc-section-6">Declaração de Fornecimento</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Visão geral {#overview}
 
@@ -71,6 +77,8 @@ O ArmSoM-Sige3 apresenta o Rockchip RK3568B2, um processador de aplicativos quad
 
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware {#hardware}
 
@@ -210,15 +218,17 @@ No Sige3, existem duas interfaces Tipo C que parecem idênticas, mas apenas uma 
 
 </details>
 
-### RK3528 Diagrama de blocos {#rk3528-block-diagram}
+<span id="rk3528-block-diagram" className="armsom-section-anchor" />
+
+### RK3568B2 Diagrama de blocos {#rk3568b2-block-diagram}
 
 <details>
     <summary>
-        RK3528 Diagrama de blocos
+        RK3568B2 Diagrama de blocos
     </summary>
     <img
-  src="/img/sige/rk3528.png"
-  alt="rk3528 block diagram"
+  src="/img/sige/rk3568b2.png"
+  alt="rk3568b2 block diagram"
   className="session-details-live-video"/>
 </details>
 
@@ -299,11 +309,24 @@ No Sige3, existem duas interfaces Tipo C que parecem idênticas, mas apenas uma 
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
 
 ### Código Fonte {#source-code}
 
 <div class="cards">
+<a href="https://github.com/ArmSoM/manifests" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>ArmSom-bsp </h2>
+            <p>Construindo um Sistema Linux</p>
+        </div>
+    </div>
+</a>
     <a href="https://github.com/armbian/build" class="card-link">
         <div class="card">
             <div class="icon">
@@ -343,7 +366,7 @@ No Sige3, existem duas interfaces Tipo C que parecem idênticas, mas apenas uma 
 
 ### Imagem Oficial {#official-image}
 
-A equipe ArmSoM usa Debian bullseye como sistema operacional oficial.[Como fazer flash de imagem](https://docs.armsom.org/getting-start/flash-img)📤
+A equipe ArmSoM usa Debian bullseye como sistema operacional oficial.[Como fazer flash de imagem](/getting-start/flash-img)📤
 
 #### Baixar {#download}
 
@@ -424,96 +447,6 @@ Endereço do disco de rede:
 </a>
 </div>
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Certificados de produto {#product-certificates}
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Declaração de Fornecimento {#supply-statement}
-
-O ArmSoM-Sige3 será produzido pelo menos até setembro 2034.
-
-## Acessórios {#accessories}
-
-Os acessórios oficiais projetados para o ArmSoM-Sige destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 1</h2>
-        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Tela-10-HD</h2>
-        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Estojo DIY Sige 1</h2>
-        <p>Combinando uma construção de alta qualidade com um design limpo e minimalista, a caixa metálica acrescenta um toque premium.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de resfriamento ativo</h2>
-        <p>O kit de resfriamento ativo garante que o Sige funcione perfeitamente mesmo durante as tarefas mais exigentes.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Comprar amostras {#purchase-samples}
-ArmSoM Site Oficial: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
-
-ArmSoM Loja oficial do AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175) 
-
-ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-Para OEM e ODM, entre em contato com: sales@armsom.org
-
-## Notas {#notes}
-
-:::caution [Proteção Eletrostática]
-1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.
-2. A montagem deve ser realizada em ambiente seguro eletrostático, evitando operações em condições secas e de baixa umidade.
-3. Quando não estiver em uso, guarde o dispositivo em um saco antiestático e mantenha-o em um ambiente com temperatura controlada e baixa umidade para evitar o acúmulo de eletricidade estática.
-4. Ao manusear o dispositivo, evite atritos ou colisões para evitar a geração de eletricidade estática que pode causar danos.
-5. Ao segurar o dispositivo, tente evitar o contato direto com os chips da placa-mãe para evitar danos estáticos.
-6. Não conecte ou desconecte fios ou outros dispositivos enquanto o dispositivo estiver funcionando para evitar danos causados por picos elétricos.
-7. Ao conectar ou desconectar as interfaces de expansão GPIO/MIPI, certifique-se de desligar a energia e desconectar o cabo de alimentação para evitar danos causados pela corrente elétrica.
-
-:::
-
-:::danger
-perigo [Gerenciamento de calor]
-
-Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [ventilador de resfriamento](./sige-active-cooling-kit), [dissipador de calor](./sige-diy-case1), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -522,6 +455,8 @@ Sem medidas eficazes de resfriamento, a temperatura da superfície do chip princ
 O manual completo da família Sige está incluído abaixo. As interfaces variam de acordo com o modelo; use as especificações de hardware nesta página para selecionar as seções aplicáveis. As etiquetas e exemplos do modelo original são mantidos.
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige3 Manual do usuário {#sige-manual-sige-family-user-manual}
 
@@ -579,7 +514,7 @@ O manual do usuário Sige ajuda os usuários a entender o uso básico dos produt
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Primeiros passos</a><a href="#sige-manual-doc-section-2">Imagem piscando</a><a href="#sige-manual-doc-section-3">Uso da interface</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Primeiros passos</a><a href="#sige-manual-doc-section-2">Opções de gravação</a><a href="#sige-manual-doc-section-3">Uso da interface</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -618,22 +553,64 @@ A tabela abaixo mostra as especificações de energia necessárias para alimenta
 
 Insira a fonte de alimentação na porta identificada como “DC IN”. Certifique-se de usar a porta correta!
 
+#### Acessórios {#accessories}
+
+Os acessórios oficiais projetados para o ArmSoM-Sige destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Módulo de câmera 1</h2>
+        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Tela-10-HD</h2>
+        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Estojo DIY Sige 1</h2>
+        <p>Combinando uma construção de alta qualidade com um design limpo e minimalista, a caixa metálica acrescenta um toque premium.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de resfriamento ativo</h2>
+        <p>O kit de resfriamento ativo garante que o Sige funcione perfeitamente mesmo durante as tarefas mais exigentes.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Imagem piscando {#sige-manual-image-flashing}
+### Opções de gravação {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagem do sistema Flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Testes de interfaces e desempenho {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1359,3 +1336,42 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Certificados de produto {#product-certificates}
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Declaração de Fornecimento {#supply-statement}
+
+O ArmSoM-Sige3 será produzido pelo menos até setembro 2034.
+
+## Comprar amostras {#purchase-samples}
+ArmSoM Site Oficial: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
+
+ArmSoM Loja oficial do AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+
+ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+Para OEM e ODM, entre em contato com: sales@armsom.org
+
+## Notas {#notes}
+
+:::caution [Proteção Eletrostática]
+1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.
+2. A montagem deve ser realizada em ambiente seguro eletrostático, evitando operações em condições secas e de baixa umidade.
+3. Quando não estiver em uso, guarde o dispositivo em um saco antiestático e mantenha-o em um ambiente com temperatura controlada e baixa umidade para evitar o acúmulo de eletricidade estática.
+4. Ao manusear o dispositivo, evite atritos ou colisões para evitar a geração de eletricidade estática que pode causar danos.
+5. Ao segurar o dispositivo, tente evitar o contato direto com os chips da placa-mãe para evitar danos estáticos.
+6. Não conecte ou desconecte fios ou outros dispositivos enquanto o dispositivo estiver funcionando para evitar danos causados por picos elétricos.
+7. Ao conectar ou desconectar as interfaces de expansão GPIO/MIPI, certifique-se de desligar a energia e desconectar o cabo de alimentação para evitar danos causados pela corrente elétrica.
+
+:::
+
+:::danger
+perigo [Gerenciamento de calor]
+
+Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [ventilador de resfriamento](./sige-active-cooling-kit), [dissipador de calor](./sige-diy-case1), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
+
+:::

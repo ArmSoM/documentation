@@ -9,18 +9,24 @@ image: /img/sige/sige6-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# 제품소개: Sige6 {#product-introduction-sige6}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-5분 안에 Sige6에 대해 알아봅시다.
+<span id="product-introduction-sige6" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">소개</a><a href="#doc-section-2">시작하기</a><a href="#doc-section-3">하드웨어</a><a href="#doc-section-4">자원</a><a href="#doc-section-5">사용설명서</a><a href="#doc-section-6">제품 인증서</a></nav>
+<ProductIntro model="sige6" title="제품소개: Sige6" />
+
+Allwinner A733 옥타코어 프로세서 · 3 TOPS NPU · Imagination BXM-4-64 MC1 GPU
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 소개 {#introduction}
 
@@ -54,24 +60,9 @@ ARM PC, 엣지 컴퓨팅, 클라우드 서버, 인공 지능, 클라우드 컴�
 - **무게**: 47.2g
 - **치수**: 89mm x 56mm x 21.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## 시작하기 {#getting-started}
-
-<a href="./armsom-sige6#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige6 사용자 매뉴얼</h2>
-            <p>Sige6를 시작하는 방법</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## 하드웨어 {#hardware}
 
@@ -424,6 +415,8 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 자원 {#resources}
 
 ### 소스 코드 {#source-code}
@@ -536,7 +529,9 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
   <span>구글 드라이브 링크</span>
 </a>
 
-### 공식 거울 {#official-mirror}
+<span id="flash-images" className="armsom-section-anchor" />
+
+### 공식 시스템 이미지 {#official-mirror}
 
 ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미지를 플래시하는 방법](./armsom-sige6#2-programming-method-selection)📤
 
@@ -566,9 +561,15 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## 사용설명서 {#user-manual}
 
-### 1. 시작을 위한 준비 {#1-preparation-for-getting-started}
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. 시작하기 {#1-preparation-for-getting-started}
 
 부팅 가능한 시스템이 이미 설치되어 있다면 전원과 접속 방식에 맞는 장비를 준비합니다. 새로 설치할 때는 eMMC 또는 microSD를 선택하고 보드 모델에 맞는 이미지를 내려받습니다.
 
@@ -605,7 +606,64 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 | :----: | :----: |
 | root | root | 
 
-### 2. 프로그래밍 방법 선택 {#2-programming-method-selection}
+#### 액세서리 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#sige6" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · Sige6" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM 능동 냉각 키트</h2>
+        <p>Sige6용 방열판 및 팬 키트입니다.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. 이미지 기록 방법 {#2-programming-method-selection}
+
+<FlashOptions model="sige6" />
+
+<span id="flash-tools" className="armsom-section-anchor" />
+
 #### 2.1 플래싱 도구 {#21-flashing-tools}
 | 도구 | 운영 체제  | 설명
 | :----: | :---: | --- |
@@ -615,7 +673,9 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 
 #### 2.2 소각방법 {#22-burning-method}
 플래시하는 방법에는 두 가지가 있습니다. USB 케이블을 사용하여 eMMC로 플래시하거나 카드 리더기를 사용하여 MicroSD로 플래시하는 것입니다. 둘 중 하나를 선택할 수 있습니다.
-#### 2.2.1 USB 케이블을 통해 eMMC에 굽기 {#221-burning-to-emmc-via-usb-cable}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.2.1 USB로 eMMC에 이미지 쓰기 {#221-burning-to-emmc-via-usb-cable}
 이미지를 eMMC에 플래싱하려면 PhoenixSuit 플래싱 도구와 USB 드라이버(InstallUSBDrv.bat)를 사용해야 합니다.
 1. 먼저 InstallUSBDrv.bat를 두 번 클릭하고 실행하여 USB 드라이버를 설치합니다.
 ![armsom-sige6-USBDRV](/img/general-tutorial/armsom-sige6-USBDRV.png)
@@ -647,7 +707,9 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 <div className="armsom-image-caption">armsom-sige6-깜박임</div>
 
 
-#### 2.2.2 카드 리더기를 MiroSD로 프로그래밍 {#222-program-the-card-reader-to-mirosd}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2.2 카드 리더기로 microSD에 이미지 쓰기 {#222-program-the-card-reader-to-mirosd}
 1. 부팅 가능한 SD 카드 생성 도구를 열고 PhoenixCard.exe를 두 번 클릭하여 실행합니다.
 ![armsom-sige6-SDFlashing](/img/general-tutorial/armsom-sige6-SDFlashing.png)
 
@@ -659,6 +721,8 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 <div className="armsom-image-caption">armsom-sige6-FlashSD</div>
 
 3. 준비된 SD 카드를 개발 보드의 TF 카드 슬롯에 삽입하고 보드의 전원을 켜면 SD 카드로 부팅됩니다.
+
+## 인터페이스 및 성능 테스트 {#interface-performance-tests}
 
 ### 3. 인터페이스 사용법 {#3-interface-usage}
 
@@ -1645,58 +1709,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 ## 공급 명세서 {#supply-statement}
 
 ArmSoM~Sige6은 적어도 1월 2036까지 생산됩니다.
-
-## 액세서리 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#sige6" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · Sige6" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 능동 냉각 키트</h2>
-        <p>Sige6용 방열판 및 팬 키트입니다.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## 샘플 구매  {#purchase-samples}
 ArmSoM 온라인 상점: 

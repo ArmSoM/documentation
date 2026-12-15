@@ -1,5 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import labels from './labels';
 import styles from './styles.module.css';
 
 const guide = '/getting-start/flash-img';
@@ -22,22 +24,6 @@ function Icon({name, size = 20}) {
   );
 }
 
-// Keep board-specific instructions on the product page when the tools or storage differ.
-const localMethods = {
-  sige6: [
-    ['sd', 'microSD 卡烧录', '读卡器 · PhoenixCard', '#222-读卡器烧录到mirosd'],
-    ['chip', 'eMMC 烧录', 'USB 数据线 · PhoenixSuit', '#221-usb线烧录到emmc'],
-    ['image', '获取系统镜像', null, '#官方镜像'],
-    ['tools', '烧录工具', null, '#21-烧录工具'],
-  ],
-  sige7s: [
-    ['sd', 'microSD 卡烧录', '读卡器 · SDDiskTool', '#22-将固件烧录到sd卡'],
-    ['chip', 'eMMC 烧录', 'USB-A 双公头线 · RKDevTool', '#21-将固件烧录到emmc'],
-    ['image', '获取系统镜像', null, '#官方镜像'],
-    ['erase', '擦除 SPI Flash', null, '#23-擦除spiflash'],
-  ],
-};
-
 // The two storage media use different sections even for the same image family.
 const imageFamilies = {
   aim5: ['Debian / Android', 'Armbian / OpenWrt'],
@@ -47,34 +33,60 @@ const imageFamilies = {
   p2pro: ['Debian', 'OpenWrt'],
 };
 
-function methodCards(model) {
-  if (localMethods[model]) return localMethods[model];
+function methodCards(model, text, zh) {
+  // Keep board-specific instructions local. Existing Chinese links are public bookmarks.
+  const images = zh ? '#官方镜像' : '#flash-images';
+  if (model === 'sige6') {
+    return [
+      ['sd', text.sd, text.reader + ' · PhoenixCard', zh ? '#222-读卡器烧录到mirosd' : '#flash-sd'],
+      ['chip', text.emmc, text.usb + ' · PhoenixSuit', zh ? '#221-usb线烧录到emmc' : '#flash-emmc'],
+      ['image', text.images, null, images],
+      ['tools', text.tools, null, zh ? '#21-烧录工具' : '#flash-tools'],
+    ];
+  }
+  if (model === 'sige7s') {
+    return [
+      ['sd', text.sd, text.reader + ' · SDDiskTool', zh ? '#22-将固件烧录到sd卡' : '#flash-sd'],
+      ['chip', text.emmc, text.usbA + ' · RKDevTool', zh ? '#21-将固件烧录到emmc' : '#flash-emmc'],
+      ['image', text.images, null, images],
+      ['erase', text.erase, null, zh ? '#23-擦除spiflash' : '#flash-erase'],
+    ];
+  }
   if (model === 'cm1' || model === 'forge1') {
     return [
-      ['sd', 'microSD 卡', '查看 SD 卡和读卡器要求', '#工具准备'],
-      ['chip', '板载 NAND', '查看 Buildroot 镜像', '#官方镜像'],
+      ['sd', text.card, text.requirements, zh ? '#工具准备' : '#flash-tools'],
+      ['chip', text.nand, text.buildroot, images],
     ];
   }
   const [official, community] = imageFamilies[model] || ['Ubuntu / Debian / Android', 'Armbian / OpenWrt'];
   const aim = model === 'aim5' || model === 'aim7';
+  const communitySd = aim
+    ? (zh ? '#aim-io-读卡器烧录到microsd' : '#flash-community-sd')
+    : guide + (zh ? '#231-读卡器烧录到microsd' : '#flash-community-sd');
+  const communityEmmc = aim
+    ? (zh ? '#aim-io-usb线烧录到emmc' : '#flash-community-emmc')
+    : guide + (zh ? '#232-usb线烧录到emmc' : '#flash-community-emmc');
+  const emmcHint = model === 'p2pro' ? text.optionalEmmc + ' · ' + text.usb : text.useUsb;
   return [
-    ['sd', 'microSD 卡烧录', '使用读卡器', [
-      [official, guide + '#221-读卡器烧录到microsd'],
-      [community, aim ? '#aim-io-读卡器烧录到microsd' : guide + '#231-读卡器烧录到microsd'],
+    ['sd', text.sd, text.useReader, [
+      [official, guide + (zh ? '#221-读卡器烧录到microsd' : '#flash-official-sd')],
+      [community, communitySd],
     ]],
-    ['chip', 'eMMC 烧录', model === 'p2pro' ? '选配 eMMC 模块 · USB 数据线' : '使用 USB 数据线', [
-      [official, guide + '#222-usb线烧录到emmc'],
-      [community, aim ? '#aim-io-usb线烧录到emmc' : guide + '#232-usb线烧录到emmc'],
+    ['chip', text.emmc, emmcHint, [
+      [official, guide + (zh ? '#222-usb线烧录到emmc' : '#flash-official-emmc')],
+      [community, communityEmmc],
     ]],
-    ['image', '获取系统镜像', null, guide + '#21-获取系统镜像'],
-    ['terminal', 'Linux 主机烧录', null, guide + '#24-linux主机烧录系统'],
+    ['image', text.images, null, guide + (zh ? '#21-获取系统镜像' : '#flash-images')],
+    ['terminal', text.linux, null, guide + (zh ? '#24-linux主机烧录系统' : '#flash-linux')],
   ];
 }
 
 export default function FlashOptions({model}) {
+  const {i18n: {currentLocale}} = useDocusaurusContext();
+  const text = labels[currentLocale] ?? labels.en;
   return (
-    <nav className={styles.options} aria-label="烧录方式选择">
-      {methodCards(model).map(([icon, label, hint, destination]) => {
+    <nav className={styles.options} aria-label={text.nav}>
+      {methodCards(model, text, currentLocale === 'zh').map(([icon, label, hint, destination]) => {
         const heading = (
           <>
             <span className={styles.icon}><Icon name={icon} size={hint ? 26 : 19} /></span>

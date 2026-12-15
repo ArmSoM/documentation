@@ -9,14 +9,17 @@ image: /img/link/armsom-kvm-interface.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Введение продукта {#product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<ProductIntro model="kvm" title="Введение продукта" />
 Давайте познакомимся с ArmSoM-KVM за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Ключевые параметры</a><a href="#doc-section-3">Изображение продукта</a><a href="#doc-section-4">Сотрудничество</a><a href="#doc-section-5">Образ системы</a><a href="#doc-section-6">Приобретение образцов</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор {#overview}
 ArmSoM-KVM Конструкция шлюза промышленного управления KVM over IP с Rockchip RK3568. ArmSoM-KVM — это IP KVM-устройство, предназначенное для удаленного мониторинга и управления промышленными устройствами. Он может подключать видео, мышь и клавиатуру промышленного управляющего компьютера производственной линии к удаленной консоли по сети для осуществления удаленного управления машиной. В устройстве также имеется порт для подключения к локальной консоли. Поддерживает локальное управление машинами.
@@ -67,6 +70,8 @@ ArmSoM-KVM имеет два последовательных интерфейс
 
 :::
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ### Спецификация оборудования {#hardware-spec}
 
 |Модель|ArmSoM-КВМ|
@@ -113,7 +118,7 @@ ArmSoM тесно сотрудничает с ikasinfo, чтобы предос�
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
-## Сотрудничество {#cooperation}
+### Сотрудничество {#cooperation}
 
 1. Мы тесно сотрудничаем с IKASinfo, чтобы предоставлять комплексные решения для наших клиентов.
 2. Если вы хотите сделать OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
@@ -121,9 +126,11 @@ ArmSoM тесно сотрудничает с ikasinfo, чтобы предос�
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Образ системы {#system-image}
 
-Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](/getting-start/flash-img)📤
 
 ### Официальное изображение {#official-image}
 
@@ -137,6 +144,14 @@ ArmSoM тесно сотрудничает с ikasinfo, чтобы предос�
 
 Местоположение прошивки: 3. Linux изображение/debian/ArmSoM-P2pro  
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Руководство пользователя {#user-manual}
+
+Проверьте [аппаратные интерфейсы](#interface-topology) перед подключением платы.
+
+[Запуск системы](./getting-start/startup#doc-section-1) · [Вход в систему](./getting-start/startup#doc-section-3)
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

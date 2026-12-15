@@ -12,7 +12,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "audit:seo": "node scripts/check-seo-metadata.js"
+    "audit:seo": "node scripts/check-seo-metadata.js",
+    "audit:layout": "node scripts/check-doc-layout.js"
   },
   "dependencies": {
     "@docusaurus/core": "2.4.3",

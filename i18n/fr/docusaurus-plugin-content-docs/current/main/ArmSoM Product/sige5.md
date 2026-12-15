@@ -9,15 +9,23 @@ image: /img/sige/sige5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Introduction du produit: Sige5 {#product-introduction-sige5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige5" className="armsom-section-anchor" />
+
+<ProductIntro model="sige5" title="Introduction du produit: Sige5" />
 
 Voyons voir Sige5 en 5 minutes.
 
- ## Aperçu général {#overview}
+<span id="product-introduction" className="armsom-section-anchor" />
+
+## Aperçu général {#overview}
 
 ArmSoM-Sige5 adopte la deuxième génération 8 nm plate-forme haute performance AIOT Rockchip RK3576 , avec un 6 TOPS puissance de calcul NPU et support jusqu'à 16GB De la mémoire. Il soutient 4 Encodage vidéo K et décodage, offre de riches interfaces, y compris les ports Ethernet double gigabit, WiFi 6 & BT5, et diverses sorties vidéo. Compatible avec plusieurs systèmes d'exploitation, il est adapté aux PC basés sur ARM, aux périphériques informatiques de bord, aux périphériques Internet mobiles personnels et aux autres applications multimédias numériques.
 
@@ -56,8 +64,6 @@ En exploitant un écosystème robuste et une variété d'accessoires d'expansion
 - **Dimensions**: 92mm × 62mm x 14.6mm
 
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Début</a><a href="#doc-section-2">Matériel</a><a href="#doc-section-3">Ressources</a><a href="#doc-section-4">Certificats de produit</a><a href="#doc-section-5">État des approvisionnements</a><a href="#doc-section-6">Accessoires</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## Début {#getting-started}
@@ -79,6 +85,8 @@ En exploitant un écosystème robuste et une variété d'accessoires d'expansion
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Matériel {#hardware}
 
@@ -436,7 +444,11 @@ Connecteur 0.8mm(J26)
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressources {#resourcess}
+
+### Code source SDK {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -490,7 +502,7 @@ Connecteur 0.8mm(J26)
  
 ### Image officielle {#official-image}
 
-ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé. [Comment faire pour flasher l'image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé. [Comment faire pour flasher l'image](/getting-start/flash-img)📤
 
 #### Télécharger {#download}
 
@@ -572,120 +584,14 @@ Adresse du disque réseau :
 </a>
 </div>
 
-<span id="doc-section-4" className="armsom-section-anchor" />
-
-## Certificats de produit {#product-certificates}
-
-### CE / FCC / RoHS {#ce--fcc--rohs}
-
-![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
-
-<div className="armsom-image-caption">Sige5-ce-fc-rohs</div>
-
-
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## État des approvisionnements {#supply-statement}
-
-Le ArmSoM-Sige5 sera produit au moins jusqu'en juillet 2034.
-
-### Changement de version {#version-change}
-
-- À partir de septembre 25, 2024, les commandes de ArmSoM-Sige5 seront livrées avec la version 1.2, avec un module WiFi mis à jour (SYN43752 remplaçant RTL8852BS).
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Accessoires {#accessories}
-
-Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aider à atteindre des performances optimales sur votre ordinateur.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Module caméra 1</h2>
-        <p>Le module de caméra 1, compatible avec le capteur OV13850, est un module de caméra de faible puissance.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Affichage-10-HD</h2>
-        <p>Un écran tactile 10.1-inch, idéal pour des projets interactifs tels que les systèmes de divertissement et les tableaux de bord d'information.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige Étui DIY 1</h2>
-        <p>Combinant une construction de haute qualité avec un design propre et minimaliste, le boîtier métallique ajoute une touche de qualité supérieure.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refroidissement actif</h2>
-        <p>Le kit de refroidissement actif assure un fonctionnement harmonieux de Sige même pendant les tâches les plus exigeantes.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Acheter des échantillons {#purchase-samples}
-
-Site officiel de ArmSoM : [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
-
-Magasin officiel AliExpress ArmSoM : [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html) 
-
-ArmSoM Taobao Officiel Store: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-Pour OEM et ODM, veuillez contacter : sales@armsom.org
-
-## Que disent les autres sur le Sige5 ? {#what-do-others-say-about-the-sige5-}
-
-- [morrolinux](https://www.youtube.com/watch?v=VpLqDEx-7H8): On dirait un Raspberry Pi, mais avec un NPU pour l'IA.
-- [Comparaison sbc](https://sbc.compare/4-armsom-sige5-8gb): Comparaison des repères Sige5 sur sbc.compare
-
-## Annexe {#notes}
-
-:::caution [Protection électrostatique]
-1. Avant de manipuler l'appareil, assurez-vous de porter une sangle antistatique ou de prendre des mesures électrostatiques pour éviter les dommages au tableau de développement.
-2. L'assemblage doit être effectué dans un environnement sans danger électrostatique, en évitant les opérations dans des conditions sèches et de faible humidité.
-3. Lorsqu'il n'est pas utilisé, conserver le dispositif dans un sac antistatique et le conserver dans un environnement à basse humidité, contrôlé à la température appropriée, afin d'éviter une accumulation statique d'électricité.
-4. Lors de la manipulation du dispositif, éviter les frictions ou les collisions pour empêcher la production d'électricité statique qui pourrait causer des dommages.
-5. Lorsque vous maintenez l'appareil, essayez d'éviter tout contact direct avec les puces du tableau principal pour éviter les dommages statiques.
-6. Ne pas brancher ou débrancher des fils ou d'autres dispositifs pendant que l'appareil fonctionne pour éviter les dommages causés par les surtensions électriques.
-7. Lors de la connexion ou de la déconnexion des interfaces d'extension GPIO/MIPI, assurez-vous d'éteindre l'alimentation et de débrancher le câble d'alimentation pour éviter les dommages dus au courant électrique.
-
-:::
-
-:::danger [Gestion de la chaleur]
-
-Sans mesures de refroidissement efficaces, la température de surface de la puce principale peut dépasser les degrés 60. Lors de la manipulation de l'appareil, évitez tout contact direct avec la SoC et les inducteurs de puissance environnants pour prévenir les brûlures. Veiller à ce que l'environnement soit bien ventilé pendant l'exploitation afin d'éviter une accumulation de chaleur localisée, ce qui pourrait entraîner une surchauffe. De plus, ne placez pas l'appareil dans la lumière directe du soleil. Il est recommandé de choisir entre les [ventilateur de refroidissement](./sige-active-cooling-kit), [Évier thermique](./sige-diy-case1), ou des kits de refroidissement tiers basés sur des conditions d'utilisation spécifiques pour assurer une performance de refroidissement optimale.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
 :::note
  Le manuel complet de la famille Sige est inclus ci-dessous. Les interfaces varient selon le modèle; utilisez les spécifications matérielles de cette page pour sélectionner les sections applicables. Les étiquettes et exemples originaux des modèles sont conservés. 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Manuel de l'utilisateur Sige5 {#sige-manual-sige-family-user-manual}
 
@@ -743,7 +649,7 @@ Le manuel d'utilisation de Sige aide les utilisateurs à comprendre l'utilisatio
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Commencer</a><a href="#sige-manual-doc-section-2">Image de flashage</a><a href="#sige-manual-doc-section-3">Utilisation de l'interface</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Commencer</a><a href="#sige-manual-doc-section-2">Modes de flashage</a><a href="#sige-manual-doc-section-3">Utilisation de l'interface</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -782,22 +688,66 @@ Le tableau ci-dessous présente les caractéristiques de puissance requises pour
 
 Insérez l'alimentation dans le port marqué "PD Only". Assurez-vous d'utiliser le bon port!
 
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Accessoires {#accessories}
+
+Les accessoires officiels conçus pour le ArmSoM-Sige sont destinés à vous aider à atteindre des performances optimales sur votre ordinateur.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Module caméra 1</h2>
+        <p>Le module de caméra 1, compatible avec le capteur OV13850, est un module de caméra de faible puissance.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Affichage-10-HD</h2>
+        <p>Un écran tactile 10.1-inch, idéal pour des projets interactifs tels que les systèmes de divertissement et les tableaux de bord d'information.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Sige Étui DIY 1</h2>
+        <p>Combinant une construction de haute qualité avec un design propre et minimaliste, le boîtier métallique ajoute une touche de qualité supérieure.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Kit de refroidissement actif</h2>
+        <p>Le kit de refroidissement actif assure un fonctionnement harmonieux de Sige même pendant les tâches les plus exigeantes.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Image de flashage {#sige-manual-image-flashing}
+### Modes de flashage {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Image du système Flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Tests des interfaces et des performances {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1560,3 +1510,58 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-4" className="armsom-section-anchor" />
+
+## Certificats de produit {#product-certificates}
+
+### CE / FCC / RoHS {#ce--fcc--rohs}
+
+![sige5-ce-fc-rohs](/img/sige/sige5-ce-fc-rohs.webp)
+
+<div className="armsom-image-caption">Sige5-ce-fc-rohs</div>
+
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## État des approvisionnements {#supply-statement}
+
+Le ArmSoM-Sige5 sera produit au moins jusqu'en juillet 2034.
+
+### Changement de version {#version-change}
+
+- À partir de septembre 25, 2024, les commandes de ArmSoM-Sige5 seront livrées avec la version 1.2, avec un module WiFi mis à jour (SYN43752 remplaçant RTL8852BS).
+
+## Acheter des échantillons {#purchase-samples}
+
+Site officiel de ArmSoM : [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
+
+Magasin officiel AliExpress ArmSoM : [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
+
+ArmSoM Taobao Officiel Store: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
+
+Pour OEM et ODM, veuillez contacter : sales@armsom.org
+
+## Que disent les autres sur le Sige5 ? {#what-do-others-say-about-the-sige5-}
+
+- [morrolinux](https://www.youtube.com/watch?v=VpLqDEx-7H8): On dirait un Raspberry Pi, mais avec un NPU pour l'IA.
+- [Comparaison sbc](https://sbc.compare/4-armsom-sige5-8gb): Comparaison des repères Sige5 sur sbc.compare
+
+## Annexe {#notes}
+
+:::caution [Protection électrostatique]
+1. Avant de manipuler l'appareil, assurez-vous de porter une sangle antistatique ou de prendre des mesures électrostatiques pour éviter les dommages au tableau de développement.
+2. L'assemblage doit être effectué dans un environnement sans danger électrostatique, en évitant les opérations dans des conditions sèches et de faible humidité.
+3. Lorsqu'il n'est pas utilisé, conserver le dispositif dans un sac antistatique et le conserver dans un environnement à basse humidité, contrôlé à la température appropriée, afin d'éviter une accumulation statique d'électricité.
+4. Lors de la manipulation du dispositif, éviter les frictions ou les collisions pour empêcher la production d'électricité statique qui pourrait causer des dommages.
+5. Lorsque vous maintenez l'appareil, essayez d'éviter tout contact direct avec les puces du tableau principal pour éviter les dommages statiques.
+6. Ne pas brancher ou débrancher des fils ou d'autres dispositifs pendant que l'appareil fonctionne pour éviter les dommages causés par les surtensions électriques.
+7. Lors de la connexion ou de la déconnexion des interfaces d'extension GPIO/MIPI, assurez-vous d'éteindre l'alimentation et de débrancher le câble d'alimentation pour éviter les dommages dus au courant électrique.
+
+:::
+
+:::danger [Gestion de la chaleur]
+
+Sans mesures de refroidissement efficaces, la température de surface de la puce principale peut dépasser les degrés 60. Lors de la manipulation de l'appareil, évitez tout contact direct avec la SoC et les inducteurs de puissance environnants pour prévenir les brûlures. Veiller à ce que l'environnement soit bien ventilé pendant l'exploitation afin d'éviter une accumulation de chaleur localisée, ce qui pourrait entraîner une surchauffe. De plus, ne placez pas l'appareil dans la lumière directe du soleil. Il est recommandé de choisir entre les [ventilateur de refroidissement](./sige-active-cooling-kit), [Évier thermique](./sige-diy-case1), ou des kits de refroidissement tiers basés sur des conditions d'utilisation spécifiques pour assurer une performance de refroidissement optimale.
+
+:::

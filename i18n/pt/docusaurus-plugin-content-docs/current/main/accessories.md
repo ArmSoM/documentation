@@ -4,22 +4,36 @@ description: "Explore ArmSoM módulos de câmera, displays, kits de resfriamento
 image: /img/armsom-social-card.png
 slug: /accessories
 toc_max_heading_level: 2
+directory:
+  camera-module1: {label: "ArmSoM Camera Module 1", summary: "OV13850 · 13 MP"}
+  camera-module2: {label: "ArmSoM Camera Module 2", summary: "IMX219 · 8 MP"}
+  display-10-hd: {label: "ArmSoM Display 10 HD", summary: "10,1 polegadas · 1200 × 1920"}
+  display-7-hd: {label: "ArmSoM Display 7 HD", summary: "7 polegadas · 800 × 1280"}
+  sige-active-cooling-kit: {label: "Kit de refrigeração ArmSoM", summary: "4 opções conforme a placa"}
+  sige-diy-case1: {label: "Sige DIY Case 1", summary: "Alumínio · Proteção e refrigeração"}
+  emmc-module: {label: "Módulo eMMC ArmSoM", summary: "64 GB · Para Sige7S"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
 
 # Acessórios {#accessories}
 
-Explore ArmSoM módulos de câmera, displays, kits de resfriamento, gabinetes e módulos de armazenamento. Cada página de produto inclui especificações, placas compatíveis e orientações de instalação.
+Compare as especificações e consulte a compatibilidade e a ligação no guia antes da compra.
 
-## 1. Câmeras e monitores {#1-cameras-and-displays}
+## Câmeras {#1-cameras-and-displays}
 
-<CategoryDocCards section="accessories" group="imaging" />
+<CategoryDocCards section="accessories" group="cameras" />
 
-## 2. Resfriamento e gabinetes {#2-cooling-and-cases}
+## Telas {#displays}
+
+<CategoryDocCards section="accessories" group="displays" />
+
+## Refrigeração e gabinetes {#2-cooling-and-cases}
 
 <CategoryDocCards section="accessories" group="cooling" />
 
-## 3. Armazenamento e Expansão {#3-storage-and-expansion}
+<p className="directory-note">O Sige DIY Case 1 e o kit de refrigeração ativa não podem ser instalados juntos.</p>
+
+## Armazenamento e expansão {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />

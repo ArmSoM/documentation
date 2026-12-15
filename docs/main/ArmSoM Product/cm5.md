@@ -9,15 +9,21 @@ image: /img/cm/cm5.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Product Introduction: ArmSoM-CM5
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM5 Overview</a><a href="#doc-section-2">User Manual</a><a href="#doc-section-3">CM5 Hardware</a><a href="#cm5-io">CM5-IO Overview</a><a href="#cm5-io-doc-section-1">CM5-IO Hardware</a><a href="#doc-section-4">Resources</a><a href="#cm5-certificates">Product Certificates</a></nav>
+<ProductIntro model="cm5" title="Product Introduction: ArmSoM-CM5" />
+
+Get to know the ArmSoM-CM5 in 5 minutes.
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM5 Overview {#overview}
 
@@ -92,6 +98,8 @@ The CPU stress-test currents in the table are measurements under those test cond
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM5 Hardware {#hardware}
 
@@ -398,7 +406,11 @@ Pin 28 shares `PWM2_CH6_M2 / SAI3_MCLK_M2` with fan control; these cannot be con
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Resources
+
+### SDK Source Code {#sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -462,7 +474,7 @@ Pin 28 shares `PWM2_CH6_M2 / SAI3_MCLK_M2` with fan control; these cannot be con
 
 ### Official Image
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](/getting-start/flash-img)📤
 
 #### Download
 
@@ -535,6 +547,8 @@ Network disk address:
 <span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
 
 ### CM5-IO Resources {#cm5-io-resources}
+
+#### SDK Source Code {#cm5-io-sdk-source-code}
 
 <div class="cards">
 <a href="https://github.com/ArmSoM/manifests" class="card-link">
@@ -611,7 +625,7 @@ Network disk address:
 
 #### Official Images {#cm5-io-official-images}
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](/getting-start/flash-img)📤
 
 ##### Download {#cm5-io-download}
 
@@ -685,6 +699,8 @@ Get schematics, PCB, DXF, and other hardware documentation for the cm5-io develo
 </div>
 
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## CM5 User Manual {#cm5-manual}
 
 <span id="cm5-io-doc-section-3" className="armsom-section-anchor" />
@@ -716,19 +732,68 @@ ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dash
 
 Connect the 12 V DC adapter to the centre-positive barrel jack on CM5-IO.
 
-#### Choosing a Flashing Method {#cm5-io-choosing-a-flashing-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flashing the System Image</h2>
-            </div>
-        </div>
-    </a>
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+#### Accessories
+
+The official accessories designed for the ArmSoM-CM5-IO are intended to help you achieve optimal performance from your computer.
+
+<div class="cards cards--two-column">
+
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-10-HD</h2>
+        <p>A 10.1-inch touchscreen display, ideal for interactive projects like entertainment systems and information dashboards.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>The camera module 1, compatible with the OV13850 sensor, is a low-power camera module.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Active Cooling Kit</h2>
+        <p>Heatsink and fan kit for CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+#### Flashing Options {#cm5-io-choosing-a-flashing-method}
+
+<FlashOptions model="cm5" />
+
+## Interface and Performance Tests {#interface-performance-tests}
 
 <span id="cm5-io-doc-section-4" className="armsom-section-anchor" />
 
@@ -780,7 +845,7 @@ armsom@armsom:~$ ip a
 After the CM5 Kit starts up, there are three ways to check the IP address:
 
 - Connect an HDMI monitor, log into the system, and use the terminal to enter the `ip a` command to check the IP address.
-- Connect a [debug serial port](#Debugging Serial Port) and use the terminal to enter the `ip a` command to check the IP address.
+- Connect a [debug serial port](#cm5-io-debugging-serial-port) and use the terminal to enter the `ip a` command to check the IP address.
 - If you do not have a debug serial port or an HDMI monitor, you can also check the IP address of the CM5 Kit's Ethernet port through the router's management interface. However, sometimes the IP address may not be visible on the router. If the IP address is not visible, troubleshoot as follows:
     - First, check if the Linux system has started normally. If the green light on the CM5 Kit is steady, it has generally started correctly.
     - Check if the Ethernet cable is securely connected, or try a different cable.
@@ -1405,63 +1470,6 @@ Reboot the device to apply the Overlays settings and enable Display 10 HD suppor
 
 ArmSoM-CM5 will remain in production until at least August 2034.
 
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Accessories
-
-The official accessories designed for the ArmSoM-CM5-IO are intended to help you achieve optimal performance from your computer.
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-HD</h2>
-        <p>A 10.1-inch touchscreen display, ideal for interactive projects like entertainment systems and information dashboards.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>The camera module 1, compatible with the OV13850 sensor, is a low-power camera module.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM Active Cooling Kit</h2>
-        <p>Heatsink and fan kit for CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
-
 ## Purchase Samples
 
 ArmSoM Official Website: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1539,4 +1547,3 @@ Without effective cooling measures, the surface temperature of the main chip may
 Without effective cooling measures, the surface temperature of the main chip may exceed 60 degrees. When handling the device, please avoid direct contact with the SoC and surrounding power inductors to prevent burns. Ensure that the environment is well-ventilated during operation to prevent localized heat buildup, which could lead to overheating. Additionally, do not place the device in direct sunlight. It is recommended to choose between the official [dedicated heatsink](./sige-active-cooling-kit#cm5-cm7s), or third-party cooling kits based on specific usage conditions to ensure optimal cooling performance.
 
 :::
-

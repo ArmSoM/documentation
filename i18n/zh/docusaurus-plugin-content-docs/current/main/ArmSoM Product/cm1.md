@@ -261,7 +261,7 @@ CM1-IO 是 CM1 的配套载板，提供 USB、Wi-Fi、蓝牙、音频和双百�
 
 ### 官方镜像
 
-ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录系统镜像？](https://docs.armsom.org/zh/getting-start/flash-img)📤
+ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录系统镜像？](/getting-start/flash-img)📤
 
 以下系统已由ArmSoM官方测试验证：
 

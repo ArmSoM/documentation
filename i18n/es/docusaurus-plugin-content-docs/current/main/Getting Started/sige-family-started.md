@@ -7,6 +7,8 @@ description: "Documentación técnica oficial ArmSoM para el manual de usuario d
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Manual de usuario de la familia Sige  {#sige-family-user-manual}
 
 El manual de usuario de Sige ayuda a los usuarios a comprender el uso básico de los productos Sige y los preparativos necesarios para comenzar a usar su ArmSoM-Sige🚀
@@ -63,7 +65,7 @@ El manual de usuario de Sige ayuda a los usuarios a comprender el uso básico de
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Empezando</a><a href="#doc-section-2">Imagen parpadeante</a><a href="#doc-section-3">Uso de la interfaz</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Empezando</a><a href="#doc-section-2">Opciones de grabación</a><a href="#doc-section-3">Uso de la interfaz</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ Conecte la fuente de alimentación al puerto USB-C marcado como `DC IN` en Sige1
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Imagen parpadeante {#image-flashing}
+## Opciones de grabación {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagen del sistema flash</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

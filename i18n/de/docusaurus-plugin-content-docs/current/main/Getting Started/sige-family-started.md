@@ -7,6 +7,8 @@ description: "Offizielle ArmSoM technische Dokumentation für das Sige Family Be
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Benutzerhandbuch der Sige-Familie  {#sige-family-user-manual}
 
 Das Sige-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von Sige-Produkten und die notwendigen Vorbereitungen zu verstehen, um mit der Verwendung Ihres ArmSoM-Sige🚀 zu beginnen
@@ -63,7 +65,7 @@ Das Sige-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von Sige-
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Erste Schritte</a><a href="#doc-section-2">Bild blinkt</a><a href="#doc-section-3">Schnittstellennutzung</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Erste Schritte</a><a href="#doc-section-2">Flash-Optionen</a><a href="#doc-section-3">Schnittstellennutzung</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ Schließen Sie das Netzteil bei Sige1 und Sige3 an den USB-C-Anschluss mit der A
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Bild blinkt {#image-flashing}
+## Flash-Optionen {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flash-System-Image</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

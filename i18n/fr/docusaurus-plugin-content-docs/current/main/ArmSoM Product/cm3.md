@@ -9,9 +9,16 @@ slug: /armsom-cm3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Introduction du produit: ArmSoM-CM3 {#product-introduction-armsom-cm3}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
+
+<ProductIntro model="cm3" title="Introduction du produit: ArmSoM-CM3" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 Le ArmSoM-CM3 est un module informatique. Il est équipé du processeur quad-core Rockchip RK3568 ARM Cortex-A55, Mali-G52 1-Core-2EE GPU, 2GB LPDDR4/LPDDR4x (jusqu'à 8GB), et de la mémoire flash 16GB eMMC (jusqu'à 128GB). Il adopte une conception de connecteur de carte à carte, améliorant la stabilité similaire à celle de la Raspberry Pi CM4. Cela signifie qu'il devrait être en mesure de travailler avec les panneaux de support conçus pour le Raspberry Pi CM4.
 
@@ -23,6 +30,8 @@ Le ArmSoM-CM3 est un module informatique. Il est équipé du processeur quad-cor
 - Prend en charge les systèmes Android et Linux.
 - Dimensions: 55 x 40 mm
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ## Informations matérielles {#hardware-information}
 ### Interfaces matérielles {#hardware-interfaces}
 
@@ -30,3 +39,11 @@ Le ArmSoM-CM3 est un module informatique. Il est équipé du processeur quad-cor
 
 <div className="armsom-image-caption">ArmSoM-CM3-front &amp; retour</div>
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Manuel d’utilisation {#user-manual}
+
+Vérifiez les [interfaces matérielles](#hardware-interfaces) avant de brancher la carte.
+
+[Démarrage](./getting-start/startup#doc-section-1) · [Connexion](./getting-start/startup#doc-section-3)

@@ -9,11 +9,16 @@ image: /img/lm/lm7.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Introducción del producto: LM7 {#product-introduction-lm7}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<span id="product-introduction-lm7" className="armsom-section-anchor" />
+
+<ProductIntro model="lm7" title="Introducción del producto: LM7" />
 
 <div className="armsom-design-preview" data-page="lm7" />
 
@@ -21,9 +26,9 @@ Conozcamos LM7 en 5 minutos.
 
 <section className="preview-product"><div className="preview-product__visual"><img src={require('@site/static/img/lm/lm7.png').default} alt="ArmSoM-lm7" width="636" style={{display: 'block', width: '636px', maxWidth: '100%', height: 'auto', margin: '1.25rem auto'}} /><div className="armsom-image-caption">ArmSoM-lm7</div></div><div className="preview-product__facts"><span className="preview-kicker">Módulo de cómputo LGA</span><h2>Rockchip RK3588</h2><p>Computación central. Tu próximo producto.</p><dl><div><dt>CPU</dt><dd>8 núcleos</dd></div><div><dt>NPU</dt><dd>6 TOPS</dd></div><div><dt>LGA</dt><dd>506 PIN</dd></div><div><dt>PCB</dt><dd>45 × 50 mm</dd></div></dl><a className="armsom-button armsom-button--primary" href="#doc-section-4">Explorar recursos ↗</a><a className="preview-text-link" href="#doc-section-2">Leer el manual de usuario →</a></div></section>
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Descripción general</a><a href="#doc-section-2">Empezando</a><a href="#doc-section-3">Ferretería</a><a href="#doc-section-4">Recursos</a><a href="#doc-section-5">Certificado de producto</a><a href="#supply-statement">Declaración de suministro</a><a href="#doc-section-6">Comprar muestras</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Descripción general {#overview}
 
@@ -90,7 +95,9 @@ Se mantiene 4.0V ±5% (3.8–4.2V) como objetivo de regulación recomendado para
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Empezando {#getting-started}
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Manual de usuario {#getting-started}
 
 <a href="./armsom-w3#user-manual" class="card-link">
     <div class="card">
@@ -113,9 +120,43 @@ LM7 admite la cámara OV13850 a través de la placa portadora W3.
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+### Accesorios {#accessories}
+
+Estos accesorios se conectan a LM7 a través de la placa portadora W3.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>Pantalla táctil MIPI DSI de 10,1 pulgadas.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Módulo de cámara OV13850 con interfaz MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="doc-section-3" className="armsom-section-anchor" />
 
-## Ferretería {#hardware}
+<span id="product-hardware" className="armsom-section-anchor" />
+
+## Información de hardware {#hardware}
 
 ### Interfaz de hardware {#hardware-interface}
 
@@ -335,6 +376,8 @@ Se deben seleccionar otras interfaces UART, SPI y I2C de acuerdo con las definic
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
 
 ### Código fuente {#source-code}
@@ -551,43 +594,9 @@ A continuación se ofrecen algunos consejos para su referencia de diseño:
 
 
 
-<span id="supply-statement" className="armsom-section-anchor" />
-
 ## Declaración de suministro {#supply-statement}
 
 ArmSoM-LM7 permanecerá en producción al menos hasta enero de 2035.
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Accesorios {#accessories}
-
-Estos accesorios se conectan a LM7 a través de la placa portadora W3.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>Pantalla táctil MIPI DSI de 10,1 pulgadas.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Módulo de cámara OV13850 con interfaz MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Comprar muestras  {#purchase-samples}
 ArmSoM tienda online: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)

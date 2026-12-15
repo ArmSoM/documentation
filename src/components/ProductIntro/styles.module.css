@@ -21,6 +21,7 @@
   font-weight: 650;
 }
 .chip span { padding: 0 .25rem; }
+.intro h1 { overflow-wrap: anywhere; text-wrap: balance; }
 
 .tasks {
   display: grid;
@@ -29,6 +30,9 @@
   margin: 1.25rem 0 0;
 }
 .tasks a {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
   background: var(--panel);
   display: flex;
   align-items: center;
@@ -45,6 +49,7 @@
   transition: background .15s, border-color .15s;
 }
 .tasks svg { flex: none; }
+.tasks a span { min-width: 0; }
 .tasks a:first-child {
   background: var(--accent);
   border-color: var(--accent);
@@ -55,6 +60,9 @@
   background: var(--ink);
   color: var(--preview-panel);
   text-decoration: none;
+}
+@container (max-width: 50rem) {
+  .tasks:not(:lang(zh)) a { flex-direction: column; gap: .3rem; }
 }
 @container (max-width: 40rem) {
   .intro .chip { font-size: .8125rem; margin-bottom: .25rem; }
@@ -70,6 +78,11 @@
     gap: .4rem;
   }
   .tasks a:nth-child(n + 4) { grid-column: span 3; }
+}
+@container (max-width: 20.5rem) {
+  .tasks:not(:lang(zh)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tasks:not(:lang(zh)) a { grid-column: auto; }
+  .tasks:not(:lang(zh)) a:last-child { grid-column: 1 / -1; flex-direction: row; }
 }
 @container (max-width: 21rem) {
   .tasks { gap: .5rem; }

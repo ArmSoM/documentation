@@ -6,38 +6,44 @@ keywords: [ArmSoM, Rockchip SBC, system on module, RK3588, RK3576, embedded Linu
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">개방형 하드웨어 · 임베디드 AI · ROCKCHIP</p>
-    <h1>차세대 임베디드 제품을 더 빠르게 구축하세요.</h1>
-    <p class="armsom-hero__lead">첫 번째 부팅부터 생산 하드웨어에 이르기까지 Rockchip 단일 보드 컴퓨터, 시스템 온 모듈, Linux 이미지 및 실제 엔지니어링 문서를 살펴보세요.</p>
-    <div class="armsom-hero__actions">
-      <a class="armsom-button armsom-button--primary" href="#choose-your-platform">플랫폼을 선택하세요 <span>→</span></a>
-      <a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">건축 시작</a>
-    </div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> 엣지 AI</span><span><strong>8K</strong> 멀티미디어</span><span><strong>열기</strong> 하드웨어 리소스</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow"><span>ArmSoM</span>오픈 소스 하드웨어 개발자 센터</p>
+  <h1>차세대 임베디드 제품을 더 빠르게 구축하세요.</h1>
+  <p className="docs-intro__lead">Rockchip 기반 싱글 보드 컴퓨터와 컴퓨팅 모듈, Linux 이미지, 첫 부팅부터 양산까지 필요한 개발 가이드를 살펴보세요.</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> 엣지 AI</span>
+    <span><strong>8K</strong> 멀티미디어</span>
+    <span>오픈 하드웨어 자료</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <HomeTasks
+    label="문서 바로가기"
+    products={["제품 선택", "모델 및 사양 비교"]}
+    start={["시작하기", "이미지 쓰기 및 첫 부팅"]}
+    interfaces={["인터페이스", "주변 기기 연결 및 설정"]}
+    projects={["실습 예제", "AI 및 멀티미디어 개발"]}
+    community={["커뮤니티", "포럼 및 기술 지원"]}
+  />
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM 오픈 소스 하드웨어 플랫폼" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="Quick resources"><a href="/ko/getting-start/cloud-disk"><strong>시스템 이미지 <span>↗</span></strong><small>다운로드 및 시작하기</small></a><a href="/ko/getting-start/flash-img"><strong>깜박이는 가이드 <span>↗</span></strong><small>첫 번째 부팅 준비</small></a><a href="/ko/armsom-faqs"><strong>기술지원 <span>↗</span></strong><small>일반적인 질문에 대한 답변 찾기</small></a></nav>
-
 
 ## 플랫폼을 선택하세요 {#choose-your-platform}
 
 <p class="armsom-section-lead">원하는 결과부터 시작하세요. 모든 플랫폼에는 사양, 인터페이스 참조, 소프트웨어 리소스 및 설정 지침이 포함되어 있습니다.</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>고성능</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K 멀티미디어, NAS 및 고성능 Linux.</p><strong>6 TOPS · 듀얼 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>균형 잡힌 AI</small><h3>Sige5 · RK3576</h3><p>AI, 네트워킹, 신속한 프로토타입을 위한 실용적인 플랫폼입니다.</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>맞춤형 하드웨어</small><h3>CM5 · RK3576</h3><p>생산 제품을 위한 컴퓨팅 모듈 및 캐리어 보드 설계.</p><strong>SoM · 캐리어 설계 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>산업 제어</small><h3>Forge1 · RK3506J</h3><p>산업용 HMI, 게이트웨이 및 장기 실행 제어 시스템.</p><strong>산업용 등급 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>고성능</small><h3>Sige7 · RK3588</h3><p>Edge AI, 8K 멀티미디어, NAS 및 고성능 Linux.</p><strong>6 TOPS · 듀얼 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>균형 잡힌 AI</small><h3>Sige5 · RK3576</h3><p>AI, 네트워킹, 신속한 프로토타입을 위한 실용적인 플랫폼입니다.</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>맞춤형 하드웨어</small><h3>CM5 · RK3576</h3><p>생산 제품을 위한 컴퓨팅 모듈 및 캐리어 보드 설계.</p><strong>SoM · 캐리어 설계 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>산업 제어</small><h3>Forge1 · RK3506J</h3><p>산업용 HMI, 게이트웨이 및 장기 실행 제어 시스템.</p><strong>산업용 등급 →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>어떤 ArmSoM 제품군이 귀하의 프로젝트에 적합합니까?</strong><span>시리즈 및 통합 옵션 비교 →</span></a><a href="#product-catalog-table"><strong>전체 비교가 필요하십니까?</strong><span>제품 카탈로그 찾아보기 →</span></a></div>
@@ -46,13 +52,17 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 먼저 개발 접근 방식을 선택한 다음 컴퓨팅과 연결을 선택하세요. 아래에서 단일 보드 컴퓨터, 컴퓨팅 모듈 및 산업용 플랫폼을 비교해 보십시오.
 
-| 가족 | 폼 팩터 | 주요특징 | 일반적인 요구 사항 |
+<div className="series-compare">
+
+| 시리즈 | 폼 팩터 | 주요특징 | 일반적인 요구 사항 |
 | --- | --- | --- | --- |
-| **시게** | 단일 보드 컴퓨터(SBC) | 하나의 보드에 컴퓨팅 및 공통 주변 장치 인터페이스 제공 | 학습, 신속한 프로토타입, 네트워킹, 멀티미디어 및 엣지 AI |
+| **Sige** | 단일 보드 컴퓨터(SBC) | 하나의 보드에 컴퓨팅 및 공통 주변 장치 인터페이스 제공 | 학습, 신속한 프로토타입, 네트워킹, 멀티미디어 및 엣지 AI |
 | **CM** | 보드-보드 컴퓨팅 모듈 | 맞춤형 인터페이스 및 크기를 위한 캐리어가 포함된 컴팩트 모듈 | 내장형 터미널, 맞춤형 하드웨어 및 생산 장치 |
 | **AIM** | 소켓 기반 컴퓨팅 모듈 | 모듈 소켓은 캐리어에 연결됩니다. 모델에 따라 기능이 다른 AI 및 멀티미디어 지향 | 모듈형 시스템, 스마트 터미널 및 머신 비전 |
 | **LM** | 납땜된 LGA 컴퓨팅 모듈 | 고정된 하드웨어 설계를 위해 캐리어에 납땜됨 | 심층 통합 및 임베디드 생산 장치 |
 | **Forge** | 산업 제어 개발 보드 | 산업용 통신, 제어 및 HMI에 중점을 둡니다. | 산업용 게이트웨이, HMI 및 데이터 수집 |
+
+</div>
 
 이는 배타적 사용 사례가 아닌 선택 우선순위입니다. 온도 등급, 인터페이스 수, 소프트웨어 지원에 대해서는 특정 모델과 하드웨어 개정판을 확인하세요.
 
@@ -67,11 +77,11 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 | 연결 | 보드-보드 커넥터 | 모듈 소켓; AIM7는 260핀 SO-DIMM을 사용합니다. | LGA 납땜; LM7는 506 핀을 사용합니다. |
 | 통합 우선순위 | 컴팩트한 크기와 맞춤형 캐리어 | 기계적 고정 기능이 있는 탈착식 모듈 | 고정 설계에 납땜 통합 |
 | 교체 | 전원을 끄고 제거하십시오. 하드웨어 장착 계정 | 전원을 끄고 제거하십시오. 소켓 및 보존 계정 | 납땜 재작업 필요 |
-| 예 | [CM1](./armsom-cm1), [CM3](./armsom-cm3), [CM5](./armsom-cm5), [CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3), [AIM5](./armsom-aim5), [AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| 예 | [CM1](/armsom-cm1), [CM3](/armsom-cm3), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3), [AIM5](/armsom-aim5), [AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note
  호환성 확인
-커넥터 모양이 일치한다고 해서 호환성이 보장되는 것은 아닙니다. 모듈을 교체하거나 타사 캐리어를 사용하기 전에 핀 할당, 전원 요구 사항, 크기, 인터페이스 멀티플렉싱 및 소프트웨어 지원을 확인하십시오. AI 기능은 성뿐만 아니라 모델에 따라 달라집니다.
+커넥터 모양이 일치한다고 해서 호환성이 보장되는 것은 아닙니다. 모듈을 교체하거나 타사 캐리어를 사용하기 전에 핀 할당, 전원 요구 사항, 크기, 인터페이스 멀티플렉싱 및 소프트웨어 지원을 확인하십시오. AI 성능은 시리즈 이름뿐 아니라 개별 모델에 따라 달라집니다.
 
 :::
 
@@ -86,10 +96,10 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | 모듈 | 매칭 개발 플랫폼 | 목적 |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) | 산업 제어 및 인터페이스 평가 |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | 임베디드 개발 및 캐리어 설계 참조 |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | AI, 멀티미디어 및 주변기기 평가 |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | LM7 기반 개발 플랫폼 |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) | 산업 제어 및 인터페이스 평가 |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | 임베디드 개발 및 캐리어 설계 참조 |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | AI, 멀티미디어 및 주변기기 평가 |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | LM7 기반 개발 플랫폼 |
 
 **W3는 LM7 기반의 개발 플랫폼입니다. IO 캐리어는 또 다른 컴퓨팅 성능 계층이 아닙니다.** 평가 후 제품 전용 캐리어를 설계할 수 있습니다.
 
@@ -100,12 +110,12 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | 모델 | 프로세서 | 선택 우선순위 |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | 보급형 Linux, 기본 네트워킹 및 경량 애플리케이션 |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | 일반 임베디드 개발, 네트워킹 및 주변 장치 확장 |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | 6 TOPS NPU를 갖춘 일반 컴퓨팅 및 엣지 AI |
-| [Sige6](./armsom-sige6) | 올위너 A733 | 소프트웨어 생태계를 염두에 두고 선택된 Allwinner 플랫폼 |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | 컴팩트한 형식의 고성능 컴퓨팅 및 AI |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | 듀얼 2.5GbE 및 PCIe 3.0 스토리지를 포함한 성능 및 고속 확장 |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | 보급형 Linux, 기본 네트워킹 및 경량 애플리케이션 |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | 일반 임베디드 개발, 네트워킹 및 주변 장치 확장 |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | 6 TOPS NPU를 갖춘 일반 컴퓨팅 및 엣지 AI |
+| [Sige6](/armsom-sige6) | 올위너 A733 | 소프트웨어 생태계를 염두에 두고 선택된 Allwinner 플랫폼 |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | 컴팩트한 형식의 고성능 컴퓨팅 및 AI |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | 듀얼 2.5GbE 및 PCIe 3.0 스토리지를 포함한 성능 및 고속 확장 |
 
 **모델 번호는 크로스 플랫폼 성능 순위가 아닙니다.** Sige6는 Allwinner 실리콘을 사용하며 단순히 Sige5과 Sige7 사이의 성능 계층이 아닙니다. Sige7S과 Sige7 중에서 선택할 때 크기, 네트워킹 및 확장을 비교하세요. TOPS는 지정된 정밀도로 이론적 계산을 설명합니다. 실제 AI 성능은 모델, 지원되는 연산자, 메모리 및 배포에 따라 달라집니다.
 
@@ -114,9 +124,9 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 <details>
 <summary>산업용 및 특수 애플리케이션</summary>
 
-- **[Forge1](./armsom-forge1)**: RK3506J 기반 HMI, 산업용 게이트웨이 및 제어 단말기용 플랫폼입니다. RS485 및 CAN 인터페이스를 포함합니다. 문서에는 −40°C ~ 85°C 작동 범위가 명시되어 있습니다.
-- **[P2pro](./armsom-p2pro)**: RK3308 기반 오디오 인터페이스, 음성 및 IoT 애플리케이션에 중점을 둔 플랫폼입니다.
-- **[KVM](./armsom-kvm)**: 네트워크 기반 키보드, 마우스 및 비디오 액세스와 원격 장비 관리를 위해 설계되었습니다.
+- **[Forge1](/armsom-forge1)**: RK3506J 기반 HMI, 산업용 게이트웨이 및 제어 단말기용 플랫폼입니다. RS485 및 CAN 인터페이스를 포함합니다. 문서에는 −40°C ~ 85°C 작동 범위가 명시되어 있습니다.
+- **[P2pro](/armsom-p2pro)**: RK3308 기반 오디오 인터페이스, 음성 및 IoT 애플리케이션에 중점을 둔 플랫폼입니다.
+- **[KVM](/armsom-kvm)**: 네트워크 기반 키보드, 마우스 및 비디오 액세스와 원격 장비 관리를 위해 설계되었습니다.
 
 </details>
 
@@ -124,7 +134,7 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 <summary>귀하의 요구 사항부터 시작하십시오</summary>
 
 1. **애플리케이션을 빠르게 실행하세요**: Sige로 시작하세요; 산업 제어 또는 원격 관리를 위해 Forge 또는 KVM을 고려하십시오.
-2. **치수, 인터페이스 및 인클로저 맞춤화**: CM, AIM 또는 LM을 선택하고 일치하는 항공사를 평가합니다.
+2. **치수, 인터페이스 및 인클로저 맞춤화**: CM, AIM 또는 LM을 선택하고 일치하는 캐리어 보드를 평가합니다.
 3. **컴퓨팅 요구 사항 정의**: CPU, 메모리, AI 모델 지원 여부, 영상 처리 여부를 확인하세요.
 4. **물리적 연결 확인**: 이더넷 속도, USB 개수, 카메라, 디스플레이, PCIe 및 산업용 인터페이스를 확인합니다.
 5. **생산 요구 사항 검토**: 시스템 이미지, 드라이버, 전원, 냉각, 온도, 기계 설계 및 사용 가능한 구성을 확인합니다.
@@ -148,7 +158,7 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 - **학습 및 프로토타이핑**: Linux 개발, 프로그래밍 교육, 센서 및 애플리케이션 평가.
 - **네트워킹 및 멀티미디어**: 게이트웨이, 홈 서버 또는 디지털 사이니지를 위한 이더넷, 스토리지 및 디스플레이 인터페이스를 선택하세요.
-- **엣지 AI**: 워크로드에 맞는 NPU 장착 모델을 선택한 다음 운영자 지원 및 배포 도구를 확인하세요.
+- **엣지 AI**: 워크로드에 맞는 NPU 장착 모델을 선택한 다음 연산자 지원 및 배포 도구를 확인하세요.
 
 Sige1 및 Sige3는 보급형 및 일반 임베디드 개발을 다룹니다. Sige5는 일반 컴퓨팅과 AI를 결합한 반면, Sige6은 Allwinner A733 플랫폼을 제공합니다. Sige7S는 컴팩트한 크기를 강조합니다. Sige7는 더욱 빠른 네트워킹과 스토리지 확장을 제공합니다.
 
@@ -197,7 +207,7 @@ Sige1 및 Sige3는 보급형 및 일반 임베디드 개발을 다룹니다. Sig
 
 </details>
 
-### 모듈 및 캐리어 보드의 시스템 {#system-on-module-and-carrier-boards}
+### 컴퓨팅 모듈 및 캐리어 보드 {#system-on-module-and-carrier-boards}
 
 **설정된 컴퓨팅 모듈을 중심으로 사용자 정의 인터페이스를 구축합니다.** 모듈은 메인 프로세서, 메모리 및 저장 기능을 제공합니다. 캐리어는 전원 및 주변 장치 연결을 제공합니다. 적합한 개발 플랫폼에서 애플리케이션을 평가한 다음 크기, 커넥터 및 장착 요구 사항에 맞는 전용 캐리어를 설계하세요.
 
@@ -237,7 +247,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 <div class="armsom-product-gallery armsom-product-gallery--2">
 
-| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J 컴퓨팅 모듈 | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>CM1로 표시된 항공사 |
+| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J 컴퓨팅 모듈 | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>CM1과 결합된 캐리어 보드 |
 | --- | --- |
 | ![ArmSoM CM1 front and back](/img/cm/armsom-cm1-front&back1.jpg) | ![ArmSoM CM1-IO with CM1](/img/cm/armsom-cm1-io.png) |
 
@@ -286,7 +296,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM 활성 냉각 키트](/sige-active-cooling-kit) | [시게 DIY 케이스 1](/sige-diy-case1) | [64GB eMMC 모듈](/armsom-emmc-module)<br/>Sige7S 동안 |
+| [ArmSoM 활성 냉각 키트](/sige-active-cooling-kit) | [Sige DIY 케이스 1](/sige-diy-case1) | [64GB eMMC 모듈](/armsom-emmc-module)<br/>Sige7S 동안 |
 | --- | --- | --- |
 | ![ArmSoM Active Cooling Kit](/img/accessories/sige-active-cooling-fan-real.png) | ![Sige DIY Case 1](/img/accessories/sige-diy-case.png) | ![ArmSoM eMMC Module](/img/accessories/armsom-emmc-module-optimized.webp) |
 
@@ -301,7 +311,7 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 </div>
 
 ### 제품 카탈로그 테이블   {#product-catalog-table}
-| **Sige 시리즈 단일 보드 컴퓨터** | **모듈 및 캐리어 보드의 시스템** | **IoT/산업 제어** | **액세서리** |  
+| **Sige 시리즈 단일 보드 컴퓨터** | **컴퓨팅 모듈 및 캐리어 보드** | **IoT/산업 제어** | **액세서리** |
 |---------|--------------|--------------|---------|  
 |[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 메이커 키트]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [디스플레이-10-hd](/armsom-display-10-hd)|
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM 메이커 키트]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM 카메라 모듈 1](/armsom-camera-module1) |

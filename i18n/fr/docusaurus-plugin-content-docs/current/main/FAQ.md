@@ -1,5 +1,5 @@
 ---
-description: "Documentation technique officielle de ArmSoM pour FAQ. Retrouvez les spécifications du produit, les étapes de configuration, les instructions d’utilisation et les références pour le développement embarqué."
+description: "Poser une question sur la documentation ArmSoM, signaler une erreur, proposer du contenu et résoudre les problèmes de démarrage de la Sige7."
 keywords: [ArmSoM, Rockchip, embedded Linux, development board, "FAQ"]
 image: /img/armsom-social-card.png
 sidebar_label: "FAQ"
@@ -7,27 +7,48 @@ slug: /armsom-faqs
 sidebar_position: 19
 ---
 
-# FAQ {#faq}
+import '@site/src/components/CategoryDocCards/overview.css';
 
-Q1 : Que dois-je faire si j'ai des questions en utilisant le document?
+# Questions fréquentes {#faq}
 
-> A1: Vous pouvez partager vos questions en [Communauté ArmSoM](http://forum.armsom.org/), et les ingénieurs de soutien technique répondront à eux sur le forum chaque jour.
+Choisissez une rubrique pour consulter les réponses et les moyens de nous contacter.
 
-Q2 : Que dois-je faire si je trouve une erreur dans le document?
+## Utilisation de la documentation et retours {#documentation-feedback}
 
-> A2: Vous pouvez utiliser Github pour soumettre des questions
+<details className="armsom-directory-faq" open>
+<summary>Où poser une question sur la documentation ?</summary>
 
-Q3 : Que faire si vous voulez faire des suggestions pour le document ou ajouter un nouveau contenu au document?
+Recherchez les discussions sur le [forum ArmSoM](http://forum.armsom.org/). Dans votre message, indiquez le modèle de la carte, la version du système, les étapes pour reproduire le problème et les éventuels messages d’erreur. L’équipe d’assistance répond chaque jour aux questions sur le forum.
 
-> A3: Vous pouvez utiliser l'adresse e-mail pour contacter fae@armsom.org de demander à devenir un contributeur de document. Votre enthousiasme sera notre motivation inébranlable
+</details>
 
+<details className="armsom-directory-faq">
+<summary>Comment signaler une erreur dans la documentation ?</summary>
 
-## Sige7-FAQ {#sige7-faq}
+Ouvrez un ticket dans la rubrique [Issues du dépôt GitHub](https://github.com/ArmSoM/documentation/issues) de la documentation. Précisez le lien de la page, le passage concerné et la correction proposée.
 
-Q1 : Mon ArmSoM-Sige7 ne peut pas démarrer / est coincé dans une boucle de démarrage infinie.
+</details>
 
-Le ArmSoM-Sige7 prend en charge la négociation de puissance PD USB pour des exigences de tension plus élevées, telles que 9V, 12V, 15V et 20V, pour répondre aux exigences de charge totale du système (environ 30W, y compris le WiFi, SSD, périphériques USB, etc.). Actuellement, la négociation PD est mise en œuvre dans le pilote du noyau, et nous devons démarrer au noyau pour commencer la négociation. Cependant, certaines alimentations peuvent ne pas être patientes en attendant que le ArmSoM-Sige7 négocie et coupera l'alimentation lorsqu'un délai d'arrêt se produit, ce qui conduira à une boucle de démarrage infinie. Nous vous proposons les suggestions suivantes:
+<details className="armsom-directory-faq">
+<summary>Comment proposer un sujet ou participer à la rédaction ?</summary>
 
-- Utilisez une alimentation 12V USB-C sans protocole PD.
-- Utilisez le firmware Armbian, qui a porté la négociation PD au chargeur de démarrage (u-boot) [patch](https://github.com/armbian/build/blob/31e88922ad2b7a387c30ca9fbda618306dbd638b/patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige7/add-u-boot-pd-negotiation-support.patch#L4).
-- Démarrez depuis eMMC ou utilisez une carte SD plus rapide.
+Écrivez à [fae@armsom.org](mailto:fae@armsom.org) en indiquant le sujet ou la rubrique que vous souhaitez compléter. Vous pouvez également demander à rejoindre l’équipe de rédaction à cette adresse.
+
+</details>
+
+## Démarrage de la Sige7 {#sige7-faq}
+
+<details className="armsom-directory-faq">
+<summary>Que faire si ma Sige7 ne démarre pas ou redémarre en boucle ?</summary>
+
+La carte ArmSoM-Sige7 peut négocier une tension de 9 V, 12 V, 15 V ou 20 V via USB PD. Le système consomme environ 30 W avec le Wi-Fi, le SSD et les périphériques USB.
+
+Lorsque le pilote du noyau gère la négociation PD, celle-ci ne peut commencer qu’au démarrage du noyau. Certains blocs d’alimentation coupent le courant avant cette étape si le délai d’attente est dépassé, ce qui peut entraîner des redémarrages en boucle.
+
+Vous pouvez essayer les solutions suivantes.
+
+- Utilisez une alimentation USB-C de 12 V sans PD.
+- Utilisez un micrologiciel Armbian qui lance la négociation PD dans le chargeur de démarrage U-Boot. Voir le [correctif U-Boot](https://github.com/armbian/build/blob/31e88922ad2b7a387c30ca9fbda618306dbd638b/patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige7/add-u-boot-pd-negotiation-support.patch#L4).
+- Démarrez depuis l’eMMC ou utilisez une carte SD plus rapide.
+
+</details>

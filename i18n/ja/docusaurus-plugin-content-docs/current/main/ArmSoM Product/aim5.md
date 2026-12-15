@@ -9,15 +9,21 @@ image: /img/aim/aim5.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 製品紹介: AIM5 {#product-introduction-aim5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">概要</a><a href="#doc-section-2">はじめに</a><a href="#doc-section-3">ハードウェア</a><a href="#doc-section-4">リソース</a><a href="#doc-section-5">製品認証</a><a href="#doc-section-6">供給明細書</a></nav>
+<span id="product-introduction-aim5" className="armsom-section-anchor" />
+
+<ProductIntro model="aim5" title="製品紹介: AIM5" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 概要 {#overview}
 ArmSoM-AIM5 は、Rockchip RK3576 第 2 世代8nm 高性能 AIOT プラットフォームプロセッサを採用し、4 Cortex-A72 および4 Cortex-A53 と独立した NEON コプロセッサを統合します。複数の強力な組み込みハードウェア エンジンが組み込まれており、ハイエンド アプリケーションに優れたパフォーマンスを提供し、4K@120fps H.265、VP9、AVS2、および AV1 デコーダをサポートし、4k@60fps H.264 デコーダをサポートします。 4K@60fps H.264 および H.265 エンコーダー、内蔵 3D GPU もサポート、OpenGL ES1.1/2.0/3.2、OpenCL 2.0、および Vulkan と完全互換1.1。
@@ -78,6 +84,8 @@ ARM PC、エッジ コンピューティング、パーソナル モバイル �
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## ハードウェア {#hardware}
 
@@ -359,6 +367,8 @@ AIM5 V1.0 回路図では、DP ネット ラベルとコネクタ機能名がピ
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## リソース {#resources}
 
 ### ソースコード {#source-code}
@@ -437,6 +447,7 @@ Googleドライブ:
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 AIM5:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **AIM5 の Android 14 :** <br/>最新の OS アップグレードにより、デバイスをより個人的なものにし、保護し、アクセスしやすくします。写真品質の向上、新しいテーマ、AI 生成の壁紙。あなたの健康、安全、データに関するプライバシーの最新情報。そしてアクセシビリティ機能も拡張されました。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 
 ### サードパーティシステム {#third-party-systems}
 
@@ -481,6 +492,8 @@ Googleドライブ:
 
 <span id="aim-io-doc-section-2" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## AIM5 ユーザーマニュアル {#aim-io-user-manual}
 
 AIM-IO ユーザーマニュアルは、AIM 製品の基本的な使用法と、ArmSoM-AIM 🚀 を使い始めるために必要な準備をユーザーが理解するのに役立ちます。
@@ -509,9 +522,51 @@ ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microS
 
 電源アダプターは AIM-IO の DC ジャックに接続します。モジュール自体の給電仕様は[モジュールの電源](#module-power-supply)を参照してください。
 
+#### 付属品 {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10.1 インチの MIPI DSI タッチディスプレイ。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>OV13850 センサーを搭載した MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュール。</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
-### 画像書き込みオプション {#aim-io-image-burning-options}
+### 書き込み方法の選択 {#aim-io-image-burning-options}
+
+<FlashOptions model="aim5" />
 
 ArmSoM シリーズのシステム イメージにはさまざまなルート ファイル システムが含まれており、ニーズに応じて適切なイメージを選択できます。
 
@@ -533,7 +588,9 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 #### Ubuntu、Armbian、または OpenWrt システムの書き込み {#aim-io-burning-ubuntu-armbian-or-openwrt-systems}
 
-##### カードリーダーを使用してMicroSDに書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd}
+<span id="flash-community-sd" className="armsom-section-anchor" />
+
+##### カードリーダーを使って microSD に書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
 **Etcher を使用してオペレーティング システム イメージを MicroSD に書き込む**
 
@@ -582,7 +639,9 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 3. フォルダーアイコンをクリックし、書き込みたい画像を選択します。
 4. 前の手順を完了したら、「書き込み」ボタンをクリックしてイメージの書き込みを開始し、プロセスが完了するまで待ちます。
 
-##### USB ケーブルを使用して eMMC に書き込む {#aim-io-using-usb-cable-to-burn-to-emmc}
+<span id="flash-community-emmc" className="armsom-section-anchor" />
+
+##### USB 経由で eMMC に書き込む {#aim-io-using-usb-cable-to-burn-to-emmc}
 
 ###### ツールの入手とインストール {#aim-io-tool-acquisition-and-installation}
 
@@ -732,6 +791,8 @@ RKDevTool 書き込みツールを開き、製品が書き込みモードにな�
 確かに！翻訳は次のとおりです。
 
 ---
+
+## インターフェースと性能のテスト {#interface-performance-tests}
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
 
@@ -1343,46 +1404,6 @@ armsom@armsom:~$ sudo cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pin
 
 ArmSoM～AIM5 は、少なくとも 8 月 2034 まで生産され続けます。
 
-
-## 付属品 {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 インチの MIPI DSI タッチディスプレイ。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 センサーを搭載した MIPI CSI-2 カメラモジュール。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュール。</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## サンプルを購入する  {#purchase-samples}
 

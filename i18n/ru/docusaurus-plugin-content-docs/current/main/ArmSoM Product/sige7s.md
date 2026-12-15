@@ -9,18 +9,24 @@ image: /img/sige/sige7s-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Введение продукта: Sige7s  {#product-introduction-sige7s}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-Давайте познакомимся с Sige7s за 5 минут.
+<span id="product-introduction-sige7s" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Руководство пользователя</a><a href="#doc-section-6">Сертификат продукта</a></nav>
+<ProductIntro model="sige7s" title="Введение продукта: Sige7s" />
+
+Восьмиядерный процессор Rockchip RK3588S · 6 TOPS NPU · До 32 ГБ оперативной памяти
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор {#overview}
 
@@ -57,24 +63,9 @@ SoC поддерживает декодирование видео до 8K и к
 - **Вес**: 46.6g
 - **Размер**: 92mm × 62mm x 14.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## Начало работы {#getting-started}
-
-<a href="./armsom-sige7s#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s Руководство пользователя</h2>
-            <p>Как начать работу со своим Sige7s</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -324,6 +315,8 @@ SoC поддерживает декодирование видео до 8K и к
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### Исходный код {#source-code}
@@ -407,9 +400,11 @@ SoC поддерживает декодирование видео до 8K и к
   <span>Ссылка на Google Диск</span>
 </a>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Официальное зеркало {#official-mirror}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](#2-programming-method-selection)📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](#2-choose-burning-method)📤
 
 #### Скачать {#download}
 
@@ -443,8 +438,15 @@ V1.1
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Руководство пользователя {#user-manual}
-### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. Начало работы {#1-preparation-for-getting-started}
 
 Если на плате уже установлена загрузочная система, подготовьте питание и выберите способ доступа. Для установки новой системы выберите eMMC или microSD и скачайте образ для своей модели.
 
@@ -482,12 +484,56 @@ V1.1
 | root | root | 
 | armsom | armsom | 
 
-### 2. Выберите метод записи {#2-choose-burning-method}
+#### Аксессуары {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Съёмный модуль eMMC на 64 ГБ для Sige7S.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>Подключение и настройка дисплея DSI с разрешением 800 × 480.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Способы записи образа {#2-choose-burning-method}
+
+<FlashOptions model="sige7s" />
 ArmSoM-sige7s поддерживает загрузку с eMMC или SD-карты. Ниже мы рассмотрим два способа прошивки прошивки на eMMC или SD-карту, а также как стереть SPI Flash.
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
-#### 2.1 Прошить прошивку на eMMC {#21-flash-the-firmware-to-the-emmc}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.1 Запись образа на eMMC через USB {#21-flash-the-firmware-to-the-emmc}
 - Для входа в режим Maskrom замкните контакты Maskrom и GND перемычкой или проводом Dupont с двумя гнездовыми разъёмами. Для режима Loader так же замкните Recovery и GND.
 - Кабелем передачи данных USB-A — USB-A соедините компьютер с **верхним из двух синих разъёмов USB 3.0** (тем, который дальше от платы). Подключите питание к разъёму USB-C с маркировкой POWER IN.
 
@@ -531,7 +577,9 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 </div>
 
 
-#### 2.2 Перенесите прошивку на SD-карту. {#22-flash-the-firmware-to-the-sd-card}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2 Запись образа на microSD с помощью кардридера {#22-flash-the-firmware-to-the-sd-card}
 - Вставьте SD-карту в устройство чтения SD-карт, подключите ее к компьютеру, затем дважды щелкните, чтобы запустить SD_Firmware_Tool.exe, и выполните шаги ①②③:                                             
 
 <div className="sige7s-flash-figure">
@@ -543,7 +591,9 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 </div>
 
 
-#### 2.3 Стереть SPI Вспышка {#23-erase-spi-flash}
+<span id="flash-erase" className="armsom-section-anchor" />
+
+#### 2.3 Очистка SPI-флеш-памяти {#23-erase-spi-flash}
 - Иногда вы можете столкнуться со сбоями или аномалиями обновления прошивки, а также с остатками загрузочных данных в eMMC или SPI Nor Flash, которые мешают запуску новой системы. В таких случаях мы можем попробовать сначала стереть данные Flash, чтобы перевести устройство в режим Maskrom, а затем перезагрузить прошивку. Вы можете сделать это следующим образом:                                         
 
 1. ① Откройте инструмент записи RKDevTool, ② выберите «Дополнительные функции», ③ выберите прошивку MiniLoaderAll.bin, ④ нажмите «Загрузить» и дождитесь завершения.
@@ -568,6 +618,8 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 </div>
 
 
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 ### 3. Использование интерфейса {#3-interface-usage}
 
@@ -1526,46 +1578,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ## Заявление о поставках {#supply-statement}
 
 ArmSoM-Sige7s будут производиться как минимум до 2034 января.
-
-## Аксессуары {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>Съёмный модуль eMMC на 64 ГБ для Sige7S.</p>
-    </div>
-</div>
-</a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Подключение и настройка дисплея DSI с разрешением 800 × 480.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Приобретение образцов {#purchase-samples}
 ArmSoM интернет-магазин: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

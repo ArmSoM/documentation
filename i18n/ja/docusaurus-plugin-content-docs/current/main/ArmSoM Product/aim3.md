@@ -9,13 +9,18 @@ slug: /armsom-aim3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# AIM3 製品概要 {#aim3-product-overview}
+import ProductIntro from '@site/src/components/ProductIntro';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">概要</a><a href="#doc-section-2">はじめに</a><a href="#doc-section-3">ハードウェア仕様</a><a href="#doc-section-4">開発リソース</a><a href="#doc-section-5">認証</a><a href="#doc-section-6">可用性</a></nav>
+<span id="aim3-product-overview" className="armsom-section-anchor" />
+
+<ProductIntro model="aim3" title="AIM3 製品概要" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 概要 {#overview}
 ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエンドからハイエンドの汎用システムオンチップ (SoC) です。 22nm プロセス テクノロジーに基づいて構築されており、以下が統合されています。
@@ -54,7 +59,9 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## はじめに {#getting-started}
+<span id="product-manual" className="armsom-section-anchor" />
+
+## ユーザーマニュアル {#getting-started}
 <a href="./armsom-aim7#aim-io-user-manual" class="card-link">
     <div class="card">
         <div class="icon">
@@ -68,6 +75,8 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## ハードウェア仕様 {#hardware-specifications}
 
@@ -88,7 +97,13 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 :::
 
 ### ブロック図 {#block-diagram}
-(元の図のパスを保持)
+
+<details>
+    <summary>Rockchip RK3568B2 (SoC)</summary>
+
+![Rockchip RK3568B2](/img/sige/rk3568b2.png)
+
+</details>
 
 ### 詳細仕様 {#detailed-specifications}
 <details>
@@ -142,10 +157,61 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 開発リソース {#development-resources}
 
 ### SDKソース {#sdk-sources}
-(英語タイトルでもカード構成は同じ)
+
+<div class="cards">
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian</h2>
+            <p>Armbian Linux ビルド環境</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 Linux</h2>
+            <p>Rockchip 向け Linux カーネル</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 U-Boot</h2>
+            <p>ブートローダーのソースコード</p>
+        </div>
+    </div>
+</a>
+
+<a href="./advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>Rockchip 上で AI モデルを実行</p>
+        </div>
+    </div>
+</a>
+</div>
 
 ### 公式画像 {#official-images}
 ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。
@@ -155,10 +221,40 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 AIM3:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![android](/img/sige/android.png) | **Android 12 AIM3:**  強化されたプライバシー制御と AI を活用した機能 | 近日公開予定 |
 
+[システムイメージの書き込み](./getting-start/flash-img)
+
 ### コミュニティ画像 {#community-images}
 | OS | 説明 | ダウンロード |
 |:---:|:---|:---:|
 | ![armbian](/img/armbian-logo.png) | **Armbian AIM3:**  SBC 用にカスタマイズ可能な Linux ビルド | [Armbian 画像](https://armbian.com/boards?vendor=armsom) |
+
+### ハードウェア資料 {#hardware-resources}
+
+Google ドライブの AIM3 フォルダを開いてください。
+
+<div class="cards">
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📦</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 回路図</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📐</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 2D 図面</h2>
+        </div>
+    </div>
+</a>
+</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

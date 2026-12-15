@@ -9,9 +9,16 @@ slug: /armsom-cm3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Введение продукта: ArmSoM-CM3 {#product-introduction-armsom-cm3}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
+
+<ProductIntro model="cm3" title="Введение продукта: ArmSoM-CM3" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ArmSoM-CM3 — это компьютерный модуль. Он оснащен четырехъядерным процессором Rockchip RK3568 ARM Cortex-A55, графическим процессором Mali-G52 1-Core-2EE, 2GB LPDDR4/LPDDR4x (до 8GB) и 16GB eMMC флэш-память (до 128GB). Он использует конструкцию разъема «плата-плата», повышающую стабильность, аналогичную Raspberry Pi CM4. Это означает, что он должен иметь возможность работать с несущими платами, разработанными для Raspberry Pi CM4.
 
@@ -23,6 +30,8 @@ ArmSoM-CM3 — это компьютерный модуль. Он оснащен
 - Поддерживает системы Android и Linux.
 - Размеры: 55 x 40 mm
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ## Информация об оборудовании {#hardware-information}
 ### Аппаратные интерфейсы {#hardware-interfaces}
 
@@ -30,3 +39,11 @@ ArmSoM-CM3 — это компьютерный модуль. Он оснащен
 
 <div className="armsom-image-caption">ArmSoM-CM3-спереди &amp; сзади</div>
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Руководство пользователя {#user-manual}
+
+Проверьте [аппаратные интерфейсы](#hardware-interfaces) перед подключением платы.
+
+[Запуск системы](./getting-start/startup#doc-section-1) · [Вход в систему](./getting-start/startup#doc-section-3)

@@ -6,38 +6,44 @@ keywords: [ArmSoM, Rockchip SBC, system on module, RK3588, RK3576, embedded Linu
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">HARDWARE ABERTO · IA INCORPORADA · ROCKCHIP</p>
-    <h1>Crie o próximo produto incorporado com mais rapidez.</h1>
-    <p class="armsom-hero__lead">Explore computadores de placa única Rockchip, sistemas em módulos, imagens Linux e documentação prática de engenharia — desde a primeira inicialização até o hardware de produção.</p>
-    <div class="armsom-hero__actions">
-      <a class="armsom-button armsom-button--primary" href="#choose-your-platform">Escolha uma plataforma <span>→</span></a>
-      <a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">Comece a construir</a>
-    </div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> IA de ponta</span><span><strong>8K</strong> multimídia</span><span><strong>Abrir</strong> recursos de hardware</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow"><span>ArmSoM</span>Centro de desenvolvimento de hardware aberto</p>
+  <h1>Crie o próximo produto incorporado com mais rapidez.</h1>
+  <p className="docs-intro__lead">Explore os computadores de placa única e módulos Rockchip, as imagens Linux e os guias de desenvolvimento, da primeira inicialização à produção.</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> de IA na borda</span>
+    <span><strong>8K</strong> multimídia</span>
+    <span>Recursos de hardware aberto</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <HomeTasks
+    label="Seções da documentação"
+    products={["Produtos", "Comparar modelos"]}
+    start={["Primeiros passos", "Gravar e iniciar"]}
+    interfaces={["Interfaces", "Conectar periféricos"]}
+    projects={["Projetos", "IA e multimídia"]}
+    community={["Comunidade", "Fórum e suporte"]}
+  />
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="Plataformas de hardware aberto da ArmSoM" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="Quick resources"><a href="/pt/getting-start/cloud-disk"><strong>Imagens do sistema <span>↗</span></strong><small>Baixe e comece</small></a><a href="/pt/getting-start/flash-img"><strong>Guia piscando <span>↗</span></strong><small>Prepare sua primeira inicialização</small></a><a href="/pt/armsom-faqs"><strong>Suporte técnico <span>↗</span></strong><small>Encontre respostas para perguntas comuns</small></a></nav>
-
 
 ## Escolha sua plataforma {#choose-your-platform}
 
 <p class="armsom-section-lead">Comece pelo resultado que você deseja. Cada plataforma inclui especificações, referências de interface, recursos de software e orientações de configuração.</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>ALTO DESEMPENHO</small><h3>Sige7 · RK3588</h3><p>Edge AI, multimídia 8K, NAS e Linux de alto desempenho.</p><strong>6 TOPS · duplo 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>IA EQUILIBRADA</small><h3>Sige5 · RK3576</h3><p>Uma plataforma prática para IA, redes e protótipos rápidos.</p><strong>6 TOPS · WiFi 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>HARDWARE PERSONALIZADO</small><h3>CM5 · RK3576</h3><p>Módulo de computação e design de placa transportadora para produtos de produção.</p><strong>SoM · design de operadora →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>CONTROLE INDUSTRIAL</small><h3>Forge1 · RK3506J</h3><p>IHM industrial, gateways e sistemas de controle de longa duração.</p><strong>Nível industrial →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>ALTO DESEMPENHO</small><h3>Sige7 · RK3588</h3><p>Edge AI, multimídia 8K, NAS e Linux de alto desempenho.</p><strong>6 TOPS · duplo 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>IA EQUILIBRADA</small><h3>Sige5 · RK3576</h3><p>Uma plataforma prática para IA, redes e protótipos rápidos.</p><strong>6 TOPS · WiFi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>HARDWARE PERSONALIZADO</small><h3>CM5 · RK3576</h3><p>Módulo de computação e placa portadora para produtos fabricados em série.</p><strong>SoM · projeto da placa portadora →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>CONTROLE INDUSTRIAL</small><h3>Forge1 · RK3506J</h3><p>IHM industrial, gateways e sistemas de controle de longa duração.</p><strong>Nível industrial →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>Qual família ArmSoM se adapta ao seu projeto?</strong><span>Compare séries e opções de integração →</span></a><a href="#product-catalog-table"><strong>Precisa de uma comparação completa?</strong><span>Navegue pelo catálogo de produtos →</span></a></div>
@@ -46,13 +52,17 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 Escolha primeiro sua abordagem de desenvolvimento e depois a computação e a conectividade. Compare abaixo computadores de placa única, módulos de computação e plataformas industriais.
 
-| Família | Fator de forma | Principais características | Necessidades típicas |
+<div className="series-compare">
+
+| Série | Fator de forma | Principais características | Necessidades típicas |
 | --- | --- | --- | --- |
 | **Sige** | Computador de placa única (SBC) | Computação e interfaces periféricas comuns em uma placa | Aprendizagem, protótipos rápidos, redes, multimídia e IA de ponta |
-| **CM** | Módulo de computação placa a placa | Módulo compacto com suporte para interfaces e dimensões personalizadas | Terminais incorporados, hardware personalizado e dispositivos de produção |
-| **AIM** | Módulo de computação baseado em soquete | O soquete do módulo se conecta a um suporte; orientado para IA e multimídia, com recursos que variam de acordo com o modelo | Sistemas modulares, terminais inteligentes e visão mecânica |
-| **LM** | Módulo de computação LGA soldado | Soldado em um suporte para um design de hardware fixo | Integração profunda e dispositivos de produção incorporados |
+| **CM** | Módulo de computação placa a placa | Módulo compacto com placa portadora para personalizar as interfaces e as dimensões | Terminais incorporados, hardware personalizado e dispositivos de produção |
+| **AIM** | Módulo de computação baseado em soquete | O soquete do módulo se conecta a uma placa portadora; orientado para IA e multimídia, com recursos que variam de acordo com o modelo | Sistemas modulares, terminais inteligentes e visão computacional |
+| **LM** | Módulo de computação LGA soldado | Soldado em uma placa portadora para um design de hardware fixo | Integração profunda e dispositivos de produção incorporados |
 | **Forge** | Placa de desenvolvimento de controle industrial | Foco em comunicação industrial, controle e IHM | Gateways industriais, IHM e aquisição de dados |
+
+</div>
 
 Estas são prioridades de seleção, não casos de uso exclusivos. Verifique o modelo específico e a revisão de hardware para classificações de temperatura, contagens de interface e suporte de software.
 
@@ -60,14 +70,14 @@ Estas são prioridades de seleção, não casos de uso exclusivos. Verifique o m
 <details>
 <summary>Escolhendo entre CM, AIM e LM</summary>
 
-Todos os três fornecem as principais funções de computação. As principais diferenças são **como eles se conectam a uma operadora e como o dispositivo final é fabricado e mantido**.
+Todos os três fornecem as principais funções de computação. As principais diferenças são **como eles se conectam a uma placa portadora e como o dispositivo final é fabricado e mantido**.
 
 | Consideração | CM | AIM | LM |
 | --- | --- | --- | --- |
 | Conexão | Conectores placa a placa | Soquete do módulo; AIM7 usa SO-DIMM de 260 pinos | Soldagem LGA; LM7 usa pinos 506 |
-| Prioridade de integração | Dimensões compactas e transportadores personalizados | Módulo removível com retenção mecânica | Integração soldada em um design fixo |
+| Prioridade de integração | Dimensões compactas e placas portadoras personalizadas | Módulo removível com retenção mecânica | Integração soldada em um design fixo |
 | Substituição | Remova com energia desligada; conta para montagem de hardware | Remova com energia desligada; conta para soquete e retenção | Requer retrabalho de solda |
-| Exemplos | [CM1](./armsom-cm1), [CM3](./armsom-cm3), [CM5](./armsom-cm5), [CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3), [AIM5](./armsom-aim5), [AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| Exemplos | [CM1](/armsom-cm1), [CM3](/armsom-cm3), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3), [AIM5](/armsom-aim5), [AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note
  Verifique a compatibilidade
@@ -78,20 +88,20 @@ Um formato de conector correspondente não garante intercambialidade. Verifique 
 </details>
 
 <details>
-<summary>Módulos, operadoras e kits de desenvolvimento</summary>
+<summary>Módulos, placas portadoras e kits de desenvolvimento</summary>
 
 - **Módulo de computação**: integra as funções de processador, memória e armazenamento, dependendo do modelo e configuração.
-- **Placa transportadora**: fornece fornecimento de energia, interrupção de interface e conexões periféricas.
-- **Plataforma ou kit de desenvolvimento**: combina módulo e suporte para avaliação, desenvolvimento de software e prototipagem. Confirme quais peças estão incluídas no pedido.
+- **Placa portadora**: distribui a alimentação, disponibiliza interfaces e conecta periféricos.
+- **Plataforma ou kit de desenvolvimento**: combina módulo e placa portadora para avaliação, desenvolvimento de software e prototipagem. Confirme quais peças estão incluídas no pedido.
 
 | Módulo | Plataforma de desenvolvimento correspondente | Objetivo |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) | Controle industrial e avaliação de interface |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | Referência de desenvolvimento incorporado e design de operadora |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | Avaliação de IA, multimídia e periféricos |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | Plataforma de desenvolvimento baseada em LM7 |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) | Controle industrial e avaliação de interface |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | Referência de desenvolvimento incorporado e projeto da placa portadora |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | Avaliação de IA, multimídia e periféricos |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | Plataforma de desenvolvimento baseada em LM7 |
 
-**W3 é uma plataforma de desenvolvimento baseada em LM7. Uma operadora IO não é outro nível de desempenho computacional.** Após a avaliação, você pode projetar uma transportadora dedicada para o seu produto.
+**W3 é uma plataforma de desenvolvimento baseada em LM7. A sigla IO identifica uma placa portadora, não uma categoria de desempenho.** Após a avaliação, você pode projetar uma placa portadora dedicada para o seu produto.
 
 </details>
 
@@ -100,12 +110,12 @@ Um formato de conector correspondente não garante intercambialidade. Verifique 
 
 | Modelo | Processador | Prioridade de seleção |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | Linux de nível básico, rede básica e aplicativos leves |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | Desenvolvimento embarcado geral, redes e expansão periférica |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | Computação geral e IA de ponta com um NPU 6 TOPS |
-| [Sige6](./armsom-sige6) | Allwinner A733 | Uma plataforma Allwinner, selecionada tendo em mente o seu ecossistema de software |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | Computação de alto desempenho e IA em formato compacto |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | Desempenho e expansão de alta velocidade, incluindo armazenamento duplo de 2.5GbE e PCIe 3.0 |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | Linux de nível básico, rede básica e aplicativos leves |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | Desenvolvimento embarcado geral, redes e expansão periférica |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | Computação geral e IA de ponta com um NPU 6 TOPS |
+| [Sige6](/armsom-sige6) | Allwinner A733 | Uma plataforma Allwinner, selecionada tendo em mente o seu ecossistema de software |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | Computação de alto desempenho e IA em formato compacto |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | Desempenho e expansão de alta velocidade, incluindo armazenamento duplo de 2.5GbE e PCIe 3.0 |
 
 **Os números dos modelos não são uma classificação de desempenho entre plataformas.** Sige6 usa silício Allwinner e não é simplesmente um nível de desempenho entre Sige5 e Sige7. Compare dimensões, rede e expansão ao escolher entre Sige7S e Sige7. TOPS descreve computação teórica com uma precisão especificada; o desempenho real da IA ​​depende do modelo, dos operadores suportados, da memória e da implantação.
 
@@ -114,9 +124,9 @@ Um formato de conector correspondente não garante intercambialidade. Verifique 
 <details>
 <summary>Aplicações industriais e especializadas</summary>
 
-- **[Forge1](./armsom-forge1)**: Plataforma baseada em RK3506J para IHM, gateways industriais e terminais de controle. Inclui interfaces RS485 e CAN; sua documentação especifica uma faixa operacional de −40°C a 85°C.
-- **[P2pro](./armsom-p2pro)**: plataforma baseada em RK3308 focada em interfaces de áudio, voz e aplicações IoT.
-- **[KVM](./armsom-kvm)**: projetado para acesso por teclado, mouse e vídeo baseado em rede e gerenciamento remoto de equipamentos.
+- **[Forge1](/armsom-forge1)**: Plataforma baseada em RK3506J para IHM, gateways industriais e terminais de controle. Inclui interfaces RS485 e CAN; sua documentação especifica uma faixa operacional de −40°C a 85°C.
+- **[P2pro](/armsom-p2pro)**: plataforma baseada em RK3308 focada em interfaces de áudio, voz e aplicações IoT.
+- **[KVM](/armsom-kvm)**: projetado para acesso por teclado, mouse e vídeo baseado em rede e gerenciamento remoto de equipamentos.
 
 </details>
 
@@ -124,7 +134,7 @@ Um formato de conector correspondente não garante intercambialidade. Verifique 
 <summary>Comece com seus requisitos</summary>
 
 1. **Coloque um aplicativo em execução rapidamente**: comece com Sige; considere Forge ou KVM para controle industrial ou gerenciamento remoto.
-2. **Personalize dimensões, interfaces e gabinete**: escolha CM, AIM ou LM e avalie uma operadora correspondente.
+2. **Personalize dimensões, interfaces e gabinete**: escolha CM, AIM ou LM e avalie uma placa portadora correspondente.
 3. **Definir necessidades de computação**: verifique CPU, memória, suporte ao modelo AI e processamento de vídeo.
 4. **Verifique a conectividade física**: verifique velocidades Ethernet, contagens de USB, câmeras, displays, PCIe e interfaces industriais.
 5. **Revise os requisitos de produção**: confirme imagens do sistema, drivers, energia, resfriamento, temperatura, projeto mecânico e configurações disponíveis.
@@ -148,7 +158,7 @@ Um formato de conector correspondente não garante intercambialidade. Verifique 
 
 - **Aprendizagem e prototipagem**: Linux desenvolvimento, educação em programação, sensores e avaliação de aplicações.
 - **Rede e multimídia**: escolha interfaces Ethernet, de armazenamento e de exibição para gateways, servidores domésticos ou sinalização digital.
-- **IA de borda**: selecione um modelo equipado com NPU para sua carga de trabalho e verifique o suporte do operador e as ferramentas de implantação.
+- **IA de borda**: selecione um modelo equipado com NPU para sua carga de trabalho e verifique o suporte às operações do modelo e as ferramentas de implantação.
 
 Sige1 e Sige3 cobrem o desenvolvimento integrado básico e geral. Sige5 combina computação geral com IA, enquanto Sige6 oferece a plataforma Allwinner A733. Sige7S enfatiza dimensões compactas; Sige7 oferece mais rede de alta velocidade e expansão de armazenamento.
 
@@ -197,15 +207,15 @@ Sige1 e Sige3 cobrem o desenvolvimento integrado básico e geral. Sige5 combina 
 
 </details>
 
-### Sistema em Módulo e Placas Transportadoras {#system-on-module-and-carrier-boards}
+### Módulos de computação e placas portadoras {#system-on-module-and-carrier-boards}
 
-**Crie interfaces personalizadas em torno de um módulo de computação estabelecido.** O módulo fornece as funções principais de processador, memória e armazenamento; o portador fornece energia e conexões periféricas. Avalie aplicações em uma plataforma de desenvolvimento correspondente e, em seguida, projete um suporte dedicado para suas dimensões, conectores e requisitos de montagem.
+**Crie interfaces personalizadas em torno de um módulo de computação estabelecido.** O módulo fornece as funções principais de processador, memória e armazenamento; a placa portadora fornece energia e conexões periféricas. Avalie aplicações em uma plataforma de desenvolvimento correspondente e, em seguida, projete um suporte dedicado para suas dimensões, conectores e requisitos de montagem.
 
 - **CM / Conexão placa a placa compacta**: para terminais personalizados e dispositivos embarcados, com opções CM1, CM3, CM5 e CM7S para diferentes necessidades de computação.
 - **Módulos baseados em AIM/Socket**: para dispositivos inteligentes modulares, aplicações de IA e multimídia, com plataformas incluindo AIM3, AIM5 e AIM7.
 - **Integração LM / LGA soldada**: representado por LM7, para projetos de módulos fixos com processos adequados de montagem, teste e retrabalho.
 
-CM5-IO, AIM-IO e o W3 baseado em LM7 fornecem plataformas correspondentes de desenvolvimento e avaliação de interface. Verifique as atribuições específicas do módulo e dos pinos da portadora, os requisitos de energia e o suporte de software antes de emparelhá-los.
+CM5-IO, AIM-IO e o W3 baseado em LM7 fornecem plataformas correspondentes de desenvolvimento e avaliação de interface. Verifique as atribuições específicas do módulo e dos pinos da placa portadora, os requisitos de energia e o suporte de software antes de emparelhá-los.
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
@@ -237,7 +247,7 @@ CM5-IO, AIM-IO e o W3 baseado em LM7 fornecem plataformas correspondentes de des
 
 <div class="armsom-product-gallery armsom-product-gallery--2">
 
-| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J módulo de computação | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>Operadora mostrada com CM1 |
+| [ArmSoM-CM1](/armsom-cm1)<br/>RK3506J módulo de computação | [ArmSoM-CM1-IO](/armsom-cm1#cm1-io-hardware-interface)<br/>Placa portadora com o módulo CM1 |
 | --- | --- |
 | ![ArmSoM CM1 front and back](/img/cm/armsom-cm1-front&back1.jpg) | ![ArmSoM CM1-IO with CM1](/img/cm/armsom-cm1-io.png) |
 
@@ -301,7 +311,7 @@ Verifique as placas suportadas, as atribuições dos pinos, os cabos, a alimenta
 </div>
 
 ### Tabela de Catálogo de Produtos   {#product-catalog-table}
-| **Computadores de placa única da série Sige** | **Sistema em Módulo e Placas Transportadoras** | **IoT/Controle Industrial** | **Acessórios** |  
+| **Computadores de placa única da série Sige** | **Módulos de computação e placas portadoras** | **IoT/Controle Industrial** | **Acessórios** |
 |---------|--------------|--------------|---------|  
 |[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 Kit do fabricante]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [display-10-hd](/armsom-display-10-hd)|
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Kit AIM Maker]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Módulo de câmera 1](/armsom-camera-module1) |

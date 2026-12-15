@@ -9,13 +9,18 @@ slug: /armsom-aim3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# AIM3 제품 개요 {#aim3-product-overview}
+import ProductIntro from '@site/src/components/ProductIntro';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">개요</a><a href="#doc-section-2">시작하기</a><a href="#doc-section-3">하드웨어 사양</a><a href="#doc-section-4">개발 리소스</a><a href="#doc-section-5">인증</a><a href="#doc-section-6">가용성</a></nav>
+<span id="aim3-product-overview" className="armsom-section-anchor" />
+
+<ProductIntro model="aim3" title="AIM3 제품 개요" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 개요 {#overview}
 ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시스템온칩(SoC)이다. 22nm 공정 기술을 기반으로 구축되었으며 다음을 통합합니다.
@@ -54,7 +59,9 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## 시작하기 {#getting-started}
+<span id="product-manual" className="armsom-section-anchor" />
+
+## 사용 설명서 {#getting-started}
 <a href="./armsom-aim7#aim-io-user-manual" class="card-link">
     <div class="card">
         <div class="icon">
@@ -68,6 +75,8 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## 하드웨어 사양 {#hardware-specifications}
 
@@ -88,7 +97,13 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 :::
 
 ### 블록 다이어그램 {#block-diagram}
-(원본 다이어그램 경로 유지)
+
+<details>
+    <summary>Rockchip RK3568B2 (SoC)</summary>
+
+![Rockchip RK3568B2](/img/sige/rk3568b2.png)
+
+</details>
 
 ### 상세사양 {#detailed-specifications}
 <details>
@@ -142,10 +157,61 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## 개발 리소스 {#development-resources}
 
 ### SDK 소스 {#sdk-sources}
-(영문 제목과 동일한 카드 구조)
+
+<div class="cards">
+<a href="https://github.com/armbian/build" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>Armbian</h2>
+            <p>Armbian Linux 빌드 도구</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 Linux</h2>
+            <p>Rockchip용 Linux 커널</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://github.com/ArmSoM/u-boot" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 U-Boot</h2>
+            <p>부트로더 소스 코드</p>
+        </div>
+    </div>
+</a>
+
+<a href="./advanced-manual/rknn-llm" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📘</i>
+        </div>
+        <div class="content">
+            <h2>RKNN-LLM</h2>
+            <p>Rockchip에서 AI 모델 실행</p>
+        </div>
+    </div>
+</a>
+</div>
 
 ### 공식 이미지 {#official-images}
 ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요.
@@ -155,10 +221,40 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12의 경우 AIM3:** <br/>Debian 12 (Bookworm) 시스템 이미지. 공유 드라이브에서 일치하는 제품 폴더를 엽니다. 사용 가능한 버전과 데스크톱 변형이 여기에 나열됩니다. | [Google 드라이브 루트 폴더](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![android](/img/sige/android.png) | **Android 12의 경우 AIM3:**  향상된 개인 정보 보호 제어 및 AI 기반 기능 | 출시 예정 |
 
+[시스템 이미지 쓰기](./getting-start/flash-img)
+
 ### 커뮤니티 이미지 {#community-images}
 | OS | 설명 | 다운로드 |
 |:---:|:---|:---:|
 | ![armbian](/img/armbian-logo.png) | **Armbian의 경우 AIM3:**  SBC용 맞춤형 Linux 빌드 | [Armbian 이미지](https://armbian.com/boards?vendor=armsom) |
+
+### 하드웨어 자료 {#hardware-resources}
+
+Google Drive에서 AIM3 폴더를 여세요.
+
+<div class="cards">
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📦</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 회로도</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📐</i>
+        </div>
+        <div class="content">
+            <h2>AIM3 · 2D 도면</h2>
+        </div>
+    </div>
+</a>
+</div>
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

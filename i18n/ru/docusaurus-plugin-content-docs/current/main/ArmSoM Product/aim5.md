@@ -9,15 +9,21 @@ image: /img/aim/aim5.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Введение продукта: AIM5 {#product-introduction-aim5}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Сертификаты продукции</a><a href="#doc-section-6">Заявление о поставках</a></nav>
+<span id="product-introduction-aim5" className="armsom-section-anchor" />
+
+<ProductIntro model="aim5" title="Введение продукта: AIM5" />
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор {#overview}
 ArmSoM-AIM5 использует высокопроизводительный процессор платформы AIOT Rockchip RK3576 второго поколения 8нм, объединяющий 4 Cortex-A72 и 4 Cortex-A53 и независимые сопроцессоры NEON; Встроенный в несколько мощных встроенных аппаратных механизмов, обеспечивающий превосходную производительность для высокопроизводительных приложений и поддерживающий декодеры 4K@120fps H.265, VP9, ​​AVS2 и AV1, а также декодер 4k@60fps H.264; Также поддерживаются кодеры 4K@60fps H.264 и H.265, встроенный графический процессор 3D, полностью совместимый с OpenGL ES1.1/2.0/3.2, OpenCL 2.0 и Vulkan. 1.1.
@@ -78,6 +84,8 @@ ArmSoM-AIM5 использует высокопроизводительный п
 </a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -359,6 +367,8 @@ AIM5 использует тот же носитель AIM-IO, что и AIM7. �
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### Исходный код {#source-code}
@@ -437,6 +447,7 @@ ArmSoM предоставляет следующие официальные об
 | логотип  | Описание  | Скачать|
 |:--------: | :---------: | :--------:  | 
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 для AIM5:** <br/>Debian 12 (Книжный червь) образы системы. Откройте соответствующую папку продукта на общем диске; Там перечислены доступные версии и варианты для настольных компьютеров. | [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **Android 14 для AIM5:** <br/>Сделайте свое устройство более персональным, защищенным и доступным с помощью новейшего обновления ОС. Улучшено качество фотографий, новые темы и обои, созданные искусственным интеллектом. Обновления конфиденциальности для вашего здоровья, безопасности и данных. И расширенные специальные возможности. |[Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 
 ### Сторонние системы {#third-party-systems}
 
@@ -481,6 +492,8 @@ ArmSoM предоставляет следующие официальные об
 
 <span id="aim-io-doc-section-2" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## AIM5 Руководство пользователя {#aim-io-user-manual}
 
 Руководство пользователя AIM-IO помогает пользователям понять основы использования продуктов AIM и подготовку, необходимую для начала работы с ArmSoM-AIM 🚀.
@@ -509,9 +522,51 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 Подключите адаптер к круглому разъёму питания платы AIM-IO. Параметры питания самого модуля приведены в разделе [«Питание модуля»](#module-power-supply).
 
+#### Аксессуары {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 
-### Параметры записи изображений {#aim-io-image-burning-options}
+### Способы записи образа {#aim-io-image-burning-options}
+
+<FlashOptions model="aim5" />
 
 Образы систем серии ArmSoM включают в себя различные корневые файловые системы, и вы можете выбрать образ, соответствующий вашим потребностям.
 
@@ -533,7 +588,9 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 #### Сжигание систем Ubuntu, Armbian или OpenWrt {#aim-io-burning-ubuntu-armbian-or-openwrt-systems}
 
-##### Использование картридера для записи на MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd}
+<span id="flash-community-sd" className="armsom-section-anchor" />
+
+##### Запись образа на microSD с помощью кардридера {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
 **Использование Etcher для записи образа операционной системы на MicroSD**
 
@@ -582,7 +639,9 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 3. Щелкните значок папки и выберите изображение, которое хотите записать.
 4. После выполнения предыдущих действий нажмите кнопку «Записать», чтобы начать запись изображения, и дождитесь завершения процесса.
 
-##### Использование кабеля USB для записи в eMMC {#aim-io-using-usb-cable-to-burn-to-emmc}
+<span id="flash-community-emmc" className="armsom-section-anchor" />
+
+##### Запись образа на eMMC через USB {#aim-io-using-usb-cable-to-burn-to-emmc}
 
 ###### Приобретение и установка инструмента {#aim-io-tool-acquisition-and-installation}
 
@@ -732,6 +791,8 @@ Please refer to the product-related instructions for operations; the methods to 
 Конечно! Вот перевод:
 
 ---
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 <span id="aim-io-doc-section-5" className="armsom-section-anchor" />
 
@@ -1343,46 +1404,6 @@ armsom@armsom:~$ sudo cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pin
 
 ArmSoM-AIM5 будут оставаться в производстве как минимум до августа 2034.
 
-
-## Аксессуары {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Приобретение образцов  {#purchase-samples}
 

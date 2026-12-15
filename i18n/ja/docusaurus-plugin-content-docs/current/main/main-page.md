@@ -6,38 +6,44 @@ keywords: [ArmSoM, Rockchip SBC, system on module, RK3588, RK3576, embedded Linu
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import HomeTasks from "@site/src/components/HomeTasks";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">オープンハードウェア・組み込みAI・ROCKCHIP</p>
-    <h1>次の組み込み製品をより迅速に構築します。</h1>
-    <p class="armsom-hero__lead">最初の起動から実稼働ハードウェアに至るまで、Rockchip シングルボード コンピューター、システムオンモジュール、Linux イメージ、実践的なエンジニアリング ドキュメントを探索してください。</p>
-    <div class="armsom-hero__actions">
-      <a class="armsom-button armsom-button--primary" href="#choose-your-platform">プラットフォームを選択してください <span>→</span></a>
-      <a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">構築を開始する</a>
-    </div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> エッジAI</span><span><strong>8K</strong> マルチメディア</span><span><strong>開く</strong> ハードウェアリソース</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow"><span>ArmSoM</span>オープンソースハードウェア開発者センター</p>
+  <h1>次の組み込み製品をより迅速に構築します。</h1>
+  <p className="docs-intro__lead">Rockchip 搭載のシングルボードコンピューターやコアモジュール、Linux イメージ、初回起動から量産までの開発手順をご紹介します。</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> エッジ AI</span>
+    <span><strong>8K</strong> マルチメディア</span>
+    <span>公開ハードウェア資料</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM open-source hardware platforms" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <HomeTasks
+    label="ドキュメントのカテゴリー"
+    products={["製品選び", "機種と仕様を比較"]}
+    start={["はじめに", "書き込みと初回起動"]}
+    interfaces={["インターフェース", "周辺機器の接続と設定"]}
+    projects={["実践例", "AI と映像処理"]}
+    community={["コミュニティ", "フォーラムとサポート"]}
+  />
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM のオープンソースハードウェア" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="Quick resources"><a href="/ja/getting-start/cloud-disk"><strong>システムイメージ <span>↗</span></strong><small>ダウンロードして始めましょう</small></a><a href="/ja/getting-start/flash-img"><strong>書き込みガイド <span>↗</span></strong><small>最初のブートを準備する</small></a><a href="/ja/armsom-faqs"><strong>技術サポート <span>↗</span></strong><small>よくある質問に対する答えを見つける</small></a></nav>
-
 
 ## プラットフォームを選択してください {#choose-your-platform}
 
 <p class="armsom-section-lead">望む結果から始めましょう。すべてのプラットフォームには、仕様、インターフェイスのリファレンス、ソフトウェア リソース、セットアップ ガイダンスが含まれています。</p>
 
 <div class="armsom-choice-grid">
-  <a class="armsom-choice-card" href="./armsom-sige7"><span class="armsom-choice-card__icon">✦</span><small>高性能</small><h3>Sige7 · RK3588</h3><p>エッジ AI、8K マルチメディア、NAS、および高性能 Linux。</p><strong>6 TOPS · デュアル 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-sige5"><span class="armsom-choice-card__icon">◈</span><small>バランスの取れた AI</small><h3>Sige5 · RK3576</h3><p>AI、ネットワーキング、ラピッドプロトタイプのための実用的なプラットフォーム。</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
-  <a class="armsom-choice-card" href="./armsom-cm5"><span class="armsom-choice-card__icon">▣</span><small>カスタムハードウェア</small><h3>CM5 · RK3576</h3><p>量産製品向けのコンピューティングモジュールとキャリアボードの設計。</p><strong>SoM・キャリア設計→</strong></a>
-  <a class="armsom-choice-card" href="./armsom-forge1"><span class="armsom-choice-card__icon">⌁</span><small>産業制御</small><h3>Forge1 · RK3506J</h3><p>産業用 HMI、ゲートウェイ、長時間稼働の制御システム。</p><strong>工業用グレード →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>高性能</small><h3>Sige7 · RK3588</h3><p>エッジ AI、8K マルチメディア、NAS、および高性能 Linux。</p><strong>6 TOPS · デュアル 2.5GbE →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>バランスの取れた AI</small><h3>Sige5 · RK3576</h3><p>AI、ネットワーキング、ラピッドプロトタイプのための実用的なプラットフォーム。</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>カスタムハードウェア</small><h3>CM5 · RK3576</h3><p>量産製品向けのコンピューティングモジュールとキャリアボードの設計。</p><strong>SoM・キャリア設計→</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>産業制御</small><h3>Forge1 · RK3506J</h3><p>産業用 HMI、ゲートウェイ、長時間稼働の制御システム。</p><strong>工業用グレード →</strong></a>
 </div>
 
 <div class="armsom-paths"><a href="#product-series"><strong>どの ArmSoM ファミリがあなたのプロジェクトに適合しますか?</strong><span>シリーズと統合オプションの比較 →</span></a><a href="#product-catalog-table"><strong>完全な比較が必要ですか?</strong><span>製品カタログを見る→</span></a></div>
@@ -46,13 +52,17 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 まず開発アプローチを選択し、次にコンピューティングと接続を選択します。以下のシングルボード コンピューター、コンピューティング モジュール、産業用プラットフォームを比較してください。
 
-| 家族 | フォームファクタ | 主な特徴 | 典型的なニーズ |
+<div className="series-compare">
+
+| シリーズ | フォームファクタ | 主な特徴 | 典型的なニーズ |
 | --- | --- | --- | --- |
-| **シゲ** | シングルボードコンピュータ (SBC) | コンピューティングおよび共通周辺機器インターフェイスを 1 つのボード上に搭載 | 学習、ラピッドプロトタイプ、ネットワーキング、マルチメディア、エッジ AI |
+| **Sige** | シングルボードコンピュータ (SBC) | コンピューティングおよび共通周辺機器インターフェイスを 1 つのボード上に搭載 | 学習、ラピッドプロトタイプ、ネットワーキング、マルチメディア、エッジ AI |
 | **CM** | ボードツーボードコンピューティングモジュール | カスタムインターフェースと寸法に対応するキャリアを備えたコンパクトなモジュール | 組み込み端末、カスタム ハードウェア、および生産デバイス |
 | **AIM** | ソケットベースのコンピューティングモジュール | モジュールソケットはキャリアに接続します。 AI とマルチメディアを志向しており、機能はモデルによって異なります | モジュラーシステム、スマートターミナル、マシンビジョン |
 | **LM** | はんだ付けされた LGA コンピューティング モジュール | 固定ハードウェア設計のためのキャリアにはんだ付け | 高度な統合と組み込み生産デバイス |
 | **Forge** | 産業用制御開発ボード | 産業用通信、制御、HMIに焦点を当てる | 産業用ゲートウェイ、HMI、データ収集 |
+
+</div>
 
 これらは選択の優先順位であり、排他的な使用例ではありません。温度定格、インターフェイス数、ソフトウェア サポートについては、特定のモデルとハードウェア リビジョンを確認してください。
 
@@ -67,11 +77,11 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 | 接続 | 基板対基板コネクタ | モジュールソケット。 AIM7 は 260 ピン SO-DIMM を使用します | LGAはんだ付け。 LM7 は 506 ピンを使用します |
 | 統合の優先順位 | コンパクトな寸法とカスタムキャリア | 機械的保持を備えた取り外し可能なモジュール | 固定設計へのはんだ付けによる統合 |
 | 交換 | 電源をオフにして取り外します。ハードウェアの取り付けを考慮する | 電源をオフにして取り外します。ソケットと保持を考慮する | はんだ付けのやり直しが必要 |
-| 例 | [CM1](./armsom-cm1), [CM3](./armsom-cm3), [CM5](./armsom-cm5), [CM7S](./armsom-cm7s) | [AIM3](./armsom-aim3), [AIM5](./armsom-aim5), [AIM7](./armsom-aim7) | [LM7](./armsom-lm7) |
+| 例 | [CM1](/armsom-cm1), [CM3](/armsom-cm3), [CM5](/armsom-cm5), [CM7S](/armsom-cm7s) | [AIM3](/armsom-aim3), [AIM5](/armsom-aim5), [AIM7](/armsom-aim7) | [LM7](/armsom-lm7) |
 
 :::note
  互換性を確認する
-コネクタ形状が一致しても互換性は保証されません。モジュールを交換したり、サードパーティのキャリアを使用したりする前に、ピンの割り当て、電力要件、寸法、インターフェイスの多重化、およびソフトウェアのサポートを確認してください。 AI capability also depends on the model, not just the family name.
+コネクタ形状が一致しても互換性は保証されません。モジュールを交換したり、サードパーティのキャリアを使用したりする前に、ピンの割り当て、電力要件、寸法、インターフェイスの多重化、およびソフトウェアのサポートを確認してください。AI の性能はシリーズ名だけでなく、機種によっても異なります。
 
 :::
 
@@ -86,12 +96,12 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | モジュール | マッチング開発プラットフォーム | 目的 |
 | --- | --- | --- |
-| [CM1](./armsom-cm1) | [CM1-IO](./armsom-cm1#cm1-io-hardware-interface) | 産業用制御およびインターフェースの評価 |
-| [CM5](./armsom-cm5) | [CM5-IO](./armsom-cm5#cm5-io) | 組み込み開発およびキャリア設計のリファレンス |
-| [AIM7](./armsom-aim7) | [AIM-IO](./armsom-aim7#aim-io) | AI、マルチメディア、周辺機器の評価 |
-| [LM7](./armsom-lm7) | [W3](./armsom-w3) | LM7をベースとした開発プラットフォーム |
+| [CM1](/armsom-cm1) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface) | 産業用制御およびインターフェースの評価 |
+| [CM5](/armsom-cm5) | [CM5-IO](/armsom-cm5#cm5-io) | 組み込み開発およびキャリア設計のリファレンス |
+| [AIM7](/armsom-aim7) | [AIM-IO](/armsom-aim7#aim-io) | AI、マルチメディア、周辺機器の評価 |
+| [LM7](/armsom-lm7) | [W3](/armsom-w3) | LM7をベースとした開発プラットフォーム |
 
-**W3 は、LM7 ベースの開発プラットフォームです。 An IO carrier is not another computing performance tier.** After evaluation, you can design a dedicated carrier for your product.
+**W3 は、LM7 ベースの開発プラットフォームです。IO キャリアボードの違いは演算性能の違いを表すものではありません。** 評価後は製品に合わせた専用キャリアボードを設計できます。
 
 </details>
 
@@ -100,34 +110,34 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 | モデル | プロセッサー | 選択の優先順位 |
 | --- | --- | --- |
-| [Sige1](./armsom-sige1) | Rockchip RK3528 | Entry-level Linux, basic networking and lightweight applications |
-| [Sige3](./armsom-sige3) | Rockchip RK3568B2 | General embedded development, networking and peripheral expansion |
-| [Sige5](./armsom-sige5) | Rockchip RK3576 | General computing and edge AI with a 6 TOPS NPU |
-| [Sige6](./armsom-sige6) | オールウィナー A733 | An Allwinner platform, selected with its software ecosystem in mind |
-| [Sige7S](./armsom-sige7s) | Rockchip RK3588S | ハイパフォーマンス コンピューティングと AI をコンパクトな形式で実現 |
-| [Sige7](./armsom-sige7) | Rockchip RK3588 | デュアル 2.5GbE および PCIe 3.0 ストレージを含むパフォーマンスと高速拡張 |
+| [Sige1](/armsom-sige1) | Rockchip RK3528 | Linux 入門、基本的なネットワーク機能、軽量アプリケーション |
+| [Sige3](/armsom-sige3) | Rockchip RK3568B2 | 汎用組み込み開発、ネットワーク接続、周辺機器の拡張 |
+| [Sige5](/armsom-sige5) | Rockchip RK3576 | 汎用コンピューティングと 6 TOPS NPU によるエッジ AI |
+| [Sige6](/armsom-sige6) | オールウィナー A733 | Allwinner のソフトウェア環境に合わせて選べるプラットフォーム |
+| [Sige7S](/armsom-sige7s) | Rockchip RK3588S | ハイパフォーマンス コンピューティングと AI をコンパクトな形式で実現 |
+| [Sige7](/armsom-sige7) | Rockchip RK3588 | デュアル 2.5GbE および PCIe 3.0 ストレージを含むパフォーマンスと高速拡張 |
 
-**Model numbers are not a cross-platform performance ranking.** Sige6 uses Allwinner silicon and is not simply a performance tier between Sige5 and Sige7. Compare dimensions, networking and expansion when choosing between Sige7S and Sige7. TOPS describes theoretical compute at a specified precision; real AI performance depends on the model, supported operators, memory and deployment.
+**型番は異なるプラットフォーム間の性能順位を示すものではありません。** Sige6 は Allwinner 製チップを搭載しているため、Sige5 と Sige7 の中間性能とは限りません。Sige7S と Sige7 を選ぶ際は、寸法、ネットワーク、拡張性を比較してください。TOPS は特定の演算精度での理論性能です。実際の AI 性能はモデル、対応演算子、メモリ、実行環境によって異なります。
 
 </details>
 
 <details>
 <summary>産業用および特殊な用途</summary>
 
-- **[Forge1](./armsom-forge1)**: RK3506J-based platform for HMI, industrial gateways and control terminals. RS485 および CAN インターフェースを含む。そのドキュメントでは、動作範囲が -40°C ～ 85°C と指定されています。
-- **[P2プロ](./armsom-p2pro)**: RK3308-based platform focused on audio interfaces, voice and IoT applications.
-- **[KVM](./armsom-kvm)**: designed for network-based keyboard, mouse and video access and remote equipment management.
+- **[Forge1](/armsom-forge1)**: RK3506J を搭載し、HMI、産業用ゲートウェイ、制御端末向けに RS485 と CAN を備えています。そのドキュメントでは、動作範囲が -40°C ～ 85°C と指定されています。
+- **[P2pro](/armsom-p2pro)**: オーディオインターフェース、音声処理、IoT 向けの RK3308 搭載プラットフォームです。
+- **[KVM](/armsom-kvm)**: ネットワーク経由のキーボード・マウス操作、映像確認、機器の遠隔管理に対応します。
 
 </details>
 
 <details>
 <summary>要件から始めましょう</summary>
 
-1. **アプリケーションをすぐに実行できるようにする**: シゲから始めます。 consider Forge or KVM for industrial control or remote management.
-2. **寸法、インターフェース、エンクロージャをカスタマイズする**: choose CM, AIM or LM and evaluate a matching carrier.
-3. **コンピューティングのニーズを定義する**: check CPU, memory, AI model support and video processing.
-4. **物理的な接続を確認する**: verify Ethernet speeds, USB counts, cameras, displays, PCIe and industrial interfaces.
-5. **生産要件を確認する**: confirm system images, drivers, power, cooling, temperature, mechanical design and available configurations.
+1. **アプリケーションをすぐに実行できるようにする**: まず Sige を検討します。産業用制御には Forge、遠隔管理には KVM が候補になります。
+2. **寸法、インターフェース、エンクロージャをカスタマイズする**: CM、AIM、LM から選び、対応するキャリアボードで評価します。
+3. **コンピューティングのニーズを定義する**: CPU、メモリ、対応する AI モデル、映像処理能力を確認します。
+4. **物理的な接続を確認する**: イーサネット速度、USB ポート数、カメラ、ディスプレイ、PCIe、産業用インターフェースを確認します。
+5. **生産要件を確認する**: システムイメージ、ドライバー、電源、冷却、温度、機構設計、選択可能な構成を確認します。
 
 </details>
 
@@ -304,7 +314,7 @@ CM5-IO、AIM-IO、およびLM7 ベースの W3 は、対応する開発および
 | **Sige シリーズ シングルボード コンピュータ** | **システムオンモジュールおよびキャリアボード** | **IoT/産業制御** | **付属品** |  
 |---------|--------------|--------------|---------|  
 |[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 メーカーキット]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [ディスプレイ-10-hd](/armsom-display-10-hd)|
-|[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIMメーカーキット]|[ArmSoM-P2プロ](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM カメラモジュール 1](/armsom-camera-module1) |
+|[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIMメーカーキット]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM カメラモジュール 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIMメーカーキット]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM アクティブ冷却キット](/sige-active-cooling-kit) |
 |[ArmSoM-Sige6](/armsom-sige6)  [オールウィナー A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 メーカーキット]| ---- | [ArmSoM カメラモジュール 2](/armsom-camera-module2) |
 |[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige DIY ケース 1](/sige-diy-case1)  |

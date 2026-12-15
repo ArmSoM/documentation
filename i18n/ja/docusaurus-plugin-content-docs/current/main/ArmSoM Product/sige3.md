@@ -9,17 +9,23 @@ image: /img/sige/sige3-bananer.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 製品紹介: Sige3 {#product-introduction-sige3}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige3" className="armsom-section-anchor" />
+
+<ProductIntro model="sige3" title="製品紹介: Sige3" />
 
 Sige3 を 5 分で理解しましょう。
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">概要</a><a href="#doc-section-2">はじめに</a><a href="#doc-section-3">ハードウェア</a><a href="#doc-section-4">リソース</a><a href="#doc-section-5">製品証明書</a><a href="#doc-section-6">供給明細書</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## 概要 {#overview}
 
@@ -71,6 +77,8 @@ ArmSoM-Sige3 は、個人のモバイル インターネット デバイスお�
 
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## ハードウェア {#hardware}
 
@@ -210,15 +218,17 @@ Sige3 には、同じように見える 2 つの Type-C インターフェイス
 
 </details>
 
-### RK3528 ブロック図 {#rk3528-block-diagram}
+<span id="rk3528-block-diagram" className="armsom-section-anchor" />
+
+### RK3568B2 ブロック図 {#rk3568b2-block-diagram}
 
 <details>
     <summary>
-        RK3528 ブロック図
+        RK3568B2 ブロック図
     </summary>
     <img
-  src="/img/sige/rk3528.png"
-  alt="rk3528 block diagram"
+  src="/img/sige/rk3568b2.png"
+  alt="rk3568b2 block diagram"
   className="session-details-live-video"/>
 </details>
 
@@ -299,11 +309,24 @@ Sige3 には、同じように見える 2 つの Type-C インターフェイス
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## リソース {#resources}
 
 ### ソースコード {#source-code}
 
 <div class="cards">
+<a href="https://github.com/ArmSoM/manifests" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>アームソム-bsp </h2>
+            <p>Linux システムの構築</p>
+        </div>
+    </div>
+</a>
     <a href="https://github.com/armbian/build" class="card-link">
         <div class="card">
             <div class="icon">
@@ -343,7 +366,7 @@ Sige3 には、同じように見える 2 つの Type-C インターフェイス
 
 ### 公式画像 {#official-image}
 
-ArmSoM チームは、公式オペレーティング システムとして Debian bullseye を使用しています。[画像をフラッシュする方法](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM チームは、公式オペレーティング システムとして Debian bullseye を使用しています。[画像をフラッシュする方法](/getting-start/flash-img)📤
 
 #### ダウンロード {#download}
 
@@ -424,95 +447,6 @@ ArmSoM チームは、公式オペレーティング システムとして Debia
 </a>
 </div>
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## 製品証明書 {#product-certificates}
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## 供給明細書 {#supply-statement}
-
-ArmSoM～Sige3は少なくとも2034の9月まで生産されます。
-
-## 付属品 {#accessories}
-
-ArmSoM-Sige 用に設計された公式アクセサリは、コンピュータから最適なパフォーマンスを実現できるようにすることを目的としています。
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>カメラモジュール 1</h2>
-        <p>OV13850 センサーと互換性のあるカメラ モジュール 1 は、低電力カメラ モジュールです。</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>ディスプレイ-10-HD</h2>
-        <p>10.1 インチのタッチスクリーン ディスプレイは、エンターテイメント システムや情報ダッシュボードなどのインタラクティブなプロジェクトに最適です。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige DIY ケース 1</h2>
-        <p>高品質の構造とクリーンでミニマルなデザインを組み合わせた金属製の筐体が高級感を与えます。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>アクティブ冷却キット</h2>
-        <p>アクティブ冷却キットにより、最も要求の厳しいタスクでも Sige がスムーズに動作します。</p>
-    </div>
-</div>
-</a>
-</div>
-
-## サンプルを購入する {#purchase-samples}
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
-
-ArmSoM AliExpress公式ストア: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175) 
-
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
-
-## 注意事項 {#notes}
-
-:::caution [静電気保護]
-1. デバイスを取り扱う前に、開発ボードへの損傷を防ぐために、静電気防止リスト ストラップを着用するか、静電気対策を講じてください。
-2. 組み立ては静電気に安全な環境で行う必要があり、乾燥した低湿度の環境での作業は避けてください。
-3. 使用しないときは、静電気の発生を防ぐため、デバイスを静電気防止袋に入れ、適切に温度管理された低湿度の環境に保管してください。
-4. デバイスを取り扱うときは、損傷の原因となる静電気の発生を防ぐため、摩擦や衝突を避けてください。
-5. デバイスを持つときは、静電気による損傷を防ぐために、メインボード上のチップに直接触れないようにしてください。
-6. 電気サージによる損傷を避けるため、デバイスの動作中にワイヤやその他のデバイスを抜き差ししないでください。
-7. GPIO/MIPI 拡張インターフェイスを接続または取り外すときは、電流による損傷を防ぐために、必ず電源を切り、電源ケーブルを抜いてください。
-
-:::
-
-:::danger [熱管理]
-
-効果的な冷却手段がなければ、メインチップの表面温度が 60 度を超える可能性があります。デバイスを取り扱う際は、火傷を防ぐため、SoC や周囲のパワー インダクタとの直接接触を避けてください。過熱につながる局所的な熱の蓄積を防ぐために、動作中は環境が十分に換気されていることを確認してください。また、直射日光の当たる場所に置かないでください。公式から選ぶのがおすすめ [冷却ファン](./sige-active-cooling-kit), [ヒートシンク](./sige-diy-case1)、または特定の使用条件に基づいたサードパーティの冷却キットを使用して、最適な冷却パフォーマンスを確保します。
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -521,6 +455,8 @@ OEM および ODM については、以下にお問い合わせください。 s
 Sige ファミリの完全なマニュアルは以下に含まれています。インターフェイスはモデルによって異なります。このページのハードウェア仕様を使用して、該当するセクションを選択してください。元のモデルのラベルと例は保持されます。
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige3 ユーザーマニュアル {#sige-manual-sige-family-user-manual}
 
@@ -578,7 +514,7 @@ Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的�
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">はじめに</a><a href="#sige-manual-doc-section-2">画像の書き込み</a><a href="#sige-manual-doc-section-3">インターフェースの使用法</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">はじめに</a><a href="#sige-manual-doc-section-2">書き込み方法の選択</a><a href="#sige-manual-doc-section-3">インターフェースの使用法</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -617,22 +553,64 @@ Class 10 の 8 GB カード、開発用の 32 GB カード、連続運転用の�
 
 電源を「DC IN」というラベルの付いたポートに挿入します。必ず正しいポートを使用してください。
 
+#### 付属品 {#accessories}
+
+ArmSoM-Sige 用に設計された公式アクセサリは、コンピュータから最適なパフォーマンスを実現できるようにすることを目的としています。
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>カメラモジュール 1</h2>
+        <p>OV13850 センサーと互換性のあるカメラ モジュール 1 は、低電力カメラ モジュールです。</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>ディスプレイ-10-HD</h2>
+        <p>10.1 インチのタッチスクリーン ディスプレイは、エンターテイメント システムや情報ダッシュボードなどのインタラクティブなプロジェクトに最適です。</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Sige DIY ケース 1</h2>
+        <p>高品質の構造とクリーンでミニマルなデザインを組み合わせた金属製の筐体が高級感を与えます。</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>アクティブ冷却キット</h2>
+        <p>アクティブ冷却キットにより、最も要求の厳しいタスクでも Sige がスムーズに動作します。</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### 画像の書き込み {#sige-manual-image-flashing}
+### 書き込み方法の選択 {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>フラッシュ システム イメージ</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## インターフェースと性能のテスト {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1358,3 +1336,41 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## 製品証明書 {#product-certificates}
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## 供給明細書 {#supply-statement}
+
+ArmSoM～Sige3は少なくとも2034の9月まで生産されます。
+
+## サンプルを購入する {#purchase-samples}
+ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
+
+ArmSoM AliExpress公式ストア: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+
+ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+
+## 注意事項 {#notes}
+
+:::caution [静電気保護]
+1. デバイスを取り扱う前に、開発ボードへの損傷を防ぐために、静電気防止リスト ストラップを着用するか、静電気対策を講じてください。
+2. 組み立ては静電気に安全な環境で行う必要があり、乾燥した低湿度の環境での作業は避けてください。
+3. 使用しないときは、静電気の発生を防ぐため、デバイスを静電気防止袋に入れ、適切に温度管理された低湿度の環境に保管してください。
+4. デバイスを取り扱うときは、損傷の原因となる静電気の発生を防ぐため、摩擦や衝突を避けてください。
+5. デバイスを持つときは、静電気による損傷を防ぐために、メインボード上のチップに直接触れないようにしてください。
+6. 電気サージによる損傷を避けるため、デバイスの動作中にワイヤやその他のデバイスを抜き差ししないでください。
+7. GPIO/MIPI 拡張インターフェイスを接続または取り外すときは、電流による損傷を防ぐために、必ず電源を切り、電源ケーブルを抜いてください。
+
+:::
+
+:::danger [熱管理]
+
+効果的な冷却手段がなければ、メインチップの表面温度が 60 度を超える可能性があります。デバイスを取り扱う際は、火傷を防ぐため、SoC や周囲のパワー インダクタとの直接接触を避けてください。過熱につながる局所的な熱の蓄積を防ぐために、動作中は環境が十分に換気されていることを確認してください。また、直射日光の当たる場所に置かないでください。公式から選ぶのがおすすめ [冷却ファン](./sige-active-cooling-kit), [ヒートシンク](./sige-diy-case1)、または特定の使用条件に基づいたサードパーティの冷却キットを使用して、最適な冷却パフォーマンスを確保します。
+
+:::

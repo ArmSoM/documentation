@@ -9,17 +9,21 @@ image: /img/link/p2pro.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Product Introduction
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="p2pro" title="P2pro Product Introduction" />
 
 Let's get to know the P2pro in 5 minutes.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Overview</a><a href="#doc-section-2">Hardware</a><a href="#doc-section-3">Resources</a><a href="#doc-section-4">User Manual</a><a href="#doc-section-5">Purchase Samples</a><a href="#doc-section-6">What do others say about the P2 pro?</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Overview
+<span id="product-introduction" className="armsom-section-anchor" />
+
+### Overview
 
 The ArmSoM-P2pro is powered by the Rockchip RK3308B-S, which comes with a 64-bit quad-core ARM Cortex-A35 processor, USB, Ethernet, Bluetooth, wireless connectivity and a voice detection engine.With rich audio interfaces (such as MIC/PDM/SPDIF/I2S),RK3308 is ideal product for IoT and voice applications. The ArmSoM-p2pro uses 512MB DDR3 RAM and uses eMMC (optional) or SD card as the storage of operating system.
 
@@ -44,6 +48,8 @@ The ArmSoM-P2pro is powered by the Rockchip RK3308B-S, which comes with a 64-bit
 - **Size**: 52.5mm × 65mm 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware
 
@@ -155,6 +161,8 @@ The PoE module and eMMC module of P2pro are optional accessories.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Resources
 
 ### Source Code
@@ -175,7 +183,7 @@ The PoE module and eMMC module of P2pro are optional accessories.
 
 ### Official Image
 
-ArmSoM team uses Debian bullseye as the official operating system.[How to Flash Image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM team uses Debian bullseye as the official operating system.[How to Flash Image](/getting-start/flash-img)📤
 
 #### Download
 
@@ -250,6 +258,8 @@ v1.0 is an internal version (fail to disclose now)
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## User Manual
 
 The P2pro user manual helps users understand the basic usage and preparation work needed for  P2pro. 
@@ -280,25 +290,15 @@ ArmSoM has tested these SanDisk cards: 8 GB Class 10, 32 GB microSD for developm
 | Wi-Fi / Bluetooth | The onboard AP6256 supports 802.11a/b/g/n/ac and Bluetooth 5.0. |
 | Audio output | 3.5 mm headphones, or powered speakers with an audio cable. |
 
-### Image Flashing 
+### Flashing Options {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flash System Image</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions model="p2pro" />
 
+## Interface and Performance Tests {#interface-performance-tests}
 
 ### Interface Setup 
 
-If this is your first time using the ArmSoM-P2pro, please familiarize yourself with the [Peripheral Interfaces](#Hardware Interface) first to better understand the following.
+If this is your first time using the ArmSoM-P2pro, please familiarize yourself with the [Peripheral Interfaces](#hardware-interface) first to better understand the following.
 
 #### 100M Ethernet  
 

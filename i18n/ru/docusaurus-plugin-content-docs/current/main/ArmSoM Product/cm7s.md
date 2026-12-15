@@ -9,17 +9,23 @@ image: /img/cm/armsom-cm7s.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 5
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM7s Знакомство с продуктом {#armsom-cm7s-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="cm7s" title="ArmSoM-CM7s Знакомство с продуктом" />
 
 Давайте познакомимся с ArmSoM-CM7s и ArmSoM-CM7s-IO за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s Введение</a><a href="#doc-section-2">CM7s Информация об оборудовании</a><a href="#doc-section-3">CM7s-IO Введение</a><a href="#doc-section-4">CM7s-IO Информация об оборудовании</a><a href="#doc-section-5">Начало работы</a><a href="#doc-section-6">Материалы для разработки</a><a href="#cm7s-certificates">Сертификат продукта</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM7s Введение {#cm7s-introduction}
 
@@ -100,6 +106,8 @@ CM7s передает сигналы дисплея, камеры, USB и рас
 :::
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM7s Информация об оборудовании {#cm7s-hardware-info}
 
@@ -232,6 +240,10 @@ CM7s передает сигналы дисплея, камеры, USB и рас
 </details>
 
 ### Определение контакта {#pin-definition}
+
+![ArmSoM-cm7s-pinlist](/img/cm/cm7s-pinlist.png)
+
+<div className="armsom-image-caption">ArmSoM-cm7s-pinlist</div>
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
@@ -427,7 +439,7 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
 
 ## Начало работы {#getting-started}
 
-<a href="./armsom-cm7s#user-manual" class="card-link">
+<a href="#product-manual" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📝</i>
@@ -440,6 +452,8 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
 </a>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+<span id="product-resources" className="armsom-section-anchor" />
 
 ## Материалы для разработки {#development-materials}
 
@@ -513,7 +527,7 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
 
 ### Официальное зеркало {#official-mirror}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить образ системы?](https://docs.armsom.org/zh/getting-start/flash-img)📤📤
+ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить образ системы?](/getting-start/flash-img)📤📤
 
 Следующие системы были официально протестированы и проверены ArmSoM:
 
@@ -527,6 +541,8 @@ ArmSoM предоставляет следующие официальные об
 | логотип  | Описание  | Скачать|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian для CM7s-IO:** <br/>  Armbian — это среда сборки вычислений, которая позволяет пользователям создавать готовые к использованию образы с работающими ядрами на основе различных конфигураций одноплатного компьютера. Он предоставляет множество готовых образов для некоторых поддерживаемых одноплатных компьютеров, обычно на основе Debian или Ubuntu. | [Armbian Изображение](https://armbian.com/boards/armsom-cm7s-io) |
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Руководство пользователя {#user-manual}
 ### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
@@ -558,19 +574,65 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 | root | root | 
 | armsom | armsom | 
 
-### 2. Выберите метод записи {#2-choose-burning-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Перепрошивка образа системы</h2>
-            </div>
-        </div>
-    </a>
+#### Аксессуар {#accessory}
+
+Официальные аксессуары, которые мы разработали для ArmSoM-CM7s-IO, призваны помочь вам добиться максимальной производительности вашего компьютера.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-hd</h2>
+        <p>10.1-дюймовый сенсорный дисплей можно использовать для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Камера-модуль1</h2>
+        <p>Модуль камеры1 совместим с OV13850 и представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 2</h2>
+        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения ArmSoM</h2>
+        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Способы записи образа {#2-choose-burning-method}
+
+<FlashOptions model="cm7s" />
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 ### 3. Использование интерфейса {#3-interface-usage}
 
@@ -1201,60 +1263,6 @@ armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ## Заявление о поставках {#supply-statement}
 
 ArmSoM-CM7s будут производиться как минимум до августа 2034.
-
-## Аксессуар {#accessory}
-
-Официальные аксессуары, которые мы разработали для ArmSoM-CM7s-IO, призваны помочь вам добиться максимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-hd</h2>
-        <p>10.1-дюймовый сенсорный дисплей можно использовать для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Камера-модуль1</h2>
-        <p>Модуль камеры1 совместим с OV13850 и представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 2</h2>
-        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения ArmSoM</h2>
-        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Приобретение образцов {#purchase-samples}
 

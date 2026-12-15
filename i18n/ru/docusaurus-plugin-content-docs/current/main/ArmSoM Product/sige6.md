@@ -9,18 +9,24 @@ image: /img/sige/sige6-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Введение продукта: Sige6 {#product-introduction-sige6}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-Давайте познакомимся с Sige6 за 5 минут.
+<span id="product-introduction-sige6" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Введение</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Руководство пользователя</a><a href="#doc-section-6">Сертификат продукта</a></nav>
+<ProductIntro model="sige6" title="Введение продукта: Sige6" />
+
+Восьмиядерный процессор Allwinner A733 · 3 TOPS NPU · Imagination BXM-4-64 MC1 GPU
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Введение {#introduction}
 
@@ -54,24 +60,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 - **Вес**: 47.2g
 - **Размеры**: 89mm x 56mm x 21.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## Начало работы {#getting-started}
-
-<a href="./armsom-sige6#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige6 Руководство пользователя</h2>
-            <p>Как начать работу со своим Sige6</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -424,6 +415,8 @@ Sige6 Технические характеристики оборудовани
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### Исходный код {#source-code}
@@ -536,7 +529,9 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
   <span>Ссылка на Google Диск</span>
 </a>
 
-### Официальное зеркало {#official-mirror}
+<span id="flash-images" className="armsom-section-anchor" />
+
+### Официальные образы системы {#official-mirror}
 
 Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](./armsom-sige6#2-programming-method-selection)📤
 
@@ -566,9 +561,15 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Руководство пользователя {#user-manual}
 
-### 1. Подготовка к началу работы {#1-preparation-for-getting-started}
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. Начало работы {#1-preparation-for-getting-started}
 
 Если на плате уже установлена загрузочная система, подготовьте питание и выберите способ доступа. Для установки новой системы выберите eMMC или microSD и скачайте образ для своей модели.
 
@@ -605,7 +606,64 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 | :----: | :----: |
 | root | root | 
 
-### 2. Выбор метода программирования {#2-programming-method-selection}
+#### Аксессуары {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Display 10 HD</h2>
+        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 1</h2>
+        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#sige6" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · Sige6" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения ArmSoM</h2>
+        <p>Радиатор и вентилятор для Sige6.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Способы записи образа {#2-programming-method-selection}
+
+<FlashOptions model="sige6" />
+
+<span id="flash-tools" className="armsom-section-anchor" />
+
 #### 2.1 Инструменты для прошивки {#21-flashing-tools}
 | инструменты | Операционная система  | Описание
 | :----: | :---: | --- |
@@ -615,7 +673,9 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 
 #### 2.2 Метод сжигания {#22-burning-method}
 Есть два способа прошивки: с помощью кабеля USB для прошивки на eMMC или с помощью кард-ридера для прошивки на MicroSD. Вы можете выбрать любой из них.
-#### 2.2.1 Запись на eMMC через кабель USB {#221-burning-to-emmc-via-usb-cable}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.2.1 Запись образа на eMMC через USB {#221-burning-to-emmc-via-usb-cable}
 Для прошивки образа на eMMC необходимо использовать инструмент для прошивки PhoenixSuit и драйвер USB (InstallUSBDrv.bat).
 1. Сначала установите драйвер USB, дважды щелкнув и запустив InstallUSBDrv.bat.
 ![armsom-sige6-USBDRV](/img/general-tutorial/armsom-sige6-USBDRV.png)
@@ -647,7 +707,9 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 <div className="armsom-image-caption">Armsom-sige6-Мигает</div>
 
 
-#### 2.2.2 Запрограммируйте картридер на MiroSD {#222-program-the-card-reader-to-mirosd}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2.2 Запись образа на microSD с помощью кардридера {#222-program-the-card-reader-to-mirosd}
 1. Откройте инструмент создания загрузочной SD-карты и дважды щелкните PhoenixCard.exe, чтобы запустить его.
 ![armsom-sige6-SDFlashing](/img/general-tutorial/armsom-sige6-SDFlashing.png)
 
@@ -659,6 +721,8 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 <div className="armsom-image-caption">оружие-sige6-FlashSD</div>
 
 3. Вставьте подготовленную SD-карту в слот TF-карты макетной платы и включите плату для загрузки с SD-карты.
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 ### 3. Использование интерфейса {#3-interface-usage}
 
@@ -1645,58 +1709,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 ## Заявление о поставках {#supply-statement}
 
 ArmSoM-Sige6 будут производиться как минимум до 2036 января.
-
-## Аксессуары {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#sige6" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/sige6-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · Sige6" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения ArmSoM</h2>
-        <p>Радиатор и вентилятор для Sige6.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Приобретение образцов  {#purchase-samples}
 ArmSoM интернет-магазин: 

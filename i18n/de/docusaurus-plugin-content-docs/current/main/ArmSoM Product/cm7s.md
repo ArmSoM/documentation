@@ -9,17 +9,23 @@ image: /img/cm/armsom-cm7s.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 5
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM7s Produkteinführung {#armsom-cm7s-product-introduction}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
+
+<ProductIntro model="cm7s" title="ArmSoM-CM7s Produkteinführung" />
 
 Lernen wir das ArmSoM-CM7s und ArmSoM-CM7s-IO in 5 Minuten kennen
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s Einführung</a><a href="#doc-section-2">CM7s Hardware-Info</a><a href="#doc-section-3">CM7s-IO Einführung</a><a href="#doc-section-4">CM7s-IO-Hardware-Info</a><a href="#doc-section-5">Erste Schritte</a><a href="#doc-section-6">Entwicklungsmaterialien</a><a href="#cm7s-certificates">Produktzertifikat</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM7s Einführung {#cm7s-introduction}
 
@@ -100,6 +106,8 @@ CM7s stellt Display-, Kamera-, USB- und Speichererweiterungssignale über seine 
 :::
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM7s Hardware-Info {#cm7s-hardware-info}
 
@@ -232,6 +240,10 @@ Hier ist eine Vergleichstabelle der Spezifikationen für den ArmSoM CM7s und den
 </details>
 
 ### Pin-Definition {#pin-definition}
+
+![ArmSoM-cm7s-pinlist](/img/cm/cm7s-pinlist.png)
+
+<div className="armsom-image-caption">ArmSoM-cm7s-pinlist</div>
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
@@ -427,7 +439,7 @@ Geprüft anhand des Schaltplans CM7S-IO V1.0. Die Zahlen im Diagramm sind physis
 
 ## Erste Schritte {#getting-started}
 
-<a href="./armsom-cm7s#user-manual" class="card-link">
+<a href="#product-manual" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📝</i>
@@ -440,6 +452,8 @@ Geprüft anhand des Schaltplans CM7S-IO V1.0. Die Zahlen im Diagramm sind physis
 </a>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+<span id="product-resources" className="armsom-section-anchor" />
 
 ## Entwicklungsmaterialien {#development-materials}
 
@@ -513,7 +527,7 @@ Google Drive-Links, einschließlich Software- und Hardwareinformationen:
 
 ### Offizieller Spiegel {#official-mirror}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [Wie flashe ich ein Systemabbild?](https://docs.armsom.org/zh/getting-start/flash-img)📤📤
+ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [Wie flashe ich ein Systemabbild?](/getting-start/flash-img)📤📤
 
 Die folgenden Systeme wurden von ArmSoM offiziell getestet und verifiziert:
 
@@ -527,6 +541,8 @@ Die folgenden Systeme wurden von ArmSoM offiziell getestet und verifiziert:
 | Logo  | Beschreibung  | Herunterladen|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian für CM7s-IO:** <br/>  Armbian ist ein Computing-Build-Framework, mit dem Benutzer gebrauchsfertige Images mit funktionierenden Kerneln basierend auf verschiedenen Einplatinencomputerkonfigurationen erstellen können. Es bietet eine Vielzahl vorgefertigter Images für einige unterstützte Einplatinencomputer, die normalerweise auf Debian oder Ubuntu basieren. | [Armbian Bild](https://armbian.com/boards/armsom-cm7s-io) |
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Benutzerhandbuch {#user-manual}
 ### 1. Vorbereitung für den Einstieg {#1-preparation-for-getting-started}
@@ -558,19 +574,65 @@ Schließen Sie das 12-V-Gleichspannungsnetzteil an die Hohlbuchse von CM7s-IO an
 | root | root | 
 | armsom | armsom | 
 
-### 2. Wählen Sie die Brennmethode {#2-choose-burning-method}
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flashen des Systemabbilds</h2>
-            </div>
-        </div>
-    </a>
+#### Zubehör {#accessory}
+
+Das offizielle Zubehör, das wir für den ArmSoM-CM7s-IO entwickelt haben, soll Ihnen dabei helfen, die beste Leistung aus Ihrem Computer herauszuholen.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Anzeige-10-hd</h2>
+        <p>10.1-Zoll-Touchscreen-Display, kann für interaktive Projekte wie Unterhaltungssysteme und Informations-Dashboards verwendet werden.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Kameramodul1</h2>
+        <p>Das Kameramodul1 ist mit dem OV13850 kompatibel und ein Kameramodul mit geringem Stromverbrauch.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Kameramodul 2</h2>
+        <p>MIPI-CSI-2-Kameramodul mit einem Sony-IMX219-Sensor und 8 Megapixeln.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Aktiver Kühlsatz · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Aktiver Kühlsatz</h2>
+        <p>Kühlkörper und Lüfter für CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Flash-Optionen {#2-choose-burning-method}
+
+<FlashOptions model="cm7s" />
+
+## Schnittstellen- und Leistungstests {#interface-performance-tests}
 
 ### 3. Schnittstellennutzung {#3-interface-usage}
 
@@ -1201,60 +1263,6 @@ Kommentieren Sie diese Zeile aus, speichern Sie sie, beenden Sie den Vorgang und
 ## Liefererklärung {#supply-statement}
 
 ArmSoM-CM7s wird mindestens bis August 2034 produziert.
-
-## Zubehör {#accessory}
-
-Das offizielle Zubehör, das wir für den ArmSoM-CM7s-IO entwickelt haben, soll Ihnen dabei helfen, die beste Leistung aus Ihrem Computer herauszuholen.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Anzeige-10-hd</h2>
-        <p>10.1-Zoll-Touchscreen-Display, kann für interaktive Projekte wie Unterhaltungssysteme und Informations-Dashboards verwendet werden.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kameramodul1</h2>
-        <p>Das Kameramodul1 ist mit dem OV13850 kompatibel und ein Kameramodul mit geringem Stromverbrauch.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Kameramodul 2</h2>
-        <p>MIPI-CSI-2-Kameramodul mit einem Sony-IMX219-Sensor und 8 Megapixeln.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Aktiver Kühlsatz · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM Aktiver Kühlsatz</h2>
-        <p>Kühlkörper und Lüfter für CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Kaufen Sie Muster {#purchase-samples}
 

@@ -9,13 +9,19 @@ slug: /armsom-cm1
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM1 y CM1-Kit de desarrollo IO {#armsom-cm1-and-cm1-io-development-kit}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-<nav className="armsom-doc-shortcuts" aria-label="Page shortcuts"><a href="#hardware-information">Especificaciones</a><a href="#development-resources">Descargas</a><a href="#user-manual">empezar</a><a href="#interface-usage">Interfaces</a></nav>
+<span id="armsom-cm1-and-cm1-io-development-kit" className="armsom-section-anchor" />
+
+<ProductIntro model="cm1" title="ArmSoM-CM1 y CM1-Kit de desarrollo IO" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Introducción del producto {#11-product-introduction}
 
@@ -44,6 +50,8 @@ Para maximizar la eficiencia del desarrollo empresarial y acortar los ciclos de 
 ## Áreas de aplicación {#12-application-areas}
 
 El RK3506J encuentra una amplia aplicación en varios campos, incluido el control industrial, el control de pantallas de electrodomésticos inteligentes, HMI (interfaz hombre-máquina) y el procesamiento de datos e información industrial.
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Información de hardware {#hardware-information}
 
@@ -239,6 +247,8 @@ El RK3506J encuentra una amplia aplicación en varios campos, incluido el contro
 Siempre hemos creído que los mejores productos surgen de conversaciones profundas con los usuarios. Gracias a un profesional de nuestra comunidad de código abierto que detectó áreas de mejora en nuestra documentación ArmSoM-CM1 y creó de manera proactiva la 
 [ArmSoM CM1 — Complemento Claude Code](https://github.com/savaughn/armsom) para nosotros, facilitando a los usuarios comprender claramente el mapeo FLEXBUS en ArmSoM-CM1.
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Recursos de desarrollo {#development-resources}
 
 ### Código fuente del SDK {#sdk-source-code}
@@ -256,9 +266,11 @@ Siempre hemos creído que los mejores productos surgen de conversaciones profund
     </a>
 </div>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Imágenes oficiales {#official-images}
 
-El equipo ArmSoM utiliza Buildroot como base para el sistema operativo oficial CM1. [¿Cómo flashear la imagen del sistema?](https://docs.armsom.org/getting-start/flash-img)📤
+El equipo ArmSoM utiliza Buildroot como base para el sistema operativo oficial CM1. [¿Cómo flashear la imagen del sistema?](/getting-start/flash-img)📤
 
 Los siguientes sistemas han sido probados y validados por ArmSoM:
 
@@ -314,6 +326,8 @@ Obtenga CM1 esquemas, archivos DXF y otros recursos de hardware.
 </a>
 </div>
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Manual de usuario {#user-manual}
 
 :::tip
@@ -321,6 +335,8 @@ Obtenga CM1 esquemas, archivos DXF y otros recursos de hardware.
 El siguiente texto utiliza CM1 Kit para representar CM1+CM1-IO
 
 :::
+
+<span id="flash-tools" className="armsom-section-anchor" />
 
 ### Preparación de herramientas {#tool-preparation}
 
@@ -335,24 +351,33 @@ Prepare la fuente de alimentación y elija la memoria NAND integrada o una micro
 
 ArmSoM ha probado estas tarjetas SanDisk: microSD de 32 GB para desarrollo, tarjetas de 32 GB para cámaras de salpicadero o vigilancia para uso continuo, 8 GB de clase 10 y microSDXC de 128 GB de clase 10 (48 MB/s).
 
-Cuando se usa el módulo CM1 por separado, puede alimentarse a 5 V a través de su puerto USB-C.
+#### Accesorios {#accessories}
 
-### Selección del método de quema. {#selection-of-burning-method}
+Nuestros accesorios oficiales diseñados para el kit ArmSoM-CM1 tienen como objetivo ayudarle a lograr el mejor rendimiento de su computadora.
+
 <div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Imagen del sistema</h2>
-            </div>
-        </div>
-    </a>
+<a href="./armsom-display-7-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
+    </div>
+    <div class="card-content">
+        <h2>Pantalla-7-hd</h2>
+        <p>Una pantalla táctil de 7 pulgadas adecuada para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
+    </div>
+</div>
+</a>
 </div>
 
+### Alimentación {#power-supply}
 
-## Uso de la interfaz {#interface-usage}
+Para usar el kit, conecte la fuente de 12 V CC al conector cilíndrico de la placa base CM1-IO. Cuando se usa el módulo CM1 por separado, puede alimentarse a 5 V a través de su puerto USB-C.
+
+### Opciones de grabación {#selection-of-burning-method}
+
+<FlashOptions model="cm1" />
+
+## Pruebas de interfaces y rendimiento {#interface-usage}
 
 Si está utilizando el kit CM1 por primera vez, familiarícese con las características de cada producto. [interfaz de hardware](#cm1-io-hardware-interface).
 
@@ -602,24 +627,6 @@ aplay /userdata/t.wav
 ## Declaración de longevidad del producto {#product-longevity-statement}
 
 ArmSoM-CM1 se producirán al menos hasta julio 2035.
-
-## Accesorios {#accessories}
-
-Nuestros accesorios oficiales diseñados para el kit ArmSoM-CM1 tienen como objetivo ayudarle a lograr el mejor rendimiento de su computadora.
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>Pantalla-7-hd</h2>
-        <p>Una pantalla táctil de 7 pulgadas adecuada para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Comprar muestras {#purchase-samples}
 

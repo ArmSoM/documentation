@@ -9,17 +9,21 @@ image: /img/cm/armsom-cm7s.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 5
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ArmSoM-CM7s Product Introduction
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<ProductIntro model="cm7s" title="ArmSoM-CM7s Product Introduction" />
 
 Let's get to know the ArmSoM-CM7s and ArmSoM-CM7s-IO in 5 minutes
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">CM7s Introduction</a><a href="#doc-section-2">CM7s Hardware Info</a><a href="#doc-section-3">CM7s-IO Introduction</a><a href="#doc-section-4">CM7s-IO Hardware Info</a><a href="#doc-section-5">Getting started</a><a href="#doc-section-6">Development Materials</a><a href="#cm7s-certificates">Product Certificate</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## CM7s Introduction
 
@@ -94,6 +98,8 @@ CM7s exposes display, camera, USB and storage expansion signals through its boar
 :::
 
 <span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## CM7s Hardware Info
 
@@ -225,6 +231,10 @@ Here's a comparison chart of the specs for the ArmSoM CM7s and the Raspberry Pi 
 </details>
 
 ### Pin Definition
+
+![ArmSoM-cm7s-pinlist](/img/cm/cm7s-pinlist.png)
+
+<div className="armsom-image-caption">ArmSoM-cm7s-pinlist</div>
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
@@ -418,7 +428,7 @@ Checked against the CM7S-IO V1.0 schematic. Numbers in the diagram are physical 
 
 ## Getting started
 
-<a href="./armsom-cm7s#user-manual" class="card-link">
+<a href="#product-manual" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📝</i>
@@ -431,6 +441,8 @@ Checked against the CM7S-IO V1.0 schematic. Numbers in the diagram are physical 
 </a>
 
 <span id="doc-section-6" className="armsom-section-anchor" />
+
+<span id="product-resources" className="armsom-section-anchor" />
 
 ## Development Materials
 
@@ -504,7 +516,7 @@ Google Drive links, including software information and hardware information:
 
 ### Official mirror
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How do I flash a system image?](https://docs.armsom.org/zh/getting-start/flash-img)📤📤
+ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How do I flash a system image?](/getting-start/flash-img)📤📤
 
 The following systems have been officially tested and verified by ArmSoM:
 
@@ -518,6 +530,8 @@ The following systems have been officially tested and verified by ArmSoM:
 | logo  | Description  | Download|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian for CM7s-IO:** <br/>  Armbian is a computing build framework that lets users create ready-to-use images with working kernels based on various single-board computer configurations. It provides a variety of pre-built images for some supported single-board computers, usually based on Debian or Ubuntu. | [Armbian Image](https://armbian.com/boards/armsom-cm7s-io) |
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## User Manual
 ### 1. Preparation for getting started
@@ -549,19 +563,65 @@ Connect the 12 V DC adapter to the centre-positive barrel jack on CM7s-IO.
 | root | root | 
 | armsom | armsom | 
 
-### 2. Choose Burning Method
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Flashing the System Image</h2>
-            </div>
-        </div>
-    </a>
+#### Accessory
+
+The official accessories we designed for the ArmSoM-CM7s-IO are meant to help you get the best performance from your computer.
+
+<div class="cards cards--two-column">
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Display-10-hd</h2>
+        <p>10.1-inch touchscreen display, can be used for interactive projects like entertainment systems and information dashboards.</p>
+    </div>
 </div>
+</a>
+
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera-module1</h2>
+        <p>The camera-module1 is compatible with the OV13850 and is a low-power camera module.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
+    </div>
+</div>
+</a>
+
+<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>ArmSoM Active Cooling Kit</h2>
+        <p>Heatsink and fan kit for CM5 / CM7S.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Flashing Options {#2-choose-burning-method}
+
+<FlashOptions model="cm7s" />
+
+## Interface and Performance Tests {#interface-performance-tests}
 
 ### 3. Interface Usage
 
@@ -1182,60 +1242,6 @@ Uncomment this line, save and exit, then reboot. The LCD should light up.
 ## Supply Statement
 
 ArmSoM-CM7s will be produced at least until August 2034.
-
-## Accessory
-
-The official accessories we designed for the ArmSoM-CM7s-IO are meant to help you get the best performance from your computer.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1-inch touchscreen display, can be used for interactive projects like entertainment systems and information dashboards.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>The camera-module1 is compatible with the OV13850 and is a low-power camera module.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM Active Cooling Kit</h2>
-        <p>Heatsink and fan kit for CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Purchase Samples
 

@@ -9,17 +9,23 @@ image: /img/sige/sige3-bananer.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Введение продукта: Sige3 {#product-introduction-sige3}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
+
+<span id="product-introduction-sige3" className="armsom-section-anchor" />
+
+<ProductIntro model="sige3" title="Введение продукта: Sige3" />
 
 Давайте познакомимся с Sige3 за 5 минут.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Обзор</a><a href="#doc-section-2">Начало работы</a><a href="#doc-section-3">Аппаратное обеспечение</a><a href="#doc-section-4">Ресурсы</a><a href="#doc-section-5">Сертификаты продукции</a><a href="#doc-section-6">Заявление о поставках</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Обзор {#overview}
 
@@ -71,6 +77,8 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 
 
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Аппаратное обеспечение {#hardware}
 
@@ -210,15 +218,17 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 
 </details>
 
-### RK3528 Блок-схема {#rk3528-block-diagram}
+<span id="rk3528-block-diagram" className="armsom-section-anchor" />
+
+### RK3568B2 Блок-схема {#rk3568b2-block-diagram}
 
 <details>
     <summary>
-        RK3528 Блок-схема
+        RK3568B2 Блок-схема
     </summary>
     <img
-  src="/img/sige/rk3528.png"
-  alt="rk3528 block diagram"
+  src="/img/sige/rk3568b2.png"
+  alt="rk3568b2 block diagram"
   className="session-details-live-video"/>
 </details>
 
@@ -299,11 +309,24 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ресурсы {#resources}
 
 ### Исходный код {#source-code}
 
 <div class="cards">
+<a href="https://github.com/ArmSoM/manifests" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📚</i>
+        </div>
+        <div class="content">
+            <h2>АрмСом-бсп </h2>
+            <p>Создание системы Linux</p>
+        </div>
+    </div>
+</a>
     <a href="https://github.com/armbian/build" class="card-link">
         <div class="card">
             <div class="icon">
@@ -343,7 +366,7 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 
 ### Официальное изображение {#official-image}
 
-Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](https://docs.armsom.org/getting-start/flash-img)📤
+Команда ArmSoM использует Debian Bullseye в качестве официальной операционной системы.[Как прошить изображение](/getting-start/flash-img)📤
 
 #### Скачать {#download}
 
@@ -424,96 +447,6 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 </a>
 </div>
 
-<span id="doc-section-5" className="armsom-section-anchor" />
-
-## Сертификаты продукции {#product-certificates}
-
-<span id="doc-section-6" className="armsom-section-anchor" />
-
-## Заявление о поставках {#supply-statement}
-
-ArmSoM-Sige3 будут производиться как минимум до сентября 2034.
-
-## Аксессуары {#accessories}
-
-Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 1</h2>
-        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-HD</h2>
-        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Чехол Sige DIY 1</h2>
-        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения</h2>
-        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
-    </div>
-</div>
-</a>
-</div>
-
-## Приобретение образцов {#purchase-samples}
-ArmSoM Официальный сайт: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
-
-ArmSoM Официальный магазин AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175) 
-
-ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
-
-## Примечания {#notes}
-
-:::caution
-осторожно [Электростатическая защита]
-1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
-2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
-3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
-4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
-5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
-6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
-7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
-
-:::
-
-:::danger [Управление теплом]
-
-Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
-
-:::
-
 <!-- SIGE_MANUAL_START -->
 <span id="sige-manual" />
 
@@ -522,6 +455,8 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 Полное руководство по семейству Sige приведено ниже. Интерфейсы различаются в зависимости от модели; используйте характеристики оборудования на этой странице, чтобы выбрать соответствующие разделы. Оригинальные этикетки моделей и примеры сохраняются.
 
 :::
+
+<span id="product-manual" className="armsom-section-anchor" />
 
 ## Sige3 Руководство пользователя {#sige-manual-sige-family-user-manual}
 
@@ -579,7 +514,7 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Изображение мигает</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#sige-manual-doc-section-1">Начало работы</a><a href="#sige-manual-doc-section-2">Способы записи образа</a><a href="#sige-manual-doc-section-3">Использование интерфейса</a><a href="#sige-manual-doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="sige-manual-doc-section-1" className="armsom-section-anchor" />
 
@@ -618,22 +553,64 @@ ArmSoM Официальный магазин Taobao: [https://item.taobao.com/it
 
 Вставьте источник питания в порт с надписью «DC IN». Пожалуйста, убедитесь, что используете правильный порт!
 
+#### Аксессуары {#accessories}
+
+Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Модуль камеры 1</h2>
+        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
+    </div>
+</div>
+</a>
+<a href="./armsom-display-10-hd" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Дисплей-10-HD</h2>
+        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-diy-case1" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Чехол Sige DIY 1</h2>
+        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
+    </div>
+</div>
+</a>
+<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
+    </div>
+    <div class="card-content">
+        <h2>Комплект активного охлаждения</h2>
+        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
+    </div>
+</div>
+</a>
+</div>
+
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 
-### Изображение мигает {#sige-manual-image-flashing}
+### Способы записи образа {#sige-manual-image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
+
+## Проверка интерфейсов и производительности {#interface-performance-tests}
 
 <span id="sige-manual-doc-section-3" className="armsom-section-anchor" />
 
@@ -1359,3 +1336,42 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ```
 
 <!-- SIGE_MANUAL_END -->
+
+<span id="doc-section-5" className="armsom-section-anchor" />
+
+## Сертификаты продукции {#product-certificates}
+
+<span id="doc-section-6" className="armsom-section-anchor" />
+
+## Заявление о поставках {#supply-statement}
+
+ArmSoM-Sige3 будут производиться как минимум до сентября 2034.
+
+## Приобретение образцов {#purchase-samples}
+ArmSoM Официальный сайт: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
+
+ArmSoM Официальный магазин AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+
+ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
+
+Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+
+## Примечания {#notes}
+
+:::caution
+осторожно [Электростатическая защита]
+1. Прежде чем прикасаться к устройству, наденьте антистатический браслет или примите меры по удалению электростатического заряда, чтобы предотвратить повреждение макетной платы.
+2. Сборку следует выполнять в электростатически безопасной среде, избегая операций в сухих условиях и условиях низкой влажности.
+3. Когда устройство не используется, храните его в антистатическом пакете и в помещении с подходящей температурой и низкой влажностью, чтобы предотвратить накопление статического электричества.
+4. При обращении с устройством избегайте трения и столкновений, чтобы предотвратить образование статического электричества, которое может привести к повреждению.
+5. Удерживая устройство, старайтесь избегать прямого контакта с чипами на материнской плате, чтобы предотвратить статическое повреждение.
+6. Не подключайте и не отключайте провода или другие устройства во время работы устройства, чтобы избежать повреждений из-за скачков напряжения.
+7. При подключении или отключении интерфейсов расширения GPIO/MIPI обязательно выключите питание и отсоедините кабель питания, чтобы предотвратить повреждение электрическим током.
+
+:::
+
+:::danger [Управление теплом]
+
+Без эффективных мер охлаждения температура поверхности основного чипа может превысить 60 градусов. При обращении с устройством избегайте прямого контакта с SoC и окружающими силовыми индукторами во избежание ожогов. Во время работы обеспечьте хорошую вентиляцию помещения, чтобы предотвратить локальное накопление тепла, которое может привести к перегреву. Кроме того, не размещайте устройство под прямыми солнечными лучами. Рекомендуется выбирать между официальными [охлаждающий вентилятор](./sige-active-cooling-kit), [радиатор](./sige-diy-case1)или комплекты охлаждения сторонних производителей, рассчитанные на конкретные условия использования и обеспечивающие оптимальную эффективность охлаждения.
+
+:::

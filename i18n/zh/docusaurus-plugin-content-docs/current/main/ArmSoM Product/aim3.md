@@ -91,6 +91,12 @@ AIM3所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 
 ### 产品框图
 
+<details>
+    <summary>瑞芯微 RK3568B2（SoC 框图）</summary>
+
+![瑞芯微 RK3568B2](/img/sige/rk3568b2.png)
+
+</details>
 
 ### 硬件规格
 <details>
@@ -141,7 +147,7 @@ AIM3所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 
 </details>
 
-### 竞品规格参数对比
+<span id="竞品规格参数对比" className="armsom-section-anchor" />
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
@@ -200,7 +206,7 @@ AIM3所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 
 ### 官方镜像
 
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](https://docs.armsom.org/zh/getting-start/flash-img)📤
+ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤
 
 以下系统已由ArmSoM官方测试验证：
 

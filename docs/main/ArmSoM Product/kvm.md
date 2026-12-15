@@ -9,14 +9,17 @@ image: /img/link/armsom-kvm-interface.jpg
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Product Introduction
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<ProductIntro model="kvm" title="Product Introduction" />
 Let's get to know the ArmSoM-KVM in 5 minutes.
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Overview</a><a href="#doc-section-2">Key Parameters</a><a href="#doc-section-3">Product Image</a><a href="#doc-section-4">Cooperation</a><a href="#doc-section-5">System Image</a><a href="#doc-section-6">Purchase Samples</a></nav>
-
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Overview
 ArmSoM-KVM KVM over IP Industrial control gateway design with Rockchip RK3568. ArmSoM-KVM is an IP KVM device designed for remote monitoring and control of industrial devices. It can connect the video, mouse, and keyboard of the industrial control computer of the production line machine to the remote console over a network to realize remote management of the machine. The device also provides a port for connecting to the local console. Supports local management of machines.
@@ -64,6 +67,8 @@ Video support HDMI,VGA,DP and DVI,support 4 expansion boards
 
 :::
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ### Hardware Spec
 
 |Model|ArmSoM-KVM|
@@ -110,7 +115,7 @@ ArmSoM work closely with ikasinfo to provide total solutions to customers. IKASi
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
-## Cooperation
+### Cooperation
 
 1. We work closely with IKASinfo to provide total solutions to our customers
 2. If you want to do OEM&ODM ,please contact : sales@armsom.org
@@ -118,9 +123,11 @@ ArmSoM work closely with ikasinfo to provide total solutions to customers. IKASi
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## System Image
 
-ArmSoM team uses Debian bullseye as the official operating system.[How to Flash Image](https://docs.armsom.org/getting-start/flash-img)📤
+ArmSoM team uses Debian bullseye as the official operating system.[How to Flash Image](/getting-start/flash-img)📤
 
 ### Official Image
 
@@ -134,6 +141,14 @@ Network disk address: [Google Drive root folder](https://drive.google.com/drive/
 
 Firmware location: 3. Linux image/debian/ArmSoM-P2pro  
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## User Manual {#user-manual}
+
+Check the [hardware interfaces](#interface-topology) before connecting the board.
+
+[Startup](./getting-start/startup#doc-section-1) · [Login](./getting-start/startup#doc-section-3)
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

@@ -1,5 +1,5 @@
 ---
-description: "ArmSoM 官方技术文档：FAQ。提供产品规格、配置步骤、使用说明和嵌入式开发参考。"
+description: "了解如何在 ArmSoM 社区提问、反馈文档错误、参与编写，以及排查 Sige7 无法启动或反复重启的问题。"
 keywords: [ArmSoM, Rockchip, 嵌入式Linux, 开发板, "FAQ"]
 image: /img/armsom-social-card.png
 sidebar_label: "FAQs"
@@ -7,27 +7,49 @@ slug: /armsom-faqs
 sidebar_position: 19
 ---
 
-#  FAQ
+import '@site/src/components/CategoryDocCards/overview.css';
 
-Q1：如果在使用文档的过程中有疑问怎么办？
+# 常见问题
 
-> A1：可以在 [ArmSoM 社区](http://forum.armsom.org/) 分享你的疑问，技术支持工程师每天都会在论坛上解答。
+按问题类型查看解答和反馈渠道。
 
-Q2：如果发现文档有错误怎么办？
+## 文档使用与反馈
 
-> A2：可以使用 Github 提交 issue
+<details className="armsom-directory-faq" open>
+<summary>使用文档时遇到问题，在哪里提问？</summary>
 
-Q3：如果你想为文档提供建议或者希望文档添加新内容，该怎么办？
+前往 [ArmSoM 社区论坛](http://forum.armsom.org/) 搜索相关讨论。发帖时请写明板卡型号、系统版本、操作步骤和报错信息。技术支持工程师每天都会在论坛上解答问题。
 
-> A3：可以使用邮箱联系 fae@armsom.org 申请成为文档贡献者，您的热情将会是我们坚持不懈的动力
+</details>
 
-## Sige7-FAQ
+<details className="armsom-directory-faq">
+<summary>发现文档错误，如何反馈？</summary>
 
-Q1: 我的 ArmSoM-Sige7 无法启动/卡在无限启动循环中。
+请在文档仓库的 [GitHub Issues](https://github.com/ArmSoM/documentation/issues) 中提交问题，附上页面链接、出错位置和建议改法。
 
-ArmSoM-Sige7 支持 USB PD 电源协商以满足更高电压需求，如 9V、12V、15V、20V，以满足整个系统的功率负载要求（约 30W，包含 WiFi、SSD、USB 外设等）。目前，PD 协商是在内核驱动中实现的，我们需要启动到内核才能开始协商。然而，有些电源在等待 ArmSoM-Sige7 协商时无法耐心等候，会在超时后切断电源，这导致无限启动循环。我们提供以下建议：
+</details>
 
-- 使用不带pd协议的 12V USB-C 电源。
-- 使用armbian固件，已将PD协商移植到引导加载程序（u-boot）[patch](https://github.com/armbian/build/blob/31e88922ad2b7a387c30ca9fbda618306dbd638b/patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige7/add-u-boot-pd-negotiation-support.patch#L4)。
-- 使用eMMC启动，或者采用更快的SD卡。
+<details className="armsom-directory-faq">
+<summary>如何建议补充内容或参与编写？</summary>
+
+请联系 [fae@armsom.org](mailto:fae@armsom.org)，说明希望补充的主题或建议修改的章节。如果想参与编写，也可以通过这个邮箱申请成为文档贡献者。
+
+</details>
+
+## Sige7 启动问题 {#sige7-faq}
+
+<details className="armsom-directory-faq">
+<summary>Sige7 无法启动或反复重启怎么办？</summary>
+
+ArmSoM-Sige7 支持通过 USB PD 协商 9 V、12 V、15 V 或 20 V 电压，以满足整个系统的供电需求。算上 Wi-Fi、SSD 和 USB 外设等，系统功率约为 30 W。
+
+当 PD 协商由内核驱动处理时，系统需要启动到内核阶段才能开始协商。部分电源会在此之前因等待超时而切断供电，导致开发板反复重启。
+
+遇到这种情况，可以尝试以下方法。
+
+- 使用不带 PD 协议的 12 V USB-C 电源。
+- 使用已将 PD 协商移至引导加载程序 U-Boot 的 Armbian 固件，详见 [U-Boot 补丁](https://github.com/armbian/build/blob/31e88922ad2b7a387c30ca9fbda618306dbd638b/patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige7/add-u-boot-pd-negotiation-support.patch#L4)。
+- 从 eMMC 启动，或使用速度更快的 SD 卡。
+
+</details>
 

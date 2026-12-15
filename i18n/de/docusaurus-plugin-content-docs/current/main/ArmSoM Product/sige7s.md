@@ -9,18 +9,24 @@ image: /img/sige/sige7s-bananer.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-# Produkteinführung: Sige7s  {#product-introduction-sige7s}
+import ProductIntro from '@site/src/components/ProductIntro';
+import FlashOptions from '@site/src/components/FlashOptions';
 
-Lernen wir Sige7s in 5 Minuten kennen.
+<span id="product-introduction-sige7s" className="armsom-section-anchor" />
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Übersicht</a><a href="#doc-section-2">Erste Schritte</a><a href="#doc-section-3">Hardware</a><a href="#doc-section-4">Ressourcen</a><a href="#doc-section-5">Benutzerhandbuch</a><a href="#doc-section-6">Produktzertifikat</a></nav>
+<ProductIntro model="sige7s" title="Produkteinführung: Sige7s" />
+
+Rockchip RK3588S mit acht Kernen · 6 TOPS NPU · Bis zu 32 GB RAM
 
 <span id="doc-section-1" className="armsom-section-anchor" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 ## Übersicht {#overview}
 
@@ -57,24 +63,9 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
 - **Gewicht**: 46.6g
 - **Größe**: 92mm × 62mm x 14.6mm
 
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## Erste Schritte {#getting-started}
-
-<a href="./armsom-sige7s#user-manual" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s Benutzerhandbuch</h2>
-            <p>So starten Sie mit Ihrem Sige7s</p>
-        </div>
-    </div>
-</a>
-
-
 <span id="doc-section-3" className="armsom-section-anchor" />
+
+<span id="product-hardware" className="armsom-section-anchor" />
 
 ## Hardware {#hardware}
 
@@ -324,6 +315,8 @@ Die Pins 3/5 verlaufen durch U34, die Pins 32/40 durch U35 und die Pins 8/10 dur
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="product-resources" className="armsom-section-anchor" />
+
 ## Ressourcen {#resources}
 
 ### Quellcode {#source-code}
@@ -407,9 +400,11 @@ Die Pins 3/5 verlaufen durch U34, die Pins 32/40 durch U35 und die Pins 8/10 dur
   <span>Google Drive-Link</span>
 </a>
 
+<span id="flash-images" className="armsom-section-anchor" />
+
 ### Offizieller Spiegel {#official-mirror}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [So flashen Sie ein Bild](#2-programming-method-selection)📤
+ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [So flashen Sie ein Bild](#2-choose-burning-method)📤
 
 #### Herunterladen {#download}
 
@@ -443,8 +438,15 @@ V1.1
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
+<span id="product-manual" className="armsom-section-anchor" />
+
 ## Benutzerhandbuch {#user-manual}
-### 1. Vorbereitung für den Einstieg {#1-preparation-for-getting-started}
+
+<span id="doc-section-2" className="armsom-section-anchor" />
+
+<span id="getting-started" className="armsom-section-anchor" />
+
+### 1. Erste Schritte {#1-preparation-for-getting-started}
 
 Ist bereits ein startfähiges System installiert, benötigen Sie ein Netzteil und das Zubehör für den gewünschten Zugriff. Für eine Neuinstallation wählen Sie eMMC oder microSD und laden das Image für Ihr Board herunter.
 
@@ -482,12 +484,56 @@ Stecken Sie den Strom in den mit „POWER IN“ gekennzeichneten Anschluss und a
 | root | root | 
 | armsom | armsom | 
 
-### 2. Wählen Sie die Brennmethode {#2-choose-burning-method}
+#### Zubehör {#accessories}
+
+<div class="cards cards--two-column">
+<a href="./armsom-camera-module2" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Camera Module 2</h2>
+        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
+    </div>
+</div>
+</a>
+
+<a href="./armsom-emmc-module" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>64GB eMMC</h2>
+        <p>Abnehmbares 64-GB-eMMC-Modul für Sige7S.</p>
+    </div>
+</div>
+</a>
+
+<a href="#314-mipi-dsi" class="card-link">
+<div class="card">
+    <div class="card-image">
+        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
+    </div>
+    <div class="card-content">
+        <h2>Waveshare 7-inch DSI</h2>
+        <p>Anschluss und Konfiguration des DSI-Displays mit 800 × 480 Pixeln.</p>
+    </div>
+</div>
+</a>
+</div>
+
+### 2. Flash-Optionen {#2-choose-burning-method}
+
+<FlashOptions model="sige7s" />
 ArmSoM-sige7s unterstützt das Booten von eMMC oder einer SD-Karte. Im Folgenden stellen wir zwei Möglichkeiten vor, die Firmware auf eMMC oder eine SD-Karte zu flashen und wie man den SPI-Flash löscht.
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
-#### 2.1 Flashen Sie die Firmware auf eMMC {#21-flash-the-firmware-to-the-emmc}
+<span id="flash-emmc" className="armsom-section-anchor" />
+
+#### 2.1 eMMC über USB flashen {#21-flash-the-firmware-to-the-emmc}
 - Für den Maskrom-Modus die Pins Maskrom und GND mit einer Steckbrücke oder einem Dupont-Kabel mit zwei Buchsen verbinden. Für den Loader-Modus auf dieselbe Weise Recovery mit GND verbinden.
 - Den Computer mit einem USB-A-auf-USB-A-Datenkabel an die **obere der beiden blauen USB-3.0-Buchsen** anschließen. Sie liegt weiter von der Platine entfernt. Das Netzteil an die mit POWER IN beschriftete USB-C-Buchse anschließen.
 
@@ -531,7 +577,9 @@ ArmSoM-sige7s unterstützt das Booten von eMMC oder einer SD-Karte. Im Folgenden
 </div>
 
 
-#### 2.2 Flashen Sie die Firmware auf die SD-Karte {#22-flash-the-firmware-to-the-sd-card}
+<span id="flash-sd" className="armsom-section-anchor" />
+
+#### 2.2 Systemabbild mit einem Kartenleser auf microSD schreiben {#22-flash-the-firmware-to-the-sd-card}
 - Legen Sie die SD-Karte in den SD-Kartenleser ein, schließen Sie sie an den Computer an, doppelklicken Sie dann, um SD_Firmware_Tool.exe auszuführen, und befolgen Sie die Schritte ①②③:                                             
 
 <div className="sige7s-flash-figure">
@@ -543,7 +591,9 @@ ArmSoM-sige7s unterstützt das Booten von eMMC oder einer SD-Karte. Im Folgenden
 </div>
 
 
-#### 2.3 Löschen SPI Blitz {#23-erase-spi-flash}
+<span id="flash-erase" className="armsom-section-anchor" />
+
+#### 2.3 SPI-Flash löschen {#23-erase-spi-flash}
 - Manchmal kann es zu Fehlern oder Anomalien beim Firmware-Upgrade oder zu verbleibenden Startdaten im eMMC oder SPI Nor Flash kommen, die den Start des neuen Systems beeinträchtigen. In solchen Fällen können wir versuchen, zunächst die Flash-Daten zu löschen, um das Gerät in den Maskrom-Modus zu versetzen, und dann die Firmware neu zu laden. Sie können es wie folgt tun:                                         
 
 1. ① Öffnen Sie das Brenntool RKDevTool, ② wählen Sie „Erweiterte Funktionen“, ③ wählen Sie die MiniLoaderAll.bin-Firmware, ④ klicken Sie auf „Herunterladen“ und warten Sie, bis der Vorgang abgeschlossen ist.
@@ -568,6 +618,8 @@ ArmSoM-sige7s unterstützt das Booten von eMMC oder einer SD-Karte. Im Folgenden
 </div>
 
 
+
+## Schnittstellen- und Leistungstests {#interface-performance-tests}
 
 ### 3. Schnittstellennutzung {#3-interface-usage}
 
@@ -1526,46 +1578,6 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ## Liefererklärung {#supply-statement}
 
 Die ArmSoM-Sige7s werden mindestens bis Januar 2034 produziert.
-
-## Zubehör {#accessories}
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-Megapixel-Kameramodul mit Sony IMX219 und MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>Abnehmbares 64-GB-eMMC-Modul für Sige7S.</p>
-    </div>
-</div>
-</a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Anschluss und Konfiguration des DSI-Displays mit 800 × 480 Pixeln.</p>
-    </div>
-</div>
-</a>
-</div>
 
 ## Kaufen Sie Muster {#purchase-samples}
 ArmSoM Onlineshop: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)

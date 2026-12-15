@@ -7,6 +7,8 @@ description: "Официальная техническая документац
 image: /img/armsom-social-card.png
 ---
 
+import FlashOptions from '@site/src/components/FlashOptions';
+
 # Руководство пользователя семейства Sige  {#sige-family-user-manual}
 
 Руководство пользователя Sige помогает пользователям понять основы использования продуктов Sige и необходимые приготовления для начала использования ArmSoM-Sige🚀.
@@ -63,7 +65,7 @@ image: /img/armsom-social-card.png
 | LEDs | 2x LEDs | 2x LEDs | - | 2x LEDs|
 |Board Dimensions| 92mm × 62mm | 92mm × 62mm | 85.0 x 56.0 mm |  -->
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Начало работы</a><a href="#doc-section-2">Изображение мигает</a><a href="#doc-section-3">Использование интерфейса</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Начало работы</a><a href="#doc-section-2">Способы записи образа</a><a href="#doc-section-3">Использование интерфейса</a><a href="#doc-section-4">CPU/GPU/NPU/DDR</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -106,20 +108,9 @@ image: /img/armsom-social-card.png
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
-## Изображение мигает {#image-flashing}
+## Способы записи образа {#image-flashing}
 
-<div class="cards">
-    <a href="./getting-start/flash-img" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>🎇</i>
-            </div>
-            <div class="content">
-                <h2>Флэш-образ системы</h2>
-            </div>
-        </div>
-    </a>
-</div>
+<FlashOptions />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

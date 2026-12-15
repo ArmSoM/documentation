@@ -3,6 +3,8 @@
 
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const translatedLocales = ['zh', 'de', 'ja', 'ru', 'ko', 'es', 'pt', 'fr'];
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'ArmSoM Documentation | Rockchip SBC, SoM & Embedded Linux',
@@ -28,7 +30,7 @@ const config = {
   // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "zh", "de", "ja", "ru", "ko", "es", "pt", "fr"],
+    locales: ['en', ...translatedLocales],
     localeConfigs: {
       en: {
         htmlLang: "en-US",
@@ -112,7 +114,7 @@ const config = {
           {href: 'https://www.armsom.org/', label: 'Website', position: 'left', target: '_blank', rel: 'noopener noreferrer'},
           {
             to: '/',
-            activeBaseRegex: '^/(zh/?)?$',
+            activeBaseRegex: `^/(?:(?:${translatedLocales.join('|')})/?)?$`,
             position: 'left',
             label: 'Docs',
           }, 
@@ -124,7 +126,7 @@ const config = {
               {to: '/armsom-sige5', label: 'Sige5 · RK3576'},
               {to: '/armsom-cm5', label: 'CM5 · RK3576'},
               {to: '/armsom-aim7', label: 'AIM7 · RK3588'},
-              {to: '/', label: 'All Products', activeBaseRegex: '^/(zh/?)?$'},
+              {to: '/products', label: 'All Products'},
             ],
           },
           {

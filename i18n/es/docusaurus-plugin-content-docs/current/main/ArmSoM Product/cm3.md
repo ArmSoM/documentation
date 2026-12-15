@@ -9,9 +9,16 @@ slug: /armsom-cm3
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
+hide_title: true
 ---
 
-# Introducción del producto: ArmSoM-CM3 {#product-introduction-armsom-cm3}
+import ProductIntro from '@site/src/components/ProductIntro';
+
+<span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
+
+<ProductIntro model="cm3" title="Introducción del producto: ArmSoM-CM3" />
+
+<span id="product-introduction" className="armsom-section-anchor" />
 
 El ArmSoM-CM3 es un módulo informático. Está equipado con la CPU ARM Cortex-A55 de cuatro núcleos Rockchip RK3568, GPU Mali-G52 1-Core-2EE, 2GB LPDDR4/LPDDR4x (hasta 8GB) y 16GB eMMC memoria flash (hasta 128GB). Adopta un diseño de conector de placa a placa, lo que mejora la estabilidad similar a la Raspberry Pi CM4. Esto significa que debería poder funcionar con placas portadoras diseñadas para Raspberry Pi CM4.
 
@@ -23,6 +30,8 @@ El ArmSoM-CM3 es un módulo informático. Está equipado con la CPU ARM Cortex-A
 - Admite sistemas Android y Linux.
 - Dimensiones: 55 x 40 mm
 
+<span id="product-hardware" className="armsom-section-anchor" />
+
 ## Información de hardware {#hardware-information}
 ### Interfaces de hardware {#hardware-interfaces}
 
@@ -30,3 +39,11 @@ El ArmSoM-CM3 es un módulo informático. Está equipado con la CPU ARM Cortex-A
 
 <div className="armsom-image-caption">ArmSoM-CM3-frente &amp; atrás</div>
 
+
+<span id="product-manual" className="armsom-section-anchor" />
+
+## Manual de usuario {#user-manual}
+
+Comprueba las [interfaces de hardware](#hardware-interfaces) antes de conectar la placa.
+
+[Arranque](./getting-start/startup#doc-section-1) · [Inicio de sesión](./getting-start/startup#doc-section-3)
