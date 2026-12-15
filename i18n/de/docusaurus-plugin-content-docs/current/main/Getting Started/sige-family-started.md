@@ -3,9 +3,10 @@ keywords: [armsom, armsom-sige, SBC, maker kit, Rockchip]
 sidebar_label: "Erste Schritte mit der Sige-Serie"
 sidebar_position: 17
 slug: /sige-family-started
+description: "Offizielle ArmSoM technische Dokumentation für das Sige Family Benutzerhandbuch. Hier finden Sie Produktspezifikationen, Konfigurationsschritte, Nutzungsanleitungen und eingebettete Entwicklungsreferenzen."
+image: /img/armsom-social-card.png
 ---
-Beschreibung: „Offizielle ArmSoM technische Dokumentation für das Sige Family Benutzerhandbuch. Hier finden Sie Produktspezifikationen, Konfigurationsschritte, Nutzungsanleitungen und eingebettete Entwicklungsreferenzen.“
-Bild: /img/armsom-social-card.png
+
 # Benutzerhandbuch der Sige-Familie  {#sige-family-user-manual}
 
 Das Sige-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von Sige-Produkten und die notwendigen Vorbereitungen zu verstehen, um mit der Verwendung Ihres ArmSoM-Sige🚀 zu beginnen

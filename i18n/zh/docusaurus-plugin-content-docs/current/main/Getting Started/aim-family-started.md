@@ -3,13 +3,13 @@ keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM系列使用手册"
 sidebar_position: 18
 slug: /aim-family-started
----
 description: "ArmSoM 官方技术文档：AIM 使用手册。提供产品规格、配置步骤、使用说明和嵌入式开发参考。"
 image: /img/armsom-social-card.png
+---
 
 # AIM 使用手册
 
-AIM 使用手册，帮助用户了解AIM开发套件的基本使用和需要的准备工作，开始使用你的AI Module🚀
+本手册介绍 AIM 开发套件的启动准备、系统镜像烧录和常用接口。
 
 <nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">入门准备</a><a href="#doc-section-2">系统镜像烧录</a><a href="#doc-section-3">接口使用</a></nav>
 

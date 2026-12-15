@@ -3,17 +3,17 @@ keywords: [armsom, armsom-sige, SBC, maker kit, Rockchip]
 sidebar_label: "Sige系列使用手册"
 sidebar_position: 17
 slug: /sige-family-started
----
 description: "ArmSoM 官方技术文档：Sige 使用手册。提供产品规格、配置步骤、使用说明和嵌入式开发参考。"
 image: /img/armsom-social-card.png
+---
 
 # Sige 使用手册
 
-Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备工作，开始使用你的ArmSoM-Sige🚀
+本手册介绍 Sige1、Sige3、Sige5 和 Sige7 的启动准备、镜像烧录和常用接口。
 
 <details>
     <summary>
-        Sige7/5/3/1规格比较
+        查看四款 Sige 的规格对比
     </summary>
 
 |        | Sige7  | Sige5 | Sige3 |Sige1 |
@@ -45,8 +45,6 @@ Sige使用手册，帮助用户了解Sige产品的基本使用和需要的准备
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 入门准备
-
-适用于 Sige1、Sige3、Sige5 和 Sige7。
 
 如果板上已有可启动的系统，直接准备电源和访问设备即可。需要安装系统时，再选择 eMMC 或 microSD，并下载与板型匹配的镜像。
 

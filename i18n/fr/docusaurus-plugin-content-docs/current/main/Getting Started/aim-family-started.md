@@ -3,13 +3,11 @@ keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "Premiers pas avec la série AIM"
 sidebar_position: 18
 slug: /aim-family-started
+description: "Documentation technique officielle ArmSoM pour le manuel de l'utilisateur de la famille AIM. Trouver les spécifications du produit, les étapes de configuration, le guide d'utilisation et les références de développement intégrées."
+image: /img/armsom-social-card.png
 ---
-description: "Documentation technique officielle ArmSoM pour le manuel de l'utilisateur de la famille AIM. Trouver les spécifications du produit, les étapes de configuration, le guide d'utilisation et les références de développement intégrées. » image: /img/armsom-social-card.png
+
 # Manuel de l'utilisateur de la famille AIM  {#aim-family-user-manual}
-
-Voici la traduction:
-
----
 
 **Manuel de l'utilisateur AIM :** Ce manuel aide les utilisateurs à comprendre l'utilisation de base du kit de développement AIM et les préparatifs nécessaires. Commencez à utiliser votre module AI -
 

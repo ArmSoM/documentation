@@ -1633,7 +1633,7 @@ armsom@armsom:~$ sudo poweroff
 
 #### 9. MIPI-CSI {#aim-io-9-mipi-csi}
 
-<a href="/zh/advanced-manual/armsom-camera" className="card-link">
+<a href={useBaseUrl("/advanced-manual/armsom-camera")} className="card-link">
   <div className="card">
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">

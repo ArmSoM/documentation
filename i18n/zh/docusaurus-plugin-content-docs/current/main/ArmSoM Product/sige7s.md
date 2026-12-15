@@ -15,15 +15,17 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Sige7s 产品简介
 
-让我们在 5 分钟内了解 Sige7s。
+Rockchip RK3588S 八核处理器 · 6 TOPS NPU · 最高 32 GB 内存
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">产品证书</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#accessories">配件</a><a href="#doc-section-6">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 简介
 
-ArmSoM-Sige7S 采用 Rockchip RK3588S 新一代高性能八核64位处理器，主频高达2.4GHz，集成6 TOPS算力NPU，最大可配32GB大内存。芯片支持最高8K视频解码与8K@30fps H.264/H.265编码（实际模式取决于系统软件），拥有丰富接口，支持千兆以太网、WiFi6 & BT5和多种视频输出。支持多种操作系统，可适用于ARM PC、边缘计算、云服务器、人工智能、智能NVR等领域。
+RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频解码和 8K@30fps H.264/H.265 编码，实际模式取决于系统软件。板载千兆以太网、Wi-Fi 6 和蓝牙 5，支持多种视频输出和操作系统。
+
+适用场景包括 ARM PC、边缘计算、云服务器、人工智能和智能 NVR。
 
 ![ArmSoM-sige7s](/img/sige/sige7s-bananer.png)
 
@@ -50,22 +52,6 @@ ArmSoM-Sige7S 采用 Rockchip RK3588S 新一代高性能八核64位处理器，�
 - **PCB**：12 层 PCB 板设计
 - **重量**：46.6g
 - **大小**：85 mm × 56 mm × 17 mm
-
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## 使用手册 {#getting-started}
-
-<a href="./armsom-sige7s#使用手册" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s使用手册</h2>
-            <p>如何开始使用你的Sige7s</p>
-        </div>
-    </div>
-</a>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -419,6 +405,8 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 
 获取 Sige7s 原理图、DXF等硬件资料 `网盘路径：ArmSoM->ArmSoM-Sige7s->硬件资料`
 
+<span id="doc-section-2" className="armsom-section-anchor" />
+<span id="getting-started" className="armsom-section-anchor" />
 <span id="doc-section-5" className="armsom-section-anchor" />
 
 ## 使用手册
@@ -1252,7 +1240,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.13 MIPI-CSI
 
-<a href="/zh/advanced-manual/armsom-camera" className="card-link">
+<a href={useBaseUrl("/advanced-manual/armsom-camera")} className="card-link">
   <div className="card">
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">

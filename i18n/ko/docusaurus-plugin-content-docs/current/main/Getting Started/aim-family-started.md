@@ -3,14 +3,11 @@ keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM 시리즈 시작하기"
 sidebar_position: 18
 slug: /aim-family-started
+description: "AIM Family 사용자 매뉴얼에 대한 공식 ArmSoM 기술 문서입니다. 제품 사양, 구성 단계, 사용 지침 및 내장된 개발 참조를 찾아보세요."
+image: /img/armsom-social-card.png
 ---
-Description: "AIM Family 사용자 매뉴얼에 대한 공식 ArmSoM 기술 문서입니다. 제품 사양, 구성 단계, 사용 지침 및 내장된 개발 참조를 찾아보세요."
-이미지: /img/armsom-social-card.png
+
 # AIM 제품군 사용자 매뉴얼  {#aim-family-user-manual}
-
-번역은 다음과 같습니다.
-
----
 
 **AIM 사용자 매뉴얼:** 이 매뉴얼은 사용자가 AIM 개발 키트의 기본 사용법과 필요한 준비 사항을 이해하는 데 도움이 됩니다. AI 모듈 사용을 시작하세요 🚀
 

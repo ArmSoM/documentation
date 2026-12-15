@@ -15,15 +15,17 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Sige6 产品简介
 
-让我们在 5 分钟内了解 Sige6。
+全志 A733 八核处理器 · 3 TOPS NPU · Imagination BXM-4-64 MC1 GPU
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-2">使用手册</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#doc-section-6">产品证书</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">简介</a><a href="#doc-section-3">硬件信息</a><a href="#doc-section-4">开发资料</a><a href="#doc-section-5">使用手册</a><a href="#配件">配件</a><a href="#doc-section-6">产品证书</a></nav>
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 简介
 
-ArmSoM-Sige6 采用了全志 A733 八核处理器，集成八核高性能 CPU，双核 Arm Cortex-A76 + 六核 Arm Cortex-A55 大小核架构，12nm 制程，最高主频 2.0GHz；并集成 3 TOPS NPU 及 Imagination BXM-4-64 MC1 GPU，可提供强大的 AI 和多媒体处理能力。可适用于ARM PC、边缘计算、云服务器、人工智能、云计算、虚拟/增强现实、区块链、智能NVR等领域
+Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采用 12 nm 制程，最高主频为 2.0 GHz，可用于 AI 推理与多媒体处理。
+
+适用场景包括 ARM PC、边缘计算、云服务器、人工智能、云计算、虚拟现实和增强现实、区块链及智能 NVR。
 
 ![ArmSoM-sige6](/img/sige/sige6-bananer.jpg)
 
@@ -50,23 +52,6 @@ ArmSoM-Sige6 采用了全志 A733 八核处理器，集成八核高性能 CPU，
 - **PCB**：8 层通孔 PCB 板设计
 - **重量**：47.2g
 - **大小**：89mm x 56mm x 21.6mm
-
-<span id="doc-section-2" className="armsom-section-anchor" />
-
-## 使用手册 {#getting-started}
-
-<a href="./armsom-sige6#使用手册" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📝</i>
-        </div>
-        <div class="content">
-            <h2>Sige6使用手册</h2>
-            <p>如何开始使用你的Sige6</p>
-        </div>
-    </div>
-</a>
-
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
@@ -561,6 +546,8 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 <div className="armsom-image-caption">armsom-sige6-Developtools</div>
 
 
+<span id="doc-section-2" className="armsom-section-anchor" />
+<span id="getting-started" className="armsom-section-anchor" />
 <span id="doc-section-5" className="armsom-section-anchor" />
 
 ## 使用手册

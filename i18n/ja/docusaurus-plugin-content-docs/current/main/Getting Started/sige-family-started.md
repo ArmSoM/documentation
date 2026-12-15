@@ -3,9 +3,10 @@ keywords: [armsom, armsom-sige, SBC, maker kit, Rockchip]
 sidebar_label: "Sige シリーズの入門ガイド"
 sidebar_position: 17
 slug: /sige-family-started
+description: "Sige Family ユーザー マニュアルの公式 ArmSoM 技術文書。製品仕様、構成手順、使用ガイド、組み込み開発リファレンスを検索します。"
+image: /img/armsom-social-card.png
 ---
-説明: 「Sige Family ユーザー マニュアルの公式 ArmSoM 技術文書。製品仕様、構成手順、使用ガイド、組み込み開発リファレンスを検索します。」
-画像: /img/armsom-social-card.png
+
 # Sige ファミリー ユーザーマニュアル  {#sige-family-user-manual}
 
 Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的な使用法と、ArmSoM-Sige🚀 の使用を開始するために必要な準備を理解するのに役立ちます。

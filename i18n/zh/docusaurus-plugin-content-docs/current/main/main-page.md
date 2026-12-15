@@ -6,25 +6,43 @@ keywords: [ArmSoM, Rockchip开发板, 单板计算机, 核心板, RK3588, RK3576
 image: /img/armsom-docs-social-v2.png
 sidebar_position: 1
 slug: /
+hide_title: true
 ---
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
 
 <div className="armsom-design-preview" data-page="home" />
 
-<section class="armsom-hero">
-  <div class="armsom-hero__copy">
-    <p class="armsom-eyebrow">开源硬件 · 嵌入式 AI · ROCKCHIP</p>
-    <h1>更快构建下一代嵌入式产品</h1>
-    <p class="armsom-hero__lead">探索 Rockchip 单板机、核心板、Linux 镜像与工程实践文档，从首次启动到量产硬件开发。</p>
-    <div class="armsom-hero__actions"><a class="armsom-button armsom-button--primary" href="#选择适合的-armsom-平台">选择开发平台 <span>→</span></a><a class="armsom-button armsom-button--secondary" href="./getting-start/cloud-disk">开始上手</a></div>
-    <div class="armsom-proof"><span><strong>6 TOPS</strong> 边缘 AI</span><span><strong>8K</strong> 多媒体</span><span><strong>开放</strong> 硬件资料</span></div>
+<section className="docs-intro">
+  <p className="armsom-eyebrow">开源硬件 · 嵌入式 AI · ROCKCHIP</p>
+  <h1>更快构建下一代嵌入式产品</h1>
+  <p className="docs-intro__lead">探索 Rockchip 单板机、核心板、Linux 镜像与工程实践文档，从首次启动到量产硬件开发。</p>
+  <div className="docs-intro__highlights">
+    <a href={useBaseUrl("/armsom-sige7")}>Sige7 <span aria-hidden="true">→</span></a>
+    <span><strong>6 TOPS</strong> 边缘 AI</span>
+    <span><strong>8K</strong> 多媒体</span>
+    <span>开放硬件资料</span>
   </div>
-  <div class="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM 开源硬件平台" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
+  <nav className="docs-tasks" aria-label="常用资源">
+    <a href="#选择适合的-armsom-平台">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
+      <strong>产品选型</strong><small>比较型号与规格</small>
+    </a>
+    <a href={useBaseUrl("/getting-start/cloud-disk")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <strong>系统镜像</strong><small>按型号下载资料</small>
+    </a>
+    <a href={useBaseUrl("/getting-start/flash-img")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l6-6h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM12 6v3m3-3v3M9 15h6"/></svg>
+      <strong>烧录指南</strong><small>安装系统镜像</small>
+    </a>
+    <a href={useBaseUrl("/armsom-faqs")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2.4m0 3h.01"/></svg>
+      <strong>常见问题</strong><small>查找解决方法</small>
+    </a>
+  </nav>
+  <div className="armsom-hero__visual"><img src={useBaseUrl("/img/banana.jpg")} alt="ArmSoM 开源硬件平台" width="1362" height="451" loading="eager" fetchpriority="high" /></div>
 </section>
-
-<nav className="preview-resources" aria-label="常用资源"><a href="/zh/getting-start/cloud-disk"><strong>系统镜像 <span>↗</span></strong><small>下载与开始使用</small></a><a href="/zh/getting-start/flash-img"><strong>烧录指南 <span>↗</span></strong><small>一步步完成首次启动</small></a><a href="/zh/armsom-faqs"><strong>技术支持 <span>↗</span></strong><small>常见问题与解答</small></a></nav>
-
 
 ## 选择适合的 ArmSoM 平台
 
@@ -43,6 +61,8 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 先确定开发方式，再选择算力和接口。下表帮助你快速区分单板机、核心板与工业控制平台。
 
+<div className="series-compare">
+
 | 系列 | 产品形态 | 主要特点 | 适合的需求 |
 | --- | --- | --- | --- |
 | **Sige** | 单板计算机（SBC） | 计算与常用外设接口集成在一块板上 | 学习、快速原型、网络、多媒体及边缘 AI |
@@ -50,6 +70,8 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 | **AIM** | 插槽式核心板 | 通过模块插槽连接底板，面向 AI 与多媒体应用；具体能力依型号而定 | 模块化设备、智能终端、机器视觉 |
 | **LM** | LGA 焊接式核心板 | 焊接集成到底板，适合固定式硬件设计 | 深度定制、嵌入式量产设备 |
 | **Forge** | 工业控制开发板 | 重点面向工业通信、控制和人机交互 | 工业网关、HMI、设备数据采集 |
+
+</div>
 
 这些是选型侧重点，不代表其他系列不能用于相同场景。工业温度、接口数量和系统支持应以具体型号及硬件版本为准。
 

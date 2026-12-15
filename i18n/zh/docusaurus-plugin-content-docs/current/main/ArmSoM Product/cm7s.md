@@ -994,7 +994,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.12 MIPI-CSI
 
-<a href="/zh/advanced-manual/armsom-camera" className="card-link">
+<a href={useBaseUrl("/advanced-manual/armsom-camera")} className="card-link">
   <div className="card">
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
