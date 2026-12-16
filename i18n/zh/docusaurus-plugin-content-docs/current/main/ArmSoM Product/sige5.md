@@ -1289,39 +1289,101 @@ armsom@armsom:~$ date
 
 #### MIPI-CSI {#sige-manual-mipi-csi}
 
-##### 使用 ArmSoM camera-module1 {#sige-manual-使用-armsom-camera-module1}
+| 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 | CIF 桥接设备 |
+| --- | --- | --- | --- |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds1` |
+| MIPI-CSI0 · CAM0 (J12) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds1` |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds3` |
+| MIPI-CSI1 · CAM1 (J25) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds3` |
 
-摄像头采用[camera-module1](./armsom-camera-module1)模组，摄像头模组连接并上电后可以查看启动日志。
+:::caution 注意
+
+- **插拔排线前请断电**。丝印不一致时，以 J12（CAM0）、J25（CAM1）为准。
+- J12 接 OV13850 时关闭 `PWM2_CH6_M2`。J25 接摄像头时关闭 `UART2-M2`。
+
+:::
+
+**命令行配置打开摄像头（所有系统都支持）**
+
+编辑启动配置文件，去掉所接模组对应行前的 `#`，注释同一接口的其他摄像头配置。
 
 ```bash
-armsom@armsom:~$ sudo dmesg | grep ov13850
-[    2.302905] ov13850 5-0010: driver version: 00.01.05
-[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
-[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
-[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
-[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
-[    2.303213] ov13850 5-0010: could not get default pinstate
-[    2.303220] ov13850 5-0010: could not get sleep pinstate
-[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
-[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
-[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
+sudo nano /boot/uEnv/uEnvarmsom-sige5.txt
 ```
 
-使用v4l2-ctl进行抓图
-```
-// MIPI-CSI1
-v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
-// MIPI-CSI0
-v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+```ini
+# MIPI-CSI0 · CAM0 (J12)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs0-overlay.dtbo
+
+# MIPI-CSI1 · CAM1 (J25)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs1-overlay.dtbo
 ```
 
-使用gst-launch-1.0可直接录像
+**图形化配置（仅 ArmSoM OS，即定制的 Debian 12）**
+
+在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+
+任选一种方式保存后，执行 `sudo reboot` 重启。若找不到对应的 overlay，请更新本板的内核和设备树文件。
+
+**确认 ISP 输出节点**
+
+以 `/dev/media1` 为例。多摄时按表中 CIF 名称选择设备，将下文的 `/dev/video11` 换成 `rkisp_mainpath` 返回的节点。
+
+```bash
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -p
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-// MIPI-CSI1
-gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-// MIPI-CSI0
-gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+
+<details>
+<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+
+如果缺少工具，请先[检查 APT 软件源](/getting-start/apt-update#fresh-image-apt)，再按需安装以下软件包。录像使用 SDK 镜像自带的 Rockchip MPP 编码插件。
+
+```bash
+sudo apt update
+sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
+gst-inspect-1.0 mpph264enc
 ```
+
+</details>
+
+桌面版和 Server 版均可抓图、录像。预览仅限图形桌面，按 `Ctrl+C` 退出。 [ArmSoM 相机应用](/advanced-manual/armsom-camera)
+
+##### ArmSoM Camera Module 1 (OV13850) {#sige-manual-使用-armsom-camera-module1}
+
+[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+```
+
+**桌面预览（窗口尺寸：1056×784）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
+```
+
 <figure className="armsom-doc-figure">
 
 ![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
@@ -1329,8 +1391,94 @@ gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
+##### SC132GS (DC132) {#sige-manual-sc132gs}
 
-[ArmSoM camera-module1](./armsom-camera-module1)
+五档共用一份 ISP39 IQ 文件。120 fps 需要支持 300 / 600 MHz 双频切换的内核和 overlay。
+
+**应用层切换帧率（Debian 12）**
+
+停止上一次采集后，将 `--fps` 设为 15、25、30、60 或 120。省略时默认 60 fps。
+
+```bash
+armsom-camera list
+armsom-camera video --camera sc132gs --size 1080x1280 --fps 120 --duration 10 -o sc132gs-120.mp4
+```
+
+**GStreamer 采集（Debian 12 / Ubuntu 22.04）**
+
+启用 SC132GS 后，开机默认 1080×1280、60 fps，可直接执行下方采集命令。
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=120 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**桌面预览（窗口尺寸：756×896）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+<details>
+<summary>切换帧率（以 120 fps 为例）</summary>
+
+先停止所有采集。切档会重启 3A 服务。15、25、30 fps 仅支持单路 SC132GS。将 `120` 换成所需帧率。
+
+同时启用两路 SC132GS 时，先用 `grep -H sc132gs /sys/class/video4linux/v4l-subdev*/name` 查找传感器节点。切换、查询和恢复时，在 `armsom-camera-mode` 后加 `--device /dev/v4l-subdev2`（按实际节点替换）。
+
+```bash
+sudo armsom-camera-mode 120
+armsom-camera-mode --camera sc132gs status
+```
+
+将采集命令中的 `framerate=60/1` 改成对应帧率。录制约 10 秒时，`num-buffers` 设为帧率的 10 倍。
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=240 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+taskset -c 4-7 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**桌面预览（窗口尺寸：756×896）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+停止采集后执行 `sudo armsom-camera-mode --camera sc132gs reset`，或重启恢复 60 fps。
+
+</details>
 
 #### MIPI DSI {#sige-manual-mipi-dsi}
 

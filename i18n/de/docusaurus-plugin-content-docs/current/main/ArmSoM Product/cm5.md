@@ -1281,129 +1281,128 @@ Fri Nov 03 2023 10:36:01 UTC
 
 #### MIPI-CSI {#cm5-io-mipi-csi}
 
-<a href="/de/advanced-manual/armsom-camera" className="card-link">
-  <div className="card">
-    <div className="icon" aria-hidden="true"><i>📷</i></div>
-    <div className="content">
-      <h2>ArmSoM Kameraanwendungen</h2>
-      <p>Verwenden Sie Cheese oder guvcview, um eine Kamera auszuwählen, die Auflösung zu wechseln, eine Vorschau anzuzeigen, Fotos aufzunehmen und Videos aufzunehmen. Sowohl bei Desktop- als auch bei Serverbildern können Sie mit dem Befehl „armsom-camera“ auch die Kamera, die Auflösung und die Bildrate auswählen.</p>
-    </div>
-  </div>
-</a>
+| Anschluss | Kameramodul | Sensorauflösung und Bildrate | CIF-Brücke |
+| --- | --- | --- | --- |
+| MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
+| MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
+| MIPI-CSI1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds1` |
+| MIPI-CSI1 (J12) | [SC132GS (DC132, Farbe)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds1` |
 
-Die folgenden Anweisungen behandeln die Verkabelung, die Aktivierung des Overlays und die Verwendung der ursprünglichen Aufnahme- und Vorschaubefehle. Diese Befehle verwenden standardmäßig die vom Treiber ausgewählte Sensorauflösung.
+:::caution Achtung
 
-##### Aktivieren Sie die Kamerakonfiguration {#cm5-io-enable-camera-configuration}
-Bevor Sie eine Kamera verwenden, aktivieren Sie die Kamera-Gerätebaum-Überlagerung, indem Sie die folgenden zwei Zeilen suchen:
-```bash
-armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-imx219-cs0-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-camera-ov13850-cs1-overlay.dtbo
-```
-Kommentieren Sie die Zeile für die Kamera aus, die Sie verwenden möchten, speichern Sie die Datei, beenden Sie den Vorgang und starten Sie neu.
+**Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** J25 und J12 können gleichzeitig verwendet werden.
 
-##### Grundlegende Befehle {#cm5-io-basic-commands}
-- Überprüfen Sie zunächst den jeder Kamera zugewiesenen Geräteknotennamen in verschiedenen Situationen:                      
-1. Wenn beide Kameras gleichzeitig aktiviert sind, ist dies normalerweise die IMX219-Kamera `video22` und die OV13850-Kamera ist normalerweise `video31`.                 
-2. Wenn nur eine Kamera aktiviert ist, ist deren Knoten normalerweise aktiviert `video11`.
+:::
 
-- Sehen Sie sich die Medientopologie an. Wenn beide Kameras aktiviert sind, ist es normalerweise die IMX219-Kamera `media0` und die OV13850-Kamera ist normalerweise `media1`.
+<span id="cm5-io-enable-camera-configuration" className="armsom-section-anchor" />
+
+**Kamera über die Befehlszeile aktivieren (alle Systeme)**
+
+Entfernen Sie in der Bootkonfiguration das `#` vor dem Eintrag für Ihren Anschluss und Ihr Modul. Kommentieren Sie die übrigen Kameraeinträge für diesen Anschluss aus.
 
 ```bash
-armsom@armsom:~$ media-ctl -d /dev/media1 -p
+sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 ```
 
-Sehen Sie sich die vom Videoknoten unterstützten Videoformate an.
-```bash
-armsom@armsom:~$ v4l2-ctl -d /dev/video31 --get-fmt-video
-Format Video Capture Multiplanar:
-        Width/Height      : 2112/1568
-        Pixel Format      : 'NV12' (Y/UV 4:2:0)
-        Field             : None
-        Number of planes  : 1
-        Flags             :
-        Colorspace        : sRGB
-        Transfer Function : Rec. 709
-        YCbCr/HSV Encoding: Rec. 709
-        Quantization      : Full Range
-        Plane 0           :
-           Bytes per Line : 2112
-           Size Image     : 4967424
+```ini
+# MIPI-CSI0 (J25)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+
+# MIPI-CSI1 (J12)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-dc132-sc132gs-cs1-overlay.dtbo
 ```
 
-##### gst-launch-1.0 installieren {#cm5-io-install-gst-launch-10}
-- Überprüfen Sie, ob auf dem System gst-launch-1.0 installiert ist. Wenn nicht, müssen Sie es zuerst installieren.
+**Grafisches Menü · nur ArmSoM OS (angepasstes Debian 12)**
 
-Überprüfen Sie vor dem Aktualisieren des Index die Systemuhr und die Repositorys [Aktualisieren Sie die APT-Paketquellenliste](/de/getting-start/apt-update#fresh-image-apt).
+Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
+
+- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
+- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+
+Führen Sie nach dem Speichern bei beiden Methoden `sudo reboot` aus. Fehlt das Overlay, aktualisieren Sie den Kernel und die Device-Tree-Dateien für Ihre Platine.
+
+<span id="cm5-io-basic-commands" className="armsom-section-anchor" />
+
+**ISP-Ausgang ermitteln**
+
+Prüfen Sie `/dev/media1` anhand des CIF-Namens in der Tabelle. Ersetzen Sie `/dev/video11` durch den für `rkisp_mainpath` ermittelten Geräteknoten.
 
 ```bash
-armsom@armsom:~$ sudo apt-get update
-armsom@armsom:~$ sudo apt-get install gstreamer1.0*
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -p
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
 
-##### Verwendung des ArmSoM Kameramoduls1 {#cm5-io-using-the-armsom-camera-module1}
+<span id="cm5-io-install-gst-launch-10" className="armsom-section-anchor" />
 
-Diese Kamera verwendet die [Kameramodul1](./armsom-camera-module1) Modul. Überprüfen Sie nach dem Anschließen und Einschalten des Kameramoduls das Startprotokoll.
+<details>
+<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+
+Falls die Werkzeuge fehlen, [prüfen Sie die APT-Paketquellen](/getting-start/apt-update#fresh-image-apt) und installieren Sie die folgenden Pakete. Die Videoaufnahme verwendet das mit dem SDK gelieferte Rockchip-MPP-Plugin.
 
 ```bash
-armsom@armsom:~$ sudo dmesg | grep ov13850
-[    2.302905] ov13850 5-0010: driver version: 00.01.05
-[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
-[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
-[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
-[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
-[    2.303213] ov13850 5-0010: could not get default pinstate
-[    2.303220] ov13850 5-0010: could not get sleep pinstate
-[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
-[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
-[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
-```
-Ersetzen `/dev/video31` Geben Sie in den folgenden Befehlen den tatsächlich auf Ihrem System registrierten Videoknoten ein.
-- Nehmen Sie ein JPEG-Foto auf.
-```bash
-# video31 or video11
-sudo systemctl restart rkaiq_3A.service
-# Capture 45 frames for auto exposure. The fixed filename keeps the last photo.
-gst-launch-1.0 -q v4l2src device=/dev/video31 num-buffers=45 ! \
-  video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
-  videoconvert ! jpegenc ! multifilesink location=ov13850.jpg
+sudo apt update
+sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
+gst-inspect-1.0 mpph264enc
 ```
 
-- Vorschau (erfordert einen Monitor für die Echtzeitvorschau)
+</details>
+
+Fotos und Videos sind auf Desktop- und Server-Systemen möglich. Die Vorschau erfordert einen Desktop. Beenden mit `Ctrl+C`. [Kameraanwendungen für ArmSoM](/advanced-manual/armsom-camera)
+
+##### MIPI-CSI0 · J25 {#cm5-io-csi-imx219}
+
+###### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#cm5-io-using-raspberry-pi-camera-module-2}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
+
+Beide Module verwenden dieselben Befehle. Wählen Sie das Overlay anhand der tatsächlichen I²C-Adresse (0x10 oder 0x1a).
+
+Die Kamera startet mit 3280×2464 @ 15 fps. Zum Wechseln beenden Sie alle Aufnahmen und führen einen der folgenden Befehle aus. Der 3A-Dienst startet dabei neu.
+
+| IMX219 | Debian 12 / Ubuntu 22.04 |
+| --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+
+Mit `armsom-camera-mode --camera imx219 status` prüfen Sie Modus und Ausgabegerät. Passen Sie `width`, `height` und `framerate` in den Beispielen an den gewählten Modus an. Für 10 Sekunden bei 30 fps verwenden Sie `num-buffers=300`.
+
+Falls ein älteres System die Aufnahmehöhe begrenzt, führen Sie vorab `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` im selben Terminal aus.
+
+**JPEG-Foto aufnehmen**
+
 ```bash
-# video31 or video11
-gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
 ```
-<figure className="armsom-doc-figure">
 
-![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
-
-<figcaption>armsom-camera-module-1</figcaption>
-</figure>
-
-
-
-##### IMX219-Kamera {#cm5-io-using-raspberry-pi-camera-module-2}
-
-Sie können [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) oder [ArmSoM Camera Module 2](./armsom-camera-module2) verwenden. Beide Module nutzen den Sony-IMX219-Sensor. Prüfen Sie nach dem Anschließen des Kameramoduls und dem Einschalten das Startprotokoll.
+**Etwa 10 Sekunden H.264-Video aufnehmen (MP4)**
 
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    4.049680] imx219 4-0010: driver version: 00.01.02
-[    4.074430] imx219 4-0010: Model ID 0x0219, Lot ID 0x258b89, Chip ID 0x056c
-[    4.074460] imx219 4-0010: Consider updating driver imx219 to match on endpoints
-[    4.074477] rockchip-csi2-dphy csi2-dphy4: dphy4 matches m01_b_imx219 4-0010:bus type 5
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
-Nachdem Sie bestätigt haben, dass der Treiber geladen ist, führen Sie den folgenden Befehl aus, um ein Foto oder Video aufzunehmen
+**Vorschau auf dem Desktop (Fenstergröße: 820×616)**
 
-- Mach ein Foto
 ```bash
-# video22 or video11
-# Capture 45 frames for auto exposure. The fixed filename keeps the last photo.
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video22 num-buffers=45 io-mode=4 ! \
-  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-  videoconvert ! jpegenc ! multifilesink location=imx219.jpg
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
 ```
 
 <figure className="armsom-doc-figure">
@@ -1413,23 +1412,131 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 <figcaption>armsom-camera-module-2</figcaption>
 </figure>
 
-- ein Video aufnehmen
+##### MIPI-CSI1 · J12 {#cm5-io-csi-ov13850-sc132gs}
+
+###### ArmSoM Camera Module 1 (OV13850) {#cm5-io-using-the-armsom-camera-module1}
+
+[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+
+**JPEG-Foto aufnehmen**
+
 ```bash
-# video22 or video11
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=15/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.ts
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850.jpg
 ```
 
-- Vorschau (erfordert einen Monitor für die Echtzeitvorschau)
+**Etwa 10 Sekunden H.264-Video aufnehmen (MP4)**
+
 ```bash
-# video22 or video11
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=15/1 ! xvimagesink
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
 
-:::tip
+**Vorschau auf dem Desktop (Fenstergröße: 1056×784)**
 
-Aufgrund der Unterschiede in den Spiegelversionen erfordern einige Versionen die manuelle Installation von gstreamer1.0. Wenn in diesen Fällen bei der Verwendung des obigen Befehls zum Aufnehmen von Bildern eine Fehlermeldung angezeigt wird, können Sie das Präfix GST_V4L2SRC_MAX_RESOLUTION=3280x2464 entfernen und die Bilder direkt aufnehmen.
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
+```
 
-:::
+<figure className="armsom-doc-figure">
+
+![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
+
+<figcaption>armsom-camera-module-1</figcaption>
+</figure>
+
+###### SC132GS (DC132) {#cm5-io-sc132gs}
+
+Alle fünf Bildraten verwenden dieselbe ISP39-IQ-Datei. Für 120 fps müssen Kernel und Overlay 300 und 600 MHz unterstützen.
+
+**Bildrate in der Anwendung wählen (Debian 12)**
+
+Beenden Sie die Aufnahme und setzen Sie `--fps` auf 15, 25, 30, 60 oder 120. Der Standardwert ist 60 fps.
+
+```bash
+armsom-camera list
+armsom-camera video --camera sc132gs --size 1080x1280 --fps 120 --duration 10 -o sc132gs-120.mp4
+```
+
+**Aufnahme mit GStreamer (Debian 12 / Ubuntu 22.04)**
+
+Nach dem Aktivieren der SC132GS können Sie mit den folgenden Befehlen direkt im Startmodus mit 1080×1280 bei 60 fps aufnehmen.
+
+**JPEG-Foto aufnehmen**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=120 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**Etwa 10 Sekunden H.264-Video aufnehmen (MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**Vorschau auf dem Desktop (Fenstergröße: 756×896)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+<details>
+<summary>Bildrate ändern (Beispiel mit 120 fps)</summary>
+
+Beenden Sie zuerst alle Aufnahmen. Beim Wechsel startet der 3A-Dienst neu. Aktivieren Sie für 15, 25 oder 30 fps nur eine SC132GS. Ersetzen Sie `120` durch die gewünschte Bildrate.
+
+```bash
+sudo armsom-camera-mode 120
+armsom-camera-mode --camera sc132gs status
+```
+
+Passen Sie `framerate=60/1` im Aufnahmebefehl an die gewählte Bildrate an. Für zehn Sekunden Video setzen Sie `num-buffers` auf das Zehnfache der Bildrate.
+
+**JPEG-Foto aufnehmen**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=240 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**Etwa 10 Sekunden H.264-Video aufnehmen (MP4)**
+
+```bash
+taskset -c 4-7 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**Vorschau auf dem Desktop (Fenstergröße: 756×896)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+Beenden Sie die Aufnahme und führen Sie `sudo armsom-camera-mode --camera sc132gs reset` aus oder starten Sie das Gerät neu, um zu 60 fps zurückzukehren.
+
+</details>
 
 #### MIPI DSI {#cm5-io-mipi-dsi}
 

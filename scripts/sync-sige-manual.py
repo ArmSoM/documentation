@@ -25,6 +25,7 @@ def board_section(slug, level):
 
 
 CAMERA = board_section('usb-camera|usb-摄像头', 5)
+MIPI_CSI = board_section('mipi-csi|mipicsi', 4)
 AUDIO = board_section('audio|音频', 4)
 FAN = board_section('fan', 4)
 WIRING = board_section('wiring-armbian-instructions|wiring-armbian-的方法', 5)
@@ -81,7 +82,7 @@ def sync_board(path, model, guide):
     if model in (1, 5):
         sections.append(WIRING)
     if model == 5:
-        sections.append(FAN)
+        sections.extend([FAN, MIPI_CSI])
         block = re.sub(
             r'^(!\[[^\]\n]*\]\((/img/general-tutorial/display-10-hd\.png)\))[ \t]*$',
             r'<div className="sige5-dsi-wiring">\n\n[\1](\2)\n\n</div>',
