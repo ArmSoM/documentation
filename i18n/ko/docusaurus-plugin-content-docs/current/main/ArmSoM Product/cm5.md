@@ -1290,7 +1290,7 @@ Fri Nov 03 2023 10:36:01 UTC
 
 :::caution 주의
 
-**케이블을 연결하거나 분리하기 전에 전원을 끄세요.** J25와 J12는 동시에 사용할 수 있습니다.
+**케이블을 연결하거나 분리하기 전에 전원을 끄세요.** J25와 J12는 동시에 사용할 수 있습니다. J25는 모듈의 실제 I²C 주소가 `0x10`이면 `raspberrypi-camera-v2`, `0x1a`이면 `armsom-camera-m2`를 선택하세요.
 
 :::
 
@@ -1320,8 +1320,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1364,20 +1364,16 @@ gst-inspect-1.0 mpph264enc
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-두 모듈의 명령은 같습니다. 실제 I²C 주소(0x10 또는 0x1a)에 맞는 오버레이를 선택하세요.
-
 부팅 시 기본 모드는 3280×2464 @ 15 fps입니다. 모드를 전환하면 3A 서비스가 다시 시작됩니다. 모든 촬영을 중지한 뒤 다음 명령 중 하나를 실행하세요.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | 미리보기 창 |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-`armsom-camera-mode --camera imx219 status`로 모드와 출력 노드를 확인하세요. 아래 예시의 `width`, `height`, `framerate`를 선택한 모드에 맞추세요. 30 fps로 10초간 녹화할 때는 `num-buffers=300`을 사용하세요.
-
-이전 이미지에서 촬영 높이가 제한될 경우 같은 터미널에서 먼저 `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464`를 실행하세요.
+`armsom-camera-mode --camera imx219 status`로 모드와 비디오 노드를 확인하세요. 아래 예제는 기본 모드입니다. 모드를 변경하면 `width`, `height`, `framerate`도 맞춰 주세요.
 
 **JPEG 사진 촬영**
 
@@ -1404,6 +1400,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>1920×1080, 30 fps로 녹화(약 10초)</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+촬영을 중지하고 `sudo armsom-camera-mode --camera imx219 reset` 명령을 실행하거나 보드를 재부팅하면 3280×2464, 15 fps로 돌아갑니다.
+
+<details>
+<summary>이전 이미지에서 모드 전환</summary>
+
+`armsom-camera-mode`가 없으면 이 도구가 포함된 RK3576 이미지로 업데이트하세요. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464`는 현재 터미널에서 캡처 높이 제한만 늘립니다.
+
+</details>
 
 <figure className="armsom-doc-figure">
 

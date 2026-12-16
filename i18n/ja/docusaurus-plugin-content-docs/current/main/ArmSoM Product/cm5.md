@@ -1290,7 +1290,7 @@ Fri Nov 03 2023 10:36:01 UTC
 
 :::caution 注意
 
-**ケーブルの抜き差しは必ず電源を切ってから行ってください。** J25 と J12 は同時に使用できます。
+**ケーブルの抜き差しは必ず電源を切ってから行ってください。** J25 と J12 は同時に使用できます。 J25 ではモジュールの実際の I²C アドレスに合わせ、`0x10` なら `raspberrypi-camera-v2`、`0x1a` なら `armsom-camera-m2` を選びます。
 
 :::
 
@@ -1320,8 +1320,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1364,20 +1364,16 @@ gst-inspect-1.0 mpph264enc
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-両モジュールで同じコマンドを使います。実際の I²C アドレス（0x10 または 0x1a）に合わせてオーバーレイを選択してください。
-
 起動時は 3280×2464 @ 15 fps です。モードを切り替えると 3A サービスが再起動します。すべての撮影を停止し、次のいずれかのコマンドを実行してください。
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | プレビューサイズ |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-`armsom-camera-mode --camera imx219 status` でモードと出力ノードを確認できます。以下の例の `width`、`height`、`framerate` を選択したモードに合わせてください。30 fps で 10 秒間録画するには `num-buffers=300` を指定します。
-
-古いイメージで撮影の高さが制限されている場合は、同じ端末で先に `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` を実行してください。
+`armsom-camera-mode --camera imx219 status` でモードとビデオノードを確認します。以下の例は初期設定用です。切り替えたら `width`、`height`、`framerate` を合わせてください。
 
 **静止画を JPEG で保存**
 
@@ -1404,6 +1400,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>1920×1080、30 fps で録画（約 10 秒）</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+撮影を停止し、`sudo armsom-camera-mode --camera imx219 reset` を実行するか、ボードを再起動すると 3280×2464、15 fps に戻ります。
+
+<details>
+<summary>古いイメージでのモード切り替え</summary>
+
+`armsom-camera-mode` がない場合は、ツールを含む RK3576 イメージに更新します。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` は現在の端末で撮影可能な高さの上限だけを変更します。
+
+</details>
 
 <figure className="armsom-doc-figure">
 

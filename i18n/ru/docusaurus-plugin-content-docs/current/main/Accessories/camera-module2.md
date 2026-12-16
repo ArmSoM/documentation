@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM Модуль камеры 2 {#armsom-camera-module-2}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Введение продукта</a><a href="#specifications">Технические характеристики</a><a href="#compatibility">Совместимые платы</a><a href="#installation">Подключение и использование</a><a href="#purchase-samples">Приобретение образцов</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Введение продукта</a><a href="#specifications">Технические характеристики</a><a href="#compatibility">Совместимые платы</a><a href="#installation">Подключение и использование</a><a href="#rk3576-imx219">Режимы съёмки</a><a href="#purchase-samples">Приобретение образцов</a></nav>
 
 ## 1. Введение продукта {#product-introduction}
 
@@ -41,21 +41,21 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 
 ## 3. Совместимые платы {#compatibility}
 
-Модуль работает с платами ArmSoM, оснащенными портом камеры IMX219. В таблице перечислены разъемы, указанные в руководствах к плате. Для вычислительного модуля выберите разъем и ленточный кабель для его несущей платы.
+Выберите разъём для своей платы и платы-носителя. Фактический адрес I²C модуля должен совпадать с адресом в оверлее IMX219 из SDK.
 
-| Борт/перевозчик | Разъем IMX219 |
-| --- | --- |
-| [CM5 + CM5-ИО](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, контакт 15) |
-| [CM7S + CM7S-ИО](./armsom-cm7s#312-mipi-csi) | CAM0 (две полосы) |
-| [AIM5 + АИМ-ИО](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) |
-| [AIM7 + АИМ-ИО](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) |
-| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 на передней панели платы |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, шаг 0.5 mm) |
+| Плата / плата-носитель | Разъем IMX219 | I²C |
+| --- | --- | --- |
+| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, контакт 15) | `0x10` / `0x1a` |
+| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (две полосы) | `0x10` / `0x1a` |
+| [AIM5 + АИМ-ИО](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) | `0x10` |
+| [AIM7 + АИМ-ИО](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) | `0x10` / `0x1a` |
+| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 на передней панели платы | — |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, шаг 0.5 mm) | `0x10` |
 
 ## 4. Подключение и использование {#installation}
 
 1. При выключенной плате подключите шлейф между модулем камеры и портом камеры на плате, указанным выше. Совместите металлические контакты с контактами в каждом гнезде, затем закройте обе защелки.
-2. Включите плату и откройте настройки камеры. Выбрать **IMX219** для порта, который вы подключили, и включите его.
+2. Включите питание и откройте инструкцию по MIPI-CSI для своей платы по ссылке в таблице. На платах Rockchip включите один подходящий оверлей для каждого разъёма, сохраните настройки и перезагрузите плату.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
@@ -72,6 +72,27 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
   />
   <figcaption>Открытые серебряные полоски на свободном конце — это контакты ленты.</figcaption>
 </figure>
+
+### RK3576 · Режимы съёмки {#rk3576-imx219}
+
+На CM5 и AIM5 режимы можно переключать в настольных и серверных образах Debian 12 и Ubuntu 22.04 с утилитой `armsom-camera-mode`. В режиме по умолчанию съёмка доступна сразу. Перед переключением остановите запись и предпросмотр со всех камер.
+
+| Разрешение и частота кадров | Поле зрения | Команда для одной камеры |
+| --- | --- | --- |
+| **3280×2464 @ 15 fps** (по умолчанию) | Полное | `sudo armsom-camera-mode 3280x2464` |
+| 1640×1232 @ 30 fps | Полное | `sudo armsom-camera-mode 1640x1232` |
+| 1920×1080 @ 30 fps | Центральная область | `sudo armsom-camera-mode 1920x1080` |
+| 640×480 @ 30 fps | Центральная область | `sudo armsom-camera-mode 640x480` |
+
+Если на AIM5 используются две IMX219, переключайте их одновременно, например командой `sudo armsom-camera-mode --all 1640x1232`.
+
+**Проверка режима и узла вывода ISP**
+
+```bash
+armsom-camera-mode --camera imx219 status
+```
+
+Примеры фотосъёмки, записи видео и предпросмотра для [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). В настольной версии Debian 12 режим также можно выбрать в [приложении камеры](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Приобретение образцов {#purchase-samples}
 

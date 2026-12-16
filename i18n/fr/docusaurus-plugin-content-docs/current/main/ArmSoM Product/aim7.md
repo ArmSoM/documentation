@@ -1774,19 +1774,14 @@ Les instructions ci-dessous couvrent le câblage, permettant la superposition et
 
 ##### Ports et superpositions de caméras {#aim-io-camera-ports-and-overlays}
 
-AIM5 et AIM7 utilisent les mêmes ports physiques et les mêmes modules de caméra. Les adresses I2C et les noms de fichiers complets ci-dessous sont des exemples de AIM7; AIM5 utilise sa propre configuration de préfixe et de démarrage:
-
-| Module | Configuration de démarrage | Préfixe de superposition de la caméra |
-| --- | --- | --- |
-| AIM5 | `/boot/uEnv/uEnvarmsom-aim5-io.txt` | `rk3576-armsom-aim5-camera-` |
-| AIM7 | `/boot/uEnv/uEnvarmsom-aim7-io.txt` | `rk3588-armsom-aim7-camera-` |
-
-Éteignez avant de connecter les câbles ruban et vérifiez leur orientation.
+Éteignez avant de connecter les câbles ruban et vérifiez leur orientation. Pour chaque connecteur IMX219, activez uniquement l’overlay correspondant à l’adresse I²C réelle du module. L’exemple utilise `0x10`.
 
 | Port | Référence du carte porteuse | Appareil photo | Adresse I2C | Nom de fichier superposé |
 | --- | --- | --- | --- | --- |
-| CAM0 | J13 | IMX219 | `2-0010` | `rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo` |
-| CAM1 | J49 | IMX219 | `4-0010` | `rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo` |
+| CAM0 | J13 | Raspberry Pi Camera Module 2 | I²C2 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo` |
+| CAM0 | J13 | ArmSoM Camera Module 2 | I²C2 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo` |
+| CAM1 | J49 | Raspberry Pi Camera Module 2 | I²C4 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo` |
+| CAM1 | J49 | ArmSoM Camera Module 2 | I²C4 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo` |
 | CAM2 | J12 | OV13850 | `3-0010` | `rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo` |
 | CAM3 | J24 | OV13850 | `6-0010` | `rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo` |
 
@@ -1796,17 +1791,17 @@ Modifiez la configuration de démarrage de votre module; cet exemple utilise AIM
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```
 
-Activer uniquement les lignes pour les caméras connectées. La configuration suivante permet les quatre :
+Retirez le `#` en début de ligne uniquement pour les caméras connectées. L’exemple active les quatre ports.
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
 ```
 
 :::tip
- pour AIM5, remplacer `rk3588-armsom-aim7-camera-` dans les noms de fichiers ci-dessus avec `rk3576-armsom-aim5-camera-` et éditer son fichier UEnv AIM5. Supprimer la tête `#` pour permettre une ligne. Pour les vérifications initiales du câblage, activez une caméra à la fois avant de combiner les ports au besoin. Si une image plus ancienne manque de ces fichiers, mettez à jour le paquetage du noyau pour votre module. 
+Pour AIM5, consultez la [liste des overlays pour AIM5](/armsom-aim5#aim-io-9-mipi-csi).
 :::
 
 Enregistrer et redémarrer :
@@ -1899,7 +1894,7 @@ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,h
 
 Vous pouvez utiliser le [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou le [ArmSoM Camera Module 2](./armsom-camera-module2). Ces deux modules utilisent le capteur Sony IMX219.
 
-Utilisation de saisie, d'enregistrement et de prévisualisation `3280×2464`- Oui. Le mode résolution complète prend en charge 15 FPS.
+Le mode par défaut est `3280×2464 @ 15 fps`. Sous Debian 12, [l’application caméra ArmSoM](/advanced-manual/armsom-camera#prepare) prend également en charge `1640×1232`, `1920×1080` et `640×480` à 30 images/s.
 
 **Capturer une photo (JPEG):**
 
@@ -1914,16 +1909,21 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **Enregistrez la vidéo :**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video53 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
-**Aperçu :**
+**Aperçu sur le bureau (fenêtre de 820×616)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video53 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` sélectionne les modes de caméra sur certaines images SDK. Si votre image ne supporte pas cette extension, omettez le préfixe et utilisez sa résolution et son taux d'image supportés.
+`GST_V4L2SRC_MAX_RESOLUTION` relève la limite de résolution de GStreamer sur les images du SDK compatibles.
 
 ##### Aperçu de quatre caméras simultanément {#aim-io-preview-four-cameras-simultaneously}
 

@@ -1333,74 +1333,67 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
       <h2>ArmSoM Aplicaciones de cámara</h2>
-      <p>Utilice Cheese o guvcview para seleccionar una cámara, cambiar resoluciones, obtener vistas previas, tomar fotografías y grabar videos. Tanto en las imágenes de escritorio como de servidor, el comando armsom-camera también le permite elegir la cámara, la resolución y la velocidad de fotogramas.</p>
+      <p>En el escritorio de Debian 12, use Cheese o guvcview para cambiar la resolución, tomar fotos y grabar vídeos.</p>
     </div>
   </div>
 </a>
 
-Las instrucciones a continuación cubren el cableado, la habilitación de la superposición y el uso de los comandos de captura y vista previa originales. Estos comandos utilizan la resolución del sensor seleccionada por el conductor de forma predeterminada.
-
 ##### Cámara IMX219 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
 
-Puedes usar [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) o [ArmSoM Camera Module 2](./armsom-camera-module2). Ambos módulos utilizan el sensor Sony IMX219.
-
-- [Cámaras de la serie Jeston](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
-
-Conecte la cámara imx219 a la interfaz MIPI-CSI de la placa de desarrollo, como se muestra en la imagen:
+Apague la placa antes de conectar la IMX219 al puerto MIPI-CSI. Si usa [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) o [ArmSoM Camera Module 2](./armsom-camera-module2), compruebe que el módulo tenga la dirección I²C `0x10`.
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-<div className="armsom-image-caption">armom-sige7s-mipi-csi</div>
+<div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
 
+El SDK actual activa este overlay de forma predeterminada. Si la línea de `/boot/uEnv/uEnvarmsom-sige7s.txt` empieza por `#`, quite el `#`, guarde el archivo y reinicie la placa.
 
-1. El sistema tiene la función de cámara desactivada por defecto. Si desea activarlo, debe seguir los pasos a continuación para habilitar la superposición de cámara MIPI-CSI.
-```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-Find this part, and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-armsom@armsom:~$ # Save and restart after exiting
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 ```
-2. Después de abrir la configuración de la cámara, primero verifiquemos si el controlador se está cargando correctamente.
+
+**Identificar la salida del ISP**
+
+Busque el dispositivo ISP en la salida de `v4l2-ctl` (en este ejemplo, `/dev/media1`). Sustituya `/dev/video11` en los comandos por el nodo que devuelve `rkisp_mainpath`.
+
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
-[    2.333293] imx219 8-0010: module_facing == front
-[    2.333306] imx219 8-0010: module_name == GEIR180089
-[    2.333316] imx219 8-0010: len_name == LG500627G
-[    2.333334] imx219 8-0010: Looking up VANA-supply from device tree
-[    2.336240] imx219 8-0010: Looking up VDIG-supply from device tree
-[    2.336324] imx219 8-0010: Looking up VDDL-supply from device tree
-[    2.345369] imx219 8-0010: imx219_init_controls666
-[    2.345391] imx219 8-0010: Consider updating driver imx219 to match on endpoints
-[    2.345406] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m01_f_imx219 8-0010:bus type 5
+sudo dmesg | grep -i imx219
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-3. Después de confirmar que el controlador está cargado, ejecute el siguiente comando para tomar una foto o grabar un video
-- tomar una foto
+
+El modo predeterminado es **3280×2464 @ 15 fps**. Ejecute un solo comando de captura a la vez. Pulse `Ctrl+C` para cerrar la vista previa.
+
+**Capturar una imagen JPEG**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
-```         
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
+```
 
-- grabar un vídeo
+**Grabar unos 10 segundos de vídeo H.264 (MP4)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
-```           
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
 
-- Vista previa (requiere un monitor para obtener una vista previa en tiempo real)
+**Vista previa en el escritorio (tamaño de la ventana: 820×616)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
-```  
-
-:::tip
-
-Debido a las diferencias en las versiones espejo, algunas versiones requieren la instalación manual de gstreamer1.0. En estos casos, si recibe un error al usar el comando anterior para capturar imágenes, puede eliminar el prefijo GST_V4L2SRC_MAX_RESOLUTION=3280x2464 y capturar las imágenes directamente.
-
-:::
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
 
 ![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
 
-<div className="armsom-image-caption">armom-sige7s-raw</div>
-
-
+<div className="armsom-image-caption">armsom-sige7s-raw</div>
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 

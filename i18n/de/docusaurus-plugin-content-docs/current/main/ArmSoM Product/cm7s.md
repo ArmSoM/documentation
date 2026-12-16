@@ -1084,17 +1084,24 @@ CM7s-IO unterstützt einen zweispurigen IMX219 auf CAM0 und einen vierspurigen O
 
 ##### Aktivieren Sie die Kamerakonfiguration {#enable-camera-configuration}
 
+Aktivieren Sie für jeden IMX219-Anschluss nur das Overlay, das zur tatsächlichen I²C-Adresse des Moduls passt. Im Beispiel ist das `0x10`.
+
+| CAM0 · J25 (IMX219) | I²C4 | Overlay |
+| --- | --- | --- |
+| Raspberry Pi Camera Module 2 | `0x10` | `rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo` |
+| ArmSoM Camera Module 2 | `0x1a` | `rk3588s-armsom-cm7s-io-armsom-cam-m2-imx219-cs0-overlay.dtbo` |
+
 Bearbeiten Sie die CM7s-Boot-Konfiguration:
 
 ```bash
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 
-Entfernen Sie die Führung `#` aus den erforderlichen Zeilen. Die folgende Konfiguration aktiviert beide Kameras:
+Entfernen Sie das führende `#` nur für angeschlossene Kameras. Im Beispiel sind beide Anschlüsse aktiv.
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-ov13850-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
 ```
 
 Speichern und neu starten:
@@ -1188,7 +1195,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 
 Sie können [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) oder [ArmSoM Camera Module 2](./armsom-camera-module2) verwenden. Beide Module nutzen den Sony-IMX219-Sensor.
 
-Erfassen und Vorschau verwenden `3280×2464 @ 15 FPS`. Konfigurieren Sie diesen Vollauflösungsmodus nicht für 30 FPS.
+Die Standardeinstellung ist `3280×2464 @ 15 fps`. Unter Debian 12 unterstützt die [ArmSoM-Kameraanwendung](/advanced-manual/armsom-camera#prepare) auch `1640×1232`, `1920×1080` und `640×480` mit 30 fps.
 
 **Nehmen Sie ein Foto auf (JPEG):**
 
@@ -1199,6 +1206,14 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
   videoconvert ! jpegenc ! multifilesink location=imx219.jpg
 ```
 
+**Video aufnehmen (H.264 / MP4)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
+
 **Video aufnehmen (MJPEG / AVI):**
 
 In diesem Beispiel wird die MJPEG-Softwarekodierung verwendet `1920×1080 @ 15 FPS` ISP-Ausgabe und speichert eine AVI-Datei.
@@ -1207,13 +1222,16 @@ In diesem Beispiel wird die MJPEG-Softwarekodierung verwendet `1920×1080 @ 15 F
 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
-**Vorschau:**
+**Desktop-Vorschau (Fenstergröße 820×616)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false handle-events=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` ist eine Modusauswahlerweiterung in einigen SDK-Images. Wenn dies nicht unterstützt wird, lassen Sie es weg und verwenden Sie einen Modus, der vom tatsächlichen Knoten unterstützt wird.
+`GST_V4L2SRC_MAX_RESOLUTION` erhöht bei unterstützten SDK-Images die maximale Auflösung in GStreamer.
 
 ##### Vorschau beider Kameras gleichzeitig anzeigen {#preview-both-cameras-simultaneously}
 

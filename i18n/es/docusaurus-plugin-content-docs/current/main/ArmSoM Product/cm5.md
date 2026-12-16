@@ -1290,7 +1290,7 @@ Fri Nov 03 2023 10:36:01 UTC
 
 :::caution Atención
 
-**Desconecta la alimentación antes de conectar o retirar el cable plano.** J25 y J12 se pueden usar a la vez.
+**Desconecta la alimentación antes de conectar o retirar el cable plano.** J25 y J12 se pueden usar a la vez. Para J25, elija el overlay según la dirección I²C real del módulo. Use `raspberrypi-camera-v2` para `0x10` y `armsom-camera-m2` para `0x1a`.
 
 :::
 
@@ -1320,8 +1320,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 Ejecute `sudo armsom-overlay` en una terminal. Use ↑/↓ y la barra espaciadora para desmarcar el módulo anterior y seleccionar el nuevo en el mismo puerto. Pulse Esc, seleccione **OK** en **Review** y pulse Enter. Consulte la [guía de overlays](/advanced-manual/overlay#menu-config).
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1364,20 +1364,16 @@ Puede capturar fotos y vídeos en las ediciones de escritorio y Server. La vista
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-Ambos módulos usan los mismos comandos. Seleccione el overlay según la dirección I²C real (0x10 o 0x1a).
-
 La cámara arranca a 3280×2464 @ 15 fps. Para cambiar de modo, detenga todas las capturas y ejecute uno de los siguientes comandos. El cambio reinicia el servicio 3A.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | Ventana de vista previa |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-Consulte el modo y el nodo de salida con `armsom-camera-mode --camera imx219 status`. Ajuste `width`, `height` y `framerate` en los ejemplos al modo elegido. Para grabar 10 segundos a 30 fps, use `num-buffers=300`.
-
-Si una imagen anterior limita la altura de captura, ejecute primero `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` en la misma terminal.
+Consulte el modo y el nodo de vídeo con `armsom-camera-mode --camera imx219 status`. Los ejemplos usan el modo predeterminado. Al cambiarlo, ajuste `width`, `height` y `framerate`.
 
 **Capturar una imagen JPEG**
 
@@ -1404,6 +1400,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>Grabar a 1920×1080 y 30 fps (unos 10 segundos)</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Detenga la captura y ejecute `sudo armsom-camera-mode --camera imx219 reset` o reinicie la placa para volver a 3280×2464 a 15 fps.
+
+<details>
+<summary>Cambiar de modo en imágenes antiguas</summary>
+
+Si falta `armsom-camera-mode`, actualice a una imagen RK3576 que incluya la herramienta. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` solo aumenta el límite de altura en la terminal actual.
+
+</details>
 
 <figure className="armsom-doc-figure">
 

@@ -1791,19 +1791,14 @@ RTC バッテリーは接続したままにし、主電源のみを切断しま�
 
 ##### カメラポートとオーバーレイ {#aim-io-camera-ports-and-overlays}
 
-AIM5 と AIM7 は同じ物理ポートとカメラ モジュールを使用します。以下の I2C アドレスと完全なファイル名は AIM7 の例です。 AIM5 は独自のプレフィックスとブート構成を使用します。
-
-| モジュール | ブート構成 | カメラオーバーレイプレフィックス |
-| --- | --- | --- |
-| AIM5 | `/boot/uEnv/uEnvarmsom-aim5-io.txt` | `rk3576-armsom-aim5-camera-` |
-| AIM7 | `/boot/uEnv/uEnvarmsom-aim7-io.txt` | `rk3588-armsom-aim7-camera-` |
-
-リボンケーブルを接続する前に電源を切り、ケーブルの方向を確認してください。
+リボンケーブルを接続する前に電源を切り、ケーブルの方向を確認してください。IMX219 の各コネクタでは、モジュールの実際の I²C アドレスに合うオーバーレイを 1 つだけ有効にします。以下の例では `0x10` を使用します。
 
 | 港 | キャリアリファレンス | カメラ | I2Cアドレス | オーバーレイファイル名 |
 | --- | --- | --- | --- | --- |
-| CAM0 | J13 | IMX219 | `2-0010` | `rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo` |
-| CAM1 | J49 | IMX219 | `4-0010` | `rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo` |
+| CAM0 | J13 | Raspberry Pi Camera Module 2 | I²C2 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo` |
+| CAM0 | J13 | ArmSoM Camera Module 2 | I²C2 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo` |
+| CAM1 | J49 | Raspberry Pi Camera Module 2 | I²C4 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo` |
+| CAM1 | J49 | ArmSoM Camera Module 2 | I²C4 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo` |
 | CAM2 | J12 | OV13850 | `3-0010` | `rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo` |
 | CAM3 | J24 | OV13850 | `6-0010` | `rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo` |
 
@@ -1813,19 +1808,17 @@ AIM5 と AIM7 は同じ物理ポートとカメラ モジュールを使用し�
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```
 
-接続されているカメラの回線のみを有効にします。次の構成では、4 つすべてが有効になります。
+接続したカメラに対応する行だけ、先頭の `#` を削除します。以下は 4 ポートすべてを有効にする例です。
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
 ```
 
 :::tip
-
-AIM5 の場合は、交換します `rk3588-armsom-aim7-camera-` 上記のファイル名には `rk3576-armsom-aim5-camera-` AIM5 uEnv ファイルを編集します。先頭を削除します `#` ラインを有効にします。最初の配線チェックでは、必要に応じてポートを組み合わせる前に、一度に 1 台のカメラを有効にします。古いイメージにこれらのファイルが欠けている場合は、モジュールのカーネル パッケージを更新します。
-
+AIM5 については、[AIM5 のオーバーレイ一覧](/armsom-aim5#aim-io-9-mipi-csi)を参照してください。
 :::
 
 保存して再起動します。
@@ -1918,7 +1911,7 @@ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,h
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。
 
-キャプチャ、録音、プレビューの使用 `3280×2464`。フル解像度モードは 15 FPS をサポートします。
+既定のモードは `3280×2464 @ 15 fps` です。Debian 12 の [ArmSoM カメラアプリ](/advanced-manual/armsom-camera#prepare)では、`1640×1232`、`1920×1080`、`640×480` も 30 fps で選択できます。
 
 **写真をキャプチャします (JPEG):**
 
@@ -1933,16 +1926,21 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **ビデオを録画する:**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video53 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
-**プレビュー:**
+**デスクトップでプレビュー（ウィンドウサイズ 820×616）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video53 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` 一部の SDK イメージのカメラ モードを選択します。画像がこの拡張子をサポートしていない場合は、接頭辞を省略し、サポートされている解像度とフレーム レートを使用してください。
+対応する SDK イメージでは、`GST_V4L2SRC_MAX_RESOLUTION` で GStreamer の解像度の上限を引き上げます。
 
 ##### 4台のカメラを同時にプレビュー {#aim-io-preview-four-cameras-simultaneously}
 

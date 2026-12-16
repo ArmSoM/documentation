@@ -1717,42 +1717,37 @@ armsom@armsom:~$ sudo poweroff
 
 ##### 摄像头接口与 overlay {#aim-io-摄像头接口与-overlay}
 
-AIM5、AIM7 的接口位置和摄像头模组相同。下面的 I2C 地址和完整文件名以 AIM7 为例；AIM5 使用对应前缀和启动配置：
-
-| 核心板 | 启动配置文件 | 摄像头 overlay 前缀 |
-| --- | --- | --- |
-| AIM5 | `/boot/uEnv/uEnvarmsom-aim5-io.txt` | `rk3576-armsom-aim5-camera-` |
-| AIM7 | `/boot/uEnv/uEnvarmsom-aim7-io.txt` | `rk3588-armsom-aim7-camera-` |
-
-连接排线前先断电，并确认方向。
+连接排线前先断电，并确认方向。每个 IMX219 接口只启用与模组实际 I²C 地址匹配的一项 overlay。下例使用 `0x10`。
 
 | 接口 | 底板位号 | 摄像头 | I2C 地址 | overlay 文件名 |
 | --- | --- | --- | --- | --- |
-| CAM0 | J13 | IMX219 | `2-0010` | `rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo` |
-| CAM1 | J49 | IMX219 | `4-0010` | `rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo` |
+| CAM0 | J13 | Raspberry Pi Camera Module 2 | I²C2 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo` |
+| CAM0 | J13 | ArmSoM Camera Module 2 | I²C2 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo` |
+| CAM1 | J49 | Raspberry Pi Camera Module 2 | I²C4 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo` |
+| CAM1 | J49 | ArmSoM Camera Module 2 | I²C4 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo` |
 | CAM2 | J12 | OV13850 | `3-0010` | `rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo` |
 | CAM3 | J24 | OV13850 | `6-0010` | `rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo` |
 
-编辑对应核心板的启动配置，以下以 AIM7 为例：
+编辑 AIM7 的启动配置文件。
 
 ```bash
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```
 
-按实际连接的摄像头启用对应行，以下为四路全部启用时的配置：
+去掉已连接摄像头对应行开头的 `#`。以下为四路配置。
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
 ```
 
 :::tip
-AIM5 将上述文件名的 `rk3588-armsom-aim7-camera-` 替换为 `rk3576-armsom-aim5-camera-`，并编辑 AIM5 对应的 uEnv 文件。取消行首 `#` 即为启用。建议首次接线时每次只启用一路，确认后再按需组合；旧镜像若缺少上述文件，应先更新对应核心板的内核包。
+使用 AIM5 时，请参阅 [AIM5 的 MIPI-CSI 配置](/armsom-aim5#aim-io-9-mipi-csi)。
 :::
 
-保存后重启；
+保存后重启。
 
 ```bash
 armsom@armsom:~$ sudo reboot
@@ -1842,7 +1837,7 @@ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,h
 
 可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。
 
-抓图、录像和预览统一使用 `3280×2464`，全分辨率模式支持 15 FPS。
+默认使用 `3280×2464 @ 15 fps`。在 Debian 12 的 [ArmSoM 相机应用](/advanced-manual/armsom-camera#prepare) 中，还可选择 `1640×1232`、`1920×1080` 或 `640×480`，帧率均为 30 fps。
 
 **抓图（JPEG）：**
 
@@ -1857,16 +1852,21 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **录像：**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video53 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
-**预览：**
+**桌面预览（窗口尺寸：820×616）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video53 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` 用于部分 SDK 镜像的模式选择；若镜像不支持该扩展，可去掉此前缀，按实际支持的分辨率和帧率运行。
+`GST_V4L2SRC_MAX_RESOLUTION` 用于提高部分 SDK 镜像中 GStreamer 的分辨率上限。
 
 ##### 四路摄像头同时预览 {#aim-io-四路摄像头同时预览}
 

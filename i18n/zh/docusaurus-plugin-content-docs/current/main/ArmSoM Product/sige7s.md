@@ -1291,72 +1291,67 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
       <h2>ArmSoM 相机应用</h2>
-      <p>用 Cheese 或 guvcview 选择摄像头、切换分辨率、预览、拍照和录像。桌面和 Server 镜像也可通过 armsom-camera 命令选择摄像头、分辨率和帧率。</p>
+      <p>在 Debian 12 桌面上使用 Cheese 或 guvcview 切换分辨率、拍照和录像。</p>
     </div>
   </div>
 </a>
 
-下文介绍接线、启用 overlay，以及使用原始命令抓图和预览。这些命令沿用驱动默认的传感器采集分辨率。
-
 ##### IMX219 摄像头 {#armsom-sige7s-适配以下两款imx219摄像头}
 
-可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。
-
-- [Jeston 系列摄像头](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
-
-imx219摄像头接开发板的MIPI-CSI接口，如图所示：
+断电后将 IMX219 接到 MIPI-CSI 接口。使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2) 时，请确认模组的 I²C 地址为 `0x10`。
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
 <div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
 
+当前 SDK 默认启用以下配置。若 `/boot/uEnv/uEnvarmsom-sige7s.txt` 中该行以 `#` 开头，请去掉 `#`、保存并重启。
 
-1. 系统默认关闭摄像头功能，若要打开，需要按如下操作打开MIPI-CSI摄像头overlay
-```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-找到这部分，将下面这行解除注释即可启用overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-armsom@armsom:~$ sudo reboot    #保存退出后重启
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 ```
 
-2. 打开摄像头配置后，我们先查看驱动是否正常加载
+**确认 ISP 输出节点**
+
+在 `v4l2-ctl` 输出中找到 ISP 对应的设备（示例为 `/dev/media1`），将下方的 `/dev/video11` 换成 `rkisp_mainpath` 返回的节点。
+
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
-[    2.333293] imx219 8-0010: module_facing == front
-[    2.333306] imx219 8-0010: module_name == GEIR180089
-[    2.333316] imx219 8-0010: len_name == LG500627G
-[    2.333334] imx219 8-0010: Looking up VANA-supply from device tree
-[    2.336240] imx219 8-0010: Looking up VDIG-supply from device tree
-[    2.336324] imx219 8-0010: Looking up VDDL-supply from device tree
-[    2.345369] imx219 8-0010: imx219_init_controls666
-[    2.345391] imx219 8-0010: Consider updating driver imx219 to match on endpoints
-[    2.345406] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m01_f_imx219 8-0010:bus type 5
+sudo dmesg | grep -i imx219
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-3. 确认驱动已加载后，运行以下命令拍照或录像，并实时预览。                                    
 
-- 拍照
-```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
-```         
+默认采集模式为 **3280×2464 @ 15 fps**。每次运行一条采集命令，按 `Ctrl+C` 退出预览。
 
-- 拍摄视频
-```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
-```  
+**抓图（JPEG）**
 
-- 预览（需接显示器实时预览）
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
-```  
-:::tip
-由于镜像版本差异，某些版本镜像需手动安装 gstreamer1.0，这类情况如果使用上述命令抓图报错，可以去掉 GST_V4L2SRC_MAX_RESOLUTION=3280x2464 前缀，直接抓图即可
-:::
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
+
+**桌面预览（窗口尺寸：820×616）**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
 
 ![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
 
 <div className="armsom-image-caption">armsom-sige7s-raw</div>
-
 
 #### 3.14 MIPI DSI
 

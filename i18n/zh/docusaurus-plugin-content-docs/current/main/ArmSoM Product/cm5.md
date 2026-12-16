@@ -1258,7 +1258,7 @@ armsom@armsom:~$ date
 
 :::caution 注意
 
-**插拔排线前请断电**。J25 和 J12 可同时使用。
+**插拔排线前请断电**。J25 和 J12 可同时使用。J25 请按模组实际 I²C 地址选择 overlay。
 
 :::
 
@@ -1288,8 +1288,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1332,20 +1332,16 @@ gst-inspect-1.0 mpph264enc
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-两款模组共用以下命令。请按实际 I²C 地址（0x10 或 0x1a）选择 overlay。
+开机默认 **3280×2464 @ 15 fps**，可直接采集。切档会重启 3A 服务，请先停止所有采集。
 
-开机默认 3280×2464 @ 15 fps，可直接采集。切档会重启 3A 服务，请先停止所有采集，再任选一条命令。
+| IMX219 | Debian 12 / Ubuntu 22.04 | 预览窗口 |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
-
-用 `armsom-camera-mode --camera imx219 status` 查看当前档位和输出节点。切档后，将下方示例中的 `width`、`height` 和 `framerate` 改为对应值。30 fps 录制 10 秒用 `num-buffers=300`。
-
-旧镜像若限制了采集高度，先在当前终端执行 `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464`。
+用 `armsom-camera-mode --camera imx219 status` 确认档位和视频节点。以下示例使用默认档。切换到 30 fps 时，请将采集尺寸改为所选分辨率，帧率改为 `framerate=30/1`。
 
 **抓图（JPEG）**
 
@@ -1372,6 +1368,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>录制 1920×1080 @ 30 fps 视频（约 10 秒）</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+停止采集后，用 `sudo armsom-camera-mode --camera imx219 reset` 恢复 3280×2464 @ 15 fps，或重启开发板。
+
+<details>
+<summary>旧镜像如何切档？</summary>
+
+若找不到 `armsom-camera-mode`，请更新到配套的 RK3576 系统镜像。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` 只能解除当前终端的采集高度限制。
+
+</details>
 
 <figure className="armsom-doc-figure">
 

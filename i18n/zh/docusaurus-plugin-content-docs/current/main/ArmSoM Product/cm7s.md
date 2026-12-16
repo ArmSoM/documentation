@@ -1054,9 +1054,16 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 下文介绍接线、启用 overlay，以及使用原始命令抓图和预览。这些命令沿用驱动默认的传感器采集分辨率。
 
-CM7s-IO 支持 CAM0 的两通道 IMX219和 CAM1 的四通道 OV13850（[ArmSoM camera-module1](./armsom-camera-module1)）。连接排线前先断电，并确认排线方向。
+CM7s-IO 支持 CAM0 的两通道 IMX219 和 CAM1 的四通道 OV13850（[ArmSoM camera-module1](./armsom-camera-module1)）。连接排线前先断电，并确认排线方向。
 
 ##### 开启摄像头配置
+
+每个 IMX219 接口只启用与模组实际 I²C 地址匹配的一项 overlay。下例使用 `0x10`。
+
+| CAM0 · J25 (IMX219) | I²C4 | Overlay |
+| --- | --- | --- |
+| Raspberry Pi Camera Module 2 | `0x10` | `rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo` |
+| ArmSoM Camera Module 2 | `0x1a` | `rk3588s-armsom-cm7s-io-armsom-cam-m2-imx219-cs0-overlay.dtbo` |
 
 编辑 CM7s 的启动配置：
 
@@ -1064,11 +1071,11 @@ CM7s-IO 支持 CAM0 的两通道 IMX219和 CAM1 的四通道 OV13850（[ArmSoM c
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 
-取消对应行前的 `#` 即为启用，以下配置同时开启两路：
+去掉已连接摄像头对应行开头的 `#`。以下为双摄配置。
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-ov13850-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
 ```
 
 保存后重启：
@@ -1162,7 +1169,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 
 可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。
 
-抓图和预览使用 `3280×2464 @ 15 FPS`，不要将此全分辨率模式设置为 30 FPS。
+默认使用 `3280×2464 @ 15 fps`。在 Debian 12 的 [ArmSoM 相机应用](/advanced-manual/armsom-camera#prepare) 中，还可选择 `1640×1232`、`1920×1080` 或 `640×480`，帧率均为 30 fps。
 
 **抓图（JPEG）：**
 
@@ -1173,6 +1180,14 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
   videoconvert ! jpegenc ! multifilesink location=imx219.jpg
 ```
 
+**录像（H.264 / MP4）**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
+
 **录像（MJPEG / AVI）：**
 
 以下使用 MJPEG 软件编码，ISP 输出为 `1920×1080 @ 15 FPS`，保存为 AVI 文件。
@@ -1181,13 +1196,16 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
-**预览：**
+**桌面预览（窗口尺寸：820×616）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false handle-events=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` 是部分 SDK 镜像提供的模式选择扩展，若不支持可去掉此前缀，按实际节点支持的模式运行。
+`GST_V4L2SRC_MAX_RESOLUTION` 用于提高部分 SDK 镜像中 GStreamer 的分辨率上限。
 
 ##### 两路摄像头同时预览
 

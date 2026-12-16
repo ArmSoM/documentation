@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM 카메라 모듈 2 {#armsom-camera-module-2}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">제품소개</a><a href="#specifications">사양</a><a href="#compatibility">호환 보드</a><a href="#installation">연결 및 사용</a><a href="#purchase-samples">샘플 구매</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">제품소개</a><a href="#specifications">사양</a><a href="#compatibility">호환 보드</a><a href="#installation">연결 및 사용</a><a href="#rk3576-imx219">촬영 모드</a><a href="#purchase-samples">샘플 구매</a></nav>
 
 ## 1. 제품소개 {#product-introduction}
 
@@ -41,21 +41,21 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
 
 ## 3. 호환 보드 {#compatibility}
 
-이 모듈은 IMX219 카메라 포트가 장착된 ArmSoM 보드와 함께 작동합니다. 표에는 보드 설명서에 식별된 커넥터가 나열되어 있습니다. 컴퓨팅 모듈의 경우 캐리어 보드용 소켓과 리본 케이블을 선택합니다.
+보드와 캐리어 보드에 맞는 커넥터를 고르세요. 모듈의 실제 I²C 주소와 일치하는 SDK의 IMX219 오버레이를 선택하세요.
 
-| 보드/캐리어 | IMX219 커넥터 |
-| --- | --- |
-| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25(CAM0, 15핀) |
-| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | CAM0(2차선) |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) |
-| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) |
-| [Sige6](./armsom-sige6#313-mipi-csi) | 보드 전면의 MIPI-CSI0 |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10(MIPI-CSI, 0.5 mm 피치) |
+| 보드 / 캐리어 보드 | IMX219 커넥터 | I²C |
+| --- | --- | --- |
+| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25(CAM0, 15핀) | `0x10` / `0x1a` |
+| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0(2차선) | `0x10` / `0x1a` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) | `0x10` |
+| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) | `0x10` / `0x1a` |
+| [Sige6](./armsom-sige6#313-mipi-csi) | 보드 전면의 MIPI-CSI0 | — |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10(MIPI-CSI, 0.5 mm 피치) | `0x10` |
 
 ## 4. 연결 및 사용 {#installation}
 
 1. 보드의 전원이 꺼진 상태에서 카메라 모듈과 위에 나열된 보드의 카메라 포트 사이에 리본을 연결합니다. 금속 접점을 각 소켓의 접점에 맞춘 다음 두 걸쇠를 모두 닫습니다.
-2. 보드의 전원을 켜고 카메라 설정을 엽니다. 선택 **IMX219** 연결한 포트에 대해 활성화합니다.
+2. 전원을 켜고 위 표에서 해당 보드의 MIPI-CSI 안내를 여세요. Rockchip 보드는 포트당 알맞은 오버레이 하나만 활성화한 뒤 저장하고 재부팅하세요.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
@@ -72,6 +72,27 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
   />
   <figcaption>자유단에 노출된 은색 스트립은 리본 접점입니다.</figcaption>
 </figure>
+
+### RK3576 · 촬영 모드 {#rk3576-imx219}
+
+CM5와 AIM5에서 `armsom-camera-mode`를 포함한 Debian 12 및 Ubuntu 22.04의 데스크톱과 Server 버전 모두 모드를 전환할 수 있습니다. 기본 모드에서는 바로 촬영할 수 있습니다. 전환하기 전에 모든 카메라의 미리보기와 녹화를 중지하세요.
+
+| 해상도 및 프레임 속도 | 화각 | 카메라 한 대의 전환 명령 |
+| --- | --- | --- |
+| **3280×2464 @ 15 fps** (기본값) | 전체 | `sudo armsom-camera-mode 3280x2464` |
+| 1640×1232 @ 30 fps | 전체 | `sudo armsom-camera-mode 1640x1232` |
+| 1920×1080 @ 30 fps | 중앙 크롭 | `sudo armsom-camera-mode 1920x1080` |
+| 640×480 @ 30 fps | 중앙 크롭 | `sudo armsom-camera-mode 640x480` |
+
+AIM5에서 IMX219 두 대를 사용할 때는 `sudo armsom-camera-mode --all 1640x1232`와 같이 두 대의 모드를 함께 바꾸세요.
+
+**현재 모드와 ISP 출력 노드 확인**
+
+```bash
+armsom-camera-mode --camera imx219 status
+```
+
+사진 촬영, 녹화 및 데스크톱 미리보기 예시 [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). Debian 12 데스크톱에서는 [카메라 앱](/advanced-manual/armsom-camera#prepare)에서도 모드를 선택할 수 있습니다.
 
 ## 5. 샘플 구매 {#purchase-samples}
 

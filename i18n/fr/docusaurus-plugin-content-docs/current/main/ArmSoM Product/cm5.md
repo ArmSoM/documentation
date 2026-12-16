@@ -1274,7 +1274,7 @@ Fri Nov 03 2023 10:36:01 UTC
 
 :::caution Attention
 
-**Coupez l’alimentation avant de brancher ou de débrancher la nappe.** J25 et J12 peuvent être utilisés simultanément.
+**Coupez l’alimentation avant de brancher ou de débrancher la nappe.** J25 et J12 peuvent être utilisés simultanément. Pour J25, choisissez l’overlay selon l’adresse I²C réelle du module. Utilisez `raspberrypi-camera-v2` pour `0x10` et `armsom-camera-m2` pour `0x1a`.
 
 :::
 
@@ -1304,8 +1304,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1348,20 +1348,16 @@ La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’ap
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-Les deux modules utilisent les mêmes commandes. Choisissez l’overlay selon l’adresse I²C réelle (0x10 ou 0x1a).
-
 La caméra démarre en 3280×2464 @ 15 fps. Pour changer de mode, arrêtez toutes les captures et exécutez une des commandes ci-dessous. Le changement redémarre le service 3A.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | Fenêtre d’aperçu |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-Vérifiez le mode et le nœud de sortie avec `armsom-camera-mode --camera imx219 status`. Adaptez `width`, `height` et `framerate` des exemples au mode choisi. Pour filmer 10 secondes à 30 fps, utilisez `num-buffers=300`.
-
-Si une ancienne image limite la hauteur de capture, exécutez d’abord `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` dans le même terminal.
+Vérifiez le mode et le nœud vidéo avec `armsom-camera-mode --camera imx219 status`. Les exemples utilisent le mode par défaut. Après un changement, adaptez `width`, `height` et `framerate`.
 
 **Capturer une image JPEG**
 
@@ -1388,6 +1384,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>Enregistrer en 1920×1080 à 30 fps (environ 10 secondes)</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Arrêtez la capture et exécutez `sudo armsom-camera-mode --camera imx219 reset` ou redémarrez la carte pour revenir à 3280×2464 à 15 fps.
+
+<details>
+<summary>Changement de mode sur les anciennes images</summary>
+
+Si `armsom-camera-mode` est absent, installez une image RK3576 qui inclut cet outil. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` augmente uniquement la hauteur maximale dans le terminal actuel.
+
+</details>
 
 <figure className="armsom-doc-figure">
 

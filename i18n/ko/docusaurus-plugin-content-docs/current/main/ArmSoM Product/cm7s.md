@@ -1084,17 +1084,24 @@ CM7s-IO는 CAM0에서 2레인 IMX219 및 4레인 OV13850([ArmSoM 카메라 모�
 
 ##### 카메라 구성 활성화 {#enable-camera-configuration}
 
+각 IMX219 커넥터에서 모듈의 실제 I²C 주소와 일치하는 오버레이 하나만 활성화하세요. 아래 예시에서는 `0x10`을 사용합니다.
+
+| CAM0 · J25 (IMX219) | I²C4 | Overlay |
+| --- | --- | --- |
+| Raspberry Pi Camera Module 2 | `0x10` | `rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo` |
+| ArmSoM Camera Module 2 | `0x1a` | `rk3588s-armsom-cm7s-io-armsom-cam-m2-imx219-cs0-overlay.dtbo` |
+
 CM7s 부팅 구성을 편집합니다:
 
 ```bash
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```
 
-선행 제거 `#` 필수 라인에서. 다음 구성은 두 카메라를 모두 활성화합니다.
+연결된 카메라에 해당하는 줄에서만 맨 앞의 `#`을 지우세요. 아래 예시는 두 포트를 모두 활성화합니다.
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-camera-ov13850-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
 ```
 
 저장하고 재부팅합니다.
@@ -1188,7 +1195,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다.
 
-캡처 및 미리보기 사용 `3280×2464 @ 15 FPS`. 30 FPS에 대해 이 전체 해상도 모드를 구성하지 마십시오.
+기본 모드는 `3280×2464 @ 15 fps`입니다. Debian 12의 [ArmSoM 카메라 앱](/advanced-manual/armsom-camera#prepare)에서는 `1640×1232`, `1920×1080`, `640×480`도 30 fps로 선택할 수 있습니다.
 
 **사진 캡처(JPEG):**
 
@@ -1199,6 +1206,14 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
   videoconvert ! jpegenc ! multifilesink location=imx219.jpg
 ```
 
+**동영상 녹화(H.264 / MP4)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
+
 **비디오 녹화(MJPEG / AVI):**
 
 이 예에서는 MJPEG 소프트웨어 인코딩을 사용합니다. `1920×1080 @ 15 FPS` ISP로 출력하고 AVI 파일로 저장합니다.
@@ -1207,13 +1222,16 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 gst-launch-1.0 -e v4l2src device=/dev/video22 num-buffers=150 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=15/1 ! videoconvert ! jpegenc ! avimux ! filesink location=imx219.avi
 ```
 
-**미리보기:**
+**데스크톱 미리보기(창 크기 820×616)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! ximagesink sync=false handle-events=false
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video22 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false handle-events=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` 일부 SDK 이미지의 모드 선택 확장입니다. 지원하지 않는 경우 생략하고 실제 노드에서 지원하는 모드를 사용한다.
+지원되는 SDK 이미지에서는 `GST_V4L2SRC_MAX_RESOLUTION`으로 GStreamer의 최대 해상도를 높입니다.
 
 ##### 두 카메라를 동시에 미리보기 {#preview-both-cameras-simultaneously}
 

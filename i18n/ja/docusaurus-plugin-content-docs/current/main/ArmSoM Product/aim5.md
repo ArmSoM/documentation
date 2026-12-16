@@ -1152,7 +1152,7 @@ RTC バッテリーは接続したままにし、主電源のみを切断しま�
 
 :::caution 注意
 
-- **ケーブルの抜き差しは必ず電源を切ってから行ってください。** CAM0 と CAM1 のオーバーレイは Raspberry Pi の IMX219 用のみです。
+- **ケーブルの抜き差しは必ず電源を切ってから行ってください。** CAM0 と CAM1 の IMX219 用オーバーレイは `0x10` のみに対応します。
 - CAM2 は 40 ピンヘッダーの `I²C4-M3` とピンを共有します。CAM3 に OV13850 を接続する場合は `PWM2_CH7_M2` を無効にしてください。
 
 :::
@@ -1230,16 +1230,14 @@ gst-inspect-1.0 mpph264enc
 
 2 台の IMX219 は IQ ファイルを共有します。`--all` はすべての IMX219 を同じモードに切り替えます。
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | プレビューサイズ |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` | 640×480 |
 
-`armsom-camera-mode --camera imx219 status` でモードと出力ノードを確認できます。以下の例の `width`、`height`、`framerate` を選択したモードに合わせてください。30 fps で 10 秒間録画するには `num-buffers=300` を指定します。
-
-古いイメージで撮影の高さが制限されている場合は、同じ端末で先に `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` を実行してください。
+`armsom-camera-mode --camera imx219 status` でモードとビデオノードを確認します。以下の例は初期設定用です。切り替えたら `width`、`height`、`framerate` を合わせてください。
 
 **静止画を JPEG で保存**
 
@@ -1266,6 +1264,29 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+
+<details>
+<summary>1920×1080、30 fps で録画（約 10 秒）</summary>
+
+```bash
+sudo armsom-camera-mode --all 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+撮影を停止し、`sudo armsom-camera-mode --all reset` を実行するか、ボードを再起動すると 3280×2464、15 fps に戻ります。
+
+<details>
+<summary>古いイメージでのモード切り替え</summary>
+
+`armsom-camera-mode` がない場合は、ツールを含む RK3576 イメージに更新します。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` は現在の端末で撮影可能な高さの上限だけを変更します。
+
+</details>
 
 ##### CAM2 (J12) / CAM3 (J24) {#aim-io-csi-ov13850-sc132gs}
 

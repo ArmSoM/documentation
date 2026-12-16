@@ -1333,74 +1333,67 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
       <h2>ArmSoM 카메라 애플리케이션</h2>
-      <p>Cheese 또는 guvcview를 사용하여 카메라를 선택하고, 해상도를 전환하고, 미리 보고, 사진을 찍고, 비디오를 녹화하세요. 데스크톱 및 서버 이미지 모두에서 armsom-camera 명령을 사용하면 카메라, 해상도 및 프레임 속도를 선택할 수도 있습니다.</p>
+      <p>Debian 12 데스크톱에서 Cheese 또는 guvcview로 해상도를 변경하고 사진과 동영상을 촬영할 수 있습니다.</p>
     </div>
   </div>
 </a>
 
-아래 지침에서는 배선, 오버레이 활성화, 원본 캡처 및 미리보기 명령 사용을 다룹니다. 이 명령은 기본적으로 드라이버가 선택한 센서 해상도를 사용합니다.
-
 ##### IMX219 카메라 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
 
-[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. 두 모듈 모두 Sony IMX219 센서를 사용합니다.
-
-- [Jeston 시리즈 카메라](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
-
-그림과 같이 imx219 카메라를 개발 보드의 MIPI-CSI 인터페이스에 연결합니다.
+보드 전원을 끈 다음 IMX219를 MIPI-CSI 단자에 연결하세요. [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)을 사용하는 경우 모듈의 I²C 주소가 `0x10`인지 확인하세요.
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
 <div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
 
+현재 SDK에서는 다음 오버레이가 기본으로 활성화됩니다. `/boot/uEnv/uEnvarmsom-sige7s.txt`에서 해당 줄이 `#`으로 시작하면 `#`을 지우고 파일을 저장한 다음 재부팅하세요.
 
-1. 시스템에는 기본적으로 카메라 기능이 꺼져 있습니다. 이 기능을 켜려면 아래 단계에 따라 MIPI-CSI 카메라 오버레이를 활성화해야 합니다.
-```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-Find this part, and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-armsom@armsom:~$ # Save and restart after exiting
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 ```
-2. 카메라 설정을 연 후 먼저 드라이버가 제대로 로딩되고 있는지 확인해 보겠습니다.
+
+**ISP 출력 확인**
+
+`v4l2-ctl` 출력에서 ISP 장치(예시에서는 `/dev/media1`)를 찾으세요. 아래 명령의 `/dev/video11`을 `rkisp_mainpath`에 해당하는 노드로 바꾸세요.
+
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
-[    2.333293] imx219 8-0010: module_facing == front
-[    2.333306] imx219 8-0010: module_name == GEIR180089
-[    2.333316] imx219 8-0010: len_name == LG500627G
-[    2.333334] imx219 8-0010: Looking up VANA-supply from device tree
-[    2.336240] imx219 8-0010: Looking up VDIG-supply from device tree
-[    2.336324] imx219 8-0010: Looking up VDDL-supply from device tree
-[    2.345369] imx219 8-0010: imx219_init_controls666
-[    2.345391] imx219 8-0010: Consider updating driver imx219 to match on endpoints
-[    2.345406] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m01_f_imx219 8-0010:bus type 5
+sudo dmesg | grep -i imx219
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-3. 드라이버가 로드되었는지 확인한 후 다음 명령을 실행하여 사진을 찍거나 비디오를 녹화하십시오.
-- 사진을 찍다
+
+기본 촬영 모드는 **3280×2464 @ 15 fps**입니다. 캡처 명령은 한 번에 하나씩 실행하세요. `Ctrl+C`를 누르면 미리보기가 종료됩니다.
+
+**JPEG 사진 촬영**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
-```         
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
+```
 
-- 영상을 녹화하다
+**H.264 동영상 약 10초 녹화(MP4)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
-```           
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
 
-- 미리보기(실시간 미리보기를 위해서는 모니터가 필요함)
+**데스크톱 미리보기(창 크기: 820×616)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
-```  
-
-:::tip
-
-미러 버전의 차이로 인해 일부 버전에서는 gstreamer1.0을 수동으로 설치해야 합니다. 이러한 경우 위의 명령을 사용하여 이미지를 캡처할 때 오류가 발생하면 GST_V4L2SRC_MAX_RESOLUTION=3280x2464 접두어를 제거하고 이미지를 직접 캡처할 수 있습니다.
-
-:::
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
 
 ![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
 
 <div className="armsom-image-caption">armsom-sige7s-raw</div>
-
-
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 

@@ -1333,74 +1333,67 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
       <h2>ArmSoM Приложения для камеры</h2>
-      <p>Используйте Cheese или guvcview для выбора камеры, переключения разрешения, предварительного просмотра, съемки фотографий и записи видео. Как на настольных, так и на серверных изображениях командаarmom-camera также позволяет выбрать камеру, разрешение и частоту кадров.</p>
+      <p>В графической среде Debian 12 используйте Cheese или guvcview для выбора разрешения, съёмки фотографий и записи видео.</p>
     </div>
   </div>
 </a>
 
-Приведенные ниже инструкции описывают подключение, включение наложения и использование исходных команд захвата и предварительного просмотра. Эти команды используют разрешение сенсора, выбранное драйвером по умолчанию.
-
 ##### Камера IMX219 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
 
-Можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). Оба модуля оснащены сенсором Sony IMX219.
-
-- [Камеры серии Jeston](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
-
-Подключите камеру imx219 к интерфейсу MIPI-CSI платы разработки, как показано на рисунке:
+Отключите питание платы и подключите камеру IMX219 к разъёму MIPI-CSI. При использовании [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2) убедитесь, что адрес модуля на шине I²C — `0x10`.
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-<div className="armsom-image-caption">Armsom-sige7s-mipi-csi</div>
+<div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
 
+В текущем SDK этот оверлей включён по умолчанию. Если строка в файле `/boot/uEnv/uEnvarmsom-sige7s.txt` начинается с `#`, удалите `#`, сохраните файл и перезагрузите плату.
 
-1. По умолчанию в системе функция камеры отключена. Если вы хотите включить его, вам необходимо выполнить следующие действия, чтобы включить наложение камеры MIPI-CSI.
-```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-Find this part, and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-armsom@armsom:~$ # Save and restart after exiting
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 ```
-2. Открыв настройки камеры, давайте сначала проверим, правильно ли загружается драйвер.
+
+**Как найти выход ISP**
+
+Найдите устройство ISP в выводе `v4l2-ctl` (в этом примере `/dev/media1`). В командах ниже замените `/dev/video11` на узел, указанный для `rkisp_mainpath`.
+
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
-[    2.333293] imx219 8-0010: module_facing == front
-[    2.333306] imx219 8-0010: module_name == GEIR180089
-[    2.333316] imx219 8-0010: len_name == LG500627G
-[    2.333334] imx219 8-0010: Looking up VANA-supply from device tree
-[    2.336240] imx219 8-0010: Looking up VDIG-supply from device tree
-[    2.336324] imx219 8-0010: Looking up VDDL-supply from device tree
-[    2.345369] imx219 8-0010: imx219_init_controls666
-[    2.345391] imx219 8-0010: Consider updating driver imx219 to match on endpoints
-[    2.345406] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m01_f_imx219 8-0010:bus type 5
+sudo dmesg | grep -i imx219
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-3. Убедившись, что драйвер загружен, выполните следующую команду, чтобы сделать фотографию или записать видео.
-- сфотографироваться
+
+Режим по умолчанию — **3280×2464 @ 15 fps**. Выполняйте команды захвата по одной. Чтобы закрыть окно предпросмотра, нажмите `Ctrl+C`.
+
+**Снимок в формате JPEG**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
-```         
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
+```
 
-- записать видео
+**Запись видео H.264 в MP4 (около 10 секунд)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
-```           
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
 
-- Предварительный просмотр (для предварительного просмотра в реальном времени требуется монитор)
+**Предпросмотр на рабочем столе (размер окна: 820×616)**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
-```  
-
-:::tip
-
-Из-за различий в зеркальных версиях некоторые версии требуют установки gstreamer1.0 вручную. В этих случаях, если при использовании приведенной выше команды для захвата изображений вы получаете сообщение об ошибке, вы можете удалить префикс GST_V4L2SRC_MAX_RESOLUTION=3280x2464 и напрямую захватывать изображения.
-
-:::
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
 
 ![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
 
-<div className="armsom-image-caption">оружие-sige7s-raw</div>
-
-
+<div className="armsom-image-caption">armsom-sige7s-raw</div>
 
 #### 3.14 MIPI ДСИ {#314-mipi-dsi}
 

@@ -1290,7 +1290,7 @@ Fri Nov 03 2023 10:36:01 UTC
 
 :::caution Achtung
 
-**Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** J25 und J12 können gleichzeitig verwendet werden.
+**Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** J25 und J12 können gleichzeitig verwendet werden. Wählen Sie für J25 das Overlay nach der tatsächlichen I²C-Adresse des Moduls. Für `0x10` wählen Sie `raspberrypi-camera-v2`, für `0x1a` wählen Sie `armsom-camera-m2`.
 
 :::
 
@@ -1320,8 +1320,8 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 
 Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
 
-- J25 · Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 → `armsom-camera-m2 (imx219-cs0)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
 - J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
 - J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
 
@@ -1364,20 +1364,16 @@ Fotos und Videos sind auf Desktop- und Server-Systemen möglich. Die Vorschau er
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-Beide Module verwenden dieselben Befehle. Wählen Sie das Overlay anhand der tatsächlichen I²C-Adresse (0x10 oder 0x1a).
-
 Die Kamera startet mit 3280×2464 @ 15 fps. Zum Wechseln beenden Sie alle Aufnahmen und führen einen der folgenden Befehle aus. Der 3A-Dienst startet dabei neu.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | Vorschaufenster |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
 
-Mit `armsom-camera-mode --camera imx219 status` prüfen Sie Modus und Ausgabegerät. Passen Sie `width`, `height` und `framerate` in den Beispielen an den gewählten Modus an. Für 10 Sekunden bei 30 fps verwenden Sie `num-buffers=300`.
-
-Falls ein älteres System die Aufnahmehöhe begrenzt, führen Sie vorab `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` im selben Terminal aus.
+Prüfen Sie Modus und Videogerät mit `armsom-camera-mode --camera imx219 status`. Die Beispiele verwenden den Standardmodus. Passen Sie nach dem Wechsel `width`, `height` und `framerate` an.
 
 **JPEG-Foto aufnehmen**
 
@@ -1404,6 +1400,28 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>1920×1080 mit 30 fps aufnehmen (ca. 10 Sekunden)</summary>
+
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Beenden Sie die Aufnahme und führen Sie `sudo armsom-camera-mode --camera imx219 reset` aus oder starten Sie das Board neu, um wieder 3280×2464 mit 15 fps zu verwenden.
+
+<details>
+<summary>Moduswechsel bei älteren Images</summary>
+
+Falls `armsom-camera-mode` fehlt, wechseln Sie zu einem RK3576-Image mit diesem Werkzeug. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` erhöht lediglich die maximal zulässige Bildhöhe im aktuellen Terminal.
+
+</details>
 
 <figure className="armsom-doc-figure">
 

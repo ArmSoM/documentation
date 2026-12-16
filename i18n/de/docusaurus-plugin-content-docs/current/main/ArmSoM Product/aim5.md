@@ -1152,7 +1152,7 @@ Lassen Sie die RTC-Batterie angeschlossen und trennen Sie nur die Hauptstromvers
 
 :::caution Achtung
 
-- **Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** Für CAM0 und CAM1 gibt es nur Overlays für das Raspberry Pi IMX219-Modul.
+- **Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** Die IMX219-Overlays für CAM0 und CAM1 unterstützen nur `0x10`.
 - CAM2 teilt sich Pins mit `I²C4-M3` an der 40-poligen Stiftleiste. Bei OV13850 an CAM3 `PWM2_CH7_M2` deaktivieren.
 
 :::
@@ -1230,16 +1230,14 @@ Die Kamera startet mit 3280×2464 @ 15 fps. Zum Wechseln beenden Sie alle Aufnah
 
 Beide IMX219 nutzen dieselbe IQ-Datei. `--all` stellt alle IMX219 auf denselben Modus ein.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | Vorschaufenster |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` | 640×480 |
 
-Mit `armsom-camera-mode --camera imx219 status` prüfen Sie Modus und Ausgabegerät. Passen Sie `width`, `height` und `framerate` in den Beispielen an den gewählten Modus an. Für 10 Sekunden bei 30 fps verwenden Sie `num-buffers=300`.
-
-Falls ein älteres System die Aufnahmehöhe begrenzt, führen Sie vorab `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` im selben Terminal aus.
+Prüfen Sie Modus und Videogerät mit `armsom-camera-mode --camera imx219 status`. Die Beispiele verwenden den Standardmodus. Passen Sie nach dem Wechsel `width`, `height` und `framerate` an.
 
 **JPEG-Foto aufnehmen**
 
@@ -1266,6 +1264,29 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+
+<details>
+<summary>1920×1080 mit 30 fps aufnehmen (ca. 10 Sekunden)</summary>
+
+```bash
+sudo armsom-camera-mode --all 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Beenden Sie die Aufnahme und führen Sie `sudo armsom-camera-mode --all reset` aus oder starten Sie das Board neu, um wieder 3280×2464 mit 15 fps zu verwenden.
+
+<details>
+<summary>Moduswechsel bei älteren Images</summary>
+
+Falls `armsom-camera-mode` fehlt, wechseln Sie zu einem RK3576-Image mit diesem Werkzeug. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` erhöht lediglich die maximal zulässige Bildhöhe im aktuellen Terminal.
+
+</details>
 
 ##### CAM2 (J12) / CAM3 (J24) {#aim-io-csi-ov13850-sc132gs}
 

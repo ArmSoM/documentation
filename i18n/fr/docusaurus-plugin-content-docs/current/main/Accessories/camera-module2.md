@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM Module caméra 2 {#armsom-camera-module-2}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Présentation du produit</a><a href="#specifications">Spécifications</a><a href="#compatibility">Cartes compatibles</a><a href="#installation">Connexion et utilisation</a><a href="#purchase-samples">Acheter des échantillons</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Présentation du produit</a><a href="#specifications">Spécifications</a><a href="#compatibility">Cartes compatibles</a><a href="#installation">Connexion et utilisation</a><a href="#rk3576-imx219">Modes de capture</a><a href="#purchase-samples">Acheter des échantillons</a></nav>
 
 ## 1. Présentation du produit {#product-introduction}
 
@@ -41,21 +41,21 @@ Les fréquences d'images disponibles dépendent de la résolution et du pilote d
 
 ## 3. Cartes compatibles {#compatibility}
 
-Le module fonctionne avec les cartes ArmSoM équipées d'un port caméra IMX219. Le tableau répertorie les connecteurs identifiés dans les manuels de la carte. Pour un module de calcul, sélectionnez le socket et le câble plat pour sa carte de support.
+Choisissez le connecteur de la carte et de son support. Vérifiez que l’adresse I²C du module correspond à celle de l’overlay IMX219 du SDK.
 
-| Planche / carte porteuse | Connecteur IMX219 |
-| --- | --- |
-| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, broche 15) |
-| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | CAM0 (deux voies) |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) |
-| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) |
-| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 au recto du tableau |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pas) |
+| Carte / carte porteuse | Connecteur IMX219 | I²C |
+| --- | --- | --- |
+| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, broche 15) | `0x10` / `0x1a` |
+| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (deux voies) | `0x10` / `0x1a` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` |
+| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` / `0x1a` |
+| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 au recto du tableau | — |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pas) | `0x10` |
 
 ## 4. Connexion et utilisation {#installation}
 
 1. La carte étant hors tension, connectez le ruban entre le module de caméra et le port de caméra de la carte répertorié ci-dessus. Alignez les contacts métalliques avec les contacts de chaque prise, puis fermez les deux loquets.
-2. Allumez la carte et ouvrez les paramètres de la caméra. Sélectionnez **IMX219** pour le port que vous avez connecté et activez-le.
+2. Mettez la carte sous tension et suivez le lien MIPI-CSI du tableau. Sur les cartes Rockchip, activez un seul overlay compatible par connecteur, enregistrez et redémarrez.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
@@ -72,6 +72,27 @@ Le module fonctionne avec les cartes ArmSoM équipées d'un port caméra IMX219.
   />
   <figcaption>Les bandes d'argent exposées à l'extrémité libre sont les contacts du ruban.</figcaption>
 </figure>
+
+### RK3576 · Modes de capture {#rk3576-imx219}
+
+Sur CM5 et AIM5, les images de Debian 12 et Ubuntu 22.04 avec `armsom-camera-mode` permettent de changer de mode sur les éditions Desktop et Server. Vous pouvez utiliser le mode par défaut dès le démarrage. Arrêtez les aperçus et les enregistrements de toutes les caméras avant de changer de mode.
+
+| Résolution et cadence | Champ de vision | Commande pour une caméra |
+| --- | --- | --- |
+| **3280×2464 @ 15 fps** (par défaut) | Complet | `sudo armsom-camera-mode 3280x2464` |
+| 1640×1232 @ 30 fps | Complet | `sudo armsom-camera-mode 1640x1232` |
+| 1920×1080 @ 30 fps | Recadrage central | `sudo armsom-camera-mode 1920x1080` |
+| 640×480 @ 30 fps | Recadrage central | `sudo armsom-camera-mode 640x480` |
+
+Si vous utilisez deux IMX219 sur AIM5, changez leur mode ensemble, par exemple avec `sudo armsom-camera-mode --all 1640x1232`.
+
+**Vérifier le mode et le nœud de sortie de l’ISP**
+
+```bash
+armsom-camera-mode --camera imx219 status
+```
+
+Exemples de prise de vue, d’enregistrement et d’aperçu sur le bureau pour [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). Sous Debian 12, vous pouvez également choisir le mode dans l’[application caméra](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Acheter des échantillons {#purchase-samples}
 

@@ -1791,19 +1791,14 @@ armsom@armsom:~$ sudo poweroff
 
 ##### Порты камеры и накладки {#aim-io-camera-ports-and-overlays}
 
-AIM5 и AIM7 используют одни и те же физические порты и модули камер. Адреса I2C и полные имена файлов ниже являются примерами AIM7; AIM5 использует собственный префикс и конфигурацию загрузки:
-
-| Модуль | Конфигурация загрузки | Префикс наложения камеры |
-| --- | --- | --- |
-| AIM5 | `/boot/uEnv/uEnvarmsom-aim5-io.txt` | `rk3576-armsom-aim5-camera-` |
-| AIM7 | `/boot/uEnv/uEnvarmsom-aim7-io.txt` | `rk3588-armsom-aim7-camera-` |
-
-Перед подключением ленточных кабелей выключите питание и проверьте их ориентацию.
+Перед подключением ленточных кабелей выключите питание и проверьте их ориентацию. Для каждого разъёма IMX219 включите только один оверлей, соответствующий фактическому адресу модуля на шине I²C. В примере используется `0x10`.
 
 | Порт | Ссылка на оператора связи | Камера | I2C адрес | Наложение имени файла |
 | --- | --- | --- | --- | --- |
-| CAM0 | J13 | IMX219 | `2-0010` | `rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo` |
-| CAM1 | J49 | IMX219 | `4-0010` | `rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo` |
+| CAM0 | J13 | Raspberry Pi Camera Module 2 | I²C2 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo` |
+| CAM0 | J13 | ArmSoM Camera Module 2 | I²C2 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo` |
+| CAM1 | J49 | Raspberry Pi Camera Module 2 | I²C4 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo` |
+| CAM1 | J49 | ArmSoM Camera Module 2 | I²C4 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo` |
 | CAM2 | J12 | OV13850 | `3-0010` | `rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo` |
 | CAM3 | J24 | OV13850 | `6-0010` | `rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo` |
 
@@ -1813,19 +1808,17 @@ AIM5 и AIM7 используют одни и те же физические п�
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```
 
-Включите только линии для подключенных камер. Следующая конфигурация включает все четыре:
+Уберите начальный символ `#` только в строках подключённых камер. В примере включены все четыре порта.
 
 ```ini
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs0-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-imx219-cs1-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
 dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
 ```
 
 :::tip
-
-Для AIM5 замените `rk3588-armsom-aim7-camera-` в именах файлов выше с помощью `rk3576-armsom-aim5-camera-` и отредактируйте его файл uEnv AIM5. Удалить ведущие `#` чтобы включить линию. Для первоначальной проверки проводки включайте по одной камере за раз, прежде чем объединять порты по мере необходимости. Если в старом образе эти файлы отсутствуют, обновите пакет ядра для вашего модуля.
-
+Для AIM5 см. [список оверлеев AIM5](/armsom-aim5#aim-io-9-mipi-csi).
 :::
 
 Сохраните и перезагрузите:
@@ -1918,7 +1911,7 @@ gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,h
 
 Можно использовать [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). Оба модуля оснащены сенсором Sony IMX219.
 
-Захват, запись и предварительный просмотр использования `3280×2464`. Режим полного разрешения поддерживает 15 FPS.
+По умолчанию используется режим `3280×2464 @ 15 fps`. В Debian 12 [приложение камеры ArmSoM](/advanced-manual/armsom-camera#prepare) также поддерживает `1640×1232`, `1920×1080` и `640×480` при 30 кадрах/с.
 
 **Сделайте снимок (JPEG):**
 
@@ -1933,16 +1926,21 @@ GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **Записать видео:**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 io-mode=4 ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video53 num-buffers=300 io-mode=4 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
-**Предварительный просмотр:**
+**Предпросмотр на рабочем столе (размер окна 820×616)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! videoconvert ! autovideosink
+GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video53 ! \
+  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+  videoscale ! video/x-raw,width=820,height=616 ! \
+  videoconvert ! ximagesink sync=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` выбирает режимы камеры на некоторых изображениях SDK. Если ваше изображение не поддерживает это расширение, опустите префикс и используйте поддерживаемое разрешение и частоту кадров.
+В совместимых образах SDK переменная `GST_V4L2SRC_MAX_RESOLUTION` повышает предельное разрешение GStreamer.
 
 ##### Предварительный просмотр четырех камер одновременно {#aim-io-preview-four-cameras-simultaneously}
 

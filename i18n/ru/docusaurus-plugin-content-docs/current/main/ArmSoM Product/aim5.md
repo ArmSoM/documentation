@@ -1152,7 +1152,7 @@ armsom@armsom:~$ sudo poweroff
 
 :::caution Внимание
 
-- **Отключите питание перед подключением или отсоединением шлейфа.** Для CAM0 и CAM1 доступны оверлеи только для Raspberry Pi IMX219.
+- **Отключите питание перед подключением или отсоединением шлейфа.** Оверлеи IMX219 для CAM0 и CAM1 поддерживают только `0x10`.
 - CAM2 использует те же контакты 40-контактного разъёма, что и `I²C4-M3`. При подключении OV13850 к CAM3 отключите `PWM2_CH7_M2`.
 
 :::
@@ -1230,16 +1230,14 @@ gst-inspect-1.0 mpph264enc
 
 Два датчика IMX219 используют общий файл IQ. Параметр `--all` переключает все IMX219 в один режим.
 
-| IMX219 | Debian 12 / Ubuntu 22.04 |
-| --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` |
+| IMX219 | Debian 12 / Ubuntu 22.04 | Окно предпросмотра |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` | 640×480 |
 
-Проверьте режим и узел вывода командой `armsom-camera-mode --camera imx219 status`. Задайте в примерах `width`, `height` и `framerate` для выбранного режима. Для записи 10 секунд при 30 кадрах/с укажите `num-buffers=300`.
-
-Если в старом образе ограничена высота кадра, сначала выполните `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` в том же терминале.
+Проверьте режим и видеоустройство командой `armsom-camera-mode --camera imx219 status`. Примеры приведены для режима по умолчанию. После переключения измените `width`, `height` и `framerate`.
 
 **Снимок в формате JPEG**
 
@@ -1266,6 +1264,29 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+
+<details>
+<summary>Запись 1920×1080 при 30 fps (около 10 секунд)</summary>
+
+```bash
+sudo armsom-camera-mode --all 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Остановите съёмку и выполните `sudo armsom-camera-mode --all reset` или перезагрузите плату для возврата к 3280×2464 при 15 fps.
+
+<details>
+<summary>Смена режима в старых образах</summary>
+
+Если нет `armsom-camera-mode`, обновите систему до образа RK3576 с этой утилитой. Команда `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` только увеличивает ограничение высоты кадра в текущем терминале.
+
+</details>
 
 ##### CAM2 (J12) / CAM3 (J24) {#aim-io-csi-ov13850-sc132gs}
 

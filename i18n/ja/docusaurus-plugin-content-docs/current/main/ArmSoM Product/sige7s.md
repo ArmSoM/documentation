@@ -1333,74 +1333,67 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
     <div className="icon" aria-hidden="true"><i>📷</i></div>
     <div className="content">
       <h2>ArmSoM カメラアプリケーション</h2>
-      <p>Cheese または guvcview を使用して、カメラの選択、解像度の切り替え、プレビュー、写真の撮影、ビデオの録画を行います。デスクトップ イメージとサーバー イメージの両方で、armsom-camera コマンドを使用すると、カメラ、解像度、およびフレーム レートを選択することもできます。</p>
+      <p>Debian 12 デスクトップで Cheese または guvcview を使って解像度を変更し、静止画や動画を撮影できます。</p>
     </div>
   </div>
 </a>
 
-以下の手順では、配線、オーバーレイの有効化、元のキャプチャおよびプレビュー コマンドの使用について説明します。これらのコマンドは、デフォルトでドライバーによって選択されたセンサー解像度を使用します。
-
 ##### IMX219 カメラ {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
 
-[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。どちらのモジュールも Sony IMX219 センサーを搭載しています。
-
-- [Jeston シリーズのカメラ](https://detail.tmall.com/item.htm?id=608399452891&mi_id=0000IWXv5BQA8CjV7BPN3wY4S6TqJ9YA0VQI9c6gTQmF-Vw&spm=tbpc.boughtlist.suborder_itemtitle.1.39fc2e8dNHksy1&skuId=4513040438631)
-
-図に示すように、imx219 カメラを開発ボードの MIPI-CSI インターフェイスに接続します。
+ボードの電源を切ってから、IMX219 を MIPI-CSI 端子に接続してください。[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使う場合は、モジュールの I²C アドレスが `0x10` であることを確認してください。
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
 <div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
 
+現行の SDK では以下のオーバーレイが標準で有効です。`/boot/uEnv/uEnvarmsom-sige7s.txt` の該当行の先頭に `#` がある場合は、`#` を削除して保存し、再起動してください。
 
-1. システムのカメラ機能はデフォルトでオフになっています。オンにしたい場合は、以下の手順に従ってMIPI-CSI カメラ オーバーレイを有効にする必要があります。
-```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-Find this part, and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-camera-imx219-overlay.dtbo
-armsom@armsom:~$ # Save and restart after exiting
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 ```
-2. カメラの設定を開いたら、まずドライバーが正しく読み込まれているかどうかを確認しましょう。
+
+**ISP 出力の確認**
+
+`v4l2-ctl` の出力で ISP デバイス（例では `/dev/media1`）を確認します。以下の `/dev/video11` は `rkisp_mainpath` に対応するノードに置き換えてください。
+
 ```bash
-armsom@armsom:~$ sudo dmesg | grep imx219
-[    2.045457] platform csi2-dphy0: Fixed dependency cycle(s) with /i2c@feca0000/imx219@10
-[    2.333293] imx219 8-0010: module_facing == front
-[    2.333306] imx219 8-0010: module_name == GEIR180089
-[    2.333316] imx219 8-0010: len_name == LG500627G
-[    2.333334] imx219 8-0010: Looking up VANA-supply from device tree
-[    2.336240] imx219 8-0010: Looking up VDIG-supply from device tree
-[    2.336324] imx219 8-0010: Looking up VDDL-supply from device tree
-[    2.345369] imx219 8-0010: imx219_init_controls666
-[    2.345391] imx219 8-0010: Consider updating driver imx219 to match on endpoints
-[    2.345406] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m01_f_imx219 8-0010:bus type 5
+sudo dmesg | grep -i imx219
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
-3. ドライバーがロードされていることを確認したら、次のコマンドを実行して写真を撮るかビデオを録画します。
-- 写真を撮る
+
+既定の撮影モードは **3280×2464 @ 15 fps** です。撮影コマンドは 1 つずつ実行してください。`Ctrl+C` でプレビューを終了します。
+
+**静止画を JPEG で保存**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw,format=NV12,width=3280,height=2464 ! jpegenc ! multifilesink location=photo.jpg
-```         
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
+```
 
-- ビデオを録画する
+**H.264 動画を約 10 秒間録画（MP4）**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src num-buffers=512 device=/dev/video11 io-mode=4 ! videoconvert ! video/x-raw, format=NV12, width=1920, height=1080, framerate=30/1 ! tee name=t ! queue ! mpph264enc ! queue ! h264parse ! mpegtsmux ! filesink location=/tmp/video.mp4
-```           
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+```
 
-- プレビュー (リアルタイム プレビューにはモニターが必要)
+**デスクトップでプレビュー（ウィンドウサイズ：820×616）**
+
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=3280,height=2464, framerate=30/1 ! xvimagesink
-```  
-
-:::tip
-
-ミラーバージョンの違いにより、一部のバージョンでは gstreamer1.0 を手動でインストールする必要があります。このような場合、上記のコマンドを使用してイメージをキャプチャするときにエラーが発生した場合は、GST_V4L2SRC_MAX_RESOLUTION=3280x2464 プレフィックスを削除して、イメージを直接キャプチャできます。
-
-:::
+GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
 
 ![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
 
 <div className="armsom-image-caption">armsom-sige7s-raw</div>
-
-
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 
