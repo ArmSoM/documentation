@@ -1144,7 +1144,9 @@ Lassen Sie die RTC-Batterie angeschlossen und trennen Sie nur die Hauptstromvers
 | Anschluss | Kameramodul | Sensorauflösung und Bildrate | CIF-Brücke |
 | --- | --- | --- | --- |
 | CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
+| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
 | CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds3` |
 | CAM2 (J12) | [SC132GS (DC132, Farbe)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds3` |
 | CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds` |
@@ -1152,7 +1154,7 @@ Lassen Sie die RTC-Batterie angeschlossen und trennen Sie nur die Hauptstromvers
 
 :::caution Achtung
 
-- **Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** Die IMX219-Overlays für CAM0 und CAM1 unterstützen nur `0x10`.
+- **Vor dem Ein- oder Ausstecken des Flachbandkabels die Stromversorgung trennen.** Wählen Sie das Overlay anhand der tatsächlichen I²C-Adresse des IMX219.
 - CAM2 teilt sich Pins mit `I²C4-M3` an der 40-poligen Stiftleiste. Bei OV13850 an CAM3 `PWM2_CH7_M2` deaktivieren.
 
 :::
@@ -1169,10 +1171,16 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 
 ```ini
 # CAM0 (J13)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs1-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs2-overlay.dtbo
@@ -1205,15 +1213,13 @@ sudo systemctl start rkaiq_3A.service
 <span id="aim-io-basic-commands-and-tools" className="armsom-section-anchor" />
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>Kamerawerkzeuge bei Bedarf installieren</summary>
 
-Falls die Werkzeuge fehlen, [prüfen Sie die APT-Paketquellen](/getting-start/apt-update#fresh-image-apt) und installieren Sie die folgenden Pakete. Die Videoaufnahme verwendet das mit dem SDK gelieferte Rockchip-MPP-Plugin.
+Falls `gst-launch-1.0` fehlt, führen Sie die folgenden Befehle aus.
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>
@@ -1222,9 +1228,9 @@ Fotos und Videos sind auf Desktop- und Server-Systemen möglich. Die Vorschau er
 
 ##### CAM0 (J13) / CAM1 (J49) {#aim-io-csi-imx219}
 
-###### IMX219 · Raspberry Pi Camera Module 2 {#aim-io-imx219-camera}
+###### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#aim-io-imx219-camera}
 
-[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
 Die Kamera startet mit 3280×2464 @ 15 fps. Zum Wechseln beenden Sie alle Aufnahmen und führen einen der folgenden Befehle aus. Der 3A-Dienst startet dabei neu.
 

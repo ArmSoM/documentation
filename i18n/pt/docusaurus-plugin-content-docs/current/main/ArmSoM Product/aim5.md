@@ -1144,7 +1144,9 @@ Deixe a bateria RTC conectada e desconecte apenas a alimentação principal. Lig
 | Porta | Módulo de câmera | Resolução e taxa de quadros do sensor | Ponte CIF |
 | --- | --- | --- | --- |
 | CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
+| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
 | CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds3` |
 | CAM2 (J12) | [SC132GS (DC132, colorido)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds3` |
 | CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds` |
@@ -1152,7 +1154,7 @@ Deixe a bateria RTC conectada e desconecte apenas a alimentação principal. Lig
 
 :::caution Atenção
 
-- **Desligue a alimentação antes de conectar ou remover o cabo flat.** Os overlays IMX219 de CAM0 e CAM1 aceitam apenas `0x10`.
+- **Desligue a alimentação antes de conectar ou remover o cabo flat.** Selecione o overlay conforme o endereço I²C real do IMX219.
 - CAM2 compartilha pinos com `I²C4-M3` no conector de 40 pinos. Desative `PWM2_CH7_M2` ao usar a OV13850 em CAM3.
 
 :::
@@ -1169,10 +1171,16 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 
 ```ini
 # CAM0 (J13)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs1-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs2-overlay.dtbo
@@ -1205,15 +1213,13 @@ sudo systemctl start rkaiq_3A.service
 <span id="aim-io-basic-commands-and-tools" className="armsom-section-anchor" />
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>Instalar as ferramentas de captura se necessário</summary>
 
-Se faltarem ferramentas, [verifique os repositórios do APT](/getting-start/apt-update#fresh-image-apt) e instale os pacotes abaixo. A gravação usa o plugin Rockchip MPP incluído no SDK.
+Se o sistema não encontrar `gst-launch-1.0`, execute os comandos abaixo.
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>
@@ -1222,9 +1228,9 @@ gst-inspect-1.0 mpph264enc
 
 ##### CAM0 (J13) / CAM1 (J49) {#aim-io-csi-imx219}
 
-###### IMX219 · Raspberry Pi Camera Module 2 {#aim-io-imx219-camera}
+###### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#aim-io-imx219-camera}
 
-[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
 A câmera inicia em 3280×2464 @ 15 fps. Para mudar o modo, pare todas as capturas e execute um dos comandos abaixo. A mudança reinicia o serviço 3A.
 

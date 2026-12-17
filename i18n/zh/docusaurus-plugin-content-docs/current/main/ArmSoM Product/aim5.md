@@ -1120,7 +1120,9 @@ armsom@armsom:~$ sudo poweroff
 | 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 | CIF 桥接设备 |
 | --- | --- | --- | --- |
 | CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-摄像头) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
+| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-摄像头) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds1` |
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-摄像头) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-摄像头) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
 | CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-摄像头) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds3` |
 | CAM2 (J12) | [SC132GS（DC132 彩色版）](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds3` |
 | CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-摄像头) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds` |
@@ -1128,7 +1130,7 @@ armsom@armsom:~$ sudo poweroff
 
 :::caution 注意
 
-- **插拔排线前请断电**。CAM0、CAM1 的 IMX219 overlay 仅支持 `0x10`。
+- **插拔排线前请断电**。按 IMX219 的实际 I²C 地址选 overlay。
 - CAM2 与 40-Pin 的 `I²C4-M3` 共用引脚。CAM3 接 OV13850 时关闭 `PWM2_CH7_M2`。
 
 :::
@@ -1145,10 +1147,16 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 
 ```ini
 # CAM0 (J13)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs1-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs2-overlay.dtbo
@@ -1181,15 +1189,13 @@ sudo systemctl start rkaiq_3A.service
 <span id="aim-io-基础命令与工具" className="armsom-section-anchor" />
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>安装相机工具（按需）</summary>
 
-如果缺少工具，请先[检查 APT 软件源](/getting-start/apt-update#fresh-image-apt)，再按需安装以下软件包。录像使用 SDK 镜像自带的 Rockchip MPP 编码插件。
+如果提示找不到 `gst-launch-1.0`，请执行以下命令。
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>
@@ -1198,9 +1204,9 @@ gst-inspect-1.0 mpph264enc
 
 ##### CAM0 (J13) / CAM1 (J49) {#aim-io-csi-imx219}
 
-###### IMX219 · Raspberry Pi Camera Module 2 {#aim-io-imx219-摄像头}
+###### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#aim-io-imx219-摄像头}
 
-[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
 开机默认 **3280×2464 @ 15 fps**，可直接采集。切档会重启 3A 服务，请先停止所有采集。
 

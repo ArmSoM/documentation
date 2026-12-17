@@ -1373,15 +1373,13 @@ sudo systemctl start rkaiq_3A.service
 ```
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>Установка утилит для камеры при необходимости</summary>
 
-Если утилиты отсутствуют, [проверьте источники пакетов APT](/getting-start/apt-update#fresh-image-apt) и установите перечисленные ниже пакеты. Для записи видео используется плагин Rockchip MPP из комплекта SDK.
+Если система не находит `gst-launch-1.0`, выполните следующие команды.
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>

@@ -1343,15 +1343,13 @@ sudo systemctl start rkaiq_3A.service
 <span id="cm5-io-install-gst-launch-10" className="armsom-section-anchor" />
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>カメラ用ツールのインストール（必要な場合）</summary>
 
-ツールがない場合は、[APT のパッケージソースを確認](/getting-start/apt-update#fresh-image-apt)し、以下のパッケージをインストールします。録画には SDK 付属の Rockchip MPP プラグインを使用します。
+`gst-launch-1.0` が見つからない場合は、次のコマンドを実行してください。
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>

@@ -1355,15 +1355,13 @@ sudo systemctl start rkaiq_3A.service
 ```
 
 <details>
-<summary>Debian 12 / Ubuntu 22.04 · GStreamer · V4L2 · Rockchip MPP</summary>
+<summary>Install camera tools if needed</summary>
 
-If the tools are missing, [check the APT sources](/getting-start/apt-update#fresh-image-apt) and install the packages below. Recording uses the Rockchip MPP plugin supplied with the SDK.
+Run these commands if `gst-launch-1.0` is missing.
 
 ```bash
-sudo apt update
-sudo apt install -y v4l-utils gstreamer1.0-tools gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-gst-inspect-1.0 mpph264enc
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
 </details>
