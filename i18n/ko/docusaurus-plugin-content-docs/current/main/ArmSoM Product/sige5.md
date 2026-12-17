@@ -1326,12 +1326,12 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 #### MIPI-CSI {#sige-manual-mipi-csi}
 
-| 포트 | 카메라 모듈 | 센서 해상도 및 프레임 속도 | CIF 브리지 |
-| --- | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds1` |
-| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds1` |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds3` |
-| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds3` |
+| 포트 | 카메라 모듈 | 센서 해상도 및 프레임 속도 |
+| --- | --- | --- |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 주의
 
@@ -1358,22 +1358,35 @@ sudo nano /boot/uEnv/uEnvarmsom-sige5.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs1-overlay.dtbo
 ```
 
-**그래픽 메뉴 · ArmSoM OS 전용(맞춤형 Debian 12)**
+**그래픽 메뉴 · ArmSoM OS 전용**
 
 터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
 
 어느 방법을 사용하든 설정을 저장한 후 `sudo reboot`를 실행합니다. 오버레이가 없으면 보드에 맞는 커널과 디바이스 트리 파일을 업데이트하세요.
 
-**ISP 출력 확인**
+<span id="camera-list" className="armsom-section-anchor" />
 
-표의 CIF 이름으로 `/dev/media1`을 확인하고 아래의 `/dev/video11`을 `rkisp_mainpath`가 반환한 노드로 바꾸세요.
+**카메라 및 비디오 노드 확인**
 
 ```bash
-v4l2-ctl --list-devices
-media-ctl -d /dev/media1 -p
-media-ctl -d /dev/media1 -e rkisp_mainpath
-sudo systemctl start rkaiq_3A.service
+armsom-camera list
 ```
+
+<details>
+<summary>출력 예시</summary>
+
+```text
+ov13850-m00  OV13850  J12  /dev/video31  /dev/v4l-subdev2
+  2112x1568 @ 30 fps  (default 30 fps)
+  4224x3136 @ 7.5 fps
+sc132gs-m01  SC132GS  J25  /dev/video22  /dev/v4l-subdev7
+  1080x1280 @ 15, 25, 30, 60, 120 fps  (default 60 fps)
+  ISP scale (preview/photo/video only): 540x640@30, 540x640@60
+```
+
+</details>
+
+모델명과 커넥터 번호로 `/dev/videoN`을 찾아 아래 명령의 비디오 노드를 바꾸세요. 같은 모델을 두 대 연결했다면 모델명 대신 `list`에 나온 ID 또는 비디오 노드를 사용하세요.
 
 <details>
 <summary>카메라 도구 설치(필요한 경우)</summary>
@@ -1387,18 +1400,22 @@ sudo apt-get install gstreamer1.0*
 
 </details>
 
-사진과 동영상은 데스크톱과 Server 버전에서 모두 촬영할 수 있습니다. 미리보기는 데스크톱에서만 가능하며 `Ctrl+C`로 종료합니다. [ArmSoM 카메라 애플리케이션](/advanced-manual/armsom-camera)
+데스크톱과 Server 버전 모두 사진과 동영상을 촬영할 수 있습니다. 미리보기는 데스크톱에서만 가능하며 `Ctrl+C`로 종료합니다. 모드를 변경하기 전에 모든 촬영과 미리보기를 중지하세요.
 
 ##### ArmSoM Camera Module 1 (OV13850) {#sige-manual-using-armsom-camera-module1}
 
-[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+[ArmSoM Camera Module 1](/armsom-camera-module1)
+
+**부팅 시 기본값 · 2112×1568 @ 30 fps**
+
+자동 노출로 프레임 속도가 낮아지면 같은 프레임 수를 녹화하는 데 더 오래 걸릴 수 있습니다.
 
 <span id="sige-manual-capture-images-using-v4l2-ctl" className="armsom-section-anchor" />
 
 **JPEG 사진 촬영**
 
 ```bash
-gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+gst-launch-1.0 -q v4l2src device=/dev/video31 io-mode=mmap num-buffers=60 ! \
     video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
     videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
     jpegenc quality=95 ! multifilesink location=ov13850.jpg
@@ -1406,10 +1423,10 @@ gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
 
 <span id="sige-manual-record-video-using-gst-launch-10" className="armsom-section-anchor" />
 
-**H.264 동영상 약 10초 녹화(MP4)**
+**H.264 동영상 녹화(MP4, 300프레임)**
 
 ```bash
-gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+gst-launch-1.0 -e v4l2src device=/dev/video31 io-mode=mmap num-buffers=300 ! \
     video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
     mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
 ```
@@ -1417,11 +1434,55 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
 **데스크톱 미리보기(창 크기: 1056×784)**
 
 ```bash
-gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+gst-launch-1.0 v4l2src device=/dev/video31 io-mode=mmap ! \
     video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
     videoscale ! video/x-raw,width=1056,height=784 ! \
     videoconvert ! ximagesink sync=false
 ```
+
+<details>
+<summary>모드 변경 4224×3136 @ 7.5 fps</summary>
+
+OV13850 두 대를 활성화하면 기본 모드를 사용하세요.
+
+```bash
+sudo armsom-camera set --camera ov13850 --size 4224x3136 --fps 7.5
+armsom-camera status --camera ov13850
+```
+
+**JPEG 사진 촬영**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 -q v4l2src device=/dev/video31 io-mode=mmap num-buffers=15 ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850-full.jpg
+```
+
+**H.264 동영상 약 10초 녹화(MP4)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 -e v4l2src device=/dev/video31 io-mode=mmap num-buffers=75 ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    mpph264enc level=52 ! h264parse ! mp4mux ! filesink location=ov13850-full.mp4
+```
+
+**데스크톱 미리보기(창 크기: 1056×784)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 v4l2src device=/dev/video31 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+**기본 모드 복원**
+
+```bash
+sudo armsom-camera reset --camera ov13850
+```
+
+</details>
 
 <figure className="armsom-doc-figure">
 
@@ -1432,25 +1493,12 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
 
 ##### SC132GS (DC132) {#sige-manual-sc132gs}
 
-다섯 가지 프레임 속도에 하나의 ISP39 IQ 파일을 사용합니다. 120 fps를 사용하려면 커널과 오버레이가 300 MHz와 600 MHz를 모두 지원해야 합니다.
-
-**앱에서 프레임 속도 선택하기(Debian 12)**
-
-촬영을 중지하고 `--fps`를 15, 25, 30, 60 또는 120으로 설정하세요. 기본값은 60 fps입니다.
-
-```bash
-armsom-camera list
-armsom-camera video --camera sc132gs --size 1080x1280 --fps 120 --duration 10 -o sc132gs-120.mp4
-```
-
-**GStreamer로 촬영하기(Debian 12 / Ubuntu 22.04)**
-
-SC132GS를 활성화하면 부팅 시 기본값은 1080×1280, 60 fps입니다. 아래 명령을 바로 실행할 수 있습니다.
+**부팅 시 기본값 · 1080×1280 @ 60 fps**
 
 **JPEG 사진 촬영**
 
 ```bash
-gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=120 ! \
+gst-launch-1.0 -q v4l2src device=/dev/video22 io-mode=mmap num-buffers=120 ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
     videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
     jpegenc quality=95 ! multifilesink location=sc132gs.jpg
@@ -1459,7 +1507,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=120 ! \
 **H.264 동영상 약 10초 녹화(MP4)**
 
 ```bash
-gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
+gst-launch-1.0 -e v4l2src device=/dev/video22 io-mode=mmap num-buffers=600 ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
     identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
     mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
@@ -1468,56 +1516,66 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
 **데스크톱 미리보기(창 크기: 756×896)**
 
 ```bash
-gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+gst-launch-1.0 v4l2src device=/dev/video22 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
     videoscale ! video/x-raw,width=756,height=896 ! \
     videoconvert ! ximagesink sync=false
 ```
 
 <details>
-<summary>프레임 속도 변경(120 fps 예시)</summary>
+<summary>모드 변경 1080×1280 @ 120 fps</summary>
 
-먼저 모든 촬영을 중지하세요. 전환 시 3A 서비스가 다시 시작됩니다. 15, 25, 30 fps에서는 SC132GS를 한 대만 활성화하세요. `120`을 원하는 프레임 속도로 바꾸세요.
-
-SC132GS 두 대를 사용할 때는 `grep -H sc132gs /sys/class/video4linux/v4l-subdev*/name`으로 센서 노드를 확인하세요. 전환, 조회, 초기화 시 `armsom-camera-mode` 뒤에 `--device /dev/v4l-subdev2`를 추가하고 실제 노드를 지정하세요.
+다섯 가지 프레임 속도에 하나의 ISP39 IQ 파일을 사용합니다. 120 fps를 사용하려면 커널과 오버레이가 300 MHz와 600 MHz를 모두 지원해야 합니다. 15, 25, 30 fps는 SC132GS 한 대만 사용할 때 지원됩니다.
 
 ```bash
-sudo armsom-camera-mode 120
-armsom-camera-mode --camera sc132gs status
+sudo armsom-camera set --camera sc132gs --fps 120
+armsom-camera status --camera sc132gs
 ```
-
-촬영 명령의 `framerate=60/1`을 선택한 속도에 맞게 변경하세요. 약 10초간 녹화하려면 `num-buffers`를 프레임 속도의 10배로 설정하세요.
 
 **JPEG 사진 촬영**
 
 ```bash
-gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=240 ! \
+gst-launch-1.0 -q v4l2src device=/dev/video22 io-mode=mmap num-buffers=240 ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
     videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
-    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+    jpegenc quality=95 ! multifilesink location=sc132gs-120.jpg
 ```
 
 **H.264 동영상 약 10초 녹화(MP4)**
 
 ```bash
-taskset -c 4-7 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
+taskset -c 4-7 gst-launch-1.0 -e v4l2src device=/dev/video22 io-mode=dmabuf num-buffers=1200 ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
-    identity drop-allocation=true ! queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
-    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
+    queue max-size-buffers=24 max-size-bytes=0 max-size-time=0 ! \
+    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
 ```
 
 **데스크톱 미리보기(창 크기: 756×896)**
 
 ```bash
-gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+gst-launch-1.0 v4l2src device=/dev/video22 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
     videoscale ! video/x-raw,width=756,height=896 ! \
     videoconvert ! ximagesink sync=false
 ```
 
-촬영을 중지하고 `sudo armsom-camera-mode --camera sc132gs reset`을 실행하거나 재부팅하면 60 fps로 복원됩니다.
+`120`을 원하는 값으로 바꾸고 GStreamer의 `framerate`도 맞추세요.
+
+**기본 모드 복원**
+
+120 fps에서는 고성능 코어가 자동으로 성능 모드로 전환됩니다. 촬영 후 다른 프레임 속도로 바꾸거나 `reset`을 실행하면 기존 주파수 정책으로 돌아갑니다.
+
+```bash
+sudo armsom-camera reset --camera sc132gs
+```
 
 </details>
+
+:::tip
+
+Debian 12 데스크톱에서는 Cheese와 guvcview에서도 카메라와 모드를 선택할 수 있습니다. 자세한 내용은 [ArmSoM 카메라 애플리케이션](/advanced-manual/armsom-camera) 문서를 참조하세요.
+
+:::
 
 #### MIPI DSI {#sige-manual-mipi-dsi}
 
