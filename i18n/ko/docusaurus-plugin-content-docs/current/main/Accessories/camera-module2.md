@@ -46,11 +46,30 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
 | 보드 / 캐리어 보드 | IMX219 커넥터 | I²C |
 | --- | --- | --- |
 | [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25(CAM0, 15핀) | `0x10` / `0x1a` |
+| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
 | [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0(2차선) | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) | `0x10` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) | `0x10` / `0x1a` |
 | [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0(J13) 또는 CAM1(J49) | `0x10` / `0x1a` |
 | [Sige6](./armsom-sige6#313-mipi-csi) | 보드 전면의 MIPI-CSI0 | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10(MIPI-CSI, 0.5 mm 피치) | `0x10` |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10(MIPI-CSI, 0.5 mm 피치) | `0x10` / `0x1a` |
+
+<details id="cm5-cm4-nano-b-io">
+<summary>CM5 + CM4 Nano B IO · CAM0</summary>
+
+두 오버레이는 기본적으로 비활성화되어 있습니다. 모듈의 I²C 주소에 맞는 줄에서만 앞의 `#`을 지우고 파일을 저장한 후 재부팅하세요.
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
+```
+
+```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+```
+
+</details>
 
 ## 4. 연결 및 사용 {#installation}
 
@@ -73,9 +92,9 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
   <figcaption>자유단에 노출된 은색 스트립은 리본 접점입니다.</figcaption>
 </figure>
 
-### RK3576 · 촬영 모드 {#rk3576-imx219}
+### RK3576 / RK3588 / RK3588S · 촬영 모드 {#rk3576-imx219}
 
-CM5와 AIM5에서 `armsom-camera-mode`를 포함한 Debian 12 및 Ubuntu 22.04의 데스크톱과 Server 버전 모두 모드를 전환할 수 있습니다. 기본 모드에서는 바로 촬영할 수 있습니다. 전환하기 전에 모든 카메라의 미리보기와 녹화를 중지하세요.
+CM5, AIM5, CM7S, AIM7, SiGE7S에서 `armsom-camera-mode`를 포함한 Debian 12 및 Ubuntu 22.04의 데스크톱과 Server 버전 모두 모드를 전환할 수 있습니다. 기본 모드에서는 바로 촬영할 수 있습니다. 전환하기 전에 모든 카메라의 미리보기와 녹화를 중지하세요.
 
 | 해상도 및 프레임 속도 | 화각 | 카메라 한 대의 전환 명령 |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ CM5와 AIM5에서 `armsom-camera-mode`를 포함한 Debian 12 및 Ubuntu 22.04�
 | 1920×1080 @ 30 fps | 중앙 크롭 | `sudo armsom-camera-mode 1920x1080` |
 | 640×480 @ 30 fps | 중앙 크롭 | `sudo armsom-camera-mode 640x480` |
 
-AIM5에서 IMX219 두 대를 사용할 때는 `sudo armsom-camera-mode --all 1640x1232`와 같이 두 대의 모드를 함께 바꾸세요.
+AIM5 또는 AIM7에서 IMX219 두 대를 사용할 때는 `sudo armsom-camera-mode --all 1640x1232`와 같이 두 대의 모드를 함께 바꾸세요.
 
 **현재 모드와 ISP 출력 노드 확인**
 
@@ -92,7 +111,7 @@ AIM5에서 IMX219 두 대를 사용할 때는 `sudo armsom-camera-mode --all 164
 armsom-camera-mode --camera imx219 status
 ```
 
-사진 촬영, 녹화 및 데스크톱 미리보기 예시 [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). Debian 12 데스크톱에서는 [카메라 앱](/advanced-manual/armsom-camera#prepare)에서도 모드를 선택할 수 있습니다.
+사진 촬영, 녹화, 데스크톱 미리보기 예시는 [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219) 문서를 참고하세요. Debian 12 데스크톱에서는 [카메라 앱](/advanced-manual/armsom-camera#prepare)에서도 모드를 선택할 수 있습니다.
 
 ## 5. 샘플 구매 {#purchase-samples}
 

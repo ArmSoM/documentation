@@ -46,11 +46,30 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 | Плата / плата-носитель | Разъем IMX219 | I²C |
 | --- | --- | --- |
 | [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, контакт 15) | `0x10` / `0x1a` |
+| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
 | [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (две полосы) | `0x10` / `0x1a` |
-| [AIM5 + АИМ-ИО](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) | `0x10` |
+| [AIM5 + АИМ-ИО](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) | `0x10` / `0x1a` |
 | [AIM7 + АИМ-ИО](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) или CAM1 (J49) | `0x10` / `0x1a` |
 | [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 на передней панели платы | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, шаг 0.5 mm) | `0x10` |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, шаг 0.5 mm) | `0x10` / `0x1a` |
+
+<details id="cm5-cm4-nano-b-io">
+<summary>CM5 + CM4 Nano B IO · CAM0</summary>
+
+По умолчанию оба оверлея отключены. Удалите `#` только в начале строки с нужным адресом I²C модуля, сохраните файл и перезагрузите плату.
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
+```
+
+```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+```
+
+</details>
 
 ## 4. Подключение и использование {#installation}
 
@@ -73,9 +92,9 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
   <figcaption>Открытые серебряные полоски на свободном конце — это контакты ленты.</figcaption>
 </figure>
 
-### RK3576 · Режимы съёмки {#rk3576-imx219}
+### RK3576 / RK3588 / RK3588S · Режимы съёмки {#rk3576-imx219}
 
-На CM5 и AIM5 режимы можно переключать в настольных и серверных образах Debian 12 и Ubuntu 22.04 с утилитой `armsom-camera-mode`. В режиме по умолчанию съёмка доступна сразу. Перед переключением остановите запись и предпросмотр со всех камер.
+На CM5, AIM5, CM7S, AIM7 и SiGE7S режимы можно переключать в настольных и серверных образах Debian 12 и Ubuntu 22.04 с утилитой `armsom-camera-mode`. В режиме по умолчанию съёмка доступна сразу. Перед переключением остановите запись и предпросмотр со всех камер.
 
 | Разрешение и частота кадров | Поле зрения | Команда для одной камеры |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 | 1920×1080 @ 30 fps | Центральная область | `sudo armsom-camera-mode 1920x1080` |
 | 640×480 @ 30 fps | Центральная область | `sudo armsom-camera-mode 640x480` |
 
-Если на AIM5 используются две IMX219, переключайте их одновременно, например командой `sudo armsom-camera-mode --all 1640x1232`.
+Если на AIM5 или AIM7 используются две IMX219, переключайте их одновременно, например командой `sudo armsom-camera-mode --all 1640x1232`.
 
 **Проверка режима и узла вывода ISP**
 
@@ -92,7 +111,7 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 armsom-camera-mode --camera imx219 status
 ```
 
-Примеры фотосъёмки, записи видео и предпросмотра для [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). В настольной версии Debian 12 режим также можно выбрать в [приложении камеры](/advanced-manual/armsom-camera#prepare).
+Примеры фотосъёмки, записи видео и предпросмотра для [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219). В настольной версии Debian 12 режим также можно выбрать в [приложении камеры](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Приобретение образцов {#purchase-samples}
 

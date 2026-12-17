@@ -46,11 +46,30 @@ ArmSoM 摄像头 Module 2 采用 Sony IMX219 图像传感器，可拍摄最高 3
 | 开发板 / 底板 | IMX219 接口 | I²C |
 | --- | --- | --- |
 | [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25（CAM0，15 针） | `0x10` / `0x1a` |
+| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
 | [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0（双通道） | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0（J13）或 CAM1（J49） | `0x10` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0（J13）或 CAM1（J49） | `0x10` / `0x1a` |
 | [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0（J13）或 CAM1（J49） | `0x10` / `0x1a` |
 | [Sige6](./armsom-sige6#313-mipi-csi) | 板子正面的 MIPI-CSI0 | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10（MIPI-CSI，0.5 mm 间距） | `0x10` |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10（MIPI-CSI，0.5 mm 间距） | `0x10` / `0x1a` |
+
+<details id="cm5-cm4-nano-b-io">
+<summary>CM5 + CM4 Nano B IO · CAM0</summary>
+
+两项默认关闭。按模组的 I²C 地址只去掉对应行前的 `#`，保存后重启。
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
+```
+
+```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+```
+
+</details>
 
 ## 4. 连接与使用 {#installation}
 
@@ -73,9 +92,9 @@ ArmSoM 摄像头 Module 2 采用 Sony IMX219 图像传感器，可拍摄最高 3
   <figcaption>排线右上端露出的银色条纹为金属触点。</figcaption>
 </figure>
 
-### RK3576 · 切换模式 {#rk3576-imx219}
+### RK3576 / RK3588 / RK3588S · 切换模式 {#rk3576-imx219}
 
-CM5 和 AIM5 的新版 Debian 12、Ubuntu 22.04 镜像均提供 `armsom-camera-mode`，桌面版和 Server 版都能使用。开机后可直接按默认档采集，切档前请停止所有摄像头的预览和录像。
+CM5、AIM5、CM7S、AIM7 和 SiGE7S 的新版 Debian 12、Ubuntu 22.04 镜像均提供 `armsom-camera-mode`，桌面版和 Server 版都能使用。开机后可直接按默认档采集，切档前请停止所有摄像头的预览和录像。
 
 | 分辨率与帧率 | 视场 | 单路切换命令 |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ CM5 和 AIM5 的新版 Debian 12、Ubuntu 22.04 镜像均提供 `armsom-camera-m
 | 1920×1080 @ 30 fps | 中心裁剪 | `sudo armsom-camera-mode 1920x1080` |
 | 640×480 @ 30 fps | 中心裁剪 | `sudo armsom-camera-mode 640x480` |
 
-AIM5 同时使用两路 IMX219 时需同步切换，例如 `sudo armsom-camera-mode --all 1640x1232`。
+AIM5 或 AIM7 同时使用两路 IMX219 时需同步切换，例如 `sudo armsom-camera-mode --all 1640x1232`。
 
 **查看当前模式和 ISP 输出节点**
 
@@ -92,7 +111,7 @@ AIM5 同时使用两路 IMX219 时需同步切换，例如 `sudo armsom-camera-m
 armsom-camera-mode --camera imx219 status
 ```
 
-抓图、录像和桌面预览示例见 [CM5](/armsom-cm5#cm5-io-csi-imx219) 和 [AIM5](/armsom-aim5#aim-io-csi-imx219)。Debian 12 桌面也可直接在[相机应用](/advanced-manual/armsom-camera#prepare)中选择模式。
+抓图、录像和桌面预览示例见 [CM5](/armsom-cm5#cm5-io-csi-imx219)、[AIM5](/armsom-aim5#aim-io-csi-imx219)、[CM7S](/armsom-cm7s#cm7s-io-csi-imx219)、[AIM7](/armsom-aim7#aim-io-csi-imx219)、[SiGE7S](/armsom-sige7s#sige7s-csi-imx219)。Debian 12 桌面也可直接在[相机应用](/advanced-manual/armsom-camera#prepare)中选择模式。
 
 ## 5. 样品购买 {#purchase-samples}
 

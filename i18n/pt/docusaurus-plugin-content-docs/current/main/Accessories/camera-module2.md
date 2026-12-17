@@ -46,11 +46,30 @@ Escolha o conector da placa e da placa de expansão. O endereço I²C do módulo
 | Placa / placa de expansão | Conector IMX219 | I²C |
 | --- | --- | --- |
 | [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, 15 pinos) | `0x10` / `0x1a` |
+| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
 | [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (duas pistas) | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` / `0x1a` |
 | [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` / `0x1a` |
 | [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 na frente do quadro | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pitch) | `0x10` |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pitch) | `0x10` / `0x1a` |
+
+<details id="cm5-cm4-nano-b-io">
+<summary>CM5 + CM4 Nano B IO · CAM0</summary>
+
+Os dois overlays vêm desativados por padrão. Remova o `#` apenas do início da linha correspondente ao endereço I²C do módulo, salve o arquivo e reinicie a placa.
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
+```
+
+```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+```
+
+</details>
 
 ## 4. Conexão e uso {#installation}
 
@@ -73,9 +92,9 @@ Escolha o conector da placa e da placa de expansão. O endereço I²C do módulo
   <figcaption>As tiras prateadas expostas na extremidade livre são os contatos da fita.</figcaption>
 </figure>
 
-### RK3576 · Modos de captura {#rk3576-imx219}
+### RK3576 / RK3588 / RK3588S · Modos de captura {#rk3576-imx219}
 
-No CM5 e no AIM5, as imagens do Debian 12 e do Ubuntu 22.04 com `armsom-camera-mode` permitem alternar o modo nas edições desktop e Server. O modo padrão já permite capturar imagens. Encerre todas as prévias e gravações antes de mudar de modo.
+Em CM5, AIM5, CM7S, AIM7 e SiGE7S, as imagens do Debian 12 e do Ubuntu 22.04 com `armsom-camera-mode` permitem alternar o modo nas edições desktop e Server. O modo padrão já permite capturar imagens. Encerre todas as prévias e gravações antes de mudar de modo.
 
 | Resolução e taxa de quadros | Campo de visão | Comando para uma câmera |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ No CM5 e no AIM5, as imagens do Debian 12 e do Ubuntu 22.04 com `armsom-camera-m
 | 1920×1080 @ 30 fps | Recorte central | `sudo armsom-camera-mode 1920x1080` |
 | 640×480 @ 30 fps | Recorte central | `sudo armsom-camera-mode 640x480` |
 
-Ao usar duas IMX219 no AIM5, altere o modo das duas ao mesmo tempo, por exemplo com `sudo armsom-camera-mode --all 1640x1232`.
+Ao usar duas IMX219 no AIM5 ou no AIM7, altere o modo das duas ao mesmo tempo, por exemplo com `sudo armsom-camera-mode --all 1640x1232`.
 
 **Verificar o modo atual e o nó de saída do ISP**
 
@@ -92,7 +111,7 @@ Ao usar duas IMX219 no AIM5, altere o modo das duas ao mesmo tempo, por exemplo 
 armsom-camera-mode --camera imx219 status
 ```
 
-Veja os exemplos de captura, gravação e prévia na área de trabalho para [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). No desktop do Debian 12, também é possível selecionar o modo no [aplicativo de câmera](/advanced-manual/armsom-camera#prepare).
+Veja os exemplos de captura, gravação e prévia na área de trabalho para [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219). No desktop do Debian 12, também é possível selecionar o modo no [aplicativo de câmera](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Comprar amostras {#purchase-samples}
 

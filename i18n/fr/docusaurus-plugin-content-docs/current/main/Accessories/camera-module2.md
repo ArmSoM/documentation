@@ -46,11 +46,30 @@ Choisissez le connecteur de la carte et de son support. Vérifiez que l’adress
 | Carte / carte porteuse | Connecteur IMX219 | I²C |
 | --- | --- | --- |
 | [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, broche 15) | `0x10` / `0x1a` |
+| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
 | [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (deux voies) | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` / `0x1a` |
 | [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) ou CAM1 (J49) | `0x10` / `0x1a` |
 | [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 au recto du tableau | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pas) | `0x10` |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pas) | `0x10` / `0x1a` |
+
+<details id="cm5-cm4-nano-b-io">
+<summary>CM5 + CM4 Nano B IO · CAM0</summary>
+
+Les deux overlays sont désactivés par défaut. Retirez le `#` uniquement devant la ligne correspondant à l’adresse I²C du module, enregistrez le fichier et redémarrez la carte.
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
+```
+
+```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+```
+
+</details>
 
 ## 4. Connexion et utilisation {#installation}
 
@@ -73,9 +92,9 @@ Choisissez le connecteur de la carte et de son support. Vérifiez que l’adress
   <figcaption>Les bandes d'argent exposées à l'extrémité libre sont les contacts du ruban.</figcaption>
 </figure>
 
-### RK3576 · Modes de capture {#rk3576-imx219}
+### RK3576 / RK3588 / RK3588S · Modes de capture {#rk3576-imx219}
 
-Sur CM5 et AIM5, les images de Debian 12 et Ubuntu 22.04 avec `armsom-camera-mode` permettent de changer de mode sur les éditions Desktop et Server. Vous pouvez utiliser le mode par défaut dès le démarrage. Arrêtez les aperçus et les enregistrements de toutes les caméras avant de changer de mode.
+Sur CM5, AIM5, CM7S, AIM7 et SiGE7S, les images de Debian 12 et Ubuntu 22.04 avec `armsom-camera-mode` permettent de changer de mode sur les éditions Desktop et Server. Vous pouvez utiliser le mode par défaut dès le démarrage. Arrêtez les aperçus et les enregistrements de toutes les caméras avant de changer de mode.
 
 | Résolution et cadence | Champ de vision | Commande pour une caméra |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ Sur CM5 et AIM5, les images de Debian 12 et Ubuntu 22.04 avec `armsom-camera-mod
 | 1920×1080 @ 30 fps | Recadrage central | `sudo armsom-camera-mode 1920x1080` |
 | 640×480 @ 30 fps | Recadrage central | `sudo armsom-camera-mode 640x480` |
 
-Si vous utilisez deux IMX219 sur AIM5, changez leur mode ensemble, par exemple avec `sudo armsom-camera-mode --all 1640x1232`.
+Si vous utilisez deux IMX219 sur AIM5 ou AIM7, changez leur mode ensemble, par exemple avec `sudo armsom-camera-mode --all 1640x1232`.
 
 **Vérifier le mode et le nœud de sortie de l’ISP**
 
@@ -92,7 +111,7 @@ Si vous utilisez deux IMX219 sur AIM5, changez leur mode ensemble, par exemple a
 armsom-camera-mode --camera imx219 status
 ```
 
-Exemples de prise de vue, d’enregistrement et d’aperçu sur le bureau pour [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219). Sous Debian 12, vous pouvez également choisir le mode dans l’[application caméra](/advanced-manual/armsom-camera#prepare).
+Exemples de prise de vue, d’enregistrement et d’aperçu sur le bureau pour [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219). Sous Debian 12, vous pouvez également choisir le mode dans l’[application caméra](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Acheter des échantillons {#purchase-samples}
 
