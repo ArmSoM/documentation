@@ -702,7 +702,7 @@ If a bootable system is already installed, prepare the power supply and choose h
 
 **Optional peripherals**
 
-- For a MIPI camera or screen, use [Camera Module 1](./armsom-camera-module1) or [Display 10 HD](./armsom-display-10-hd).
+- For a MIPI camera or screen, use [Camera Module 1](./armsom-camera-module1) / [SC132GS](#sige-manual-sc132gs) or [Display 10 HD](./armsom-display-10-hd).
 - An audio cable, RTC battery and fan are optional. Use the matching 0.8 mm vertical connectors.
 
 #### Power Supply {#sige-manual-power-supply}
@@ -1314,42 +1314,102 @@ armsom@armsom:~$ date
 Fri 3rd Nov 10:36:01 UTC 2023
 ```
 
-#### MIPI CSI {#sige-manual-mipi-csi}
-##### Using ArmSoM Camera-Module1 {#sige-manual-using-armsom-camera-module1}
+#### MIPI-CSI {#sige-manual-mipi-csi}
 
-The camera uses the [camera-module1](./armsom-camera-module1). After connecting and powering on the camera module, you can view the boot log.
+| Port | Camera module | Sensor resolution and frame rate | CIF bridge |
+| --- | --- | --- | --- |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds2` |
+| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds2` |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds4` |
+| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds4` |
+
+:::caution Caution
+
+**Power off before connecting or disconnecting the ribbon cable.** Disable `PWM13-M2` (J4 pin 31) when using OV13850 on J25.
+
+:::
+
+**Enable the camera from the command line (all systems)**
+
+In the boot configuration file, remove the leading `#` from the line for your port and module. Comment out the other camera entries for that port.
 
 ```bash
-armsom@armsom:~$ sudo dmesg | grep ov13850
-[    2.302905] ov13850 5-0010: driver version: 00.01.05
-[    2.302944] ov13850 5-0010: Failed to get power-gpios, maybe no use
-[    2.303067] ov13850 5-0010: supply avdd not found, using dummy regulator
-[    2.303153] ov13850 5-0010: supply dovdd not found, using dummy regulator
-[    2.303186] ov13850 5-0010: supply dvdd not found, using dummy regulator
-[    2.303213] ov13850 5-0010: could not get default pinstate
-[    2.303220] ov13850 5-0010: could not get sleep pinstate
-[    2.308532] ov13850 5-0010: Detected OV00d850 sensor, REVISION 0xb2
-[    2.332058] ov13850 5-0010: Consider updating driver ov13850 to match on endpoints
-[    2.332084] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_b_ov13850 5-0010:bus type 5
+sudo nano /boot/uEnv/uEnvarmsom-sige7.txt
 ```
 
-##### Capture images using `v4l2-ctl` {#sige-manual-capture-images-using-v4l2-ctl}
+```ini
+# MIPI-CSI0 · CAM0 (J12)
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-ov13850-csi0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-sc132gs-csi0-overlay.dtbo
 
-```bash
-# MIPI-CSI1
-v4l2-ctl -d /dev/video31 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
-# MIPI-CSI0
-v4l2-ctl -d /dev/video22 --set-selection=target=crop,top=0,left=0,width=2112,height=1568 --set-fmt-video=width=2112,height=1568,pixelformat=NV12 --stream-mmap=3 --stream-to=/nv12.bin --stream-count=1 --stream-poll
+# MIPI-CSI1 · CAM1 (J25)
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-ov13850-csi1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-sc132gs-csi1-overlay.dtbo
 ```
 
-##### Record video using `gst-launch-1.0` {#sige-manual-record-video-using-gst-launch-10}
+**Graphical menu · ArmSoM OS only (custom Debian 12)**
+
+Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+
+After saving with either method, run `sudo reboot`. If the overlay is missing, update the kernel and device tree files for your board.
+
+**Find the ISP output**
+
+Match `/dev/media2` to the CIF name in the table. Replace `/dev/video22` below with the node returned for `rkisp_mainpath`.
 
 ```bash
-# MIPI-CSI1
-gst-launch-1.0 v4l2src device=/dev/video31 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-# MIPI-CSI0
-gst-launch-1.0 v4l2src device=/dev/video22 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
-gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,height=1568, framerate=30/1 ! xvimagesink
+v4l2-ctl --list-devices
+media-ctl -d /dev/media2 -p
+media-ctl -d /dev/media2 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
+```
+
+<details>
+<summary>Install camera tools if needed</summary>
+
+Run these commands if `gst-launch-1.0` is missing.
+
+```bash
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
+```
+
+</details>
+
+Capture photos and video on desktop or Server images. Preview requires a desktop. Press `Ctrl+C` to exit. [ArmSoM Camera Applications](/advanced-manual/armsom-camera)
+
+##### ArmSoM Camera Module 1 (OV13850) {#sige-manual-using-armsom-camera-module1}
+
+[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+
+<span id="sige-manual-capture-images-using-v4l2-ctl" className="armsom-section-anchor" />
+
+**Capture a JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video22 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850.jpg
+```
+
+<span id="sige-manual-record-video-using-gst-launch-10" className="armsom-section-anchor" />
+
+**Record about 10 seconds of H.264 video (MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video22 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+```
+
+**Desktop preview (window size: 1056×784)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video22 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
 ```
 
 <figure className="armsom-doc-figure">
@@ -1359,9 +1419,90 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw,format=NV12,width=2112,h
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
+##### SC132GS (DC132) {#sige-manual-sc132gs}
 
-[ArmSoM Camera-Module1](./armsom-camera-module1)
- 
+**GStreamer capture (Debian 12 / Ubuntu 22.04)**
+
+After enabling the SC132GS, you can capture at the boot default of 1080×1280 at 60 fps with the commands below.
+
+```bash
+armsom-camera-mode --camera sc132gs status
+```
+
+**Capture a JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video22 io-mode=mmap num-buffers=120 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**Record about 10 seconds of H.264 video (MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video22 io-mode=mmap num-buffers=600 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**Desktop preview (window size: 756×896)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video22 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+<details>
+<summary>Change the frame rate (120 fps example)</summary>
+
+Stop all capture before switching. The tool restarts the 3A service and selects the IQ profile automatically. For 120 fps, the kernel and overlay must support both 300 and 600 MHz.
+
+Both SC132GS sensors share one IQ file. `--all` applies the same mode to all SC132GS sensors.
+
+Replace `120` with the desired frame rate.
+
+```bash
+sudo armsom-camera-mode --all 120
+armsom-camera-mode --camera sc132gs status
+```
+
+Replace `framerate=60/1` in the capture command with the selected rate. For a 10-second recording, set `num-buffers` to 10 times the frame rate.
+
+**Capture a JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video22 io-mode=mmap num-buffers=240 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs-120.jpg
+```
+
+**Record about 10 seconds of H.264 video (MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video22 io-mode=mmap num-buffers=1200 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
+```
+
+**Desktop preview (window size: 756×896)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video22 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+Stop capture and run `sudo armsom-camera-mode --camera sc132gs --all reset`, or reboot to restore 60 fps.
+
+</details>
+
 #### MIPI DSI {#sige-manual-mipi-dsi}
 
 The ArmSoM-Sige7/5/3 supports a maximum resolution of up to 4K@60Hz.

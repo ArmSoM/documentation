@@ -1061,7 +1061,7 @@ AIM-IO使用手册，帮助用户了解 AIM 产品的基本使用和需要的准
 | 从 microSD 启动 | 一张至少 8 GB、Class 10 或以上的 microSD（TF）卡和一个读卡器。 |
 | 本地桌面 | HDMI 或 DisplayPort 显示器、配套视频线、键盘和鼠标。 |
 | 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
-| 摄像头 | [ArmSoM Camera Module 1](./armsom-camera-module1)（OV13850） |
+| 摄像头 | [IMX219](#aim-io-csi-imx219) / [ArmSoM Camera Module 1](./armsom-camera-module1) (OV13850) / [SC132GS](#aim-io-sc132gs) |
 | MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
 
 ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
@@ -1703,180 +1703,287 @@ armsom@armsom:~$ sudo poweroff
 
 #### 9. MIPI-CSI {#aim-io-9-mipi-csi}
 
-<a href={useBaseUrl("/advanced-manual/armsom-camera")} className="card-link">
-  <div className="card">
-    <div className="icon" aria-hidden="true"><i>📷</i></div>
-    <div className="content">
-      <h2>ArmSoM 相机应用</h2>
-      <p>用 Cheese 或 guvcview 选择摄像头、切换分辨率、预览、拍照和录像。桌面和 Server 镜像也可通过 armsom-camera 命令选择摄像头、分辨率和帧率。</p>
-    </div>
-  </div>
-</a>
+| 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 | CIF 桥接设备 |
+| --- | --- | --- | --- |
+| CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
+| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
+| CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-摄像头) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds4` |
+| CAM2 (J12) | [SC132GS（DC132 彩色版）](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds4` |
+| CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-摄像头) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds` |
+| CAM3 (J24) | [SC132GS（DC132 彩色版）](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds` |
 
-下文介绍接线、启用 overlay，以及使用原始命令抓图和预览。这些命令沿用驱动默认的传感器采集分辨率。
+:::caution 注意
 
-##### 摄像头接口与 overlay {#aim-io-摄像头接口与-overlay}
+- **插拔排线前请断电**。按 IMX219 的实际 I²C 地址选 overlay。部分 ArmSoM 模组也使用 `0x10`。
+- 请勿将下列摄像头信号用作 GPIO。
+  - J12 · RESET → J41.11, STROBE / PWDN → M.2 Key E ALERT#
+  - J24 · RESET → J41.36, STROBE / PWDN → J41.15
 
-连接排线前先断电，并确认方向。每个 IMX219 接口只启用与模组实际 I²C 地址匹配的一项 overlay。下例使用 `0x10`。
-
-| 接口 | 底板位号 | 摄像头 | I2C 地址 | overlay 文件名 |
-| --- | --- | --- | --- | --- |
-| CAM0 | J13 | Raspberry Pi Camera Module 2 | I²C2 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo` |
-| CAM0 | J13 | ArmSoM Camera Module 2 | I²C2 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo` |
-| CAM1 | J49 | Raspberry Pi Camera Module 2 | I²C4 · `0x10` | `rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo` |
-| CAM1 | J49 | ArmSoM Camera Module 2 | I²C4 · `0x1a` | `rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo` |
-| CAM2 | J12 | OV13850 | `3-0010` | `rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo` |
-| CAM3 | J24 | OV13850 | `6-0010` | `rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo` |
-
-编辑 AIM7 的启动配置文件。
-
-```bash
-armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
-```
-
-去掉已连接摄像头对应行开头的 `#`。以下为四路配置。
-
-```ini
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
-dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
-```
-
-:::tip
-使用 AIM5 时，请参阅 [AIM5 的 MIPI-CSI 配置](/armsom-aim5#aim-io-9-mipi-csi)。
 :::
 
-保存后重启。
+<span id="aim-io-摄像头接口与-overlay" className="armsom-section-anchor" />
+
+**命令行配置打开摄像头（所有系统都支持）**
+
+编辑启动配置文件，去掉所接模组对应行前的 `#`，注释同一接口的其他摄像头配置。
 
 ```bash
-armsom@armsom:~$ sudo reboot
+sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```
 
-##### 确认 sensor ID {#aim-io-确认-sensor-id}
+```ini
+# CAM0 (J13)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo
+
+# CAM1 (J49)
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo
+
+# CAM2 (J12)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs2-overlay.dtbo
+
+# CAM3 (J24)
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
+```
+
+**图形化配置（仅 ArmSoM OS，即定制的 Debian 12）**
+
+在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+
+任选一种方式保存后，执行 `sudo reboot` 重启。若找不到对应的 overlay，请更新本板的内核和设备树文件。
+
+<span id="aim-io-确认-sensor-id" className="armsom-section-anchor" />
+
+**确认 ISP 输出节点**
+
+以 `/dev/media1` 为例。多摄时按表中 CIF 名称选择设备，将下文的 `/dev/video11` 换成 `rkisp_mainpath` 返回的节点。
 
 ```bash
-armsom@armsom:~$ dmesg | grep imx219
-armsom@armsom:~$ dmesg | grep ov13850
+v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -p
+media-ctl -d /dev/media1 -e rkisp_mainpath
+sudo systemctl start rkaiq_3A.service
 ```
 
-此前在本板四路同时启用时保存的实测日志节选：
+<span id="aim-io-基础命令与工具" className="armsom-section-anchor" />
 
-```text
-[    3.019918] ov13850 3-0010: Detected OV00d850 sensor, REVISION 0xb2
-[    3.025395] ov13850 6-0010: Detected OV00d850 sensor, REVISION 0xb2
-[    3.086742] imx219 2-0010: Detected IMX000219 sensor
-[    3.119883] imx219 4-0010: Detected IMX000219 sensor
-```
+<details>
+<summary>安装相机工具（按需）</summary>
 
-上述 `Detected` 行表示驱动读到了对应传感器 ID。
-
-##### 基础命令与工具 {#aim-io-基础命令与工具}
-
-AIM5、AIM7 使用同一套 ArmSoM SDK，以下采集方法通用。先查找目标摄像头对应的 **ISP 输出节点**，将命令中的 `/dev/videoX` 替换为实际节点。
+如果提示找不到 `gst-launch-1.0`，请执行以下命令。
 
 ```bash
-armsom@armsom:~$ v4l2-ctl --list-devices
-armsom@armsom:~$ media-ctl -d /dev/mediaX -p
-armsom@armsom:~$ v4l2-ctl -d /dev/videoX --list-formats-ext
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
 ```
 
-部分版本镜像需要手动安装 GStreamer。若 `gst-launch-1.0 --version` 提示命令不存在，执行：
+</details>
 
-更新索引前，请按[更新 APT 软件源](/getting-start/apt-update#fresh-image-apt)检查系统时间和软件源。
+桌面版和 Server 版均可抓图、录像。预览仅限图形桌面，按 `Ctrl+C` 退出。 [ArmSoM 相机应用](/advanced-manual/armsom-camera)
 
-```bash
-armsom@armsom:~$ sudo apt-get update
-armsom@armsom:~$ sudo apt-get install -y gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-x
-```
+##### CAM0 (J13) / CAM1 (J49) {#aim-io-csi-imx219}
 
-录像使用 SDK 自带的 Rockchip 硬件编码插件，可用 `gst-inspect-1.0 mpph264enc` 检查；若缺少该插件，需要使用匹配的 SDK 镜像或补装对应插件。
+###### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#aim-io-imx219-摄像头}
 
-采集前重启镜像自带的 3A 服务：
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-```bash
-armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
-```
+开机默认 **3280×2464 @ 15 fps**，可直接采集。切档会重启 3A 服务，请先停止所有采集。
 
-以下命令每次只运行一条。预览需在连接显示器，按 `Ctrl+C` 退出；录像带 `-e`，便于结束时写完整 MP4 文件。
+两路 IMX219 共用 IQ，`--all` 会同步切换所有 IMX219。
 
-##### OV13850 摄像头 {#aim-io-ov13850-摄像头}
+| IMX219 | Debian 12 / Ubuntu 22.04 | 预览窗口 |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` | 640×480 |
 
-以下以 `2112×1568 @ 30fps` 为例，分辨率和帧率以实际节点支持的模式为准。
+用 `armsom-camera-mode --camera imx219 status` 确认档位和视频节点。以下示例使用默认档。切换到 30 fps 时，请将采集尺寸改为所选分辨率，帧率改为 `framerate=30/1`。
 
 **抓图（JPEG）**
 
 ```bash
-# AIM7 CAM2 示例，请替换为当前 ISP 主输出节点。
-# 连续采集 45 帧以便曝光稳定，固定文件名保留最后一张。
-gst-launch-1.0 -q v4l2src device=/dev/video71 num-buffers=45 ! \
-  video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
-  videoconvert ! jpegenc ! multifilesink location=ov13850.jpg
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219.jpg
 ```
 
-**录像：**
+**录像（H.264 / MP4，约 10 秒）**
 
 ```bash
-gst-launch-1.0 -e v4l2src device=/dev/videoX num-buffers=300 ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
-```
-
-**预览：**
-
-```bash
-gst-launch-1.0 v4l2src device=/dev/videoX ! video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! videoconvert ! autovideosink
-```
-
-<figure className="armsom-doc-figure">
-
-![armsom-camera-module-1](/img/general-tutorial/armsom-camera-module-1.webp)
-
-<figcaption>armsom-camera-module-1</figcaption>
-</figure>
-
-##### IMX219 摄像头 {#aim-io-imx219-摄像头}
-
-可以使用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。两款模组均采用 Sony IMX219 传感器。
-
-默认使用 `3280×2464 @ 15 fps`。在 Debian 12 的 [ArmSoM 相机应用](/advanced-manual/armsom-camera#prepare) 中，还可选择 `1640×1232`、`1920×1080` 或 `640×480`，帧率均为 30 fps。
-
-**抓图（JPEG）：**
-
-```bash
-# AIM7 CAM0 示例，请替换为当前 ISP 主输出节点。
-# 连续采集 45 帧以便曝光稳定，固定文件名保留最后一张。
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -q v4l2src device=/dev/video53 num-buffers=45 io-mode=4 ! \
-  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-  videoconvert ! jpegenc ! multifilesink location=imx219.jpg
-```
-
-**录像：**
-
-```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 -e v4l2src device=/dev/video53 num-buffers=300 io-mode=4 ! \
-  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-  mpph264enc ! h264parse ! mp4mux ! filesink location=imx219.mp4
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
 **桌面预览（窗口尺寸：820×616）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3280x2464 gst-launch-1.0 v4l2src device=/dev/video53 ! \
-  video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-  videoscale ! video/x-raw,width=820,height=616 ! \
-  videoconvert ! ximagesink sync=false
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
+    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
 ```
 
-`GST_V4L2SRC_MAX_RESOLUTION` 用于提高部分 SDK 镜像中 GStreamer 的分辨率上限。
+<details>
+<summary>录制 1920×1080 @ 30 fps 视频（约 10 秒）</summary>
+
+```bash
+sudo armsom-camera-mode --all 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+停止采集后，用 `sudo armsom-camera-mode --camera imx219 --all reset` 恢复 3280×2464 @ 15 fps，或重启开发板。
+
+<details>
+<summary>旧镜像如何切档？</summary>
+
+若找不到 `armsom-camera-mode`，请更新到配套的 RK3588 系统镜像。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` 只能解除当前终端的采集高度限制。
+
+</details>
+
+##### CAM2 (J12) / CAM3 (J24) {#aim-io-csi-ov13850-sc132gs}
+
+###### ArmSoM Camera Module 1 (OV13850) {#aim-io-ov13850-摄像头}
+
+[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    mpph264enc ! h264parse ! mp4mux ! filesink location=ov13850.mp4
+```
+
+**桌面预览（窗口尺寸：1056×784）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=2112,height=1568,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+###### SC132GS (DC132) {#aim-io-sc132gs}
+
+**GStreamer 采集（Debian 12 / Ubuntu 22.04）**
+
+启用 SC132GS 后，开机默认 1080×1280、60 fps，可直接执行下方采集命令。
+
+```bash
+armsom-camera-mode --camera sc132gs status
+```
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=120 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=sc132gs.mp4
+```
+
+**桌面预览（窗口尺寸：756×896）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+<details>
+<summary>切换帧率（以 120 fps 为例）</summary>
+
+切档前请停止所有采集。系统会重启 3A 服务并自动选择 IQ 文件。120 fps 需要支持 300 / 600 MHz 的内核和 overlay。
+
+两路 SC132GS 共用 IQ，`--all` 会同步切换所有 SC132GS。
+
+将 `120` 换成所需帧率。
+
+```bash
+sudo armsom-camera-mode --all 120
+armsom-camera-mode --camera sc132gs status
+```
+
+将采集命令中的 `framerate=60/1` 改成对应帧率。录制约 10 秒时，`num-buffers` 设为帧率的 10 倍。
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=240 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=sc132gs-120.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
+```
+
+**桌面预览（窗口尺寸：756×896）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
+    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+停止采集后执行 `sudo armsom-camera-mode --camera sc132gs --all reset`，或重启恢复 60 fps。
+
+</details>
 
 ##### 四路摄像头同时预览 {#aim-io-四路摄像头同时预览}
 
-AIM7 已实测两路 IMX219 和两路 OV13850 同时预览。先在 `/boot/uEnv/uEnvarmsom-aim7-io.txt` 中启用上述四个摄像头 overlay 并重启；确认 IMX219 模组名称匹配 `imx219_rpi-camera-v2_default.json`，且 3A 服务正常运行。
+本例使用 J13、J49 的两路 IMX219 和 J12、J24 的两路 OV13850。按上表选择这四项并重启。
 
 下载 [四窗口预览脚本](/files/aim7-four-camera-preview.py) 到开发板，在板端桌面终端进入脚本所在目录执行：
 
 ```bash
-armsom@armsom:~$ sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
-armsom@armsom:~$ sudo systemctl restart rkaiq_3A.service
+sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
+sudo systemctl restart rkaiq_3A.service
 python3 aim7-four-camera-preview.py
 ```
 
@@ -1946,6 +2053,7 @@ AIM-IO 的 40PIN 提供 GPIO、I2C、SPI、UART、PWM 等复用信号。**本页
 | I2C4（RTC、CAM1、部分屏幕触摸） | 3、5 |
 | CAM0 的 I2C2 | 27、28 |
 | OV13850 复位、PWDN 和时钟 | 11、15、31、33、36 |
+| SC132GS · RESET / STROBE | 11, 15, 36 |
 | 上述 MIPI DSI 屏幕配置 | 7、32 |
 
 不要将摄像头或 RTC 正在使用的引脚切换为 GPIO 输出。使用前可检查当前占用：

@@ -98,7 +98,7 @@ LM7 原规格中的 4.0V ±5%（3.8–4.2V）作为推荐稳压目标保留；5.
     </div>
 </a>
 
-LM7 搭配 W3 载板时可使用 OV13850 摄像头。
+在 [W3 的 J12](/armsom-w3#mipi-csi) 上可选 OV13850 或 SC132GS。使用 SC132GS 前，请确认模组侧有 RESET 上拉。
 
 <figure className="armsom-doc-figure">
 

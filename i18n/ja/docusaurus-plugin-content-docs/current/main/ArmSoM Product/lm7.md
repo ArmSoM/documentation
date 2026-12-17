@@ -111,7 +111,7 @@ LM7 の従来仕様である 4.0V ±5%（3.8–4.2V）は推奨安定化目標�
     </div>
 </a>
 
-LM7 では W3 キャリアボードを介して OV13850 カメラを使用できます。
+[W3 の J12](/armsom-w3#mipi-csi) には OV13850 または SC132GS を接続できます。SC132GS はモジュール側の RESET プルアップを確認してください。
 
 <figure className="armsom-doc-figure">
 

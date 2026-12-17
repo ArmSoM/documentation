@@ -131,7 +131,7 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
         </tr>
         <tr>
             <th>Entrée vidéo</th>
-            <th><li>1x CSI (2-Lane), prend en charge jusqu'à la résolution d'entrée de la caméra 5MP</li></th>
+            <th><li>1 × MIPI CSI-2 (2 lanes) · IMX219 · 3280×2464 @ 15 fps</li></th>
         </tr>
         <tr>
             <th>Audio</th>
@@ -1317,47 +1317,86 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
 
-<a href="/fr/advanced-manual/armsom-camera" className="card-link">
-  <div className="card">
-    <div className="icon" aria-hidden="true"><i>📷</i></div>
-    <div className="content">
-      <h2>ArmSoM Applications de caméra</h2>
-      <p>Sur le bureau de Debian 12, utilisez Cheese ou guvcview pour changer de résolution, prendre des photos et enregistrer des vidéos.</p>
-    </div>
-  </div>
-</a>
+| Port | Module caméra | Résolution et cadence du capteur | Pont CIF |
+| --- | --- | --- | --- |
+| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
 
-##### Caméra IMX219 {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+:::caution Attention
 
-Coupez l’alimentation de la carte avant de brancher la caméra IMX219 au port MIPI-CSI. Pour les modules [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) et [ArmSoM Camera Module 2](./armsom-camera-module2), vérifiez que l’adresse I²C du module est `0x10`.
+**Coupez l’alimentation avant de brancher ou de débrancher la nappe.** Désactivez `I2C8-M4`.
+
+:::
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-<div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
+**Activer la caméra en ligne de commande (tous les systèmes)**
 
-Le SDK actuel active cet overlay par défaut. Si la ligne de `/boot/uEnv/uEnvarmsom-sige7s.txt` commence par `#`, supprimez le `#`, enregistrez le fichier et redémarrez la carte.
+J10 utilise `0x10` par défaut. Pour passer à `0x1a`, ajoutez un `#` au début de la première ligne `dtoverlay` et retirez-le de la seconde.
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
+```
 
 ```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
+
+**Menu graphique · ArmSoM OS uniquement (Debian 12 personnalisé)**
+
+Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
+
+Après avoir enregistré les modifications par l’une ou l’autre méthode, exécutez `sudo reboot`. Si l’overlay est absent, mettez à jour le noyau et les fichiers de l’arbre de périphériques de la carte.
 
 **Identifier la sortie de l’ISP**
 
-Repérez le périphérique ISP dans la sortie de `v4l2-ctl` (`/dev/media1` dans cet exemple). Remplacez `/dev/video11` dans les commandes par le nœud renvoyé pour `rkisp_mainpath`.
+Vérifiez que `/dev/media1` correspond au nom CIF du tableau. Remplacez `/dev/video11` par le nœud renvoyé pour `rkisp_mainpath`.
 
 ```bash
-sudo dmesg | grep -i imx219
 v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -p
 media-ctl -d /dev/media1 -e rkisp_mainpath
 sudo systemctl start rkaiq_3A.service
 ```
 
-Le mode par défaut est **3280×2464 @ 15 fps**. Exécutez une seule commande de capture à la fois. Appuyez sur `Ctrl+C` pour fermer l’aperçu.
+<details>
+<summary>Installer les outils de capture si nécessaire</summary>
+
+Si la commande `gst-launch-1.0` est introuvable, exécutez les commandes suivantes.
+
+```bash
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
+```
+
+</details>
+
+La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’aperçu nécessite un bureau graphique. Quittez avec `Ctrl+C`. [Applications de caméra ArmSoM](/advanced-manual/armsom-camera)
+
+<span id="armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras" className="armsom-section-anchor" />
+
+##### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#sige7s-csi-imx219}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
+
+La caméra démarre en 3280×2464 @ 15 fps. Pour changer de mode, arrêtez toutes les captures et exécutez une des commandes ci-dessous. Le changement redémarre le service 3A.
+
+| IMX219 | Debian 12 / Ubuntu 22.04 | Fenêtre d’aperçu |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
+
+Vérifiez le mode et le nœud vidéo avec `armsom-camera-mode --camera imx219 status`. Les exemples utilisent le mode par défaut. Après un changement, adaptez `width`, `height` et `framerate`.
 
 **Capturer une image JPEG**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
     videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
     jpegenc quality=95 ! multifilesink location=imx219.jpg
@@ -1366,23 +1405,45 @@ GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **Enregistrer environ 10 secondes de vidéo H.264 (MP4)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
 **Aperçu sur le bureau (taille de la fenêtre : 820×616)**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
 
-![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
+<details>
+<summary>Enregistrer en 1920×1080 à 30 fps (environ 10 secondes)</summary>
 
-<div className="armsom-image-caption">armsom-sige7s-raw</div>
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+Arrêtez la capture et exécutez `sudo armsom-camera-mode --camera imx219 reset` ou redémarrez la carte pour revenir à 3280×2464 à 15 fps.
+
+<details>
+<summary>Changement de mode sur les anciennes images</summary>
+
+Si `armsom-camera-mode` est absent, installez une image RK3588S qui inclut cet outil. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` augmente uniquement la hauteur maximale dans le terminal actuel.
+
+</details>
+
+![IMX219 · ISP](/img/lm/armsom-sige7s-isp.jpg)
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 

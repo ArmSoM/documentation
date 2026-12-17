@@ -78,11 +78,11 @@ def sync_board(path, model, guide):
     block = manual[:header.end()] + guide.replace(INTERFACES, tests[0] + INTERFACES, 1)
     sections = [PREPARATION, CAMERA]
     if model in (5, 7):
-        sections.append(AUDIO)
+        sections.extend([AUDIO, MIPI_CSI])
     if model in (1, 5):
         sections.append(WIRING)
     if model == 5:
-        sections.extend([FAN, MIPI_CSI])
+        sections.append(FAN)
         block = re.sub(
             r'^(!\[[^\]\n]*\]\((/img/general-tutorial/display-10-hd\.png)\))[ \t]*$',
             r'<div className="sige5-dsi-wiring">\n\n[\1](\2)\n\n</div>',

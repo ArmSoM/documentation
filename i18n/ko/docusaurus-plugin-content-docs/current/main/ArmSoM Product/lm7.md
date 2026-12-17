@@ -111,7 +111,7 @@ LM7의 기존 4.0V ±5% (3.8–4.2V)는 권장 안정화 목표로 유지합니�
     </div>
 </a>
 
-LM7은 W3 캐리어 보드를 통해 OV13850 카메라를 사용할 수 있습니다.
+[W3의 J12](/armsom-w3#mipi-csi)는 OV13850 또는 SC132GS를 지원합니다. SC132GS 모듈의 RESET 풀업을 확인하세요.
 
 <figure className="armsom-doc-figure">
 

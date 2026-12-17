@@ -110,7 +110,7 @@ La spécification initiale du LM7, 4.0V ±5% (3.8–4.2V), reste la cible de ré
     </div>
 </a>
 
-Le LM7 utilise la caméra OV13850 via la carte porteuse W3.
+[Le connecteur J12 du W3](/armsom-w3#mipi-csi) accepte l’OV13850 ou le SC132GS. Vérifiez la présence d’une résistance de rappel sur RESET du module SC132GS.
 
 <figure className="armsom-doc-figure">
 

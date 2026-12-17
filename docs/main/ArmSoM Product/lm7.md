@@ -107,7 +107,7 @@ The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the reco
     </div>
 </a>
 
-LM7 uses the OV13850 camera through the W3 carrier.
+[W3 connector J12](/armsom-w3#mipi-csi) supports OV13850 or SC132GS. Check for a RESET pull-up on the SC132GS module.
 
 <figure className="armsom-doc-figure">
 

@@ -111,7 +111,7 @@ Die ursprünglichen 4.0V ±5% (3.8–4.2V) bleiben das empfohlene Regelziel für
     </div>
 </a>
 
-LM7 nutzt die OV13850-Kamera über das W3-Trägerboard.
+[J12 auf dem W3](/armsom-w3#mipi-csi) unterstützt OV13850 oder SC132GS. Prüfen Sie beim SC132GS den RESET-Pull-up auf dem Modul.
 
 <figure className="armsom-doc-figure">
 

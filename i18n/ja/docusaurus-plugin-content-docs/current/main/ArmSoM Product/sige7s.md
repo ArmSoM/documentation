@@ -131,7 +131,7 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
         </tr>
         <tr>
             <th>ビデオ入力</th>
-            <th><li>1x CSI (2-レーン)、最大5MP カメラ入力解像度をサポート</li></th>
+            <th><li>1 × MIPI CSI-2 (2 lanes) · IMX219 · 3280×2464 @ 15 fps</li></th>
         </tr>
         <tr>
             <th>オーディオ</th>
@@ -1328,47 +1328,86 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
 
-<a href="/ja/advanced-manual/armsom-camera" className="card-link">
-  <div className="card">
-    <div className="icon" aria-hidden="true"><i>📷</i></div>
-    <div className="content">
-      <h2>ArmSoM カメラアプリケーション</h2>
-      <p>Debian 12 デスクトップで Cheese または guvcview を使って解像度を変更し、静止画や動画を撮影できます。</p>
-    </div>
-  </div>
-</a>
+| ポート | カメラモジュール | センサーの解像度とフレームレート | CIF ブリッジ |
+| --- | --- | --- | --- |
+| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
 
-##### IMX219 カメラ {#armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras}
+:::caution 注意
 
-ボードの電源を切ってから、IMX219 を MIPI-CSI 端子に接続してください。[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使う場合は、モジュールの I²C アドレスが `0x10` であることを確認してください。
+**ケーブルの抜き差しは必ず電源を切ってから行ってください。** `I2C8-M4` を無効にしてください。
+
+:::
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-<div className="armsom-image-caption">armsom-sige7s-mipi-csi</div>
+**コマンドラインでカメラを有効にする（全システム対応）**
 
-現行の SDK では以下のオーバーレイが標準で有効です。`/boot/uEnv/uEnvarmsom-sige7s.txt` の該当行の先頭に `#` がある場合は、`#` を削除して保存し、再起動してください。
+J10 の初期設定は `0x10` です。`0x1a` を使う場合は、1 つ目の `dtoverlay` 行の先頭に `#` を付け、2 つ目の行の先頭から `#` を削除してください。
+
+```bash
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
+```
 
 ```ini
+# Raspberry Pi Camera Module 2 (IMX219, 0x10)
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+# ArmSoM Camera Module 2 (IMX219, 0x1a)
+#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
+
+**グラフィカルメニュー · ArmSoM OS のみ（カスタム Debian 12）**
+
+端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
+
+どちらの方法でも、設定を保存したら `sudo reboot` を実行します。オーバーレイが見つからない場合は、ボードに対応するカーネルとデバイスツリーのファイルを更新してください。
 
 **ISP 出力の確認**
 
-`v4l2-ctl` の出力で ISP デバイス（例では `/dev/media1`）を確認します。以下の `/dev/video11` は `rkisp_mainpath` に対応するノードに置き換えてください。
+表の CIF 名で `/dev/media1` を確認し、以下の `/dev/video11` を `rkisp_mainpath` の出力先に置き換えてください。
 
 ```bash
-sudo dmesg | grep -i imx219
 v4l2-ctl --list-devices
+media-ctl -d /dev/media1 -p
 media-ctl -d /dev/media1 -e rkisp_mainpath
 sudo systemctl start rkaiq_3A.service
 ```
 
-既定の撮影モードは **3280×2464 @ 15 fps** です。撮影コマンドは 1 つずつ実行してください。`Ctrl+C` でプレビューを終了します。
+<details>
+<summary>カメラ用ツールのインストール（必要な場合）</summary>
+
+`gst-launch-1.0` が見つからない場合は、次のコマンドを実行してください。
+
+```bash
+sudo apt-get update
+sudo apt-get install gstreamer1.0*
+```
+
+</details>
+
+静止画と動画はデスクトップ版、Server 版の両方で撮影できます。プレビューはデスクトップ専用です。`Ctrl+C` で終了します。 [ArmSoM カメラアプリ](/advanced-manual/armsom-camera)
+
+<span id="armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras" className="armsom-section-anchor" />
+
+##### IMX219 · Raspberry Pi Camera Module 2 / ArmSoM Camera Module 2 {#sige7s-csi-imx219}
+
+[Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
+
+起動時は 3280×2464 @ 15 fps です。モードを切り替えると 3A サービスが再起動します。すべての撮影を停止し、次のいずれかのコマンドを実行してください。
+
+| IMX219 | Debian 12 / Ubuntu 22.04 | プレビューサイズ |
+| --- | --- | --- |
+| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
+| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
+| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
+| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
+
+`armsom-camera-mode --camera imx219 status` でモードとビデオノードを確認します。以下の例は初期設定用です。切り替えたら `width`、`height`、`framerate` を合わせてください。
 
 **静止画を JPEG で保存**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=30 ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
     videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
     jpegenc quality=95 ! multifilesink location=imx219.jpg
@@ -1377,23 +1416,45 @@ GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -q v4l2src device=/dev/video
 **H.264 動画を約 10 秒間録画（MP4）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-    mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=imx219.mp4
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219.mp4
 ```
 
 **デスクトップでプレビュー（ウィンドウサイズ：820×616）**
 
 ```bash
-GST_V4L2SRC_MAX_RESOLUTION=3840x2464 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
     videoscale ! video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
 
-![armsom-sige7s-raw](/img/lm/armsom-sige7s-isp.jpg)
+<details>
+<summary>1920×1080、30 fps で録画（約 10 秒）</summary>
 
-<div className="armsom-image-caption">armsom-sige7s-raw</div>
+```bash
+sudo armsom-camera-mode 1920x1080
+armsom-camera-mode --camera imx219 status
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
+```
+
+</details>
+
+撮影を停止し、`sudo armsom-camera-mode --camera imx219 reset` を実行するか、ボードを再起動すると 3280×2464、15 fps に戻ります。
+
+<details>
+<summary>古いイメージでのモード切り替え</summary>
+
+`armsom-camera-mode` がない場合は、ツールを含む RK3588S イメージに更新します。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` は現在の端末で撮影可能な高さの上限だけを変更します。
+
+</details>
+
+![IMX219 · ISP](/img/lm/armsom-sige7s-isp.jpg)
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 

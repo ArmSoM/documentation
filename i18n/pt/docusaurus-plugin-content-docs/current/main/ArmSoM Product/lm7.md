@@ -111,7 +111,7 @@ Mantém-se 4.0V ±5% (3.8–4.2V) como objetivo de regulação recomendado para 
     </div>
 </a>
 
-O LM7 usa a câmera OV13850 por meio da placa portadora W3.
+[O conector J12 da W3](/armsom-w3#mipi-csi) aceita OV13850 ou SC132GS. Verifique o pull-up de RESET no módulo SC132GS.
 
 <figure className="armsom-doc-figure">
 

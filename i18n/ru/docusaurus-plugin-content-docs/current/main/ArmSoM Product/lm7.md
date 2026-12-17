@@ -111,7 +111,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
     </div>
 </a>
 
-LM7 поддерживает камеру OV13850 при использовании платы-носителя W3.
+[Разъём J12 платы W3](/armsom-w3#mipi-csi) поддерживает OV13850 или SC132GS. Проверьте подтяжку RESET на модуле SC132GS.
 
 <figure className="armsom-doc-figure">
 
