@@ -1016,20 +1016,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### 오디오 {#sige-manual-audio}
 
-시스템의 사운드 카드 보기:  
+헤드폰을 HPOUT에 연결합니다. SiGE1의 아날로그 단자는 재생 전용입니다. 녹음에는 USB 마이크를 사용합니다.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+부팅할 때 내장 아날로그 사운드 카드가 자동으로 설정됩니다. 아래 명령은 카드 ID로 이 장치를 선택합니다.
+
+**사운드 카드 확인**
+
+```bash
+aplay -l
+```
+
+재생 장치 목록에서 `rk3528acodec`를 찾습니다. 재부팅하면 카드 번호가 바뀔 수 있습니다.
+
+**왼쪽 및 오른쪽 채널 테스트**
+
+첫 번째 명령은 각 채널을 한 번씩 테스트합니다. 두 번째 명령은 오른쪽 채널의 샘플을 재생합니다. 원하는 WAV 파일의 경로로 바꿀 수 있습니다.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**녹음**
+
+SiGE1의 ALSA는 기본적으로 처음 감지한 USB 녹음 장치를 사용합니다. 마이크를 연결한 뒤 예시의 `USB`와 `0`을 `arecord -l`에 표시된 카드 ID와 장치 번호로 바꾸세요.
+
+```bash
+arecord -l
+```
+
+마이크에 대고 5초간 말합니다.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**녹음 파일 재생**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

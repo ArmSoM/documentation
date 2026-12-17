@@ -1149,35 +1149,47 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-This sample `aplay -l` output from Sige7 shows HDMI on card 0, DisplayPort on card 1 and the ES8316 analog headphone output on card 2.
+Connect headphones to CN2.
+
+The system configures the onboard analog sound card at boot. The commands below select it by card ID.
+
+**List sound cards**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi ES8316 HiFi-0 [fe470000.i2s-ES8316 HiFi ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Use the built-in test sounds to play the left and right channels once each. Specify the onboard analog sound card with `CARD=rockchipes8316`.
+Find `rockchipes8316` in the playback device list. Card numbers can change between boots.
+
+**Test the left and right channels**
+
+The first command tests each channel once. The second plays a right-channel sample. You can replace the path with your own WAV file.
 
 ```bash
 speaker-test -D plughw:CARD=rockchipes8316,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-You can also play a WAV file. Replace `/path/to/youraudio.wav` with the path to your file. Use `aplay -l` to check the card index.
+**Record audio**
+
+:::tip Microphone connection
+
+The board has two microphone test pads, `T34` and `T35`. To record with the onboard audio codec, you must solder an external microphone to these pads. The headphone connector supports playback only.
+
+:::
+
+Speak into the microphone for five seconds.
 
 ```bash
-# plughw:2,0 selects card index 2 (rockchipes8316 in this example).
-aplay -D plughw:2,0 /path/to/youraudio.wav
+arecord -D plughw:CARD=rockchipes8316,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
 ```
 
+**Play back the recording**
+
+```bash
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /tmp/mic.wav
+```
 
 #### FAN {#sige-manual-fan}
 

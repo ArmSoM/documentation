@@ -1168,32 +1168,46 @@ armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 
 #### Audio {#cm5-io-audio}
 
-Check the sound cards in the system.
+Connect headphones to HPOUT on the CM5-IO.
+
+The system configures the onboard analog sound card at boot. The commands below select it by card ID.
+
+**List sound cards**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Before playing audio, you need to turn on the relevant audio controls first.
+Find `rockchipes8388c` in the playback device list. Card numbers can change between boots.
+
+**Test the left and right channels**
+
+The first command tests each channel once. The second plays a right-channel sample. You can replace the path with your own WAV file.
+
 ```bash
-armsom@armsom:~$ amixer -c 0 cset numid=72 on
-armsom@armsom:~$ amixer -c 0 cset numid=73 on
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-Play audio
+**Record audio**
+
+:::tip Microphone connection
+
+The board has two microphone test pads, `T34` and `T35`. To record with the onboard audio codec, you must solder an external differential microphone to these pads. The headphone connector supports playback only.
+
+:::
+
+Speak into the microphone for five seconds.
 
 ```bash
-armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+arecord -D plughw:CARD=rockchipes8388c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Play back the recording**
+
+```bash
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#cm5-io-fan}

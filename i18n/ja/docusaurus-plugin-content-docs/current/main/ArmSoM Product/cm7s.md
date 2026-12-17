@@ -560,7 +560,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | SSH によるリモート接続 | 初期設定時にホスト名、ユーザーアカウント、ネットワーク、SSH を設定します。有線接続には Ethernet ケーブルを用意します。 |
 | カメラ | 4 レーンの OV13850 には [ArmSoM Camera Module 1](./armsom-camera-module1)、2 レーンの IMX219 には [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) または [ArmSoM Camera Module 2](./armsom-camera-module2) を使用できます。 |
 | MIPI ディスプレイ | [Display 10 HD](./armsom-display-10-hd) |
-| 必要に応じて用意する周辺機器 | マイク付きの 3.5 mm 有線ヘッドセット。 |
+| 必要に応じて用意する周辺機器 | 3.5 mm の有線ヘッドホン。録音にはオンボードマイクを使用します。 |
 
 ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microSD、連続運転用の 32 GB ドライブレコーダー・監視カメラ用カード、8 GB Class 10、128 GB Class 10 microSDXC（48 MB/s）です。
 
@@ -880,49 +880,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 オーディオ {#38-audio}
 
-##### 1。システムのサウンドカードを表示します。 {#1-view-the-systems-sound-cards}
+3.5 mm の有線ヘッドホンを CM7S-IO の CN4 に接続します。録音には J9 のオンボードマイクを使用します。
+
+起動時に内蔵アナログサウンドカードが自動設定されます。以下のコマンドではカード ID で指定します。
+
+##### 1. サウンドカードの確認 {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-リストされているサウンドカードでは、 `card 2: rockchipes8388` は、CM7s-IO のオンボード ES8388 オーディオ コーデックです。録音にはオンボード MIC マイク、オーディオ再生にはオンボード 3.5 mm HPOUT ヘッドフォン ジャックとともに使用されます。
-
-##### 2。オーディオコントロールを構成する {#2-configure-audio-controls}
-録音と再生をテストする前に、次のコマンドを実行してオーディオを構成します。
-- オンボードマイクを設定する
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- ヘッドフォン出力を設定する
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+aplay -l
+arecord -l
 ```
 
-##### 3。音声を録音する {#3-record-audio}
-オンボード MIC マイクと `arecord` コマンド。
+再生デバイスの一覧で `rockchipes8388` を確認します。カード番号は再起動時に変わる場合があります。
+
+##### 2. 左右のチャンネルのテスト {#2-configure-audio-controls}
+
+最初のコマンドで左右のチャンネルを 1 回ずつテストします。次のコマンドは右チャンネルのサンプルを再生します。手元の WAV ファイルのパスに変更することもできます。
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4。オーディオを再生する {#4-play-audio}
-3.5 mm プラグのヘッドフォンを 3.5 mm ヘッドフォンジャックに接続し、 `aplay` オーディオを再生するコマンド。
+
+##### 3. 録音 {#3-record-audio}
+
+マイクに向かって 5 秒間話します。
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. 録音した音声の再生 {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN {#39-40-pin}

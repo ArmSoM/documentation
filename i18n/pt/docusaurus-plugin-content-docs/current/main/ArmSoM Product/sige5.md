@@ -1163,6 +1163,12 @@ Você também pode reproduzir um arquivo WAV. Substitua `/path/to/youraudio.wav`
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip Conexão do microfone
+
+A placa tem dois pontos de teste para o microfone, `T34` e `T35`. Para gravar com o codec de áudio integrado, é preciso soldar um microfone externo a esses dois pontos. O conector de fones de ouvido serve apenas para reprodução.
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 A Sige5 tem um conector de 0,8 mm para uma ventoinha de 5 V. Por padrão, o sistema controla a ventoinha de acordo com a temperatura.

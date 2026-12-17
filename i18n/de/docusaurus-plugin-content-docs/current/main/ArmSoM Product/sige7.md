@@ -1167,33 +1167,46 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-In dieser Beispielausgabe von `aplay -l` auf dem Sige7 ist Karte 0 der HDMI-Ausgang, Karte 1 der DisplayPort-Ausgang und Karte 2 der analoge Kopfhörerausgang des ES8316.
+Schließen Sie den Kopfhörer an CN2 an.
+
+Das System richtet die analoge Soundkarte beim Start automatisch ein. Die folgenden Befehle wählen sie über ihre ID aus.
+
+**Soundkarten anzeigen**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi ES8316 HiFi-0 [fe470000.i2s-ES8316 HiFi ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Testen Sie mit den mitgelieferten Audiodateien einmal den linken und einmal den rechten Kanal. `CARD=rockchipes8316` wählt die integrierte Soundkarte aus.
+Suchen Sie `rockchipes8316` in der Liste der Wiedergabegeräte. Die Kartennummer kann sich nach einem Neustart ändern.
+
+**Linken und rechten Kanal testen**
+
+Der erste Befehl testet jeden Kanal einmal. Der zweite spielt ein Beispiel auf dem rechten Kanal ab. Sie können den Pfad durch den Ihrer eigenen WAV-Datei ersetzen.
 
 ```bash
 speaker-test -D plughw:CARD=rockchipes8316,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-Sie können auch eine eigene WAV-Datei abspielen. Ersetzen Sie `/path/to/youraudio.wav` durch den Pfad zur Datei.
+**Ton aufnehmen**
+
+:::tip Mikrofonanschluss
+
+Auf der Platine sind zwei Mikrofon-Testpads vorgesehen, `T34` und `T35`. Für Aufnahmen mit dem integrierten Audio-Codec müssen Sie ein externes Mikrofon an diese beiden Pads löten. Der Kopfhöreranschluss dient nur zur Wiedergabe.
+
+:::
+
+Sprechen Sie fünf Sekunden lang ins Mikrofon.
 
 ```bash
-# plughw:2,0 wählt die Soundkarte rockchipes8316 mit dem Index 2.
-aplay -D plughw:2,0 /path/to/youraudio.wav
+arecord -D plughw:CARD=rockchipes8316,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Aufnahme wiedergeben**
+
+```bash
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

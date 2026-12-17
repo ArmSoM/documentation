@@ -1187,32 +1187,46 @@ armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 
 #### Аудио {#cm5-io-audio}
 
-Проверьте звуковые карты в системе.
+Подключите наушники к HPOUT на CM5-IO.
+
+При загрузке система автоматически настраивает встроенную аналоговую звуковую карту. В командах ниже карта выбирается по идентификатору.
+
+**Список звуковых карт**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Перед воспроизведением звука необходимо сначала включить соответствующие элементы управления звуком.
+Найдите `rockchipes8388c` в списке устройств воспроизведения. Номер карты может измениться при перезагрузке.
+
+**Проверка левого и правого каналов**
+
+Первая команда проверяет каждый канал по одному разу. Вторая воспроизводит образец в правом канале. Можно указать путь к своему WAV-файлу.
+
 ```bash
-armsom@armsom:~$ amixer -c 0 cset numid=72 on
-armsom@armsom:~$ amixer -c 0 cset numid=73 on
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-Воспроизвести аудио
+**Запись звука**
+
+:::tip Подключение микрофона
+
+На плате предусмотрены две тестовые площадки для микрофона, `T34` и `T35`. Для записи через встроенный аудиокодек необходимо самостоятельно припаять внешний дифференциальный микрофон к этим площадкам. Разъём для наушников предназначен только для воспроизведения.
+
+:::
+
+Говорите в микрофон в течение пяти секунд.
 
 ```bash
-armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+arecord -D plughw:CARD=rockchipes8388c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Прослушивание записи**
+
+```bash
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#cm5-io-fan}

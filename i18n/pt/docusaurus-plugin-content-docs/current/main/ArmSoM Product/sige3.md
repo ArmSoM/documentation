@@ -982,20 +982,17 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Áudio {#sige-manual-audio}
 
-Veja as placas de som no sistema:  
+Conecte os fones de ouvido à saída HPOUT. Execute `aplay -l` para identificar os números da placa e do dispositivo de saída analógica.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+```bash
+aplay -l
+```
+
+O exemplo usa a placa `1` e o dispositivo `0`. Substitua `1,0` pelos valores do seu sistema para testar os dois canais e reproduzir um arquivo WAV.
+
+```bash
+speaker-test -D plughw:1,0 -c 2 -t wav -l 1
+aplay -D plughw:1,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#sige-manual-fan}

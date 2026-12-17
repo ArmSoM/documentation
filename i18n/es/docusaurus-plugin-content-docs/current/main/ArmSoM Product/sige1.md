@@ -1016,20 +1016,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-Ver tarjetas de sonido en el sistema:  
+Conecta los auriculares a HPOUT. El puerto analógico de SiGE1 solo admite reproducción. Usa un micrófono USB para grabar.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+El sistema configura la tarjeta de sonido analógica al arrancar. Los siguientes comandos la seleccionan por su ID.
+
+**Consultar las tarjetas de sonido**
+
+```bash
+aplay -l
+```
+
+Busca `rk3528acodec` en la lista de dispositivos de reproducción. El número de tarjeta puede cambiar al reiniciar.
+
+**Probar los canales izquierdo y derecho**
+
+El primer comando prueba cada canal una vez. El segundo reproduce una muestra en el canal derecho. Puedes sustituir la ruta por la de tu archivo WAV.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**Grabar audio**
+
+En SiGE1, ALSA usa de forma predeterminada el primer dispositivo de grabación USB que detecta. Conecta el micrófono y sustituye `USB` y `0` por el ID de tarjeta y el número de dispositivo que muestra `arecord -l`.
+
+```bash
+arecord -l
+```
+
+Habla al micrófono durante cinco segundos.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**Reproducir la grabación**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

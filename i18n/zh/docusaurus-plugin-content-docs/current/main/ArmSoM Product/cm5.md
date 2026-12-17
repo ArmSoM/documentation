@@ -1153,32 +1153,46 @@ armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 
 #### 音频 {#cm5-io-音频}
 
-查看系统中的声卡。
+将耳机接到 CM5-IO 的 HPOUT 接口。
+
+系统启动时会自动配置板载模拟声卡。以下命令通过声卡 ID 指定模拟接口。
+
+**查看声卡**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-播放音频前，需要先将相关音频控件开关打开
+在播放设备列表中找到 `rockchipes8388c`。声卡编号可能随启动顺序变化。
+
+**测试左右声道**
+
+左右声道会各播放一次测试音。第二条命令播放右声道示例，可将文件路径换成自己的 WAV 文件。
+
 ```bash
-armsom@armsom:~$ amixer -c 0 cset numid=72 on
-armsom@armsom:~$ amixer -c 0 cset numid=73 on
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-播放音乐
+**录音**
+
+:::tip 麦克风接线
+
+CM5-IO 底板上预留了 `T34` 和 `T35` 两个麦克风测试焊盘。要使用板载音频芯片录音，需自行将外接差分麦克风焊接到这两个焊盘上。耳机接口仅支持播放。
+
+:::
+
+对着麦克风说话，录制 5 秒。
 
 ```bash
-armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+arecord -D plughw:CARD=rockchipes8388c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**回放录音**
+
+```bash
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#cm5-io-fan}

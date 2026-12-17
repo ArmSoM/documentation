@@ -1167,33 +1167,46 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-En este ejemplo de `aplay -l` en Sige7, la tarjeta 0 corresponde a HDMI, la 1 a DisplayPort y la 2 a la salida analógica de auriculares del ES8316.
+Conecta los auriculares a CN2.
+
+El sistema configura la tarjeta de sonido analógica al arrancar. Los siguientes comandos la seleccionan por su ID.
+
+**Consultar las tarjetas de sonido**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi ES8316 HiFi-0 [fe470000.i2s-ES8316 HiFi ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Usa el audio incluido en el sistema para probar una vez el canal izquierdo y otra el derecho. `CARD=rockchipes8316` selecciona la tarjeta de sonido integrada.
+Busca `rockchipes8316` en la lista de dispositivos de reproducción. El número de tarjeta puede cambiar al reiniciar.
+
+**Probar los canales izquierdo y derecho**
+
+El primer comando prueba cada canal una vez. El segundo reproduce una muestra en el canal derecho. Puedes sustituir la ruta por la de tu archivo WAV.
 
 ```bash
 speaker-test -D plughw:CARD=rockchipes8316,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-También puedes reproducir un archivo WAV. Sustituye `/path/to/youraudio.wav` por la ruta del archivo.
+**Grabar audio**
+
+:::tip Conexión del micrófono
+
+La placa incluye dos puntos de prueba para el micrófono, `T34` y `T35`. Para grabar con el códec de audio integrado, debes soldar un micrófono externo a esos dos puntos. El conector de auriculares solo admite reproducción.
+
+:::
+
+Habla al micrófono durante cinco segundos.
 
 ```bash
-# plughw:2,0 selecciona la tarjeta rockchipes8316, con índice 2.
-aplay -D plughw:2,0 /path/to/youraudio.wav
+arecord -D plughw:CARD=rockchipes8316,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Reproducir la grabación**
+
+```bash
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

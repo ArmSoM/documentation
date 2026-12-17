@@ -1148,39 +1148,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Audio {#38-audio}
 
-##### 1. Vérifiez la carte son dans le système. {#1-check-the-sound-card-in-the-system}
+Branchez un casque filaire de 3,5 mm sur J15. Pour enregistrer, le casque doit comporter un microphone.
+
+Le système configure automatiquement la carte son analogique au démarrage. Les commandes ci-dessous la sélectionnent par son identifiant.
+
+##### 1. Lister les cartes son {#1-check-the-sound-card-in-the-system}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316c [rockchip,es8316-codec], device 0: dailink-multicodecs ES8316 HiFi-0 [dailink-multicodecs ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-Parmi les informations sur les cartes sonores énumérées, `card 2: rockchipes8316c` est le codec audio à bord de l'ES8316, utilisé pour l'entrée de prise casque 3.5mm (microphone) et la sortie (lecture audio).
-
-##### 2. Activer les services audio {#2-enable-audio-services}
-Avant de tester l'enregistrement et la lecture, nous avons d'abord lancé la commande suivante pour automatiser la configuration audio
-```bash
-armsom@armsom:~$ sudo systemctl start es8316-audio-setup
+aplay -l
+arecord -l
 ```
 
-##### 3. Enregistrement audio {#3-record-audio}
-Cette fonctionnalité nécessite que le casque supporte la fonctionnalité du microphone et enregistre l'audio en utilisant la commande arecord.
+Repérez `rockchipes8316c` dans la liste des périphériques de lecture. Le numéro de carte peut changer au redémarrage.
+
+##### 2. Tester les canaux gauche et droit {#2-enable-audio-services}
+
+La première commande teste chaque canal une fois. La seconde joue un extrait sur le canal droit. Vous pouvez remplacer le chemin par celui de votre fichier WAV.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8316c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. Lecture audio {#4-play-audio}
+
+##### 3. Enregistrer le son {#3-record-audio}
+
+Parlez dans le microphone pendant cinq secondes.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8316c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. Écouter l’enregistrement {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN {#39-40-pin}

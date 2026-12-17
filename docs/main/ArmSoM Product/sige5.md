@@ -1147,6 +1147,11 @@ You can also play a WAV file. Replace `/path/to/youraudio.wav` with the path to 
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip Microphone connection
+
+The board has two microphone test pads, `T34` and `T35`. To record with the onboard audio codec, you must solder an external microphone to these pads. The headphone connector supports playback only.
+
+:::
 
 #### FAN {#sige-manual-fan}
 

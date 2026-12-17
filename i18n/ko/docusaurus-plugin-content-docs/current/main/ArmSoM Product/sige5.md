@@ -1162,6 +1162,12 @@ speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip 마이크 연결
+
+보드에는 마이크용 테스트 패드 `T34`와 `T35`가 있습니다. 내장 오디오 코덱으로 녹음하려면 외장 마이크를 이 두 패드에 직접 납땜해야 합니다. 헤드폰 단자는 재생 전용입니다.
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 Sige5에는 5 V 팬용 0.8 mm 커넥터가 있습니다. SDK 기본 설정에서는 온도에 따라 팬을 자동 제어합니다. 온도 임계값과 PWM 설정값은 커널이나 장치 트리 설정에 따라 달라질 수 있습니다.

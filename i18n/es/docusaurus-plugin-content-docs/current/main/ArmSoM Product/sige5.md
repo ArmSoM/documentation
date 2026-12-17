@@ -1163,6 +1163,12 @@ También puedes reproducir un archivo WAV. Sustituye `/path/to/youraudio.wav` po
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip Conexión del micrófono
+
+La placa incluye dos puntos de prueba para el micrófono, `T34` y `T35`. Para grabar con el códec de audio integrado, debes soldar un micrófono externo a esos dos puntos. El conector de auriculares solo admite reproducción.
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 La Sige5 tiene un conector de 0,8 mm para un ventilador de 5 V. Por defecto, el sistema regula el ventilador según la temperatura.

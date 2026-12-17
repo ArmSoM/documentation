@@ -1112,39 +1112,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 音频
 
-##### 1. 查看系统中的声卡。
+将 3.5 mm 有线耳机插入 J15。录音需要使用带麦克风的耳机。
+
+系统启动时会自动配置板载模拟声卡。以下命令通过声卡 ID 指定模拟接口。
+
+##### 1. 查看声卡 {#1-查看系统中的声卡}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316c [rockchip,es8316-codec], device 0: dailink-multicodecs ES8316 HiFi-0 [dailink-multicodecs ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-列出的声卡信息中， `card 2: rockchipes8316c` 为板载的 es8316 音频编解码器，用于 3.5mm 耳机接口的输入（麦克风）和输出（音频播放）。
-
-##### 2. 开启音频服务
-在测试录音和播放之前，我们先执行下面命令，自动化配置音频
-```bash
-armsom@armsom:~$ sudo systemctl start es8316-audio-setup
+aplay -l
+arecord -l
 ```
 
-##### 3. 录制音频
-该功能需要耳机支持麦克风功能，使用 arecord 命令录制音频。
+在播放设备列表中找到 `rockchipes8316c`。声卡编号可能随启动顺序变化。
+
+##### 2. 测试左右声道 {#2-开启音频服务}
+
+左右声道会各播放一次测试音。第二条命令播放右声道示例，可将文件路径换成自己的 WAV 文件。
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8316c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. 播放音频
+
+##### 3. 录音 {#3-录制音频}
+
+对着麦克风说话，录制 5 秒。
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8316c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. 回放录音 {#4-播放音频}
+
+```bash
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN

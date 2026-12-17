@@ -1167,32 +1167,46 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### オーディオ {#sige-manual-audio}
 
-Sige7 での `aplay -l` の出力例です。カード 0 は HDMI、カード 1 は DisplayPort、カード 2 は ES8316 のアナログヘッドホン出力です。
+ヘッドホンを CN2 に接続します。
+
+起動時に内蔵アナログサウンドカードが自動設定されます。以下のコマンドではカード ID で指定します。
+
+**サウンドカードの確認**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi ES8316 HiFi-0 [fe470000.i2s-ES8316 HiFi ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-システム付属のテスト音声を使い、左右のチャンネルを順番に1回ずつ確認します。`CARD=rockchipes8316` で Sige7 のアナログ出力を指定します。
+再生デバイスの一覧で `rockchipes8316` を確認します。カード番号は再起動時に変わる場合があります。
+
+**左右のチャンネルのテスト**
+
+最初のコマンドで左右のチャンネルを 1 回ずつテストします。次のコマンドは右チャンネルのサンプルを再生します。手元の WAV ファイルのパスに変更することもできます。
 
 ```bash
 speaker-test -D plughw:CARD=rockchipes8316,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-音声ファイルも再生できます。`/path/to/youraudio.wav` を実際のファイルパスに置き換えてください。 `plughw:2,0` は上の例のカード番号 2（`rockchipes8316`）、デバイス番号 0 を指定します。
+**録音**
+
+:::tip マイクの接続
+
+基板にはマイク用のテストパッド `T34` と `T35` があります。内蔵オーディオコーデックで録音するには、外付けマイクをこの 2 つのパッドにはんだ付けする必要があります。ヘッドホン端子は再生専用です。
+
+:::
+
+マイクに向かって 5 秒間話します。
 
 ```bash
-aplay -D plughw:2,0 /path/to/youraudio.wav
+arecord -D plughw:CARD=rockchipes8316,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**録音した音声の再生**
+
+```bash
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

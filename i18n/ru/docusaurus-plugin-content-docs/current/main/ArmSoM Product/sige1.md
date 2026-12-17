@@ -1016,20 +1016,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Аудио {#sige-manual-audio}
 
-Просмотр звуковых карт в системе:  
+Подключите наушники к HPOUT. Аналоговый разъём SiGE1 предназначен только для воспроизведения. Для записи используйте USB-микрофон.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+При загрузке система автоматически настраивает встроенную аналоговую звуковую карту. В командах ниже карта выбирается по идентификатору.
+
+**Список звуковых карт**
+
+```bash
+aplay -l
+```
+
+Найдите `rk3528acodec` в списке устройств воспроизведения. Номер карты может измениться при перезагрузке.
+
+**Проверка левого и правого каналов**
+
+Первая команда проверяет каждый канал по одному разу. Вторая воспроизводит образец в правом канале. Можно указать путь к своему WAV-файлу.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**Запись звука**
+
+На SiGE1 ALSA по умолчанию использует первое обнаруженное USB-устройство записи. Подключите микрофон и замените `USB` и `0` на идентификатор карты и номер устройства из вывода `arecord -l`.
+
+```bash
+arecord -l
+```
+
+Говорите в микрофон в течение пяти секунд.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**Прослушивание записи**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

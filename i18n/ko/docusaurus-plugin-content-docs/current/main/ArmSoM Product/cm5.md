@@ -1187,32 +1187,46 @@ armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 
 #### 오디오 {#cm5-io-audio}
 
-시스템의 사운드 카드를 확인하십시오.
+헤드폰을 CM5-IO의 HPOUT에 연결합니다.
+
+부팅할 때 내장 아날로그 사운드 카드가 자동으로 설정됩니다. 아래 명령은 카드 ID로 이 장치를 선택합니다.
+
+**사운드 카드 확인**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-오디오를 재생하기 전에 먼저 관련 오디오 컨트롤을 켜야 합니다.
+재생 장치 목록에서 `rockchipes8388c`를 찾습니다. 재부팅하면 카드 번호가 바뀔 수 있습니다.
+
+**왼쪽 및 오른쪽 채널 테스트**
+
+첫 번째 명령은 각 채널을 한 번씩 테스트합니다. 두 번째 명령은 오른쪽 채널의 샘플을 재생합니다. 원하는 WAV 파일의 경로로 바꿀 수 있습니다.
+
 ```bash
-armsom@armsom:~$ amixer -c 0 cset numid=72 on
-armsom@armsom:~$ amixer -c 0 cset numid=73 on
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-오디오 재생
+**녹음**
+
+:::tip 마이크 연결
+
+보드에는 마이크용 테스트 패드 `T34`와 `T35`가 있습니다. 내장 오디오 코덱으로 녹음하려면 외장 차동 마이크를 이 두 패드에 직접 납땜해야 합니다. 헤드폰 단자는 재생 전용입니다.
+
+:::
+
+마이크에 대고 5초간 말합니다.
 
 ```bash
-armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+arecord -D plughw:CARD=rockchipes8388c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**녹음 파일 재생**
+
+```bash
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#cm5-io-fan}

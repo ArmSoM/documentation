@@ -551,7 +551,7 @@ Préparez l’alimentation du kit, puis choisissez la mémoire eMMC intégrée o
 | Accès distant par SSH | Lors de l’installation initiale, configurez le nom d’hôte, le compte utilisateur, le réseau et SSH. Pour une connexion filaire, prévoyez un câble Ethernet. |
 | Caméra | Pour l’OV13850 à quatre voies, utilisez [ArmSoM Camera Module 1](./armsom-camera-module1). Pour l’IMX219 à deux voies, choisissez [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou [ArmSoM Camera Module 2](./armsom-camera-module2). |
 | Écran MIPI | [Display 10 HD](./armsom-display-10-hd) |
-| Périphériques en option | Un casque filaire avec microphone et fiche de 3,5 mm. |
+| Périphériques en option | Casque filaire de 3,5 mm. Utilisez le microphone intégré pour enregistrer. |
 
 ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, cartes de 32 Go pour caméras embarquées ou de surveillance en fonctionnement continu, 8 Go de classe 10, et microSDXC de 128 Go de classe 10 (48 Mo/s).
 
@@ -858,49 +858,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Audio {#38-audio}
 
-##### 1. Visualisez les cartes sonores du système. {#1-view-the-systems-sound-cards}
+Branchez un casque filaire de 3,5 mm sur CN4 du CM7S-IO. Le microphone intégré en J9 sert à l’enregistrement.
+
+Le système configure automatiquement la carte son analogique au démarrage. Les commandes ci-dessous la sélectionnent par son identifiant.
+
+##### 1. Lister les cartes son {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-Dans les cartes son énumérées, `card 2: rockchipes8388` est le codec audio ES8388 embarqué sur le CM7s-IO. Il est utilisé avec le microphone MIC embarqué pour l'enregistrement et la prise casque HPOUT embarquée 3.5 mm pour la lecture audio.
-
-##### 2. Configuration des commandes audio {#2-configure-audio-controls}
-Avant de tester l'enregistrement et la lecture, exécutez les commandes suivantes pour configurer l'audio.
-- Configurer le microphone de bord
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- Configurer la sortie casque
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+aplay -l
+arecord -l
 ```
 
-##### 3. Enregistrez l'audio {#3-record-audio}
-Enregistrez l'audio à l'aide du microphone MIC de bord et du `arecord` commande.
+Repérez `rockchipes8388` dans la liste des périphériques de lecture. Le numéro de carte peut changer au redémarrage.
+
+##### 2. Tester les canaux gauche et droit {#2-configure-audio-controls}
+
+La première commande teste chaque canal une fois. La seconde joue un extrait sur le canal droit. Vous pouvez remplacer le chemin par celui de votre fichier WAV.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. Jouer l'audio {#4-play-audio}
-Connectez les écouteurs avec une prise 3.5 mm à la prise casque 3.5 mm, puis utilisez la `aplay` commande de lire l'audio.
+
+##### 3. Enregistrer le son {#3-record-audio}
+
+Parlez dans le microphone pendant cinq secondes.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. Écouter l’enregistrement {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN {#39-40-pin}

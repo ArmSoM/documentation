@@ -77,8 +77,10 @@ def sync_board(path, model, guide):
         raise ValueError(f'Missing localized manual or test heading in {path}')
     block = manual[:header.end()] + guide.replace(INTERFACES, tests[0] + INTERFACES, 1)
     sections = [PREPARATION, CAMERA]
+    if model in (1, 5, 7):
+        sections.append(AUDIO)
     if model in (5, 7):
-        sections.extend([AUDIO, MIPI_CSI])
+        sections.append(MIPI_CSI)
     if model in (1, 5):
         sections.append(WIRING)
     if model == 5:

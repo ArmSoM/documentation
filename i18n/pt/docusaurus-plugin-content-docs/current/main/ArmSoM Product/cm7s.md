@@ -560,7 +560,7 @@ Prepare a fonte de alimentação do kit e escolha a memória eMMC integrada ou u
 | Acesso remoto por SSH | Configure o nome da máquina, a conta de usuário, a rede e o SSH durante a instalação inicial. Para a conexão com fio, prepare um cabo Ethernet. |
 | Câmera | Para OV13850 de quatro pistas, use [ArmSoM Camera Module 1](./armsom-camera-module1). Para IMX219 de duas pistas, use [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) ou [ArmSoM Camera Module 2](./armsom-camera-module2). |
 | Tela MIPI | [Display 10 HD](./armsom-display-10-hd) |
-| Periféricos opcionais | Headset com fio, microfone e conector de 3,5 mm. |
+| Periféricos opcionais | Fones de ouvido com fio de 3,5 mm. Use o microfone integrado para gravar. |
 
 A ArmSoM testou estes cartões SanDisk: microSD de 32 GB para desenvolvimento, cartões de 32 GB para câmeras veiculares ou de vigilância para uso contínuo, 8 GB classe 10 e microSDXC de 128 GB classe 10 (48 MB/s).
 
@@ -880,49 +880,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Áudio {#38-audio}
 
-##### 1. Veja as placas de som do sistema. {#1-view-the-systems-sound-cards}
+Conecte os fones de ouvido com fio de 3,5 mm a CN4 da CM7S-IO. A gravação usa o microfone integrado em J9.
+
+O sistema configura a placa de som analógica ao iniciar. Os comandos abaixo selecionam a placa pelo ID.
+
+##### 1. Listar as placas de som {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
-Nas placas de som listadas, `card 2: rockchipes8388` é o codec de áudio ES8388 integrado no CM7s-IO. Ele é usado com o microfone MIC integrado para gravação e o conector de fone de ouvido 3.5 mm HPOUT integrado para reprodução de áudio.
 
-##### 2. Configurar controles de áudio {#2-configure-audio-controls}
-Antes de testar a gravação e a reprodução, execute os seguintes comandos para configurar o áudio.
-- Configure o microfone integrado
+Localize `rockchipes8388` na lista de dispositivos de reprodução. O número da placa pode mudar após a reinicialização.
+
+##### 2. Testar os canais esquerdo e direito {#2-configure-audio-controls}
+
+O primeiro comando testa cada canal uma vez. O segundo reproduz uma amostra no canal direito. Você pode substituir o caminho pelo do seu arquivo WAV.
+
 ```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- Configure a saída de fone de ouvido
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 ##### 3. Gravar áudio {#3-record-audio}
-Grave áudio usando o microfone MIC integrado e o `arecord` comando.
+
+Fale ao microfone por cinco segundos.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
 ```
-##### 4. Reproduzir áudio {#4-play-audio}
-Conecte fones de ouvido com um plugue 3.5 mm ao conector de fone de ouvido 3.5 mm e use o `aplay` comando para reproduzir áudio.
+
+##### 4. Reproduzir a gravação {#4-play-audio}
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN {#39-40-pin}

@@ -1159,39 +1159,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 オーディオ {#38-audio}
 
-##### 1。システムのサウンドカードを確認してください。 {#1-check-the-sound-card-in-the-system}
+3.5 mm の有線ヘッドセットを J15 に接続します。録音にはマイク付きのヘッドセットが必要です。
+
+起動時に内蔵アナログサウンドカードが自動設定されます。以下のコマンドではカード ID で指定します。
+
+##### 1. サウンドカードの確認 {#1-check-the-sound-card-in-the-system}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316c [rockchip,es8316-codec], device 0: dailink-multicodecs ES8316 HiFi-0 [dailink-multicodecs ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-記載されているサウンドカード情報のうち、 `card 2: rockchipes8316c` オンボードの es8316 オーディオ コーデックで、3.5mm ヘッドフォン ジャックの入力 (マイク) と出力 (オーディオ再生) に使用されます。
-
-##### 2。オーディオサービスを有効にする {#2-enable-audio-services}
-録音と再生をテストする前に、まず次のコマンドを実行してオーディオ構成を自動化します。
-```bash
-armsom@armsom:~$ sudo systemctl start es8316-audio-setup
+aplay -l
+arecord -l
 ```
 
-##### 3。音声を録音する {#3-record-audio}
-この機能を使用するには、ヘッドフォンがマイク機能をサポートし、arecord コマンドを使用して音声を録音する必要があります。
+再生デバイスの一覧で `rockchipes8316c` を確認します。カード番号は再起動時に変わる場合があります。
+
+##### 2. 左右のチャンネルのテスト {#2-enable-audio-services}
+
+最初のコマンドで左右のチャンネルを 1 回ずつテストします。次のコマンドは右チャンネルのサンプルを再生します。手元の WAV ファイルのパスに変更することもできます。
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8316c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4。オーディオを再生する {#4-play-audio}
+
+##### 3. 録音 {#3-record-audio}
+
+マイクに向かって 5 秒間話します。
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8316c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. 録音した音声の再生 {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN {#39-40-pin}

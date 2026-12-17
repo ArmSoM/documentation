@@ -485,20 +485,17 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 ### オーディオ {#audio}
 
-システム内のサウンド カードを表示します。  
+ヘッドホンを HPOUT に接続します。`aplay -l` でアナログ出力のカード番号とデバイス番号を確認します。
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+```bash
+aplay -l
+```
+
+この例ではカード `1`、デバイス `0` を使用します。`1,0` を実際の番号に置き換え、左右のチャンネルをテストして WAV ファイルを再生します。
+
+```bash
+speaker-test -D plughw:1,0 -c 2 -t wav -l 1
+aplay -D plughw:1,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 ### FAN {#fan}

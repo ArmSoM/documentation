@@ -560,7 +560,7 @@ ArmSoM предоставляет следующие официальные об
 | Удалённый доступ по SSH | При первой установке задайте имя узла, создайте учётную запись, настройте сеть и SSH. Для проводного подключения понадобится кабель Ethernet. |
 | Камера | Для OV13850 с четырьмя линиями подойдёт [ArmSoM Camera Module 1](./armsom-camera-module1). Для IMX219 с двумя линиями используйте [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) или [ArmSoM Camera Module 2](./armsom-camera-module2). |
 | Дисплей MIPI | [Display 10 HD](./armsom-display-10-hd) |
-| Дополнительное оборудование | Проводная гарнитура с микрофоном и штекером 3,5 мм. |
+| Дополнительное оборудование | Проводные наушники со штекером 3,5 мм. Для записи используется встроенный микрофон. |
 
 ArmSoM проверила карты SanDisk: microSD на 32 ГБ для разработки, карты на 32 ГБ для видеорегистраторов и систем наблюдения для непрерывной работы, 8 ГБ Class 10 и 128 ГБ Class 10 microSDXC (48 МБ/с).
 
@@ -880,49 +880,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Аудио {#38-audio}
 
-##### 1. Просмотрите звуковые карты системы. {#1-view-the-systems-sound-cards}
+Подключите проводные наушники со штекером 3,5 мм к CN4 на CM7S-IO. Для записи используется встроенный микрофон J9.
+
+При загрузке система автоматически настраивает встроенную аналоговую звуковую карту. В командах ниже карта выбирается по идентификатору.
+
+##### 1. Список звуковых карт {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-В перечисленных звуковых картах `card 2: rockchipes8388` — это встроенный аудиокодек ES8388 в CM7s-IO. Он используется со встроенным микрофоном MIC для записи и встроенным разъемом для наушников 3.5 mm HPOUT для воспроизведения звука.
-
-##### 2. Настройка элементов управления звуком {#2-configure-audio-controls}
-Прежде чем тестировать запись и воспроизведение, выполните следующие команды для настройки звука.
-- Настройка встроенного микрофона
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- Настройте выход для наушников
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+aplay -l
+arecord -l
 ```
 
-##### 3. Запись аудио {#3-record-audio}
-Записывайте звук с помощью встроенного микрофона MIC и `arecord` команда.
+Найдите `rockchipes8388` в списке устройств воспроизведения. Номер карты может измениться при перезагрузке.
+
+##### 2. Проверка левого и правого каналов {#2-configure-audio-controls}
+
+Первая команда проверяет каждый канал по одному разу. Вторая воспроизводит образец в правом канале. Можно указать путь к своему WAV-файлу.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. Воспроизвести аудио {#4-play-audio}
-Подключите наушники со штекером 3.5 mm к разъему для наушников 3.5 mm, затем используйте `aplay` команда для воспроизведения звука.
+
+##### 3. Запись звука {#3-record-audio}
+
+Говорите в микрофон в течение пяти секунд.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. Прослушивание записи {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 ПИН-код {#39-40-pin}

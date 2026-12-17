@@ -549,7 +549,7 @@ Prepare the kit’s power supply, then choose either onboard eMMC or microSD for
 | Remote access over SSH | Configure the hostname, user account, network and SSH during initial setup. For a wired connection, add an Ethernet cable. |
 | Camera | For four-lane OV13850, use [ArmSoM Camera Module 1](./armsom-camera-module1). For two-lane IMX219, use [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) or [ArmSoM Camera Module 2](./armsom-camera-module2). |
 | MIPI display | [Display 10 HD](./armsom-display-10-hd) |
-| Optional peripherals | A wired 3.5 mm headset with a microphone. |
+| Optional peripherals | Wired 3.5 mm headphones. Use the onboard microphone for recording. |
 
 ArmSoM has tested these SanDisk cards: 32 GB microSD for development, 32 GB dashcam/surveillance cards for continuous use, 8 GB Class 10, and 128 GB Class 10 microSDXC (48 MB/s).
 
@@ -859,49 +859,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Audio
 
-##### 1. View the system's sound cards.
+Plug wired 3.5 mm headphones into CN4 on the CM7S-IO. Recording uses the onboard microphone at J9.
+
+The system configures the onboard analog sound card at boot. The commands below select it by card ID.
+
+##### 1. List sound cards {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-In the listed sound cards, `card 2: rockchipes8388` is the onboard ES8388 audio codec on the CM7s-IO. It is used with the onboard MIC microphone for recording and the onboard 3.5 mm HPOUT headphone jack for audio playback.
-
-##### 2. Configure Audio Controls
-Before testing recording and playback, run the following commands to configure the audio.
-- Configure the onboard microphone
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- Configure the headphone output
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+aplay -l
+arecord -l
 ```
 
-##### 3. Record Audio
-Record audio using the onboard MIC microphone and the `arecord` command.
+Find `rockchipes8388` in the playback device list. Card numbers can change between boots.
+
+##### 2. Test the left and right channels {#2-configure-audio-controls}
+
+The first command tests each channel once. The second plays a right-channel sample. You can replace the path with your own WAV file.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. Play Audio
-Connect headphones with a 3.5 mm plug to the 3.5 mm headphone jack, then use the `aplay` command to play audio.
+
+##### 3. Record audio {#3-record-audio}
+
+Speak into the microphone for five seconds.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. Play back the recording {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN

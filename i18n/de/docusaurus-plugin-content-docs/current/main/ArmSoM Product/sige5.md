@@ -1163,6 +1163,12 @@ Sie können auch eine eigene WAV-Datei abspielen. Ersetzen Sie `/path/to/youraud
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip Mikrofonanschluss
+
+Auf der Platine sind zwei Mikrofon-Testpads vorgesehen, `T34` und `T35`. Für Aufnahmen mit dem integrierten Audio-Codec müssen Sie ein externes Mikrofon an diese beiden Pads löten. Der Kopfhöreranschluss dient nur zur Wiedergabe.
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 Das Sige5 hat einen 5-V-Lüfteranschluss mit einem 0,8-mm-Steckverbinder. Das System regelt den Lüfter standardmäßig anhand der Temperatur.

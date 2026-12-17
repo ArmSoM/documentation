@@ -1002,20 +1002,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-View sound cards in the system:  
+Connect headphones to HPOUT. The SiGE1 analog port supports playback only. Use a USB microphone for recording.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+The system configures the onboard analog sound card at boot. The commands below select it by card ID.
+
+**List sound cards**
+
+```bash
+aplay -l
+```
+
+Find `rk3528acodec` in the playback device list. Card numbers can change between boots.
+
+**Test the left and right channels**
+
+The first command tests each channel once. The second plays a right-channel sample. You can replace the path with your own WAV file.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**Record audio**
+
+By default, native ALSA on SiGE1 uses the first USB capture device it detects. Connect the microphone and check `arecord -l`. Replace `USB` and `0` in the example with the card ID and device number shown.
+
+```bash
+arecord -l
+```
+
+Speak into the microphone for five seconds.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**Play back the recording**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

@@ -1159,39 +1159,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Аудио {#38-audio}
 
-##### 1. Проверьте звуковую карту в системе. {#1-check-the-sound-card-in-the-system}
+Подключите проводную гарнитуру с разъёмом 3,5 мм к J15. Для записи нужна гарнитура с микрофоном.
+
+При загрузке система автоматически настраивает встроенную аналоговую звуковую карту. В командах ниже карта выбирается по идентификатору.
+
+##### 1. Список звуковых карт {#1-check-the-sound-card-in-the-system}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316c [rockchip,es8316-codec], device 0: dailink-multicodecs ES8316 HiFi-0 [dailink-multicodecs ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
-Среди перечисленной информации о звуковой карте, `card 2: rockchipes8316c` — это встроенный аудиокодек es8316, используемый для входа для наушников 3.5mm (микрофон) и выхода (воспроизведение звука).
 
-##### 2. Включить аудиосервисы {#2-enable-audio-services}
-Прежде чем тестировать запись и воспроизведение, мы сначала запускаем следующую команду для автоматизации настройки звука.
+Найдите `rockchipes8316c` в списке устройств воспроизведения. Номер карты может измениться при перезагрузке.
+
+##### 2. Проверка левого и правого каналов {#2-enable-audio-services}
+
+Первая команда проверяет каждый канал по одному разу. Вторая воспроизводит образец в правом канале. Можно указать путь к своему WAV-файлу.
+
 ```bash
-armsom@armsom:~$ sudo systemctl start es8316-audio-setup
+speaker-test -D plughw:CARD=rockchipes8316c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 ##### 3. Запись звука {#3-record-audio}
-Эта функция требует, чтобы наушники поддерживали функцию микрофона и записывали звук с помощью команды arecord.
+
+Говорите в микрофон в течение пяти секунд.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8316c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
 ```
-##### 4. Воспроизвести аудио {#4-play-audio}
+
+##### 4. Прослушивание записи {#4-play-audio}
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 ПИН-код {#39-40-pin}

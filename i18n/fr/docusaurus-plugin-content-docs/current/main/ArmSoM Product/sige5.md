@@ -1150,6 +1150,12 @@ Vous pouvez aussi lire un fichier WAV. Remplacez `/path/to/youraudio.wav` par le
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip Branchement du microphone
+
+La carte comporte deux pastilles de test pour le microphone, `T34` et `T35`. Pour enregistrer avec le codec audio intégré, vous devez souder un microphone externe sur ces deux pastilles. La prise casque sert uniquement à la lecture.
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 La Sige5 dispose d’un connecteur de 0,8 mm pour un ventilateur de 5 V. Par défaut, le système régule le ventilateur en fonction de la température.

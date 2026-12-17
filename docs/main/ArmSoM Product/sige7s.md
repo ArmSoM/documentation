@@ -1146,39 +1146,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 Audio
 
-##### 1. Check the sound card in the system.
+Plug a wired 3.5 mm headset into J15. Recording requires a headset with a microphone.
+
+The system configures the onboard analog sound card at boot. The commands below select it by card ID.
+
+##### 1. List sound cards {#1-check-the-sound-card-in-the-system}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316c [rockchip,es8316-codec], device 0: dailink-multicodecs ES8316 HiFi-0 [dailink-multicodecs ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-Among the listed sound card information, `card 2: rockchipes8316c` is the onboard es8316 audio codec, used for the 3.5mm headphone jack input (microphone) and output (audio playback).
-
-##### 2. Enable audio services
-Before testing recording and playback, we first run the following command to automate audio configuration
-```bash
-armsom@armsom:~$ sudo systemctl start es8316-audio-setup
+aplay -l
+arecord -l
 ```
 
-##### 3. Record audio
-This feature requires the headphones to support microphone functionality and record audio using the arecord command.
+Find `rockchipes8316c` in the playback device list. Card numbers can change between boots.
+
+##### 2. Test the left and right channels {#2-enable-audio-services}
+
+The first command tests each channel once. The second plays a right-channel sample. You can replace the path with your own WAV file.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8316c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. Play audio
+
+##### 3. Record audio {#3-record-audio}
+
+Speak into the microphone for five seconds.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8316c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. Play back the recording {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8316c,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN

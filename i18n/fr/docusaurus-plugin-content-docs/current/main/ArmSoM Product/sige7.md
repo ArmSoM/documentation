@@ -1152,33 +1152,46 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-Dans cet exemple de sortie de `aplay -l` sur le Sige7, la carte 0 correspond à HDMI, la carte 1 à DisplayPort et la carte 2 à la sortie casque analogique de l’ES8316.
+Branchez le casque sur CN2.
+
+Le système configure automatiquement la carte son analogique au démarrage. Les commandes ci-dessous la sélectionnent par son identifiant.
+
+**Lister les cartes son**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi ES8316 HiFi-0 [fe470000.i2s-ES8316 HiFi ES8316 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Utilisez les fichiers audio fournis avec le système pour tester une fois le canal gauche, puis le canal droit. `CARD=rockchipes8316` sélectionne la carte son intégrée.
+Repérez `rockchipes8316` dans la liste des périphériques de lecture. Le numéro de carte peut changer au redémarrage.
+
+**Tester les canaux gauche et droit**
+
+La première commande teste chaque canal une fois. La seconde joue un extrait sur le canal droit. Vous pouvez remplacer le chemin par celui de votre fichier WAV.
 
 ```bash
 speaker-test -D plughw:CARD=rockchipes8316,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-Vous pouvez aussi lire un fichier WAV. Remplacez `/path/to/youraudio.wav` par le chemin du fichier.
+**Enregistrer le son**
+
+:::tip Branchement du microphone
+
+La carte comporte deux pastilles de test pour le microphone, `T34` et `T35`. Pour enregistrer avec le codec audio intégré, vous devez souder un microphone externe sur ces deux pastilles. La prise casque sert uniquement à la lecture.
+
+:::
+
+Parlez dans le microphone pendant cinq secondes.
 
 ```bash
-# plughw:2,0 sélectionne la carte rockchipes8316, d’indice 2.
-aplay -D plughw:2,0 /path/to/youraudio.wav
+arecord -D plughw:CARD=rockchipes8316,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Écouter l’enregistrement**
+
+```bash
+aplay -D plughw:CARD=rockchipes8316,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

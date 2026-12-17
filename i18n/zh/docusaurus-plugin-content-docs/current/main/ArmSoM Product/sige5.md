@@ -1133,6 +1133,12 @@ speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
 aplay -D plughw:2,0 /path/to/youraudio.wav
 ```
 
+:::tip 麦克风接线
+
+板上预留了 `T34` 和 `T35` 两个麦克风测试焊盘。要使用板载音频芯片录音，需自行将外接麦克风焊接到这两个焊盘上。耳机接口仅支持播放。
+
+:::
+
 #### FAN {#sige-manual-fan}
 
 Sige5 提供一个 5 V 风扇接口，使用 0.8 mm 连接器。接好风扇后，SDK 固件默认根据温度自动调速。以下为 SDK 设备树中的默认档位，达到阈值时进入对应档位。不同镜像的配置可能不同。

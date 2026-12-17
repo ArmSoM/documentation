@@ -1016,20 +1016,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-Soundkarten im System anzeigen:  
+Schließen Sie den Kopfhörer an HPOUT an. Der analoge Anschluss des SiGE1 dient nur zur Wiedergabe. Für Aufnahmen benötigen Sie ein USB-Mikrofon.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+Das System richtet die analoge Soundkarte beim Start automatisch ein. Die folgenden Befehle wählen sie über ihre ID aus.
+
+**Soundkarten anzeigen**
+
+```bash
+aplay -l
+```
+
+Suchen Sie `rk3528acodec` in der Liste der Wiedergabegeräte. Die Kartennummer kann sich nach einem Neustart ändern.
+
+**Linken und rechten Kanal testen**
+
+Der erste Befehl testet jeden Kanal einmal. Der zweite spielt ein Beispiel auf dem rechten Kanal ab. Sie können den Pfad durch den Ihrer eigenen WAV-Datei ersetzen.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**Ton aufnehmen**
+
+ALSA verwendet auf dem SiGE1 standardmäßig das erste erkannte USB-Aufnahmegerät. Schließen Sie das Mikrofon an und ersetzen Sie `USB` und `0` im Beispiel durch die Karten-ID und Gerätenummer aus `arecord -l`.
+
+```bash
+arecord -l
+```
+
+Sprechen Sie fünf Sekunden lang ins Mikrofon.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**Aufnahme wiedergeben**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

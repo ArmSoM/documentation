@@ -1004,20 +1004,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-Afficher les cartes son dans le système:  
+Branchez le casque sur HPOUT. Le port analogique du SiGE1 sert uniquement à la lecture. Utilisez un microphone USB pour enregistrer.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+Le système configure automatiquement la carte son analogique au démarrage. Les commandes ci-dessous la sélectionnent par son identifiant.
+
+**Lister les cartes son**
+
+```bash
+aplay -l
+```
+
+Repérez `rk3528acodec` dans la liste des périphériques de lecture. Le numéro de carte peut changer au redémarrage.
+
+**Tester les canaux gauche et droit**
+
+La première commande teste chaque canal une fois. La seconde joue un extrait sur le canal droit. Vous pouvez remplacer le chemin par celui de votre fichier WAV.
+
+```bash
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**Enregistrer le son**
+
+Sur le SiGE1, ALSA utilise par défaut le premier périphérique d’enregistrement USB détecté. Branchez le microphone et remplacez `USB` et `0` par l’identifiant de carte et le numéro de périphérique fournis par `arecord -l`.
+
+```bash
+arecord -l
+```
+
+Parlez dans le microphone pendant cinq secondes.
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**Écouter l’enregistrement**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

@@ -560,7 +560,7 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 | SSH 원격 접속 | 초기 설치 시 호스트 이름, 사용자 계정, 네트워크와 SSH를 설정합니다. 유선 접속에는 이더넷 케이블을 준비하세요. |
 | 카메라 | 4레인 OV13850은 [ArmSoM Camera Module 1](./armsom-camera-module1), 2레인 IMX219는 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 또는 [ArmSoM Camera Module 2](./armsom-camera-module2)를 사용할 수 있습니다. |
 | MIPI 디스플레이 | [Display 10 HD](./armsom-display-10-hd) |
-| 선택 주변기기 | 마이크가 달린 3.5 mm 유선 헤드셋. |
+| 선택 주변기기 | 3.5 mm 유선 헤드폰. 녹음에는 내장 마이크를 사용합니다. |
 
 ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작용 32 GB 차량 녹화·감시 카메라용 카드, 8 GB Class 10, 128 GB Class 10 microSDXC(48 MB/s)입니다.
 
@@ -880,49 +880,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 오디오 {#38-audio}
 
-##### 1. 시스템의 사운드 카드를 봅니다. {#1-view-the-systems-sound-cards}
+3.5 mm 유선 헤드폰을 CM7S-IO의 CN4에 연결합니다. 녹음에는 J9의 내장 마이크를 사용합니다.
+
+부팅할 때 내장 아날로그 사운드 카드가 자동으로 설정됩니다. 아래 명령은 카드 ID로 이 장치를 선택합니다.
+
+##### 1. 사운드 카드 확인 {#1-view-the-systems-sound-cards}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-나열된 사운드 카드에서 `card 2: rockchipes8388` CM7s-IO의 온보드 ES8388 오디오 코덱입니다. 녹음용 온보드 MIC 마이크와 오디오 재생용 온보드 3.5 mm HPOUT 헤드폰 잭과 함께 사용됩니다.
-
-##### 2. 오디오 컨트롤 구성 {#2-configure-audio-controls}
-녹음 및 재생을 테스트하기 전에 다음 명령을 실행하여 오디오를 구성하십시오.
-- 온보드 마이크 구성
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # Left-channel gain (range 0–8, default: 0)
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # Right-channel gain (range 0–8, default: 0)
-```
-- 헤드폰 출력 구성
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 analog volume (left and right values, range 0–33)
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # Enable the OUT1 output channel (disabled by default)
+aplay -l
+arecord -l
 ```
 
-##### 3. 오디오 녹음 {#3-record-audio}
-온보드 MIC 마이크를 사용하여 오디오를 녹음하고 `arecord` 명령.
+재생 장치 목록에서 `rockchipes8388`를 찾습니다. 재부팅하면 카드 번호가 바뀔 수 있습니다.
+
+##### 2. 왼쪽 및 오른쪽 채널 테스트 {#2-configure-audio-controls}
+
+첫 번째 명령은 각 채널을 한 번씩 테스트합니다. 두 번째 명령은 오른쪽 채널의 샘플을 재생합니다. 원하는 WAV 파일의 경로로 바꿀 수 있습니다.
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. 오디오 재생 {#4-play-audio}
-3.5 mm 플러그가 있는 헤드폰을 3.5 mm 헤드폰 잭에 연결한 다음 `aplay` 오디오를 재생하는 명령입니다.
+
+##### 3. 녹음 {#3-record-audio}
+
+마이크에 대고 5초간 말합니다.
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. 녹음 파일 재생 {#4-play-audio}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 비밀번호 {#39-40-pin}

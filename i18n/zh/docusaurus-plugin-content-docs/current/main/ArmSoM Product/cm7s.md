@@ -542,7 +542,7 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 | 通过 SSH 远程登录 | 首次安装时配置主机名、用户账号、网络和 SSH。有线连接另备网线。 |
 | 摄像头 | 四通道 OV13850 可用 [ArmSoM Camera Module 1](./armsom-camera-module1)。双通道 IMX219 可用 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) 或 [ArmSoM Camera Module 2](./armsom-camera-module2)。 |
 | MIPI 显示屏 | [Display 10 HD](./armsom-display-10-hd) |
-| 按需连接 | 带麦克风的 3.5 mm 有线耳机。 |
+| 按需连接 | 3.5 mm 有线耳机。录音可直接使用板载麦克风。 |
 
 ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车记录仪或监控专用卡（长期运行）、8 GB Class 10 和 128 GB Class 10 microSDXC（48 MB/s）。
 
@@ -854,49 +854,40 @@ boot  etc  lib   media       opt  root  sbin  srv   sys       usr
 
 #### 3.8 音频
 
-##### 1. 查看系统中的声卡。
+将 3.5 mm 有线耳机插入 CM7S-IO 的 CN4。录音使用 J9 上的板载麦克风。
+
+系统启动时会自动配置板载模拟声卡。以下命令通过声卡 ID 指定模拟接口。
+
+##### 1. 查看声卡 {#1-查看系统中的声卡}
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-列出的声卡信息中， `card 2: rockchipes8388` 为 CM7s-IO 板载的 es8388 音频编解码器，用于板载 MIC 麦克风（录制音频）和板载 HPOUT 3.5mm 耳机座子（耳机播放音频）。
-
-##### 2. 配置音频相关控件
-在测试录音和播放之前，我们先执行下面命令，配置音频
-- 配置板载麦克风
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=45 1    # Left PGA Mux = Line 2L    
-armsom@armsom:~$ amixer -c 2 cset numid=46 1    # Right PGA Mux = Line 2R   
-armsom@armsom:~$ amixer -c 2 cset numid=27 8    # 左通道增益 （范围 0~8，默认是0）
-armsom@armsom:~$ amixer -c 2 cset numid=28 8    # 右通道增益  （范围 0~8，默认是0）
-```
-- 配置耳机听筒
-```bash
-armsom@armsom:~$ amixer -c 2 cset numid=34 30,30    # OUT1 模拟音量（左右两个值，范围 0~33）
-armsom@armsom:~$ amixer -c 2 cset numid=55 on       # 打开 OUT1 输出通道 （默认关闭）
+aplay -l
+arecord -l
 ```
 
-##### 3. 录制音频
-通过板载MIC麦克风录音，使用 arecord 命令录制音频。
+在播放设备列表中找到 `rockchipes8388`。声卡编号可能随启动顺序变化。
+
+##### 2. 测试左右声道 {#2-配置音频相关控件}
+
+左右声道会各播放一次测试音。第二条命令播放右声道示例，可将文件路径换成自己的 WAV 文件。
+
 ```bash
-armsom@armsom:~$ arecord -D hw:2,0 -f S16_LE -r 44100 -c 2 -d 5 /tmp/record.wav
-Recording WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+speaker-test -D plughw:CARD=rockchipes8388,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
-##### 4. 播放音频
-接入3.5mm 耳机座子,连接3.5mm圆孔耳机，使用 aply 命令播放音频
+
+##### 3. 录音 {#3-录制音频}
+
+对着麦克风说话，录制 5 秒。
+
 ```bash
-armsom@armsom:~$ aplay -D hw:2,0 /tmp/record.wav
-Playing WAVE '/tmp/record.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+arecord -D plughw:CARD=rockchipes8388,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+##### 4. 回放录音 {#4-播放音频}
+
+```bash
+aplay -D plughw:CARD=rockchipes8388,DEV=0 /tmp/mic.wav
 ```
 
 #### 3.9 40 PIN

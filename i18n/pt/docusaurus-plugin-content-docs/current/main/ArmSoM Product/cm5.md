@@ -1187,32 +1187,46 @@ armsom@armsom:~$ sudo mount /dev/nvme0n1 temp
 
 #### Áudio {#cm5-io-audio}
 
-Verifique as placas de som do sistema.
+Conecte os fones de ouvido à saída HPOUT da CM5-IO.
+
+O sistema configura a placa de som analógica ao iniciar. Os comandos abaixo selecionam a placa pelo ID.
+
+**Listar as placas de som**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipes8388c [rockchip,es8388-codec], device 0: 2a610000.sai-ES8323 HiFi ES8323 HiFi-0 [2a610000.sai-ES8323 HiFi ES8323 HiFi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: rockchipdp0 [rockchip-dp0], device 0: rockchip-dp0 spdif-hifi-0 [rockchip-dp0 spdif-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi [rockchip-hdmi], device 0: rockchip-hdmi i2s-hifi-0 [rockchip-hdmi i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
+arecord -l
 ```
 
-Antes de reproduzir o áudio, você precisa primeiro ativar os controles de áudio relevantes.
+Localize `rockchipes8388c` na lista de dispositivos de reprodução. O número da placa pode mudar após a reinicialização.
+
+**Testar os canais esquerdo e direito**
+
+O primeiro comando testa cada canal uma vez. O segundo reproduz uma amostra no canal direito. Você pode substituir o caminho pelo do seu arquivo WAV.
+
 ```bash
-armsom@armsom:~$ amixer -c 0 cset numid=72 on
-armsom@armsom:~$ amixer -c 0 cset numid=73 on
+speaker-test -D plughw:CARD=rockchipes8388c,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
-Reproduzir áudio
+**Gravar áudio**
+
+:::tip Conexão do microfone
+
+A placa tem dois pontos de teste para o microfone, `T34` e `T35`. Para gravar com o codec de áudio integrado, é preciso soldar um microfone diferencial externo a esses dois pontos. O conector de fones de ouvido serve apenas para reprodução.
+
+:::
+
+Fale ao microfone por cinco segundos.
 
 ```bash
-armsom@armsom:~$ aplay -D hw:0,0 /usr/share/sounds/alsa/Front_Right.wav
+arecord -D plughw:CARD=rockchipes8388c,DEV=0 -f S16_LE -r 48000 -c 2 -d 5 /tmp/mic.wav
+```
+
+**Reproduzir a gravação**
+
+```bash
+aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#cm5-io-fan}

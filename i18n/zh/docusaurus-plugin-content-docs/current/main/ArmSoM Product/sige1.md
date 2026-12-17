@@ -962,26 +962,45 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### 音频 {#sige-manual-音频}
 
-查看系统中的声卡。
+将耳机接到 HPOUT。SiGE1 的模拟接口仅支持播放，录音需要 USB 麦克风。
+
+系统启动时会自动配置板载模拟声卡。以下命令通过声卡 ID 指定模拟接口。
+
+**查看声卡**
 
 ```bash
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]
- Subdevices: 1/1
- Subdevice #0: subdevice #0
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
+aplay -l
 ```
 
-播放音乐
+在播放设备列表中找到 `rk3528acodec`。声卡编号可能随启动顺序变化。
+
+**测试左右声道**
+
+左右声道会各播放一次测试音。第二条命令播放右声道示例，可将文件路径换成自己的 WAV 文件。
 
 ```bash
-armsom@armsom:~$ aplay -D plughw:1,0 ./usr/share/sounds/alsa/Front_Right.wav
+speaker-test -D plughw:CARD=rk3528acodec,DEV=0 -c 2 -t wav -l 1
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /usr/share/sounds/alsa/Front_Right.wav
+```
+
+**录音**
+
+插入 USB 麦克风后，原生 ALSA 默认使用检测到的第一个 USB 录音设备。以下以 `USB`、设备 `0` 为例，请根据 `arecord -l` 的结果替换 `CARD` 和 `DEV`。
+
+```bash
+arecord -l
+```
+
+对着麦克风说话，录制 5 秒。
+
+```bash
+arecord -D plughw:CARD=USB,DEV=0 -f S16_LE -r 48000 -c 1 -d 5 /tmp/mic.wav
+```
+
+**回放录音**
+
+```bash
+aplay -D plughw:CARD=rk3528acodec,DEV=0 /tmp/mic.wav
 ```
 
 #### FAN {#sige-manual-fan}

@@ -982,20 +982,17 @@ armsom@armsom:~$ mount /dev/nvme0n1 temp
 
 #### Audio {#sige-manual-audio}
 
-Soundkarten im System anzeigen:  
+Schließen Sie den Kopfhörer an HPOUT an. Ermitteln Sie mit `aplay -l` die Karten- und Gerätenummer des analogen Ausgangs.
 
-```bash 
-armsom@armsom:~$ aplay -l
-**** List of PLAYBACK Hardware Devices ****  
-card 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]  
- Subdevices: 1/1  
- Subdevice #0: subdevice #0  
-card 1: rockchipes8316 [rockchip-es8316], device 0: fe470000.i2s-ES8316 HiFi es8316.7-0011-0 [fe470000.i2s-ES8316 HiFi es8316.7-0011-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0  
-card 2: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]  
-  Subdevices: 1/1  
-  Subdevice #0: subdevice #0
+```bash
+aplay -l
+```
+
+Das Beispiel verwendet Karte `1` und Gerät `0`. Ersetzen Sie `1,0` durch Ihre Werte, um beide Kanäle zu testen und eine WAV-Datei abzuspielen.
+
+```bash
+speaker-test -D plughw:1,0 -c 2 -t wav -l 1
+aplay -D plughw:1,0 /usr/share/sounds/alsa/Front_Right.wav
 ```
 
 #### FAN {#sige-manual-fan}
