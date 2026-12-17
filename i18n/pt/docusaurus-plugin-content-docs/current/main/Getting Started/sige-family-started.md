@@ -13,35 +13,6 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 O manual do usuário Sige ajuda os usuários a entender o uso básico dos produtos Sige e os preparativos necessários para começar a usar seu ArmSoM-Sige🚀
 
-<details>
-    <summary>
-       Comparação de especificações para Sige7/5/3/1
-    </summary>
-
-|        | Sige7  | Sige5 | Sige3 |Sige1 |
-| --------- | ----- | --- |--- | --- | 
-| Processo SoC | 8nm | 8nm | 22nm | 28nm |  
-| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz e Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz e Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
-| GPU | ARM Mali-G610 MP4  | GPU ARM Mali G52 MC3 | Armar Mali‑G52‑2EE | GPU ARM Mali-450 |
-| NPU | 6TOPS@INT8(3 Núcleo NPU)  | 6TOPS@INT8(2 Núcleo NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64 bits LPDDR4x | 4/8/16GB 32 bits LPDDR4x | 2/4GB 32 bits LPDDR4x |  2/4GB 32 bits LPDDR4x|
-| eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
-| Cartão TF | Slot Molex, versão de especificação 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Sim| Sim |   Sim|
-| Saída | 1x HDMI 2.1, suporta 8K@60fps <br/> 1x MIPI DSI até 4K@60fps <br/> 1x DP 1.4 até 8K@30fps | 1x HDMI 2.1, suporta 4K@120fps <br/> 1x MIPI DSI, até 2K@60fps <br/>  1x DP1.4, até 4K@120fps | 1x MIPI DSI até 2K@60fps <br/> 1x HDMI OUT2.0, suporta 4K@60fps |  1x HDMI OUT2.0b, suporta 4K@60fps|
-| Decodificador |  8K@60fpsH.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fpsAV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 e AVS2 etc. até 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
-| Codificador | 8K@30fps H.265 / H.264| H.264 e H.265 até 4K@60fps| 1080P60 H.264/H.265 | H.264 e H.265 até to1080@60fps|
-| Wi-Fi | Módulo Wi-Fi 6 AP6275P <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB | Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB |   Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs | Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs|
-| PCIE | PCIe 3.0 4-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 2.1 1-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível |  - |
-| Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Ethernet Gigabit e Ethernet 2.5G| Ethernet Gigabit e Ethernet 2.5G|
-| USB Anfitrião | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
-| USB-C | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG） | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG）| 1x USB-C Conector de alimentação e 1x USB3.0 OTG |  1x USB-C Conector de alimentação e 1x USB2.0 OTG|
-| MIPI CSI/DSI | 2x 4-pista MIPI CSI <br/> 1x 4-pista MIPI DSI | 2x 4-pista MIPI CSI <br/> 1x 4-pista MIPI DSI | 1x 4-pista MIPI CSI <br/> 1x 4-pista MIPI DSI  |   -|
-| 40-PIN Cabeçalho| sim | sim | sim | sim |
-| LEDs | 2x LEDs | 2x LEDs |2x LEDs |  2x LEDs|
-|Dimensões da placa| 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm |
-
-</details>
-
 <!-- ## Comparison of Sige7/5 and RPI5 Specifications
 |        | Sige7  | Sige5 | Raspberry Pi5 |
 | --------- | ----- | --- |--- | 

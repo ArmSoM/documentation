@@ -637,35 +637,6 @@ V1.1
 
 Руководство пользователя Sige помогает пользователям понять основы использования продуктов Sige и необходимые приготовления для начала использования ArmSoM-Sige🚀.
 
-<details>
-    <summary>
-       Сравнение характеристик Sige7/5/3/1
-    </summary>
-
-|        | Sige7  | Sige5 | Sige3 |Sige1 |
-| --------- | ----- | --- |--- | --- | 
-| Процесс SoC | 8нм | 8нм | 22нм | 28нм |  
-| CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
-| GPU | АРМ Мали-G610 MP4  | Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
-| NPU | 6TOPS@INT8(3 ядро NPU)  | 6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
-| eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
-| TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Да| Да |   Да|
-| Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
-| Декодер |  8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 и AVS2 и т. д. до 8K@30fps or4K@120fps| 4КП60 Х.265/Х.264/ВП9  |  H.265, H.264, AVS2 4K@60fps|
-| Кодер | 8K@30fps H.265 / H.264| H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
-| Wi-Fi | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
-| PCIE | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
-| Ethernet | 2x 2.5G Ethernet |   2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
-| USB Хозяин | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
-| USB-C | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
-| MIPI CSI/DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 2x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI | 1x 4-полоса MIPI CSI <br/> 1x 4-полоса MIPI DSI  |   -|
-| 40-PIN-заголовок| да | да | да | да |
-| светодиоды | 2x светодиодов | 2x светодиодов |2x светодиодов |  2x светодиодов|
-|Размеры платы| 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm | 92mm × 62mm x 14.6mm |
-
-</details>
-
 <!-- ## Comparison of Sige7/5 and RPI5 Specifications
 |        | Sige7  | Sige5 | Raspberry Pi5 |
 | --------- | ----- | --- |--- | 

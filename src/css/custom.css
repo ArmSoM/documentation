@@ -671,6 +671,87 @@ body:has(.theme-doc-markdown) .markdown > h2 {
   line-height: 1.4;
 }
 body:has(.theme-doc-markdown) .markdown > h3 { font-size: 1.2rem; margin: 1.7rem 0 .8rem; }
+
+/* ProductIntro marks the product guides in every locale. Keep headings inside
+   resource cards, lists and expandable panels in their original styles. */
+.theme-doc-markdown:has(> header > #product-title) {
+  --section-accent: #00818c;
+  --section-line: #cbdce3;
+  --section-tint: #eaf6f6;
+  --section-ink: #143849;
+}
+[data-theme='dark'] .theme-doc-markdown:has(> header > #product-title) {
+  --section-accent: #66d4d9;
+  --section-line: #3d555f;
+  --section-tint: #203940;
+  --section-ink: #e4f4f8;
+}
+.theme-doc-markdown:has(> header > #product-title) > :is(h2, h3, h4, h5)[id] {
+  color: var(--section-ink);
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.theme-doc-markdown:has(> header > #product-title) > h2[id] {
+  font-size: clamp(1.35rem, 1rem + .7vw, 1.62rem);
+  margin: clamp(1.85rem, 3vw, 2.65rem) 0 1rem;
+  padding: .65rem 1rem;
+  border-top: 0;
+  border-inline-start: .3rem solid var(--section-accent);
+  border-radius: 0 .5rem .5rem 0;
+  background: linear-gradient(to right, var(--section-tint), color-mix(in srgb, var(--section-tint) 40%, transparent));
+}
+.theme-doc-markdown:has(> header > #product-title) > hr:has(+ h2[id]) {
+  display: none;
+}
+.theme-doc-markdown:has(> header > #product-title) > h3[id] {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0 .75rem;
+  font-size: 1.3rem;
+}
+.theme-doc-markdown:has(> header > #product-title) > h3[id]::after {
+  content: '';
+  flex: 1;
+  margin-inline-start: .35rem;
+  border-top: 1px solid var(--section-line);
+}
+.theme-doc-markdown:has(> header > #product-title) > h4[id] {
+  --section-inset: 1.1rem;
+  position: relative;
+  margin: 1.85rem 0 .75rem;
+  padding-block-start: var(--section-inset);
+  padding-inline-start: .82rem;
+  border-top: 1px solid var(--section-line);
+  font-size: 1.125rem;
+}
+.theme-doc-markdown:has(> header > #product-title) > h4[id]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(var(--section-inset) + .22em);
+  width: 4px;
+  height: .96em;
+  border-radius: 4px;
+  background: var(--section-accent);
+}
+.theme-doc-markdown:has(> header > #product-title) > h5[id] {
+  margin: 1.15rem 0 .65rem;
+  font-size: 1rem;
+}
+/* Heading pairs can have legacy link targets between them. */
+.theme-doc-markdown:has(> header > #product-title) > :is(
+  h2, h2 + .armsom-section-anchor, h2 + .armsom-section-anchor + .armsom-section-anchor
+) + h3[id],
+.theme-doc-markdown:has(> header > #product-title) > :is(h4, h4 + .armsom-section-anchor) + h5[id] {
+  margin-top: 1.3rem;
+}
+.theme-doc-markdown:has(> header > #product-title) > :is(h2, h3) + h4[id] {
+  --section-inset: 0px;
+  margin-top: 1.3rem;
+  border-top: 0;
+}
+
 .theme-doc-markdown :is(p, li) > a:not([class]) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
