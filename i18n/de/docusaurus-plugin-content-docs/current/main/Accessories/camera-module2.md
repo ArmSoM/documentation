@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM Kameramodul 2 {#armsom-camera-module-2}
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Produkteinführung</a><a href="#specifications">Spezifikationen</a><a href="#compatibility">Kompatible Boards</a><a href="#installation">Verbindung und Nutzung</a><a href="#rk3576-imx219">Aufnahmemodi</a><a href="#purchase-samples">Kaufen Sie Muster</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Produkteinführung</a><a href="#specifications">Spezifikationen</a><a href="#compatibility">Kompatible Boards</a><a href="#installation">Verbindung und Nutzung</a><a href="#purchase-samples">Kaufen Sie Muster</a></nav>
 
 ## 1. Produkteinführung {#product-introduction}
 
@@ -41,40 +41,22 @@ Die verfügbaren Bildraten hängen von der Auflösung und dem Kartentreiber ab. 
 
 ## 3. Kompatible Boards {#compatibility}
 
-Wählen Sie den Anschluss für Ihr Board und die Trägerplatine. Die I²C-Adresse des Moduls muss zum IMX219-Overlay im SDK passen.
+Das Modul funktioniert mit ArmSoM-Boards, die mit einem IMX219-Kameraanschluss ausgestattet sind. Die Tabelle listet die in den Platinenhandbüchern identifizierten Anschlüsse auf. Wählen Sie für ein Rechenmodul den Sockel und das Flachbandkabel für die Trägerplatine aus.
 
-| Board / Trägerplatine | IMX219-Anschluss | I²C |
-| --- | --- | --- |
-| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, 15-Pin) | `0x10` / `0x1a` |
-| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
-| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (zwei Spuren) | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) oder CAM1 (J49) | `0x10` / `0x1a` |
-| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) oder CAM1 (J49) | `0x10` / `0x1a` |
-| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 auf der Vorderseite der Platine | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm Teilung) | `0x10` / `0x1a` |
-
-<details id="cm5-cm4-nano-b-io">
-<summary>CM5 + CM4 Nano B IO · CAM0</summary>
-
-Beide Overlays sind standardmäßig deaktiviert. Entfernen Sie das `#` nur vor der Zeile für die I²C-Adresse des Moduls, speichern Sie die Datei und starten Sie das Board neu.
-
-```bash
-sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
-```
-
-```ini
-# Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
-# ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
-```
-
-</details>
+| Board / Trägerplatine | IMX219-Anschluss |
+| --- | --- |
+| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | MIPI-CSI0 (J25, 15 Pins) |
+| CM5 + CM4 Nano B IO | CAM0 |
+| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | CAM0 (J25, 2 Lanes) |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) oder CAM1 (J49) |
+| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) oder CAM1 (J49) |
+| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 (J12, Vorderseite) |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | MIPI-CSI (J10, 0,5 mm Raster) |
 
 ## 4. Verbindung und Nutzung {#installation}
 
 1. Schließen Sie bei ausgeschalteter Platine das Band zwischen dem Kameramodul und dem oben aufgeführten Kameraanschluss der Platine an. Richten Sie die Metallkontakte an den Kontakten in jeder Buchse aus und schließen Sie dann beide Riegel.
-2. Schalten Sie das Board ein und folgen Sie der oben verlinkten MIPI-CSI-Anleitung. Aktivieren Sie bei Rockchip-Boards pro Anschluss ein passendes Overlay, speichern Sie die Änderung und starten Sie das Board neu.
+2. Schalten Sie das Board ein und öffnen Sie die Kameraeinstellungen. Auswählen **IMX219** für den Port, den Sie angeschlossen haben, und aktivieren Sie ihn.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
@@ -91,27 +73,6 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
   />
   <figcaption>Die freiliegenden Silberstreifen am freien Ende sind die Bandkontakte.</figcaption>
 </figure>
-
-### RK3576 / RK3588 / RK3588S · Aufnahmemodi {#rk3576-imx219}
-
-Auf CM5, AIM5, CM7S, AIM7 und SiGE7S können Sie mit `armsom-camera-mode` den Modus unter Debian 12 und Ubuntu 22.04 sowohl auf dem Desktop als auch auf dem Server wechseln. Im Standardmodus können Sie sofort aufnehmen. Beenden Sie vor dem Wechsel alle Kameravorschauen und Aufnahmen.
-
-| Auflösung und Bildrate | Bildfeld | Befehl für eine Kamera |
-| --- | --- | --- |
-| **3280×2464 @ 15 fps** (Standard) | Vollständig | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | Vollständig | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | Mittiger Ausschnitt | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | Mittiger Ausschnitt | `sudo armsom-camera-mode 640x480` |
-
-Zwei IMX219 am AIM5 oder AIM7 müssen Sie gemeinsam umschalten, z. B. mit `sudo armsom-camera-mode --all 1640x1232`.
-
-**Aktuellen Modus und ISP-Ausgabegerät prüfen**
-
-```bash
-armsom-camera-mode --camera imx219 status
-```
-
-Beispiele für Fotos, Videoaufnahmen und Desktop-Vorschau finden Sie unter [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219). Unter Debian 12 können Sie den Modus auch direkt in der [Kamera-App](/advanced-manual/armsom-camera#prepare) auswählen.
 
 ## 5. Kaufen Sie Muster {#purchase-samples}
 

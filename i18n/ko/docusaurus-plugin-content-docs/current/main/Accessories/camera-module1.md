@@ -34,10 +34,10 @@ OV13850 모듈은 다음과 같은 특징을 가지고 있습니다:
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 2. 호환성 {#compatibility}
-- 시게 3/5/7
+- Sige 3/5/6/7
 - LM7 & W3
-- CM5
-- AIM7
+- CM5 / CM7S
+- AIM5 / AIM7
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 

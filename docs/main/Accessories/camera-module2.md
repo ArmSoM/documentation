@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ArmSoM Camera Module 2
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Product Introduction</a><a href="#specifications">Specifications</a><a href="#compatibility">Compatible Boards</a><a href="#installation">Connection and Use</a><a href="#rk3576-imx219">Capture modes</a><a href="#purchase-samples">Purchase Samples</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Product Introduction</a><a href="#specifications">Specifications</a><a href="#compatibility">Compatible Boards</a><a href="#installation">Connection and Use</a><a href="#purchase-samples">Purchase Samples</a></nav>
 
 ## 1. Product Introduction {#product-introduction}
 
@@ -41,40 +41,22 @@ Available frame rates depend on the resolution and board driver. For example, th
 
 ## 3. Compatible Boards {#compatibility}
 
-Choose the connector for your board and carrier. Match the actual module address to an IMX219 overlay supported by the SDK.
+The module works with ArmSoM boards equipped with an IMX219 camera port. The table lists the connectors identified in the board manuals. For a compute module, select the socket and ribbon cable for its carrier board.
 
-| Board / carrier | IMX219 connector | I²C |
-| --- | --- | --- |
-| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | J25 (CAM0, 15-pin) | `0x10` / `0x1a` |
-| [CM5 + CM4 Nano B IO](#cm5-cm4-nano-b-io) | CAM0 | `0x10` / `0x1a` |
-| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | J25 · CAM0 (two lanes) | `0x10` / `0x1a` |
-| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) or CAM1 (J49) | `0x10` / `0x1a` |
-| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) or CAM1 (J49) | `0x10` / `0x1a` |
-| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 on the front of the board | — |
-| [Sige7S](./armsom-sige7s#313-mipi-csi) | J10 (MIPI-CSI, 0.5 mm pitch) | `0x10` / `0x1a` |
-
-<details id="cm5-cm4-nano-b-io">
-<summary>CM5 + CM4 Nano B IO · CAM0</summary>
-
-Both overlays are disabled by default. Remove the leading `#` only from the line matching the module’s I²C address, save the file and reboot.
-
-```bash
-sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
-```
-
-```ini
-# Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-camera-imx219-cs0-overlay.dtbo
-# ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
-```
-
-</details>
+| Board / carrier | IMX219 connector |
+| --- | --- |
+| [CM5 + CM5-IO](./armsom-cm5#cm5-io-mipi-csi) | MIPI-CSI0 (J25, 15 pins) |
+| CM5 + CM4 Nano B IO | CAM0 |
+| [CM7S + CM7S-IO](./armsom-cm7s#312-mipi-csi) | CAM0 (J25, 2 lanes) |
+| [AIM5 + AIM-IO](./armsom-aim5#aim-io-9-mipi-csi) | CAM0 (J13) or CAM1 (J49) |
+| [AIM7 + AIM-IO](./armsom-aim7#aim-io-9-mipi-csi) | CAM0 (J13) or CAM1 (J49) |
+| [Sige6](./armsom-sige6#313-mipi-csi) | MIPI-CSI0 (J12, front) |
+| [Sige7S](./armsom-sige7s#313-mipi-csi) | MIPI-CSI (J10, 0.5 mm pitch) |
 
 ## 4. Connection and Use {#installation}
 
 1. With the board powered off, connect the ribbon between the camera module and the board’s camera port listed above. Align the metal contacts with the contacts in each socket, then close both latches.
-2. Power on and follow the MIPI-CSI guide linked above for your board. On Rockchip boards, enable one matching overlay per port, save and reboot.
+2. Power on the board and open the camera settings. Select **IMX219** for the port you connected and enable it.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
@@ -91,27 +73,6 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt
   />
   <figcaption>The exposed silver strips on the free end are the ribbon contacts.</figcaption>
 </figure>
-
-### RK3576 / RK3588 / RK3588S · Capture modes {#rk3576-imx219}
-
-On CM5, AIM5, CM7S, AIM7 and SiGE7S, Debian 12 and Ubuntu 22.04 images with `armsom-camera-mode` support mode changes on both desktop and Server. You can capture immediately at the default setting. Close all camera previews and recordings before switching.
-
-| Resolution and frame rate | Field of view | Single-camera command |
-| --- | --- | --- |
-| **3280×2464 @ 15 fps** (default) | Full | `sudo armsom-camera-mode 3280x2464` |
-| 1640×1232 @ 30 fps | Full | `sudo armsom-camera-mode 1640x1232` |
-| 1920×1080 @ 30 fps | Center crop | `sudo armsom-camera-mode 1920x1080` |
-| 640×480 @ 30 fps | Center crop | `sudo armsom-camera-mode 640x480` |
-
-When using two IMX219 cameras on AIM5 or AIM7, switch them together with a command such as `sudo armsom-camera-mode --all 1640x1232`.
-
-**Check the current mode and ISP output node**
-
-```bash
-armsom-camera-mode --camera imx219 status
-```
-
-See the capture, recording and desktop preview examples for [CM5](/armsom-cm5#cm5-io-csi-imx219) · [AIM5](/armsom-aim5#aim-io-csi-imx219) · [CM7S](/armsom-cm7s#cm7s-io-csi-imx219) · [AIM7](/armsom-aim7#aim-io-csi-imx219) · [SiGE7S](/armsom-sige7s#sige7s-csi-imx219). On Debian 12 desktops you can also select a mode in the [camera application](/advanced-manual/armsom-camera#prepare).
 
 ## 5. Purchase Samples {#purchase-samples}
 

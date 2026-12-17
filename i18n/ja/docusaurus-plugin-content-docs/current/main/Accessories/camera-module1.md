@@ -34,10 +34,10 @@ OV13850 モジュールには次の特徴があります。
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 2。互換性 {#compatibility}
-- シゲ 3/5/7
+- Sige 3/5/6/7
 - LM7 & W3
-- CM5
-- AIM7
+- CM5 / CM7S
+- AIM5 / AIM7
 
 <span id="doc-section-2" className="armsom-section-anchor" />
 
