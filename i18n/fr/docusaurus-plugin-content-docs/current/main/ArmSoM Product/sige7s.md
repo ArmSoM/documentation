@@ -1318,10 +1318,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
 
-| Port | Module caméra | Résolution et cadence du capteur | Pont CIF |
-| --- | --- | --- | --- |
-| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
-| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| Port | Module caméra | Résolution et cadence du capteur |
+| --- | --- | --- |
+| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
+| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
 
 :::caution Attention
 
@@ -1346,22 +1346,21 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**Menu graphique · ArmSoM OS uniquement (Debian 12 personnalisé)**
+**Menu graphique · ArmSoM OS uniquement**
 
 Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
 
 Après avoir enregistré les modifications par l’une ou l’autre méthode, exécutez `sudo reboot`. Si l’overlay est absent, mettez à jour le noyau et les fichiers de l’arbre de périphériques de la carte.
 
-**Identifier la sortie de l’ISP**
+<span id="camera-list" className="armsom-section-anchor" />
 
-Vérifiez que `/dev/media1` correspond au nom CIF du tableau. Remplacez `/dev/video11` par le nœud renvoyé pour `rkisp_mainpath`.
+**Identifier les caméras et les nœuds vidéo**
 
 ```bash
-v4l2-ctl --list-devices
-media-ctl -d /dev/media1 -p
-media-ctl -d /dev/media1 -e rkisp_mainpath
-sudo systemctl start rkaiq_3A.service
+armsom-camera list
 ```
+
+Repérez le nœud `/dev/videoN` par modèle et connecteur et utilisez-le dans les commandes ci-dessous.
 
 <details>
 <summary>Installer les outils de capture si nécessaire</summary>
@@ -1375,7 +1374,7 @@ sudo apt-get install gstreamer1.0*
 
 </details>
 
-La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’aperçu nécessite un bureau graphique. Quittez avec `Ctrl+C`. [Applications de caméra ArmSoM](/advanced-manual/armsom-camera)
+Les éditions bureau et Server permettent la capture photo et vidéo. L’aperçu nécessite un bureau graphique. Quittez avec `Ctrl+C`. Arrêtez toutes les captures avant de changer de mode.
 
 <span id="armsom-sige7s-is-compatible-with-the-following-two-imx219-cameras" className="armsom-section-anchor" />
 
@@ -1383,16 +1382,7 @@ La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’ap
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-La caméra démarre en 3280×2464 @ 15 fps. Pour changer de mode, arrêtez toutes les captures et exécutez une des commandes ci-dessous. Le changement redémarre le service 3A.
-
-| IMX219 | Debian 12 / Ubuntu 22.04 | Fenêtre d’aperçu |
-| --- | --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
-
-Vérifiez le mode et le nœud vidéo avec `armsom-camera-mode --camera imx219 status`. Les exemples utilisent le mode par défaut. Après un changement, adaptez `width`, `height` et `framerate`.
+**Mode au démarrage · 3280×2464 @ 15 fps**
 
 **Capturer une image JPEG**
 
@@ -1422,29 +1412,65 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
 ```
 
 <details>
-<summary>Enregistrer en 1920×1080 à 30 fps (environ 10 secondes)</summary>
+<summary>Passer à 1920×1080 @ 30 fps</summary>
 
 ```bash
-sudo armsom-camera-mode 1920x1080
-armsom-camera-mode --camera imx219 status
+sudo armsom-camera set --camera imx219 --size 1920x1080 --fps 30
+armsom-camera status --camera imx219
+```
+
+**Capturer une image JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-1080p.jpg
+```
+
+**Enregistrer environ 10 secondes de vidéo H.264 (MP4)**
+
+```bash
 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
     video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
     identity drop-allocation=true ! mpph264enc level=51 ! \
     h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
 ```
 
+**Aperçu sur le bureau (taille de la fenêtre : 960×540)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=960,height=540 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+| IMX219 | Commande |
+| --- | --- |
+| 1640×1232 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30` |
+| 640×480 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 640x480 --fps 30` |
+
+**Rétablir le mode par défaut**
+
+```bash
+sudo armsom-camera reset --camera imx219
+```
+
 </details>
 
-Arrêtez la capture et exécutez `sudo armsom-camera-mode --camera imx219 reset` ou redémarrez la carte pour revenir à 3280×2464 à 15 fps.
+<figure className="armsom-doc-figure">
 
-<details>
-<summary>Changement de mode sur les anciennes images</summary>
+![Photo prise avec le capteur IMX219 sur SiGE7S](/img/lm/armsom-sige7s-isp.jpg)
 
-Si `armsom-camera-mode` est absent, installez une image RK3588S qui inclut cet outil. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` augmente uniquement la hauteur maximale dans le terminal actuel.
+<figcaption>Photo prise avec le capteur IMX219 sur SiGE7S</figcaption>
+</figure>
 
-</details>
+:::tip
 
-![IMX219 · ISP](/img/lm/armsom-sige7s-isp.jpg)
+Sur le bureau Debian 12, Cheese et guvcview permettent aussi de choisir la caméra et le mode. Voir [Applications de caméra ArmSoM](/advanced-manual/armsom-camera).
+
+:::
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 

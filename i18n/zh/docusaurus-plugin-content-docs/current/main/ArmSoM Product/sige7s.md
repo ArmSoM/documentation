@@ -1287,10 +1287,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
 
-| 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 | CIF 桥接设备 |
-| --- | --- | --- | --- |
-| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
-| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
+| 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 |
+| --- | --- | --- |
+| MIPI-CSI (J10) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps |
+| MIPI-CSI (J10) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#sige7s-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps |
 
 :::caution 注意
 
@@ -1315,22 +1315,21 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**图形化配置（仅 ArmSoM OS，即定制的 Debian 12）**
+**图形化配置（仅 ArmSoM OS）**
 
 在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
 
 任选一种方式保存后，执行 `sudo reboot` 重启。若找不到对应的 overlay，请更新本板的内核和设备树文件。
 
-**确认 ISP 输出节点**
+<span id="camera-list" className="armsom-section-anchor" />
 
-以 `/dev/media1` 为例。多摄时按表中 CIF 名称选择设备，将下文的 `/dev/video11` 换成 `rkisp_mainpath` 返回的节点。
+**查看摄像头和视频节点**
 
 ```bash
-v4l2-ctl --list-devices
-media-ctl -d /dev/media1 -p
-media-ctl -d /dev/media1 -e rkisp_mainpath
-sudo systemctl start rkaiq_3A.service
+armsom-camera list
 ```
+
+按型号和接口位号找到对应的 `/dev/videoN`，替换下方命令里的视频节点。
 
 <details>
 <summary>安装相机工具（按需）</summary>
@@ -1344,7 +1343,7 @@ sudo apt-get install gstreamer1.0*
 
 </details>
 
-桌面版和 Server 版均可抓图、录像。预览仅限图形桌面，按 `Ctrl+C` 退出。 [ArmSoM 相机应用](/advanced-manual/armsom-camera)
+抓图和录像可在桌面版或 Server 版执行。预览仅限图形桌面，按 `Ctrl+C` 退出。切档前请先停止所有采集。
 
 <span id="armsom-sige7s-适配以下两款imx219摄像头" className="armsom-section-anchor" />
 
@@ -1352,16 +1351,7 @@ sudo apt-get install gstreamer1.0*
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-开机默认 **3280×2464 @ 15 fps**，可直接采集。切档会重启 3A 服务，请先停止所有采集。
-
-| IMX219 | Debian 12 / Ubuntu 22.04 | 预览窗口 |
-| --- | --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode 3280x2464` | 820×616 |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode 1640x1232` | 820×616 |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode 1920x1080` | 960×540 |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode 640x480` | 640×480 |
-
-用 `armsom-camera-mode --camera imx219 status` 确认档位和视频节点。以下示例使用默认档。切换到 30 fps 时，请将采集尺寸改为所选分辨率，帧率改为 `framerate=30/1`。
+**开机默认 · 3280×2464 @ 15 fps**
 
 **抓图（JPEG）**
 
@@ -1391,29 +1381,65 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
 ```
 
 <details>
-<summary>录制 1920×1080 @ 30 fps 视频（约 10 秒）</summary>
+<summary>切换到 1920×1080 @ 30 fps</summary>
 
 ```bash
-sudo armsom-camera-mode 1920x1080
-armsom-camera-mode --camera imx219 status
+sudo armsom-camera set --camera imx219 --size 1920x1080 --fps 30
+armsom-camera status --camera imx219
+```
+
+**抓图（JPEG）**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-1080p.jpg
+```
+
+**录像（H.264 / MP4，约 10 秒）**
+
+```bash
 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
     video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
     identity drop-allocation=true ! mpph264enc level=51 ! \
     h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
 ```
 
+**桌面预览（窗口尺寸：960×540）**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=960,height=540 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+| IMX219 | 切换命令 |
+| --- | --- |
+| 1640×1232 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30` |
+| 640×480 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 640x480 --fps 30` |
+
+**恢复默认档**
+
+```bash
+sudo armsom-camera reset --camera imx219
+```
+
 </details>
 
-停止采集后，用 `sudo armsom-camera-mode --camera imx219 reset` 恢复 3280×2464 @ 15 fps，或重启开发板。
+<figure className="armsom-doc-figure">
 
-<details>
-<summary>旧镜像如何切档？</summary>
+![SiGE7S 搭配 IMX219 拍摄的样张](/img/lm/armsom-sige7s-isp.jpg)
 
-若找不到 `armsom-camera-mode`，请更新到配套的 RK3588S 系统镜像。`export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` 只能解除当前终端的采集高度限制。
+<figcaption>SiGE7S 搭配 IMX219 拍摄的样张</figcaption>
+</figure>
 
-</details>
+:::tip
 
-![IMX219 · ISP](/img/lm/armsom-sige7s-isp.jpg)
+Debian 12 桌面版还可以在 Cheese 和 guvcview 中选择摄像头和采集模式，详见《[ArmSoM 相机应用](/advanced-manual/armsom-camera)》。
+
+:::
 
 #### 3.14 MIPI DSI
 

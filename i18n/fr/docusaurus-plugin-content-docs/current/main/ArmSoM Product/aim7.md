@@ -1760,16 +1760,16 @@ Laissez la batterie RTC connectée et déconnectez seulement la puissance princi
 
 #### 9. MIPI-CSI {#aim-io-9-mipi-csi}
 
-| Port | Module caméra | Résolution et cadence du capteur | Pont CIF |
-| --- | --- | --- | --- |
-| CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
-| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds2` |
-| CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
-| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps | `rkcif-mipi-lvds3` |
-| CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds4` |
-| CAM2 (J12) | [SC132GS (DC132, couleur)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds4` |
-| CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps | `rkcif-mipi-lvds` |
-| CAM3 (J24) | [SC132GS (DC132, couleur)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps | `rkcif-mipi-lvds` |
+| Port | Module caméra | Résolution et cadence du capteur |
+| --- | --- | --- |
+| CAM0 (J13) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
+| CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
+| CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
+| CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recadrage)<br/>640×480 @ 30 fps |
+| CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| CAM2 (J12) | [SC132GS (DC132, couleur)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| CAM3 (J24) | [SC132GS (DC132, couleur)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Attention
 
@@ -1812,7 +1812,7 @@ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 #dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**Menu graphique · ArmSoM OS uniquement (Debian 12 personnalisé)**
+**Menu graphique · ArmSoM OS uniquement**
 
 Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
 
@@ -1820,16 +1820,15 @@ Après avoir enregistré les modifications par l’une ou l’autre méthode, ex
 
 <span id="aim-io-check-sensor-ids" className="armsom-section-anchor" />
 
-**Identifier la sortie de l’ISP**
+<span id="camera-list" className="armsom-section-anchor" />
 
-Vérifiez que `/dev/media1` correspond au nom CIF du tableau. Remplacez `/dev/video11` par le nœud renvoyé pour `rkisp_mainpath`.
+**Identifier les caméras et les nœuds vidéo**
 
 ```bash
-v4l2-ctl --list-devices
-media-ctl -d /dev/media1 -p
-media-ctl -d /dev/media1 -e rkisp_mainpath
-sudo systemctl start rkaiq_3A.service
+armsom-camera list
 ```
+
+Repérez le nœud `/dev/videoN` par modèle et connecteur et utilisez-le dans les commandes ci-dessous.
 
 <span id="aim-io-basic-commands-and-tools" className="armsom-section-anchor" />
 
@@ -1845,7 +1844,7 @@ sudo apt-get install gstreamer1.0*
 
 </details>
 
-La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’aperçu nécessite un bureau graphique. Quittez avec `Ctrl+C`. [Applications de caméra ArmSoM](/advanced-manual/armsom-camera)
+Les éditions bureau et Server permettent la capture photo et vidéo. L’aperçu nécessite un bureau graphique. Quittez avec `Ctrl+C`. Arrêtez toutes les captures avant de changer de mode.
 
 ##### CAM0 (J13) / CAM1 (J49) {#aim-io-csi-imx219}
 
@@ -1853,18 +1852,7 @@ La capture photo et vidéo fonctionne sur les éditions bureau et Server. L’ap
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
-La caméra démarre en 3280×2464 @ 15 fps. Pour changer de mode, arrêtez toutes les captures et exécutez une des commandes ci-dessous. Le changement redémarre le service 3A.
-
-Les deux IMX219 partagent un fichier IQ. `--all` applique le même mode à tous les IMX219.
-
-| IMX219 | Debian 12 / Ubuntu 22.04 | Fenêtre d’aperçu |
-| --- | --- | --- |
-| 3280×2464 @ 15 fps | `sudo armsom-camera-mode --all 3280x2464` | 820×616 |
-| 1640×1232 @ 30 fps | `sudo armsom-camera-mode --all 1640x1232` | 820×616 |
-| 1920×1080 @ 30 fps | `sudo armsom-camera-mode --all 1920x1080` | 960×540 |
-| 640×480 @ 30 fps | `sudo armsom-camera-mode --all 640x480` | 640×480 |
-
-Vérifiez le mode et le nœud vidéo avec `armsom-camera-mode --camera imx219 status`. Les exemples utilisent le mode par défaut. Après un changement, adaptez `width`, `height` et `framerate`.
+**Mode au démarrage · 3280×2464 @ 15 fps**
 
 **Capturer une image JPEG**
 
@@ -1894,25 +1882,52 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
 ```
 
 <details>
-<summary>Enregistrer en 1920×1080 à 30 fps (environ 10 secondes)</summary>
+<summary>Passer à 1920×1080 @ 30 fps</summary>
+
+Deux IMX219 partagent le même profil. Ajoutez `--all` à `set` et `reset` pour les régler ensemble.
 
 ```bash
-sudo armsom-camera-mode --all 1920x1080
-armsom-camera-mode --camera imx219 status
+sudo armsom-camera set --camera imx219 --size 1920x1080 --fps 30 --all
+armsom-camera status
+```
+
+**Capturer une image JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-1080p.jpg
+```
+
+**Enregistrer environ 10 secondes de vidéo H.264 (MP4)**
+
+```bash
 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
     video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
     identity drop-allocation=true ! mpph264enc level=51 ! \
     h264parse ! mp4mux ! filesink location=imx219-1080p.mp4
 ```
 
-</details>
+**Aperçu sur le bureau (taille de la fenêtre : 960×540)**
 
-Arrêtez la capture et exécutez `sudo armsom-camera-mode --camera imx219 --all reset` ou redémarrez la carte pour revenir à 3280×2464 à 15 fps.
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
+    videoscale ! video/x-raw,width=960,height=540 ! \
+    videoconvert ! ximagesink sync=false
+```
 
-<details>
-<summary>Changement de mode sur les anciennes images</summary>
+| IMX219 | Commande |
+| --- | --- |
+| 1640×1232 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30 --all` |
+| 640×480 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 640x480 --fps 30 --all` |
 
-Si `armsom-camera-mode` est absent, installez une image RK3588 qui inclut cet outil. `export GST_V4L2SRC_MAX_RESOLUTION=3840x2464` augmente uniquement la hauteur maximale dans le terminal actuel.
+**Rétablir le mode par défaut**
+
+```bash
+sudo armsom-camera reset --camera imx219 --all
+```
 
 </details>
 
@@ -1920,7 +1935,11 @@ Si `armsom-camera-mode` est absent, installez une image RK3588 qui inclut cet ou
 
 ###### ArmSoM Camera Module 1 (OV13850) {#aim-io-ov13850-camera}
 
-[ArmSoM Camera Module 1](/armsom-camera-module1) · 2112×1568 @ 30 fps
+[ArmSoM Camera Module 1](/armsom-camera-module1)
+
+**Mode au démarrage · 2112×1568 @ 30 fps**
+
+L’exposition automatique peut réduire la cadence et allonger l’enregistrement pour un même nombre d’images.
 
 **Capturer une image JPEG**
 
@@ -1931,7 +1950,7 @@ gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
     jpegenc quality=95 ! multifilesink location=ov13850.jpg
 ```
 
-**Enregistrer environ 10 secondes de vidéo H.264 (MP4)**
+**Enregistrer en H.264 (MP4, 300 images)**
 
 ```bash
 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
@@ -1948,15 +1967,53 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoconvert ! ximagesink sync=false
 ```
 
-###### SC132GS (DC132) {#aim-io-sc132gs}
+<details>
+<summary>Passer à 4224×3136 @ 7.5 fps</summary>
 
-**Capture avec GStreamer (Debian 12 / Ubuntu 22.04)**
-
-Une fois la SC132GS activée, les commandes ci-dessous utilisent le mode de démarrage par défaut de 1080×1280 à 60 fps.
+Avec deux OV13850 actives, utilisez le mode par défaut.
 
 ```bash
-armsom-camera-mode --camera sc132gs status
+sudo armsom-camera set --camera ov13850 --size 4224x3136 --fps 7.5
+armsom-camera status --camera ov13850
 ```
+
+**Capturer une image JPEG**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=15 ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=ov13850-full.jpg
+```
+
+**Enregistrer environ 10 secondes de vidéo H.264 (MP4)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=75 ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    mpph264enc level=60 ! h264parse ! mp4mux ! filesink location=ov13850-full.mp4
+```
+
+**Aperçu sur le bureau (taille de la fenêtre : 1056×784)**
+
+```bash
+GST_V4L2SRC_MAX_RESOLUTION=4224x3136 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=4224,height=3136,framerate=15/2 ! \
+    videoscale ! video/x-raw,width=1056,height=784 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+**Rétablir le mode par défaut**
+
+```bash
+sudo armsom-camera reset --camera ov13850
+```
+
+</details>
+
+###### SC132GS (DC132) {#aim-io-sc132gs}
+
+**Mode au démarrage · 1080×1280 @ 60 fps**
 
 **Capturer une image JPEG**
 
@@ -1986,7 +2043,7 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
 ```
 
 <details>
-<summary>Changer la fréquence d’images (exemple à 120 fps)</summary>
+<summary>Passer à 1080×1280 @ 120 fps</summary>
 
 Arrêtez toutes les captures avant de changer de mode. L’outil redémarre le service 3A et choisit automatiquement le profil IQ. Pour 120 ips, le noyau et l’overlay doivent gérer 300 et 600 MHz.
 
@@ -1995,8 +2052,8 @@ Les deux SC132GS partagent un fichier IQ. `--all` applique le même mode à tous
 Remplacez `120` par la cadence souhaitée.
 
 ```bash
-sudo armsom-camera-mode --all 120
-armsom-camera-mode --camera sc132gs status
+sudo armsom-camera set --camera sc132gs --fps 120 --all
+armsom-camera status
 ```
 
 Adaptez `framerate=60/1` à la fréquence choisie. Pour enregistrer environ 10 secondes, réglez `num-buffers` sur dix fois cette fréquence.
@@ -2028,7 +2085,13 @@ gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     videoconvert ! ximagesink sync=false
 ```
 
-Arrêtez la capture et exécutez `sudo armsom-camera-mode --camera sc132gs --all reset` ou redémarrez la carte pour revenir à 60 fps.
+**Rétablir le mode par défaut**
+
+À 120 fps, les cœurs rapides passent automatiquement en mode performance. Après la capture, changez de cadence ou exécutez `reset` pour rétablir la gestion de fréquence précédente.
+
+```bash
+sudo armsom-camera reset --camera sc132gs --all
+```
 
 </details>
 
@@ -2046,13 +2109,19 @@ python3 aim7-four-camera-preview.py
 
 Le script arrange quatre fenêtres égales sur un écran 1920×1080, avec des caméras IMX219 sur le dessus et des caméras OV13850 ci-dessous, en préservant les rapports d'aspect. La sortie ISP est mise à l'échelle de 640×480. Les taux mesurés étaient d'environ 15 FPS pour IMX219 et 25 FPS pour OV13850. Appuyez sur `Ctrl+C` pour sortir.
 
-Le script utilise `/dev/video53`, `/dev/video62`, `/dev/video44`, et `/dev/video71` à partir de cette configuration à quatre caméras AIM7. Sur d'autres images, identifiez les nœuds de sortie ISP correspondants en utilisant `v4l2-ctl --list-devices` et `media-ctl -p`, puis mettre à jour la liste des caméras près du début du script. Cet exemple n'a pas été vérifié sur AIM5.
+Le script utilise `/dev/video53`, `/dev/video62`, `/dev/video44`, et `/dev/video71` à partir de cette configuration à quatre caméras AIM7. Sur d'autres images, identifiez les nœuds de sortie ISP correspondants en utilisant `armsom-camera list`, puis mettre à jour la liste des caméras près du début du script. Cet exemple n'a pas été vérifié sur AIM5.
 
 Capture d'écran du test (chaque image de la caméra a tourné 180° pour corriger son orientation, avec des titres inchangés; 1920×1080, compressé sans perte):
 
 ![AIM7 simultaneous four-camera preview](/img/aim/aim7-four-camera-preview.webp)
 
 <div className="armsom-image-caption">Aperçu simultané de quatre caméras AIM7</div>
+
+:::tip
+
+Sur le bureau Debian 12, Cheese et guvcview permettent aussi de choisir la caméra et le mode. Voir [Applications de caméra ArmSoM](/advanced-manual/armsom-camera).
+
+:::
 
 #### 10. MIPI DSI {#aim-io-10-mipi-dsi}
 
