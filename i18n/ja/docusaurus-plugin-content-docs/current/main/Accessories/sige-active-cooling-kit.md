@@ -73,6 +73,8 @@ ArmSoM アクティブ冷却キットは、 **ファン付きフィン付きヒ�
 
 ## 3。選定と仕様 {#selection}
 
+全4種類のアクティブ冷却キットのヒートシンクには、**アルミニウム合金（AL6063）** を使用しています。
+
 | バリアント | 対応製品 | 視覚的な識別 | メカニカルファイル |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/ja/armsom-aim7) | フィンの片側にファンが付いた形状の取り付けタブ | [Googleドライブ](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |

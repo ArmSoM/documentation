@@ -73,6 +73,8 @@ Pour [ArmSoM Sige6](/fr/armsom-sige6).
 
 ## 3. Sélection et spécifications {#selection}
 
+Les dissipateurs des quatre kits de refroidissement actif sont en **alliage d’aluminium AL6063**.
+
 | Variante | Produits compatibles | Identification visuelle | Fichiers mécaniques |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/fr/armsom-aim7) | Languettes de montage en forme, avec le ventilateur d'un côté des ailettes | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |

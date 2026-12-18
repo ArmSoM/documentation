@@ -73,6 +73,8 @@ Para [ArmSoM Sige6](/es/armsom-sige6).
 
 ## 3. Selección y especificaciones {#selection}
 
+Los disipadores de los cuatro kits de refrigeración activa están fabricados con **aleación de aluminio AL6063**.
+
 | Variante | Productos compatibles | Identificación visual | Limas mecánicas |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/es/armsom-aim7) | Pestañas de montaje con forma, con el ventilador en un lado de las aletas | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |

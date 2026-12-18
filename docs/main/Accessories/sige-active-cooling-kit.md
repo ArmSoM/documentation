@@ -73,6 +73,8 @@ For [ArmSoM Sige6](/armsom-sige6).
 
 ## 3. Selection and Specifications {#selection}
 
+All four active cooling kits use heatsinks made of **AL6063 aluminium alloy**.
+
 | Variant | Compatible products | Visual identification | Mechanical files |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/armsom-aim7) | Shaped mounting tabs, with the fan on one side of the fins | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |

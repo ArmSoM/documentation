@@ -73,6 +73,8 @@ Für [ArmSoM Sige6](/de/armsom-sige6).
 
 ## 3. Auswahl und Spezifikationen {#selection}
 
+Die Kühlkörper aller vier aktiven Kühlsets bestehen aus der **Aluminiumlegierung AL6063**.
+
 | Variante | Kompatible Produkte | Visuelle Identifizierung | Mechanische Dateien |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/de/armsom-aim7) | Geformte Befestigungslaschen, wobei sich der Lüfter auf einer Seite der Lamellen befindet | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
