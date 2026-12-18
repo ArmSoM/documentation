@@ -21,13 +21,16 @@ export default function ProductIntro({model, title}) {
   const category = zh ? type : productTypes[type][currentLocale] ?? productTypes[type].en;
   const heading = title ?? (zh ? product.title ?? `${name} 产品简介` : name);
   const [quickLinks, intro, hardware, resources, flash, manual] = navigation[currentLocale] ?? navigation.en;
+  const flashTarget = model === 'aim5' || model === 'aim7'
+    ? (zh ? '#aim-io-烧录方式选择' : '#aim-io-image-burning-options')
+    : '/getting-start/flash-img';
   // Preserve existing Chinese heading links. Translated headings use stable IDs.
   const links = [
     [intro, zh ? product.intro ?? '#简介' : '#product-introduction', 'intro'],
     [hardware, zh ? product.hardware ?? '#硬件信息' : '#product-hardware', 'hardware'],
     [resources, zh ? product.resources ?? '#开发资料' :
       model === 'cm3' ? '/getting-start/cloud-disk' : '#product-resources', 'download'],
-    [flash, '/getting-start/flash-img', 'flash'],
+    [flash, flashTarget, 'flash'],
     [manual, zh ? product.manual ?? '#使用手册' : '#product-manual', 'reference'],
   ];
   return (

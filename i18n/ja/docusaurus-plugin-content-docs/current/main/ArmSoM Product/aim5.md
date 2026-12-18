@@ -722,7 +722,7 @@ AIM5のmaskromボタンを押し続けて、maskromモードに入ります。
 
 ###### SDDiskTool のインストール {#aim-io-installing-sddisktool}
 
-イメージを eMMC に書き込むには、書き込みツール SDDiskTool_version.exe を使用する必要があります。
+イメージを microSD に書き込むには、書き込みツール SDDiskTool_version.exe を使用する必要があります。
 
 リンクをクリックします: [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

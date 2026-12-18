@@ -1358,7 +1358,7 @@ Please refer to the product-related instructions for operations; the methods to 
 
 ###### Установка SDDiskTool {#aim-io-installing-sddisktool}
 
-Для записи образа в eMMC необходимо использовать инструмент записи SDDiskTool_version.exe.
+Для записи образа в microSD необходимо использовать инструмент записи SDDiskTool_version.exe.
 
 Нажмите на ссылку: [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

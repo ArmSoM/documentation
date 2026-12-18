@@ -709,7 +709,7 @@ Start burning the system.
 
 ###### Installing SDDiskTool {#aim-io-installing-sddisktool}
 
-Burning the image to eMMC requires using the burning tool SDDiskTool_version.exe.
+Burning the image to microSD requires using the burning tool SDDiskTool_version.exe.
 
 Click the link: [Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

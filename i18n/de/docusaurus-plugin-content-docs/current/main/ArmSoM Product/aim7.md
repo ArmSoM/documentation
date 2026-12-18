@@ -1358,7 +1358,7 @@ Beginnen Sie mit dem Brennen des Systems.
 
 ###### SDDiskTool installieren {#aim-io-installing-sddisktool}
 
-Zum Brennen des Bildes auf eMMC ist die Verwendung des Brenntools SDDiskTool_version.exe erforderlich.
+Zum Brennen des Bildes auf microSD ist die Verwendung des Brenntools SDDiskTool_version.exe erforderlich.
 
 Klicken Sie auf den Link: [Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

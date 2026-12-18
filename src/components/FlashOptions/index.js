@@ -26,8 +26,6 @@ function Icon({name, size = 20}) {
 
 // The two storage media use different sections even for the same image family.
 const imageFamilies = {
-  aim5: ['Debian / Android', 'Armbian / OpenWrt'],
-  aim7: ['Ubuntu / Debian', 'Armbian / OpenWrt'],
   cm5: ['Ubuntu / Debian / Android', 'Armbian'],
   cm7s: ['Ubuntu / Debian / Android', 'Armbian'],
   p2pro: ['Debian', 'OpenWrt'],
@@ -58,23 +56,31 @@ function methodCards(model, text, zh) {
       ['chip', text.nand, text.buildroot, images],
     ];
   }
+  if (model === 'aim5' || model === 'aim7') {
+    // The AIM-IO guides repeat the two media headings under Debian (the -1 IDs).
+    const community = zh ? 'Armbian / OpenWrt' : 'Ubuntu / Armbian / OpenWrt';
+    return [
+      ['sd', text.sd, text.useReader, [
+        ['Debian', zh ? '#aim-io-读卡器烧录到microsd-1' : '#aim-io-using-a-card-reader-to-burn-to-microsd-1'],
+        [community, zh ? '#aim-io-读卡器烧录到microsd' : '#flash-community-sd'],
+      ]],
+      ['chip', text.emmc, text.useUsb, [
+        ['Debian', zh ? '#aim-io-usb线烧录到emmc-1' : '#aim-io-using-usb-cable-to-burn-to-emmc-1'],
+        [community, zh ? '#aim-io-usb线烧录到emmc' : '#flash-community-emmc'],
+      ]],
+      ['image', text.images, null, zh ? '#aim-io-获取系统镜像' : '#aim-io-obtaining-the-system-image'],
+    ];
+  }
   const [official, community] = imageFamilies[model] || ['Ubuntu / Debian / Android', 'Armbian / OpenWrt'];
-  const aim = model === 'aim5' || model === 'aim7';
-  const communitySd = aim
-    ? (zh ? '#aim-io-读卡器烧录到microsd' : '#flash-community-sd')
-    : guide + (zh ? '#231-读卡器烧录到microsd' : '#flash-community-sd');
-  const communityEmmc = aim
-    ? (zh ? '#aim-io-usb线烧录到emmc' : '#flash-community-emmc')
-    : guide + (zh ? '#232-usb线烧录到emmc' : '#flash-community-emmc');
   const emmcHint = model === 'p2pro' ? text.optionalEmmc + ' · ' + text.usb : text.useUsb;
   return [
     ['sd', text.sd, text.useReader, [
       [official, guide + (zh ? '#221-读卡器烧录到microsd' : '#flash-official-sd')],
-      [community, communitySd],
+      [community, guide + (zh ? '#231-读卡器烧录到microsd' : '#flash-community-sd')],
     ]],
     ['chip', text.emmc, emmcHint, [
       [official, guide + (zh ? '#222-usb线烧录到emmc' : '#flash-official-emmc')],
-      [community, communityEmmc],
+      [community, guide + (zh ? '#232-usb线烧录到emmc' : '#flash-community-emmc')],
     ]],
     ['image', text.images, null, guide + (zh ? '#21-获取系统镜像' : '#flash-images')],
     ['terminal', text.linux, null, guide + (zh ? '#24-linux主机烧录系统' : '#flash-linux')],

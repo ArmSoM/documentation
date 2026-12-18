@@ -722,7 +722,7 @@ AIM5의 마스크롬 버튼을 길게 누르면 마스크롬 모드로 들어갑
 
 ###### SDDiskTool 설치 {#aim-io-installing-sddisktool}
 
-이미지를 eMMC에 굽기 위해서는 굽기 도구 SDDiskTool_version.exe를 사용해야 합니다.
+이미지를 microSD에 굽기 위해서는 굽기 도구 SDDiskTool_version.exe를 사용해야 합니다.
 
 링크를 클릭하세요: [Google 드라이브 루트 폴더](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

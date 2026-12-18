@@ -953,7 +953,7 @@ AIM-IO板是专为AIM模块开发者设计的扩展板，旨在帮助完成系�
 
 ### 官方镜像
 
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤
+ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](#aim-io-烧录方式选择)📤
 
 以下系统已由ArmSoM官方测试验证：
 
@@ -1285,7 +1285,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 ##### 读卡器烧录到microSD {#aim-io-读卡器烧录到microsd-1}
 ###### 安装SDDiskTool {#aim-io-安装sddisktool}
 
-烧录镜像到eMMC需要使用到烧录工具 SDDiskTool_版本号.exe
+将镜像烧录到 microSD 卡需要使用 SDDiskTool_版本号.exe。
 
 点击进入链接:[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)
 

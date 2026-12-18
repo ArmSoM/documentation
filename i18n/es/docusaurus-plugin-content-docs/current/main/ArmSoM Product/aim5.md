@@ -722,7 +722,7 @@ Comience a quemar el sistema.
 
 ###### Instalación de SDDiskTool {#aim-io-installing-sddisktool}
 
-Grabar la imagen a eMMC requiere usar la herramienta de grabación SDDiskTool_version.exe.
+Grabar la imagen a microSD requiere usar la herramienta de grabación SDDiskTool_version.exe.
 
 Haga clic en el enlace: [Carpeta raíz de Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 

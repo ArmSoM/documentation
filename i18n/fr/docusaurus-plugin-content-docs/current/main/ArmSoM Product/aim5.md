@@ -713,7 +713,7 @@ Commencez à brûler le système.
 
 ###### Installation de SDDiskTool {#aim-io-installing-sddisktool}
 
-La gravure de l'image sur eMMC nécessite l'utilisation de l'outil de gravure SDDiskTool_version.exe.
+La gravure de l'image sur microSD nécessite l'utilisation de l'outil de gravure SDDiskTool_version.exe.
 
 Cliquez sur le lien & #160;: [Dossier racine du lecteur Google](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 
