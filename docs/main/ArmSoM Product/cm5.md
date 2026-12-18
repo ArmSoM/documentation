@@ -1541,12 +1541,12 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
     mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs.mp4
 ```
 
-**Desktop preview (window size: 756×896)**
+**Desktop preview (window size: 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -1578,12 +1578,12 @@ taskset -c 4-7 gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=dmabuf num-
     mpph264enc level=51 ! h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
 ```
 
-**Desktop preview (window size: 756×896)**
+**Desktop preview (window size: 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -1598,6 +1598,13 @@ sudo armsom-camera reset --camera sc132gs
 ```
 
 </details>
+
+<figure className="armsom-doc-figure">
+
+![SC132GS camera preview on the SiGE5 desktop](/img/general-tutorial/armsom-sc132gs.webp)
+
+<figcaption>armsom-sc132gs</figcaption>
+</figure>
 
 :::tip
 

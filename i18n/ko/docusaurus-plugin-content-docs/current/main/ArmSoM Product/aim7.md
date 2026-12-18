@@ -2046,12 +2046,12 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
     h264parse ! mp4mux ! filesink location=sc132gs.mp4
 ```
 
-**데스크톱 미리보기(창 크기: 756×896)**
+**데스크톱 미리보기(창 크기: 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -2089,12 +2089,12 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
     h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
 ```
 
-**데스크톱 미리보기(창 크기: 756×896)**
+**데스크톱 미리보기(창 크기: 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -2107,6 +2107,13 @@ sudo armsom-camera reset --camera sc132gs --all
 ```
 
 </details>
+
+<figure className="armsom-doc-figure">
+
+![SiGE5 데스크톱의 SC132GS 카메라 미리보기](/img/general-tutorial/armsom-sc132gs.webp)
+
+<figcaption>armsom-sc132gs</figcaption>
+</figure>
 
 ##### 4대의 카메라를 동시에 미리보기 {#aim-io-preview-four-cameras-simultaneously}
 

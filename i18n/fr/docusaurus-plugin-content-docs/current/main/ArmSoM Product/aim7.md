@@ -2029,12 +2029,12 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=600 ! \
     h264parse ! mp4mux ! filesink location=sc132gs.mp4
 ```
 
-**Aperçu sur le bureau (taille de la fenêtre : 756×896)**
+**Aperçu sur le bureau (taille de la fenêtre : 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=60/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -2072,12 +2072,12 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=1200 ! \
     h264parse ! mp4mux ! filesink location=sc132gs-120.mp4
 ```
 
-**Aperçu sur le bureau (taille de la fenêtre : 756×896)**
+**Aperçu sur le bureau (taille de la fenêtre : 810×960)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1080,height=1280,framerate=120/1 ! \
-    videoscale ! video/x-raw,width=756,height=896 ! \
+    videoscale ! video/x-raw,width=810,height=960 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -2090,6 +2090,13 @@ sudo armsom-camera reset --camera sc132gs --all
 ```
 
 </details>
+
+<figure className="armsom-doc-figure">
+
+![Aperçu de la caméra SC132GS sur le bureau du SiGE5](/img/general-tutorial/armsom-sc132gs.webp)
+
+<figcaption>armsom-sc132gs</figcaption>
+</figure>
 
 ##### Aperçu de quatre caméras simultanément {#aim-io-preview-four-cameras-simultaneously}
 
