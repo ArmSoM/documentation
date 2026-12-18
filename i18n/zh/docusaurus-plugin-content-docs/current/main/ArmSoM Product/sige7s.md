@@ -476,18 +476,6 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
     </div>
 </div>
 </a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>800 × 480 DSI 屏的接线与配置说明。</p>
-    </div>
-</div>
-</a>
 </div>
 
 ### 2. 烧录方式选择
@@ -1306,7 +1294,7 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
@@ -1437,30 +1425,44 @@ Debian 12 桌面版还可以在 Cheese 和 guvcview 中选择摄像头和采集�
 
 :::
 
-#### 3.14 MIPI DSI
+#### 3.14 MIPI DSI {#314-mipi-dsi}
 
-ArmSoM-Sige7s MIPI DSI接口适配微雪（兼容树莓派）7寸屏，参考购买链接：           
-https://item.taobao.com/item.htm?id=646210381978
+SiGE7S 的 J11 接口支持[微雪 7 英寸 MIPI DSI 屏幕（800 × 480）](https://item.taobao.com/item.htm?id=646210381978)，默认关闭。
 
-##### 1. 按照下图连接好排线
-- #### DSI连接器
-  使用15路扁平柔性线缆（FFC）连接①屏幕FFC连接器和②sige7s MIPI DSI
-- #### GPIO排针
-  使用GPIO电源线连接屏幕③5V&GND接口处和④sige7s 40pin中5V&GND引脚，如pin4和pin6（如果这里pin6被使用，那么串口GND引脚需要接其他GND引脚）
+##### 1. 断电接线 {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
 
-![sige7s-display-7-hd](/img/general-tutorial/display-7-hd-sige7s.jpg)
+- <span id="dsi-connector" />用 15 针 FFC 排线连接屏幕接口 ① 和板上的 J11 接口 ②。
+- <span id="gpio-pin-headers" />将屏幕电源接口 ③ 的 5V 和 GND 分别接到 40 针排针 ④ 的 4 脚和 6 脚。串口地线可接其他 GND 引脚。
 
-<div className="armsom-image-caption">sige7s-display-7-hd</div>
+![微雪 7 英寸 MIPI DSI 屏幕（800 × 480）](/img/general-tutorial/display-7-hd-sige7s.jpg)
 
+<div className="armsom-image-caption">微雪 7 英寸 MIPI DSI 屏幕（800 × 480）</div>
 
-##### 2. 系统默认关闭MIPI-DSI屏幕,若要打开，需要按如下操作打开LCD显示屏overlay
+##### 2. 启用屏幕 {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+
+接好线后开机，任选一种方式启用屏幕。
+
+**命令行配置（所有系统都支持）**
+
 ```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-#找到这部分，将下面这行解除注释即可启用overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-display-800x480-7hd-overlay.dtbo
-armsom@armsom:~$ sudo reboot  #保存退出后重启
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 ```
-overlay生效后，观察LCD屏幕是否显示并进入桌面
+
+在 `Display` 分组中，去掉屏幕配置行开头的 `#`，保存并退出。启用后的配置如下。
+
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
+```
+
+**图形化配置（仅 ArmSoM OS）**
+
+运行 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)，在 **Display** 分组中按空格勾选含 `display-800x480-7hd` 的选项。按 Esc 进入 **Review**，选择 **OK** 并回车保存。
+
+保存后重启，检查屏幕是否显示画面。
+
+```bash
+sudo reboot
+```
 
 #### 3.15 CPU/GPU/NPU/DDR
 

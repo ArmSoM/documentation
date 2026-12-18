@@ -510,18 +510,6 @@ Class 10 の 8 GB カード、開発用の 32 GB カード、連続運転用の�
     </div>
 </div>
 </a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>800 × 480 の DSI ディスプレイの接続と設定。</p>
-    </div>
-</div>
-</a>
 </div>
 
 ### 2. 書き込み方法の選択 {#2-choose-burning-method}
@@ -1348,7 +1336,7 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
@@ -1481,28 +1469,42 @@ Debian 12 のデスクトップ版では、Cheese と guvcview からもカメ�
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 
-ArmSoM-Sige7s MIPI wareshare と互換性のある DSI インターフェイス (Raspberry Pi と互換性あり) 7 インチ画面、購入リンク:           
-https://item.taobao.com/item.htm?id=646210381978
+SiGE7S の J11 には [Waveshare 製 7 インチ MIPI DSI ディスプレイ（800 × 480）](https://item.taobao.com/item.htm?id=646210381978)を接続できます。初期設定では無効です。
 
-##### 1。以下の図に示すようにフレックス ケーブルを接続します。 {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
-- #### DSIコネクタ {#dsi-connector}
-  フラット フレキシブル ケーブル (FFC) の 15 チャネルを使用して、① 画面 FFC コネクタと② SIGE7s MIPI DSI を接続します。
-- #### GPIO ピンヘッダー {#gpio-pin-headers}
-  GPIO 電源ケーブルを使用して、画面の③を5V & GND インターフェイスに接続し、④ 40 ピン Sige7s の 5V & GND ピン (ピン 4 やピンなど) に接続します。 6 (ピン 6 がここで使用される場合、シリアルポート GND ピンを他の GND ピンに接続する必要があります)。
+##### 1. 電源を切ってディスプレイを接続する {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
 
-![sige7s-display-7-hd](/img/general-tutorial/display-7-hd-sige7s.jpg)
+- <span id="dsi-connector" />15 ピンのフラットケーブル（FFC）でディスプレイのコネクタ ① とボードの J11 ② を接続します。
+- <span id="gpio-pin-headers" />ディスプレイの電源端子 ③ の 5V と GND を、40 ピンヘッダー ④ の 4 番ピンと 6 番ピンにそれぞれ接続します。シリアルコンソールには別の GND ピンを使用してください。
 
-<div className="armsom-image-caption">sige7s-display-7-hd</div>
+![Waveshare 製 7 インチ MIPI DSI ディスプレイ（800 × 480）](/img/general-tutorial/display-7-hd-sige7s.jpg)
 
+<div className="armsom-image-caption">Waveshare 製 7 インチ MIPI DSI ディスプレイ（800 × 480）</div>
 
-##### 2。デフォルトでは、システムはMIPI-DSI 画面をオフにします。オンにするには、次の手順に従って LCD ディスプレイ オーバーレイを有効にします。 {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+##### 2. ディスプレイを有効にする {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+
+ボードの電源を入れ、次のいずれかの方法を選びます。
+
+**コマンドライン（全システム対応）**
+
 ```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-#Find this part and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-display-800x480-7hd-overlay.dtbo
-armsom@armsom:~$ sudo reboot  #Save and restart after exiting
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 ```
-オーバーレイがアクティブ化された後、LCD 画面が表示され、デスクトップが表示されるかどうかを確認します。
+
+`Display` セクションで該当する行の先頭の `#` を削除し、次の状態で保存してエディターを閉じます。
+
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
+```
+
+**グラフィカルメニュー · ArmSoM OS のみ**
+
+[`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行します。**Display** で `display-800x480-7hd` を含む項目にスペースキーでチェックを入れます。Esc キーで **Review** を開き、**OK** を選択して Enter キーで保存します。
+
+保存後に再起動し、画面に映像が表示されることを確認します。
+
+```bash
+sudo reboot
+```
 
 #### 3.15 CPU/GPU/NPU/DDR {#315-cpugpunpuddr}
 

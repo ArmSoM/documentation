@@ -510,18 +510,6 @@ Stecken Sie den Strom in den mit „POWER IN“ gekennzeichneten Anschluss und a
     </div>
 </div>
 </a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Anschluss und Konfiguration des DSI-Displays mit 800 × 480 Pixeln.</p>
-    </div>
-</div>
-</a>
 </div>
 
 ### 2. Flash-Optionen {#2-choose-burning-method}
@@ -1348,7 +1336,7 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
@@ -1481,28 +1469,42 @@ Auf dem Debian 12-Desktop können Sie Kamera und Modus auch in Cheese und guvcvi
 
 #### 3.14 MIPI DSI {#314-mipi-dsi}
 
-ArmSoM-Sige7s MIPI DSI-Schnittstelle kompatibel mit Wareshare (kompatibel mit Raspberry Pi) 7-Zoll-Bildschirm, Kauflink:           
-https://item.taobao.com/item.htm?id=646210381978
+Der Anschluss J11 des SiGE7S unterstützt das [7-Zoll-MIPI-DSI-Display von Waveshare (800 × 480)](https://item.taobao.com/item.htm?id=646210381978). Das Display ist standardmäßig deaktiviert.
 
-##### 1. Schließen Sie das Flexkabel wie in der Abbildung unten gezeigt an {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
-- #### DSI-Anschluss {#dsi-connector}
-  Verwenden Sie 15 Kanäle eines flexiblen Flachkabels (FFC), um ① den Bildschirm-FFC-Stecker und ② die SIGE7s MIPI DSI zu verbinden
-- #### GPIO Stiftleisten {#gpio-pin-headers}
-  Verwenden Sie ein GPIO-Stromkabel, um den Bildschirm ③ an der 5V- und GND-Schnittstelle und ④ den 5V- und GND-Pins im 40-Pin Sige7s zu verbinden, z. B. Pin 4 und Pin 6 (wenn Pin 6 hier verwendet wird, muss der Pin GND der seriellen Schnittstelle mit anderen Pins GND verbunden werden).
+##### 1. Display bei ausgeschalteter Stromversorgung anschließen {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
 
-![sige7s-display-7-hd](/img/general-tutorial/display-7-hd-sige7s.jpg)
+- <span id="dsi-connector" />Verbinden Sie den Displayanschluss ① über ein 15-poliges FFC-Kabel mit J11 auf der Platine ②.
+- <span id="gpio-pin-headers" />Verbinden Sie 5V und GND am Display ③ mit Pin 4 bzw. Pin 6 der 40-poligen Stiftleiste ④. Verwenden Sie für die serielle Konsole einen anderen GND-Pin.
 
-<div className="armsom-image-caption">sige7s-display-7-hd</div>
+![7-Zoll-MIPI-DSI-Display von Waveshare (800 × 480)](/img/general-tutorial/display-7-hd-sige7s.jpg)
 
+<div className="armsom-image-caption">7-Zoll-MIPI-DSI-Display von Waveshare (800 × 480)</div>
 
-##### 2. Standardmäßig schaltet das System den MIPI-DSI-Bildschirm aus. Um es einzuschalten, befolgen Sie diese Schritte, um das LCD-Display-Overlay zu aktivieren {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+##### 2. Display aktivieren {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+
+Schalten Sie die Platine ein und wählen Sie eine der beiden Methoden.
+
+**Befehlszeile (alle Systeme)**
+
 ```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-#Find this part and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-display-800x480-7hd-overlay.dtbo
-armsom@armsom:~$ sudo reboot  #Save and restart after exiting
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 ```
-Beobachten Sie nach der Aktivierung des Overlays, ob der LCD-Bildschirm angezeigt wird und auf den Desktop gelangt
+
+Entfernen Sie im Abschnitt `Display` das `#` am Anfang der unten gezeigten Zeile. Speichern Sie die Datei und schließen Sie den Editor.
+
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
+```
+
+**Grafisches Menü · nur ArmSoM OS**
+
+Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) aus. Markieren Sie unter **Display** den Eintrag mit `display-800x480-7hd` mit der Leertaste. Öffnen Sie mit Esc die Ansicht **Review**, wählen Sie **OK** und drücken Sie zum Speichern die Eingabetaste.
+
+Starten Sie das System nach dem Speichern neu und prüfen Sie, ob das Display ein Bild zeigt.
+
+```bash
+sudo reboot
+```
 
 #### 3.15 CPU/GPU/NPU/DDR {#315-cpugpunpuddr}
 

@@ -510,18 +510,6 @@ V1.1
     </div>
 </div>
 </a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Подключение и настройка дисплея DSI с разрешением 800 × 480.</p>
-    </div>
-</div>
-</a>
 </div>
 
 ### 2. Способы записи образа {#2-choose-burning-method}
@@ -1348,7 +1336,7 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
@@ -1479,30 +1467,44 @@ sudo armsom-camera reset --camera imx219
 
 :::
 
-#### 3.14 MIPI ДСИ {#314-mipi-dsi}
+#### 3.14 MIPI DSI {#314-mipi-dsi}
 
-ArmSoM-Sige7s MIPI Интерфейс DSI, совместимый с WarShare (совместим с Raspberry Pi) 7-дюймовый экран, ссылка для покупки:           
-https://item.taobao.com/item.htm?id=646210381978
+К разъёму J11 на SiGE7S можно подключить [7-дюймовый дисплей Waveshare MIPI DSI (800 × 480)](https://item.taobao.com/item.htm?id=646210381978). По умолчанию дисплей отключён.
 
-##### 1. Подсоедините гибкий кабель, как показано на схеме ниже. {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
-- #### разъем DSI {#dsi-connector}
-  Используйте 15 каналов плоского гибкого кабеля (FFC) для подключения ① разъема FFC экрана и ② модулей SIGE7 MIPI DSI.
-- #### GPIO контактные разъемы {#gpio-pin-headers}
-  Используйте кабель питания GPIO для подключения экрана ③ к интерфейсу 5V и GND и ④ к контактам 5V и GND к контактам 40 и Sige7s, например контакту 4 и контакту 6 (если здесь используется контакт 6, контакт GND последовательного порта необходимо соединить с другими контактами GND).
+##### 1. Подключение дисплея при отключённом питании {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
 
-![sige7s-display-7-hd](/img/general-tutorial/display-7-hd-sige7s.jpg)
+- <span id="dsi-connector" />Соедините разъём дисплея ① с разъёмом J11 на плате ② с помощью 15-контактного шлейфа FFC.
+- <span id="gpio-pin-headers" />Подключите выводы 5V и GND дисплея ③ к контактам 4 и 6 соответственно на 40-контактной колодке ④. Для последовательной консоли используйте другой контакт GND.
 
-<div className="armsom-image-caption">sige7s-display-7-hd</div>
+![7-дюймовый дисплей Waveshare MIPI DSI (800 × 480)](/img/general-tutorial/display-7-hd-sige7s.jpg)
 
+<div className="armsom-image-caption">7-дюймовый дисплей Waveshare MIPI DSI (800 × 480)</div>
 
-##### 2. По умолчанию система отключает экран MIPI-DSI. Чтобы включить его, выполните следующие действия, чтобы включить наложение ЖК-дисплея. {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+##### 2. Включение дисплея {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+
+Включите питание платы и выберите один из двух способов.
+
+**Командная строка (все системы)**
+
 ```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-#Find this part and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-display-800x480-7hd-overlay.dtbo
-armsom@armsom:~$ sudo reboot  #Save and restart after exiting
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 ```
-После активации наложения посмотрите, отображается ли ЖК-экран и переходит ли он на рабочий стол.
+
+В разделе `Display` удалите `#` в начале указанной ниже строки. Сохраните файл и закройте редактор.
+
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
+```
+
+**Графическое меню · только ArmSoM OS**
+
+Запустите [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). В разделе **Display** нажмите пробел, чтобы отметить пункт с `display-800x480-7hd`. Нажмите Esc, чтобы открыть **Review**, выберите **OK** и нажмите Enter для сохранения.
+
+После сохранения перезагрузите плату и убедитесь, что на дисплее появилось изображение.
+
+```bash
+sudo reboot
+```
 
 #### 3.15 ЦП/ГП/НПУ/DDR {#315-cpugpunpuddr}
 

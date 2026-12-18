@@ -506,18 +506,6 @@ Plug the power into the port labeled "POWER IN", and make sure to use the correc
     </div>
 </div>
 </a>
-
-<a href="#314-mipi-dsi" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/general-tutorial/display-7-hd-sige7s.jpg')} alt="Waveshare 7-inch DSI" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Waveshare 7-inch DSI</h2>
-        <p>Wiring and configuration for the 800 × 480 DSI display.</p>
-    </div>
-</div>
-</a>
 </div>
 
 ### 2. Flashing Options {#2-choose-burning-method}
@@ -1335,7 +1323,7 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-camera-imx219-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
@@ -1466,30 +1454,44 @@ On the Debian 12 desktop, you can also select cameras and modes in Cheese and gu
 
 :::
 
-#### 3.14 MIPI DSI
+#### 3.14 MIPI DSI {#314-mipi-dsi}
 
-ArmSoM-Sige7s MIPI DSI interface compatible with the wareshare (compatible with Raspberry Pi) 7-inch screen, purchase link:           
-https://item.taobao.com/item.htm?id=646210381978
+J11 on the SiGE7S supports the [Waveshare 7-inch MIPI DSI display (800 × 480)](https://item.taobao.com/item.htm?id=646210381978). The display is disabled by default.
 
-##### 1. Connect the flex cable as shown in the diagram below
-- #### DSI connector
-  Use 15 channels of flat flexible cable (FFC) to connect ① the screen FFC connector and ② the SIGE7s MIPI DSI
-- #### GPIO pin headers
-  Use a GPIO power cable to connect the screen ③ at the 5V & GND interface and ④ the 5V & GND pins in the 40pin Sige7s, such as pin 4 and pin 6 (if pin 6 is used here, the serial port GND pin needs to be connected to other GND pins).
+##### 1. Connect the display with the power off {#1-connect-the-flex-cable-as-shown-in-the-diagram-below}
 
-![sige7s-display-7-hd](/img/general-tutorial/display-7-hd-sige7s.jpg)
+- <span id="dsi-connector" />Use a 15-pin FFC to connect the display ① to J11 on the board ②.
+- <span id="gpio-pin-headers" />Connect 5V and GND on the display ③ to pins 4 and 6 respectively on the 40-pin header ④. Use another GND pin for the serial console.
 
-<div className="armsom-image-caption">sige7s-display-7-hd</div>
+![Waveshare 7-inch MIPI DSI display (800 × 480)](/img/general-tutorial/display-7-hd-sige7s.jpg)
 
+<div className="armsom-image-caption">Waveshare 7-inch MIPI DSI display (800 × 480)</div>
 
-##### 2. By default, the system turns off the MIPI-DSI screen. To turn it on, follow these steps to enable the LCD display overlay
+##### 2. Enable the display {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
+
+Power on the board and choose one of the following methods.
+
+**Command line (all systems)**
+
 ```bash
-armsom@armsom:~$ sudo vi /boot/uEnv/uEnvarmsom-sige7s.txt
-#Find this part and just uncomment the line below to enable the overlay:
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7s-display-800x480-7hd-overlay.dtbo
-armsom@armsom:~$ sudo reboot  #Save and restart after exiting
+sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 ```
-After overlay is activated, observe whether the LCD screen displays and enters the desktop
+
+In the `Display` section, remove the leading `#` from the line shown below. Save the file and exit.
+
+```ini
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
+```
+
+**Graphical menu · ArmSoM OS only**
+
+Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Under **Display**, press Space to select the entry containing `display-800x480-7hd`. Press Esc to open **Review**, select **OK** and press Enter to save.
+
+Reboot after saving and check that the display shows an image.
+
+```bash
+sudo reboot
+```
 
 #### 3.15 CPU/GPU/NPU/DDR
 
