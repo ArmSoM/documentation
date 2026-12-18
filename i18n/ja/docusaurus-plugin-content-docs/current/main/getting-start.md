@@ -45,8 +45,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 製品で利用可能なイメージに応じて、GNOME または XFCE デスクトップ、またはサーバー エディションを選択し、学習、組み込み開発、マルチメディア アプリケーション、およびサービス展開用に APT を備えたソフトウェアをインストールします。開発者は、オープンソースを使用してカーネル、デバイス ツリー、ルート ファイルシステムをカスタマイズすることもできます。 [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS とデスクトップ環境について · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5 上の ArmSoM OS の GNOME デスクトップ" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

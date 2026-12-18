@@ -45,8 +45,8 @@ Comprueba el modelo de la placa. Sigue estos cuatro pasos para instalar el siste
 Dependiendo de las imágenes disponibles de su producto, elija un escritorio GNOME o XFCE, o una edición Server, e instale software con APT para aprendizaje, desarrollo integrado, aplicaciones multimedia e implementación de servicios. Los desarrolladores también pueden personalizar el kernel, el árbol de dispositivos y el sistema de archivos raíz utilizando el código abierto. [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Acerca de ArmSoM OS y su entorno de escritorio · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Escritorio GNOME de ArmSoM OS en SiGE5" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

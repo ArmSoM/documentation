@@ -45,8 +45,8 @@ Check your board model first. Follow these four steps to install the system and 
 Depending on your product's available images, choose a GNOME or XFCE desktop, or a Server edition, and install software with APT for learning, embedded development, multimedia applications and service deployment. Developers can also customize the kernel, device tree and root filesystem using the open-source [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="About ArmSoM OS and the desktop environment · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="ArmSoM OS GNOME desktop on SiGE5" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

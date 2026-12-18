@@ -45,8 +45,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 根据产品提供的镜像，可选择 GNOME、XFCE 桌面或 Server 版本，通过 APT 安装软件，满足学习、嵌入式开发、多媒体应用和服务部署需求。开发者还可使用开源的 [armsom-sdk](https://github.com/ArmSoM/manifests) 定制内核、设备树与文件系统。
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="了解 ArmSoM OS 与桌面环境 · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5 上的 ArmSoM OS GNOME 桌面" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

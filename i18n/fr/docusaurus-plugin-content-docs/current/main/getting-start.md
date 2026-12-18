@@ -45,8 +45,8 @@ Vérifiez le modèle de votre carte, puis suivez ces quatre étapes pour install
 Selon les images disponibles de votre produit, choisissez un bureau GNOME ou XFCE, ou une édition Server, et installez des logiciels avec APT pour l'apprentissage, le développement intégré, les applications multimédias et le déploiement de service. Les développeurs peuvent également personnaliser le noyau, l'arborescence des périphériques et le système de fichiers racine en utilisant l'open-source [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Découvrir ArmSoM OS et son environnement de bureau · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Bureau GNOME d’ArmSoM OS sur SiGE5" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

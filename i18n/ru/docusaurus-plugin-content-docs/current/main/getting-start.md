@@ -45,8 +45,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 В зависимости от доступных образов вашего продукта выберите рабочий стол GNOME или XFCE или версию Server и установите программное обеспечение с APT для обучения, разработки встроенных систем, мультимедийных приложений и развертывания сервисов. Разработчики также могут настраивать ядро, дерево устройств и корневую файловую систему, используя открытый исходный код. [armsom-sdk](https://github.com/ArmSoM/manifests).
 
 <figure>
-  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Об ArmSoM OS и рабочем столе · CM7S" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · XFCE</figcaption>
+  <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Рабочий стол GNOME в ArmSoM OS на SiGE5" width="1920" height="1080" loading="lazy" />
+  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>
