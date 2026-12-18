@@ -73,6 +73,8 @@ ArmSoM 활성 냉각 키트는 **팬이 있는 핀형 방열판**. 베이스는 
 
 ## 3. 선택 및 사양 {#selection}
 
+액티브 쿨링 키트 4종 모두 **AL6063 알루미늄 합금**으로 만든 방열판을 사용합니다.
+
 | 변형 | 호환 가능 제품 | 시각적 식별 | 기계 파일 |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/ko/armsom-aim7) | 팬이 핀 한쪽에 있는 모양의 장착 탭 | [구글 드라이브](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |

@@ -73,6 +73,8 @@ Para [ArmSoM Sige6](/pt/armsom-sige6).
 
 ## 3. Seleção e Especificações {#selection}
 
+Os dissipadores dos quatro kits de refrigeração ativa são feitos de **liga de alumínio AL6063**.
+
 | Variante | Produtos compatíveis | Identificação visual | Arquivos mecânicos |
 | --- | --- | --- | --- |
 | [AIM7](#aim7) | [AIM7](/pt/armsom-aim7) | Abas de montagem moldadas, com o ventilador em um lado das aletas | [Google Drive](https://drive.google.com/drive/u/0/folders/1sO1_SrbboHyNxpYsITvem3Aa-vut6lm5) |
