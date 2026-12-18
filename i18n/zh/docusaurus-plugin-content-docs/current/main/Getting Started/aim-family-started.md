@@ -265,16 +265,12 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 
 如下所示连接 USB 转 TTL 串口线：
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![AIM-IO 调试串口。第 3 脚为 RX，第 4 脚为 TX，第 7、9、11 脚均为 GND。](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO       | 连接  | 串口模块 |
-| --------------- | ----- | ------ |
-| **GND** (pin 11) | ---> | GND |
-| **RX** (pin 3)  | ---> | TX |
-| **TX** (pin 4) | ---> | RX |
+<figcaption>从左到右数，GND 接第 7、9 或 11 脚。</figcaption>
+</figure>
 
 ### 2.以太网口
 

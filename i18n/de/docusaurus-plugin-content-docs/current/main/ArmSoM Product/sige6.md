@@ -733,18 +733,14 @@ Wenn Sie das Produkt ArmSoM-Sige6 zum ersten Mal verwenden, machen Sie sich bitt
 
 #### 3.1 Debuggen der seriellen Schnittstelle {#31-debugging-the-serial-port}
 
-Verbinden Sie das serielle USB-zu-TTL-Kabel mit der mit „Debug“ gekennzeichneten Buchse auf der Grundplatine, wie unten gezeigt:
+Schließen Sie den USB-TTL-Adapter an die dreipolige Stiftleiste mit der Aufschrift Debug (J17) auf dem Sige6 an. Verbinden Sie TX und RX über Kreuz und GND mit GND.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-debug</div>
+![Debug-UART J17 des Sige6. Pin 1 (GND) an GND, Pin 2 (RX) an TX und Pin 3 (TX) an RX anschließen.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | Verbindung | Serielles Portmodul |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>Wenn die USB-Anschlüsse unten liegen, ist J17 von links nach rechts mit GND, RX und TX belegt.</figcaption>
+</figure>
 
 :::tip
 

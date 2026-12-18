@@ -632,18 +632,14 @@ ArmSoM-Sige7s 製品を初めて使用する場合は、以下の内容をより
 
 #### 3.1 シリアルポートのデバッグ {#31-debugging-the-serial-port}
 
-図に示すように、USB-to-TTL シリアル ケーブルをボードの40 ピン ソケットに接続します。
+USB-TTL 変換アダプターを Sige7s の 40 ピンヘッダーに接続します。TX と RX は交差させ、GND 同士を接続します。
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-debug</div>
+![Sige7s のデバッグ UART 配線。6 番ピン（GND）を GND に、8 番ピン（TX）を RX に、10 番ピン（RX）を TX に接続します。](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | 接続 | シリアルポートモジュール |
-| -------- | ----- | ------ |
-| **GND(ピン6)** | ---> | GND |
-| **TX(ピン8)**  | ---> | RX |
-| **RX(10ピン)** | ---> | TX |
+<figcaption>右下が 2 番ピンです。下段のピン番号は右から 2、4、6、8、10 と偶数順に並びます。</figcaption>
+</figure>
 
 :::tip
 

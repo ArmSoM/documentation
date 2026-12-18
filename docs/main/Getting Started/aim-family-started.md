@@ -51,16 +51,12 @@ A system image includes the Linux kernel, basic programs, etc., which are essent
 
 Connect a USB-to-TTL serial adapter as follows:
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![AIM-IO debug UART with RX on pin 3, TX on pin 4 and GND on pins 7, 9 and 11.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | Connection | Serial adapter |
-| --- | --- | --- |
-| **GND** (pin 11) | ---> | GND |
-| **RX** (pin 3) | ---> | TX |
-| **TX** (pin 4) | ---> | RX |
+<figcaption>Count from left to right as shown. Connect GND to any one of pins 7, 9 or 11.</figcaption>
+</figure>
 
 ### 2. Ethernet
 

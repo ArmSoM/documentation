@@ -632,18 +632,14 @@ ArmSoM-sige7s поддерживает загрузку с eMMC или SD-кар
 
 #### 3.1 Отладка последовательного порта {#31-debugging-the-serial-port}
 
-Подключите последовательный кабель USB-TTL к контактному разъему 40 на плате, как показано:
+Подключите адаптер USB–TTL к 40-контактному разъёму платы Sige7s. Соедините TX и RX перекрёстно, а GND с GND.
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">Armsom-sige7s-отладка</div>
+![Отладочный UART платы Sige7s. Подключите контакт 6 (GND) к GND, контакт 8 (TX) к RX и контакт 10 (RX) к TX.](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | Подключение | Модуль последовательного порта |
-| -------- | ----- | ------ |
-| **GND(Вывод 6)** | ---> | GND |
-| **Передача (контакт 8)**  | ---> | RX |
-| **RX (контакт 10)** | ---> | TX |
+<figcaption>Контакт 2 находится внизу справа. В нижнем ряду справа налево идут чётные номера.</figcaption>
+</figure>
 
 :::tip
 

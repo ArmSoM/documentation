@@ -640,13 +640,14 @@ Wenn Sie das CM7s-Kit zum ersten Mal verwenden, machen Sie sich bitte zunächst 
 
 #### 3.1 Debuggen der seriellen Schnittstelle {#31-debugging-serial-port}
 
-Verwenden Sie einen USB-zu-seriell-Chip (CH340), um das serielle TTL-Kabel mit dem 40-Pin am CM7s-IO zu verbinden:
+Schließen Sie den USB-TTL-Adapter (CH340) an die 40-polige Stiftleiste des CM7s-IO an. Verbinden Sie TX und RX über Kreuz und GND mit GND.
 
-| CM5-IO       | Verbinden  | Serielles Modul |
-| -------------|----------|---------------|
-| **GND** (Pin 6) | ---> | GND |
-| **TX** (Pin 8)  | ---> | RX |
-| **RX** (Pin 10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![Debug-UART des CM7s-IO. Pin 6 (GND) an GND, Pin 8 (TX) an RX und Pin 10 (RX) an TX anschließen.](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>Liegt die RESET-Taste links, sind die Pins der rechten Spalte von oben nach unten gerade nummeriert, beginnend mit Pin 2.</figcaption>
+</figure>
 
 :::tip
 

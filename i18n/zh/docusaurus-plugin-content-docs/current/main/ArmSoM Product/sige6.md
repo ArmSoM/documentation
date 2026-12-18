@@ -716,18 +716,14 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 
 #### 3.1 调试串口
 
-如下所示连接 USB 转 TTL 串口线到底板上标有“Debug”标识的座子处：
+将 USB 转 TTL 串口模块接到 Sige6 上标有 Debug 的三针接口（J17）。TX 与 RX 交叉连接，GND 接 GND。
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-debug</div>
+![Sige6 调试串口 J17 接线。第 1 脚 GND 接 GND，第 2 脚 RX 接 TX，第 3 脚 TX 接 RX。](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | 连接  | 串口模块 |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>按图示方向，USB 接口在下方，J17 从左到右依次为 GND、RX、TX。</figcaption>
+</figure>
 
 :::tip
 串口通讯参数

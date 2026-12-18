@@ -640,13 +640,14 @@ Si es la primera vez que utiliza el kit CM7s, primero familiarícese con los pro
 
 #### 3.1 Depuración de puerto serie {#31-debugging-serial-port}
 
-Utilice un chip USB a serie (CH340) para conectar el cable serie TTL al pin 40 en CM7s-IO:
+Conecte el adaptador USB a TTL (CH340) al conector de 40 pines de la placa CM7s-IO. Cruce TX y RX y conecte GND a GND.
 
-| CM5-IO       | Conectar  | Módulo serie |
-| -------------|----------|---------------|
-| **GND** (alfiler 6) | ---> | GND |
-| **TX** (alfiler 8)  | ---> | RX |
-| **RX** (alfiler 10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![Puerto UART de depuración de CM7s-IO. Conecte el pin 6 (GND) a GND, el pin 8 (TX) a RX y el pin 10 (RX) a TX.](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>Con el botón RESET a la izquierda, los pines de la columna derecha se numeran de dos en dos desde arriba, empezando por el pin 2.</figcaption>
+</figure>
 
 :::tip
 

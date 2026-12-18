@@ -640,13 +640,14 @@ CM7s キットを初めて使用する場合は、まず製品に慣れてくだ
 
 #### 3.1 シリアルポートのデバッグ {#31-debugging-serial-port}
 
-USB-to-serial チップ (CH340) を使用して、TTL シリアル ケーブルを CM7s-IO の 40 ピンに接続します。
+USB-TTL 変換アダプター（CH340）を CM7s-IO の 40 ピンヘッダーに接続します。TX と RX は交差させ、GND 同士を接続します。
 
-| CM5-IO       | 接続する  | シリアルモジュール |
-| -------------|----------|---------------|
-| **GND** (ピン6) | ---> | GND |
-| **TX** (ピン8)  | ---> | RX |
-| **RX** (ピン10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![CM7s-IO のデバッグ UART 配線。6 番ピン（GND）を GND に、8 番ピン（TX）を RX に、10 番ピン（RX）を TX に接続します。](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>RESET ボタンを左にすると、右列のピン番号は上から 2、4、6、8、10 と偶数順に並びます。</figcaption>
+</figure>
 
 :::tip
 

@@ -733,18 +733,14 @@ ArmSoM-Sige6 제품을 처음 사용하는 경우, 다음 내용을 더 잘 이�
 
 #### 3.1 직렬 포트 디버깅 중 {#31-debugging-the-serial-port}
 
-아래와 같이 USB - TTL 직렬 케이블을 베이스보드의 "디버그"라고 표시된 소켓에 연결합니다.
+USB-TTL 어댑터를 Sige6에서 Debug라고 표시된 3핀 헤더(J17)에 연결합니다. TX와 RX는 교차하여 연결하고 GND는 GND에 연결합니다.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-디버그</div>
+![Sige6 디버그 UART J17 배선도. 1번 핀(GND)은 GND에, 2번 핀(RX)은 TX에, 3번 핀(TX)은 RX에 연결합니다.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | 연결 | 직렬 포트 모듈 |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>USB 포트를 아래쪽에 두면 J17 핀은 왼쪽부터 GND, RX, TX 순입니다.</figcaption>
+</figure>
 
 :::tip
 

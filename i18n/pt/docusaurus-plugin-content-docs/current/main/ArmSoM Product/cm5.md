@@ -816,18 +816,14 @@ Se você estiver usando o Kit CM5 pela primeira vez, familiarize-se com o [inter
 
 #### Depurando porta serial {#cm5-io-debugging-serial-port}
 
-Conecte o cabo serial USB ao TTL conforme mostrado abaixo:
+Conecte o adaptador USB para TTL ao conector de 40 pinos da placa CM5-IO. Cruze TX e RX e conecte GND a GND.
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-debug</div>
+![Conexão da UART de depuração da placa CM5-IO. Ligue o pino 6 (GND) ao GND, o pino 8 (TX) ao RX e o pino 10 (RX) ao TX.](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-IO       | Conectar  | Módulo serial |
-| -------------|----------|---------------|
-| **GND** (pino 6) | ---> | GND |
-| **TX** (pino 8)  | ---> | RX |
-| **RX** (pino 10) | ---> | TX |
+<figcaption>Com o botão RESET à esquerda, a coluna da direita tem os pinos pares, começando pelo pino 2 no topo.</figcaption>
+</figure>
 
 #### Porta Ethernet {#cm5-io-ethernet-port}
 

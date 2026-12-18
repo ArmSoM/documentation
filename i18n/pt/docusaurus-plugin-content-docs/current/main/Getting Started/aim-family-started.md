@@ -53,16 +53,12 @@ Uma imagem do sistema inclui o kernel Linux, programas básicos, etc., que são 
 
 Conecte um adaptador serial USB para TTL da seguinte forma:
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![UART de depuração da AIM-IO com RX no pino 3, TX no pino 4 e GND nos pinos 7, 9 e 11.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | Conexão | Adaptador serial |
-| --- | --- | --- |
-| **GND** (pino 11) | ---> | GND |
-| **RX** (pino 3) | ---> | TX |
-| **TX** (pino 4) | ---> | RX |
+<figcaption>Conte da esquerda para a direita, como na foto. Conecte GND a um dos pinos 7, 9 ou 11.</figcaption>
+</figure>
 
 ### 2. Ethernet {#2-ethernet}
 

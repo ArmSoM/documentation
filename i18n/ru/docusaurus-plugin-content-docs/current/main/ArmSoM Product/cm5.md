@@ -816,18 +816,14 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 #### Отладка последовательного порта {#cm5-io-debugging-serial-port}
 
-Подключите последовательный кабель USB к TTL, как показано ниже:
+Подключите адаптер USB–TTL к 40-контактному разъёму платы CM5-IO. Соедините TX и RX перекрёстно, а GND с GND.
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-отладка</div>
+![Отладочный UART платы CM5-IO. Подключите контакт 6 (GND) к GND, контакт 8 (TX) к RX и контакт 10 (RX) к TX.](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-ИО       | Подключиться  | Последовательный модуль |
-| -------------|----------|---------------|
-| **GND** (контактный номер 6) | ---> | GND |
-| **TX** (контактный номер 8)  | ---> | RX |
-| **RX** (контактный номер 10) | ---> | TX |
+<figcaption>Если кнопка RESET находится слева, в правом столбце сверху вниз идут чётные контакты, начиная с контакта 2.</figcaption>
+</figure>
 
 #### Ethernet-порт {#cm5-io-ethernet-port}
 

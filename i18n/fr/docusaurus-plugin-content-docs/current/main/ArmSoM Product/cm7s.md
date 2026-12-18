@@ -631,13 +631,14 @@ Si c'est votre première fois avec le kit CM7s, veuillez vous familiariser avec 
 
 #### Port de débogage de série 3.1 {#31-debugging-serial-port}
 
-Utilisez une puce USB-à-série (CH340) pour connecter le câble série TTL au broche 40-sur CM7s-IO:
+Branchez l’adaptateur USB vers TTL (CH340) sur le connecteur à 40 broches de la carte CM7s-IO. Croisez TX et RX et reliez les deux bornes GND.
 
-| CM5-IO       | Connexion  | Module série |
-| -------------|----------|---------------|
-| **GND** (pin 6) | ---> | GND |
-| **TX** (pin 8)  | ---> | RX |
-| **RX** (pin 10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![Port UART de débogage de la carte CM7s-IO. Reliez la broche 6 (GND) à GND, la broche 8 (TX) à RX et la broche 10 (RX) à TX.](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>Avec le bouton RESET à gauche, les broches de droite portent les numéros pairs à partir de 2, de haut en bas.</figcaption>
+</figure>
 
 :::tip
 Paramètres de communication en série

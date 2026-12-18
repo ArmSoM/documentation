@@ -804,16 +804,12 @@ Exemplos de saída usam AIM7 com Debian 12 / Linux 6.1 oficial. Confirme os nome
 
 Conecte um adaptador serial USB para TTL ao cabeçalho de depuração da placa transportadora, conforme mostrado abaixo. Cruze RX/TX e conecte GND.
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![UART de depuração da AIM-IO com RX no pino 3, TX no pino 4 e GND nos pinos 7, 9 e 11.](/img/aim/aim-io-debug-uart.svg)
 
-
-| Cabeçalho de depuração AIM-IO | Adaptador serial |
-| --- | --- |
-| GND (pino 11) | GND |
-| RX (pino 3) | TX |
-| TX (pino 4) | RX |
+<figcaption>Conte da esquerda para a direita, como na foto. Conecte GND a um dos pinos 7, 9 ou 11.</figcaption>
+</figure>
 
 Esses números referem-se ao cabeçalho de depuração na imagem, não ao cabeçalho 40-pin.
 

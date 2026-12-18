@@ -618,18 +618,14 @@ ArmSoM-Sige1 использует Rockchip RK3528, интеллектуальн�
 
 #### Отладка последовательного порта {#sige-manual-debug-serial-port}
 
-Подключите последовательный кабель USB к TTL следующим образом:
+Подключите адаптер USB–TTL к 40-контактному разъёму платы Sige. Соедините TX и RX перекрёстно, а GND с GND.
 
-![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">вооружение-sige7-отладка</div>
+![Отладочный UART платы Sige. Подключите контакт 6 (GND) к GND, контакт 8 (TX) к RX и контакт 10 (RX) к TX.](/img/sige/sige-debug-uart.svg)
 
-
-| Sige7/5/3/1       | Подключение | Последовательный модуль |
-| ----------------- | ---------- | ------------- |
-| **GND** (контактный номер 6)   | --->       | GND           |
-| **TX** (контактный номер 8)    | --->       | RX            |
-| **RX** (контактный номер 10)   | --->       | TX            |
+<figcaption>Контакт 2 находится вверху слева. В верхнем ряду слева направо идут чётные номера.</figcaption>
+</figure>
 
 #### Ethernet-порт {#sige-manual-ethernet-port}
 

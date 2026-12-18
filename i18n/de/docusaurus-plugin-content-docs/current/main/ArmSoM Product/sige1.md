@@ -618,18 +618,14 @@ Wenn Sie ArmSoM-Sige-Produkte zum ersten Mal verwenden, machen Sie sich bitte mi
 
 #### Debuggen Sie die serielle Schnittstelle {#sige-manual-debug-serial-port}
 
-Schließen Sie das serielle USB-Kabel wie folgt an:
+Schließen Sie den USB-TTL-Adapter an die 40-polige Stiftleiste des Sige an. Verbinden Sie TX und RX über Kreuz und GND mit GND.
 
-![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7-debug</div>
+![Debug-UART des Sige. Pin 6 (GND) an GND, Pin 8 (TX) an RX und Pin 10 (RX) an TX anschließen.](/img/sige/sige-debug-uart.svg)
 
-
-| Sige7/5/3/1       | Verbindung | Serielles Modul |
-| ----------------- | ---------- | ------------- |
-| **GND** (Pin 6)   | --->       | GND           |
-| **TX** (Pin 8)    | --->       | RX            |
-| **RX** (Pin 10)   | --->       | TX            |
+<figcaption>Pin 2 liegt oben links. Die obere Reihe ist von links nach rechts gerade nummeriert.</figcaption>
+</figure>
 
 #### Ethernet-Port {#sige-manual-ethernet-port}
 

@@ -1367,16 +1367,12 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 使用 USB 转 TTL 串口模块连接底板的调试接口，按下图交叉连接 RX/TX，并连接 GND。
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![AIM-IO 调试串口。第 3 脚为 RX，第 4 脚为 TX，第 7、9、11 脚均为 GND。](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO 调试接口 | 串口模块 |
-| --- | --- |
-| GND（pin 11） | GND |
-| RX（pin 3） | TX |
-| TX（pin 4） | RX |
+<figcaption>从左到右数，GND 接第 7、9 或 11 脚。</figcaption>
+</figure>
 
 以上编号为图中调试接口的引脚编号，不是 40PIN 排针编号。
 

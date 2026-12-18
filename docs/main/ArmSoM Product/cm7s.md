@@ -629,13 +629,14 @@ If this is your first time using the CM7s Kit, please get familiar with the prod
 
 #### 3.1 Debugging Serial Port
 
-Use a USB-to-serial chip (CH340) to connect the TTL serial cable to the 40-pin on CM7s-IO:
+Connect the USB-to-TTL adapter (CH340) to the 40-pin header on the CM7s-IO. Cross TX and RX and connect GND to GND.
 
-| CM5-IO       | Connect  | Serial Module |
-| -------------|----------|---------------|
-| **GND** (pin 6) | ---> | GND |
-| **TX** (pin 8)  | ---> | RX |
-| **RX** (pin 10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![CM7s-IO debug UART wiring. Connect pin 6 (GND) to GND, pin 8 (TX) to RX and pin 10 (RX) to TX.](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>With the RESET button on the left, the right column is numbered 2, 4, 6, 8, 10 and so on from the top.</figcaption>
+</figure>
 
 :::tip
 Serial Communication Parameters

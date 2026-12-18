@@ -806,18 +806,14 @@ Si vous utilisez le Kit CM5 pour la première fois, veuillez vous familiariser a
 
 #### Déboguement du port sériel {#cm5-io-debugging-serial-port}
 
-Connectez le câble série USB au câble série TTL comme indiqué ci-dessous:
+Branchez l’adaptateur USB vers TTL sur le connecteur à 40 broches de la carte CM5-IO. Croisez TX et RX et reliez les deux bornes GND.
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-débogue</div>
+![Port UART de débogage de la carte CM5-IO. Reliez la broche 6 (GND) à GND, la broche 8 (TX) à RX et la broche 10 (RX) à TX.](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-IO       | Connexion  | Module série |
-| -------------|----------|---------------|
-| **GND** (pin 6) | ---> | GND |
-| **TX** (pin 8)  | ---> | RX |
-| **RX** (pin 10) | ---> | TX |
+<figcaption>Avec le bouton RESET à gauche, les broches de droite portent les numéros pairs à partir de 2, de haut en bas.</figcaption>
+</figure>
 
 #### Port Ethernet {#cm5-io-ethernet-port}
 

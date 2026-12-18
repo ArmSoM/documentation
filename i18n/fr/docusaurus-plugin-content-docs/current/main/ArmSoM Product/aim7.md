@@ -1427,16 +1427,12 @@ Bien sûr ! Voici la traduction:
 
 Connectez un adaptateur série USB-to-TTL à l'en-tête de débogage du support comme indiqué ci-dessous. Traverser RX/TX et connecter GND.
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">Armom-aimio-debug</div>
+![Port UART de débogage AIM-IO avec RX sur la broche 3, TX sur la broche 4 et GND sur les broches 7, 9 et 11.](/img/aim/aim-io-debug-uart.svg)
 
-
-| En-tête de débogage AIM-IO | Adaptateur série |
-| --- | --- |
-| GND (pin 11) | GND |
-| RX (pin 3) | TX |
-| TX (pin 4) | RX |
+<figcaption>Comptez de gauche à droite comme sur la photo. Reliez GND à l’une des broches 7, 9 ou 11.</figcaption>
+</figure>
 
 Ces numéros renvoient à l'en-tête de débogage de l'image, et non à l'en-tête 40-pin.
 

@@ -53,16 +53,12 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 Подключите последовательный адаптер USB-TTL следующим образом:
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">оружие-аимио-отладка</div>
+![Отладочный UART платы AIM-IO. Контакт 3 — RX, контакт 4 — TX, контакты 7, 9 и 11 — GND.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | Подключение | Последовательный адаптер |
-| --- | --- | --- |
-| **GND** (контактный номер 11) | ---> | GND |
-| **RX** (контактный номер 3) | ---> | TX |
-| **TX** (контактный номер 4) | ---> | RX |
+<figcaption>Считайте контакты слева направо, как на фото. Подключите GND к одному из контактов 7, 9 или 11.</figcaption>
+</figure>
 
 ### 2. Ethernet {#2-ethernet}
 

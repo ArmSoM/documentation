@@ -733,18 +733,14 @@ Se esta é a primeira vez que você usa o produto ArmSoM-Sige6, familiarize-se p
 
 #### 3.1 Depurando a porta serial {#31-debugging-the-serial-port}
 
-Conecte o cabo serial USB para TTL ao soquete marcado como "Debug" na placa de base, conforme mostrado abaixo:
+Conecte o adaptador USB para TTL ao conector de três pinos identificado como Debug (J17) na placa Sige6. Cruze TX e RX e conecte GND a GND.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-debug</div>
+![Conexão da UART de depuração J17 da placa Sige6. Ligue o pino 1 (GND) ao GND, o pino 2 (RX) ao TX e o pino 3 (TX) ao RX.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | Conexão | Módulo de porta serial |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>Com as portas USB na parte inferior, os pinos de J17 são GND, RX e TX, da esquerda para a direita.</figcaption>
+</figure>
 
 :::tip
 

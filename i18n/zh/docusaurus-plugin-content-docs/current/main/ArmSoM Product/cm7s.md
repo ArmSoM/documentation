@@ -622,13 +622,14 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 
 #### 3.1 调试串口
 
-使用USB转串口芯片（CH340）连接 TTL 串口线到 CM7s-IO 上 40pin ：
+将 USB 转 TTL 串口模块（CH340）接到 CM7s-IO 的 40 针排针上。TX 与 RX 交叉连接，GND 接 GND。
 
-| CM7s   | 连接  | 串口模块 |
-| -------- | ----- | ------ |
-| **GND(Pin6)** | ---> | GND |
-| **TX(Pin8)**  | ---> | RX |
-| **RX(Pin10)** | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![CM7s-IO 调试串口接线。第 6 脚 GND 接 GND，第 8 脚 TX 接 RX，第 10 脚 RX 接 TX。](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>按图示方向，RESET 按键在左侧，右列从第 2 脚开始向下按偶数编号。</figcaption>
+</figure>
 
 :::tip
 串口通讯参数

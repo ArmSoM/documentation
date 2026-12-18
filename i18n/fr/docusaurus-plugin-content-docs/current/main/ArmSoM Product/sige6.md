@@ -733,18 +733,14 @@ Si c'est votre première utilisation du produit ArmSoM-Sige6, veuillez vous fami
 
 #### 3.1 Déboguage du port série {#31-debugging-the-serial-port}
 
-Connectez le câble série USB au câble série TTL à la prise marquée "Debug" sur la base comme indiqué ci-dessous:
+Branchez l’adaptateur USB vers TTL sur le connecteur à trois broches marqué Debug (J17) de la carte Sige6. Croisez TX et RX et reliez les deux bornes GND.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-debug</div>
+![Port UART de débogage J17 de la carte Sige6. Reliez la broche 1 (GND) à GND, la broche 2 (RX) à TX et la broche 3 (TX) à RX.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | Connexion | Module de port série |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>Avec les ports USB en bas, les broches de J17 sont, de gauche à droite, GND, RX et TX.</figcaption>
+</figure>
 
 :::tip
  Paramètres de communication série

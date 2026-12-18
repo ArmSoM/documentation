@@ -804,16 +804,12 @@ RKDevTool 굽기 도구를 열고 제품이 굽기 모드로 들어가도록 설
 
 아래와 같이 USB-TTL 직렬 어댑터를 캐리어 보드의 디버그 헤더에 연결합니다. RX/TX를 교차하고 GND를 연결합니다.
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-디버그</div>
+![AIM-IO 디버그 UART. 3번 핀은 RX, 4번 핀은 TX, 7번, 9번, 11번 핀은 GND입니다.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO 디버그 헤더 | 직렬 어댑터 |
-| --- | --- |
-| GND (핀 11) | GND |
-| RX(핀 3) | TX |
-| TX(핀 4) | RX |
+<figcaption>사진과 같은 방향에서 왼쪽부터 핀을 셉니다. GND는 7번, 9번, 11번 핀 중 하나에 연결합니다.</figcaption>
+</figure>
 
 이 숫자는 40 핀 헤더가 아닌 이미지의 디버그 헤더를 나타냅니다.
 

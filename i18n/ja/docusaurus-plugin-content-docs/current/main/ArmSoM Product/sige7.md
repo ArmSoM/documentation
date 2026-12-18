@@ -769,18 +769,14 @@ ArmSoM-Sige 製品を初めて使用する場合は、以下の内容をより�
 
 #### デバッグシリアルポート {#sige-manual-debug-serial-port}
 
-USB を次のように TTL シリアル ケーブルに接続します。
+USB-TTL 変換アダプターを Sige の 40 ピンヘッダーに接続します。TX と RX は交差させ、GND 同士を接続します。
 
-![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7-デバッグ</div>
+![Sige のデバッグ UART 配線。6 番ピン（GND）を GND に、8 番ピン（TX）を RX に、10 番ピン（RX）を TX に接続します。](/img/sige/sige-debug-uart.svg)
 
-
-| Sige7/5/3/1       | 接続 | シリアルモジュール |
-| ----------------- | ---------- | ------------- |
-| **GND** (ピン6)   | --->       | GND           |
-| **TX** (ピン8)    | --->       | RX            |
-| **RX** (ピン10)   | --->       | TX            |
+<figcaption>左上が 2 番ピンです。上段のピン番号は左から 2、4、6、8、10 と偶数順に並びます。</figcaption>
+</figure>
 
 #### イーサネットポート {#sige-manual-ethernet-port}
 

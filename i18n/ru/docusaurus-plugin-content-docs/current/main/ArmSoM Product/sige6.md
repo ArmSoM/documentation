@@ -733,18 +733,14 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 
 #### 3.1 Отладка последовательного порта {#31-debugging-the-serial-port}
 
-Подключите последовательный кабель USB к TTL к разъему с надписью «Debug» на основной плате, как показано ниже:
+Подключите адаптер USB–TTL к трёхконтактному разъёму J17 с маркировкой Debug на плате Sige6. Соедините TX и RX перекрёстно, а GND с GND.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">оружие-sige6-debug</div>
+![Отладочный UART J17 платы Sige6. Подключите контакт 1 (GND) к GND, контакт 2 (RX) к TX и контакт 3 (TX) к RX.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | Подключение | Модуль последовательного порта |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>Если порты USB находятся внизу, контакты J17 слева направо идут в порядке GND, RX, TX.</figcaption>
+</figure>
 
 :::tip
 

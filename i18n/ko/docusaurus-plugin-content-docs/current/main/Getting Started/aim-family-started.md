@@ -53,16 +53,12 @@ AIM 개발 키트는 여러 시스템 이미지를 지원하며 필요에 따라
 
 다음과 같이 USB-to-TTL 직렬 어댑터를 연결합니다.
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-디버그</div>
+![AIM-IO 디버그 UART. 3번 핀은 RX, 4번 핀은 TX, 7번, 9번, 11번 핀은 GND입니다.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | 연결 | 직렬 어댑터 |
-| --- | --- | --- |
-| **GND** (핀 11) | ---> | GND |
-| **RX** (핀 3) | ---> | TX |
-| **TX** (핀 4) | ---> | RX |
+<figcaption>사진과 같은 방향에서 왼쪽부터 핀을 셉니다. GND는 7번, 9번, 11번 핀 중 하나에 연결합니다.</figcaption>
+</figure>
 
 ### 2. 이더넷 {#2-ethernet}
 

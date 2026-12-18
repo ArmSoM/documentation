@@ -816,18 +816,14 @@ Wenn Sie das CM5 Kit zum ersten Mal verwenden, machen Sie sich bitte mit dem ver
 
 #### Debuggen der seriellen Schnittstelle {#cm5-io-debugging-serial-port}
 
-Schließen Sie das serielle USB-Kabel wie unten gezeigt an:
+Schließen Sie den USB-TTL-Adapter an die 40-polige Stiftleiste des CM5-IO an. Verbinden Sie TX und RX über Kreuz und GND mit GND.
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-debug</div>
+![Debug-UART des CM5-IO. Pin 6 (GND) an GND, Pin 8 (TX) an RX und Pin 10 (RX) an TX anschließen.](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-IO       | Verbinden  | Serielles Modul |
-| -------------|----------|---------------|
-| **GND** (Pin 6) | ---> | GND |
-| **TX** (Pin 8)  | ---> | RX |
-| **RX** (Pin 10) | ---> | TX |
+<figcaption>Liegt die RESET-Taste links, sind die Pins der rechten Spalte von oben nach unten gerade nummeriert, beginnend mit Pin 2.</figcaption>
+</figure>
 
 #### Ethernet-Port {#cm5-io-ethernet-port}
 

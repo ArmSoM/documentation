@@ -731,18 +731,14 @@ If this is your first time using the ArmSoM-Sige6 product, please get familiar w
 
 #### 3.1 Debugging the serial port
 
-Connect the USB to TTL serial cable to the socket marked "Debug" on the baseboard as shown below:
+Connect the USB-to-TTL adapter to the three-pin header marked Debug (J17) on the Sige6. Cross TX and RX and connect GND to GND.
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-debug</div>
+![Sige6 debug UART J17. Connect pin 1 (GND) to GND, pin 2 (RX) to TX and pin 3 (TX) to RX.](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | Connection | Serial port module |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>With the USB ports at the bottom, the J17 pins read GND, RX and TX from left to right.</figcaption>
+</figure>
 
 :::tip
 Serial communication parameters

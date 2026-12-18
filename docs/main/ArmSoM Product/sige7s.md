@@ -628,18 +628,14 @@ If this is your first time using the ArmSoM-Sige7s product, please get familiar 
 
 #### 3.1 Debugging the serial port
 
-Connect the USB-to-TTL serial cable to the 40-pin socket on the board as shown:
+Connect the USB-to-TTL adapter to the 40-pin header on the Sige7s board. Cross TX and RX and connect GND to GND.
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-debug</div>
+![Sige7s debug UART wiring. Connect pin 6 (GND) to GND, pin 8 (TX) to RX and pin 10 (RX) to TX.](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | Connection | Serial port module |
-| -------- | ----- | ------ |
-| **GND(Pin6)** | ---> | GND |
-| **TX(Pin8)**  | ---> | RX |
-| **RX(Pin10)** | ---> | TX |
+<figcaption>Pin 2 is at the bottom right. The bottom row is numbered 2, 4, 6, 8, 10 and so on from right to left.</figcaption>
+</figure>
 
 :::tip
 Serial communication parameters

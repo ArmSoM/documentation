@@ -594,18 +594,14 @@ Se você estiver usando produtos ArmSoM-Sige pela primeira vez, familiarize-se c
 
 #### Depurar porta serial {#sige-manual-debug-serial-port}
 
-Conecte o cabo serial USB ao TTL da seguinte forma:
+Conecte o adaptador USB para TTL ao conector de 40 pinos da placa Sige. Cruze TX e RX e conecte GND a GND.
 
-![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7-debug</div>
+![Conexão da UART de depuração da placa Sige. Ligue o pino 6 (GND) ao GND, o pino 8 (TX) ao RX e o pino 10 (RX) ao TX.](/img/sige/sige-debug-uart.svg)
 
-
-| Sige7/5/3/1       | Conexão | Módulo serial |
-| ----------------- | ---------- | ------------- |
-| **GND** (pino 6)   | --->       | GND           |
-| **TX** (pino 8)    | --->       | RX            |
-| **RX** (pino 10)   | --->       | TX            |
+<figcaption>O pino 2 fica no canto superior esquerdo. Os pinos da fileira de cima são numerados de dois em dois, da esquerda para a direita.</figcaption>
+</figure>
 
 #### Porta Ethernet {#sige-manual-ethernet-port}
 

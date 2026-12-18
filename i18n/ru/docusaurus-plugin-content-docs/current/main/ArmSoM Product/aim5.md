@@ -804,16 +804,12 @@ Please refer to the product-related instructions for operations; the methods to 
 
 Подключите последовательный адаптер USB-TTL к отладочному разъему несущей платы, как показано ниже. Перекрестите RX/TX и подключите GND.
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">оружие-аимио-отладка</div>
+![Отладочный UART платы AIM-IO. Контакт 3 — RX, контакт 4 — TX, контакты 7, 9 и 11 — GND.](/img/aim/aim-io-debug-uart.svg)
 
-
-| Заголовок отладки AIM-IO | Последовательный адаптер |
-| --- | --- |
-| GND (контакт 11) | GND |
-| RX (контакт 3) | TX |
-| ТХ (контакт 4) | RX |
+<figcaption>Считайте контакты слева направо, как на фото. Подключите GND к одному из контактов 7, 9 или 11.</figcaption>
+</figure>
 
 Эти числа относятся к заголовку отладки на изображении, а не к заголовку контакта 40.
 

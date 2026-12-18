@@ -632,18 +632,14 @@ ArmSoM-Sige7s 제품을 처음 사용하는 경우, 다음 내용을 더 잘 이
 
 #### 3.1 직렬 포트 디버깅 중 {#31-debugging-the-serial-port}
 
-그림과 같이 USB-to-TTL 직렬 케이블을 보드의 40핀 소켓에 연결합니다.
+USB-TTL 어댑터를 Sige7s의 40핀 헤더에 연결합니다. TX와 RX는 서로 교차하여 연결하고 GND는 GND에 연결합니다.
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-디버그</div>
+![Sige7s 디버그 UART 배선도. 6번 핀(GND)은 GND에, 8번 핀(TX)은 RX에, 10번 핀(RX)은 TX에 연결합니다.](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | 연결 | 직렬 포트 모듈 |
-| -------- | ----- | ------ |
-| **GND(핀6)** | ---> | GND |
-| **송신(8번핀)**  | ---> | RX |
-| **RX(핀10)** | ---> | TX |
+<figcaption>오른쪽 아래가 2번 핀입니다. 아랫줄의 핀 번호는 오른쪽부터 2, 4, 6, 8, 10 순으로 짝수입니다.</figcaption>
+</figure>
 
 :::tip
 

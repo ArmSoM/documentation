@@ -640,13 +640,14 @@ CM7s 키트를 처음 사용하시는 경우 먼저 제품을 숙지하시기 �
 
 #### 3.1 직렬 포트 디버깅 중 {#31-debugging-serial-port}
 
-USB 직렬 칩(CH340)을 사용하여 TTL 직렬 케이블을 CM7s-IO의 40 핀에 연결합니다.
+USB-TTL 어댑터(CH340)를 CM7s-IO의 40핀 헤더에 연결합니다. TX와 RX는 서로 교차하여 연결하고 GND는 GND에 연결합니다.
 
-| CM5-IO       | 연결하다  | 직렬 모듈 |
-| -------------|----------|---------------|
-| **GND** (핀 6) | ---> | GND |
-| **TX** (핀 8)  | ---> | RX |
-| **RX** (핀 10) | ---> | TX |
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
+
+![CM7s-IO 디버그 UART 배선도. 6번 핀(GND)은 GND에, 8번 핀(TX)은 RX에, 10번 핀(RX)은 TX에 연결합니다.](/img/cm/cm-io-debug-uart.svg)
+
+<figcaption>RESET 버튼을 왼쪽에 두면 오른쪽 열의 핀 번호는 위에서부터 2, 4, 6, 8, 10 순으로 짝수입니다.</figcaption>
+</figure>
 
 :::tip
 

@@ -53,16 +53,12 @@ AIM 開発キットは複数のシステム イメージをサポートしてお
 
 次のように、USB-to-TTL シリアル アダプターを接続します。
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">アームサム-アイミオ-デバッグ</div>
+![AIM-IO のデバッグ UART。3 番ピンは RX、4 番ピンは TX、7・9・11 番ピンは GND です。](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | 接続 | シリアルアダプター |
-| --- | --- | --- |
-| **GND** (ピン11) | ---> | GND |
-| **RX** (ピン3) | ---> | TX |
-| **TX** (ピン4) | ---> | RX |
+<figcaption>写真の向きで左から数えます。GND は 7・9・11 番ピンのいずれかに接続します。</figcaption>
+</figure>
 
 ### 2。イーサネット {#2-ethernet}
 

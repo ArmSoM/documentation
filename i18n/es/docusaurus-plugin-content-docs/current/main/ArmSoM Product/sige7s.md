@@ -632,18 +632,14 @@ Si es la primera vez que utiliza el producto ArmSoM-Sige7s, familiarícese prime
 
 #### 3.1 Depurando el puerto serie {#31-debugging-the-serial-port}
 
-Conecte el cable serie USB a TTL al conector de clavija 40 de la placa como se muestra:
+Conecte el adaptador USB a TTL al conector de 40 pines de la placa Sige7s. Cruce TX y RX y conecte GND a GND.
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-depuración</div>
+![Puerto UART de depuración de Sige7s. Conecte el pin 6 (GND) a GND, el pin 8 (TX) a RX y el pin 10 (RX) a TX.](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | Conexión | Módulo de puerto serie |
-| -------- | ----- | ------ |
-| **GND(Pin6)** | ---> | GND |
-| **TX(Pin8)**  | ---> | RX |
-| **RX(Pin10)** | ---> | TX |
+<figcaption>El pin 2 está abajo a la derecha. Los pines de la fila inferior llevan números pares de derecha a izquierda.</figcaption>
+</figure>
 
 :::tip
 

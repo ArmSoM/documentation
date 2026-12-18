@@ -591,18 +591,14 @@ ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到em
 
 #### 3.1 调试串口
 
-如下所示连接 USB 转 TTL 串口线到底板上40pin座子处：
+将 USB 转 TTL 串口模块接到 Sige7s 开发板的 40 针排针上。TX 与 RX 交叉连接，GND 接 GND。
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-debug</div>
+![Sige7s 调试串口接线。第 6 脚 GND 接 GND，第 8 脚 TX 接 RX，第 10 脚 RX 接 TX。](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | 连接  | 串口模块 |
-| -------- | ----- | ------ |
-| **GND(Pin6)** | ---> | GND |
-| **TX(Pin8)**  | ---> | RX |
-| **RX(Pin10)** | ---> | TX |
+<figcaption>右下角为第 2 脚，下排从右向左按偶数编号。</figcaption>
+</figure>
 
 :::tip
 串口通讯参数

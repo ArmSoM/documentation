@@ -69,19 +69,14 @@ Sige1、Sige3 请使用标有 `DC IN` 的 USB-C 供电口，Sige5、Sige7 请使
 
 ### 调试串口
 
-如下所示连接 USB 转 TTL 串口线：
+将 USB 转 TTL 串口模块接到 Sige 开发板的 40 针排针上。TX 与 RX 交叉连接，GND 接 GND。
 
-![armsom-sige7-debug](/img/sige/armsom-sige7-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7-debug</div>
+![Sige 调试串口接线。第 6 脚 GND 接 GND，第 8 脚 TX 接 RX，第 10 脚 RX 接 TX。](/img/sige/sige-debug-uart.svg)
 
-
-| Sige7/5/3/1       | 连接  | 串口模块 |
-| --------------- | ----- | ------ |
-| **GND** (pin 6) | ---> | GND |
-| **TX** (pin 8)  | ---> | RX |
-| **RX** (pin 10) | ---> | TX |
-
+<figcaption>左上角为第 2 脚，上排从左向右按偶数编号。</figcaption>
+</figure>
 
 ### 以太网口
 

@@ -53,16 +53,12 @@ Ein Systemabbild enthält den Linux-Kernel, grundlegende Programme usw., die fü
 
 Schließen Sie einen seriellen USB-zu-TTL-Adapter wie folgt an:
 
-![armsom-aimio-debug](/img/aim/armsom-aimio-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-aimio-debug</div>
+![AIM-IO-Debug-UART mit RX an Pin 3, TX an Pin 4 und GND an den Pins 7, 9 und 11.](/img/aim/aim-io-debug-uart.svg)
 
-
-| AIM-IO | Verbindung | Serieller Adapter |
-| --- | --- | --- |
-| **GND** (Pin 11) | ---> | GND |
-| **RX** (Pin 3) | ---> | TX |
-| **TX** (Pin 4) | ---> | RX |
+<figcaption>Wie abgebildet von links nach rechts zählen. GND mit einem der Pins 7, 9 oder 11 verbinden.</figcaption>
+</figure>
 
 ### 2. Ethernet {#2-ethernet}
 

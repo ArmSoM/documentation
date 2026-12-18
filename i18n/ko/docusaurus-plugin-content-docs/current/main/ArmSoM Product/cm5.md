@@ -816,18 +816,14 @@ CM5 키트를 처음 사용하시는 경우, [하드웨어 인터페이스](#cm5
 
 #### 직렬 포트 디버깅 {#cm5-io-debugging-serial-port}
 
-아래와 같이 USB를 TTL 직렬 케이블에 연결합니다.
+USB-TTL 어댑터를 CM5-IO의 40핀 헤더에 연결합니다. TX와 RX는 서로 교차하여 연결하고 GND는 GND에 연결합니다.
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-디버그</div>
+![CM5-IO 디버그 UART 배선도. 6번 핀(GND)은 GND에, 8번 핀(TX)은 RX에, 10번 핀(RX)은 TX에 연결합니다.](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-IO       | 연결하다  | 직렬 모듈 |
-| -------------|----------|---------------|
-| **GND** (핀 6) | ---> | GND |
-| **TX** (핀 8)  | ---> | RX |
-| **RX** (핀 10) | ---> | TX |
+<figcaption>RESET 버튼을 왼쪽에 두면 오른쪽 열의 핀 번호는 위에서부터 2, 4, 6, 8, 10 순으로 짝수입니다.</figcaption>
+</figure>
 
 #### 이더넷 포트 {#cm5-io-ethernet-port}
 

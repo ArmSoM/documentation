@@ -816,18 +816,14 @@ CM5 キットを初めて使用する場合は、 [ハードウェアインタ�
 
 #### シリアルポートのデバッグ {#cm5-io-debugging-serial-port}
 
-以下に示すように、USB を TTL シリアル ケーブルに接続します。
+USB-TTL 変換アダプターを CM5-IO の 40 ピンヘッダーに接続します。TX と RX は交差させ、GND 同士を接続します。
 
-![cm5io-debug](/img/cm/cm5io-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">cm5io-デバッグ</div>
+![CM5-IO のデバッグ UART 配線。6 番ピン（GND）を GND に、8 番ピン（TX）を RX に、10 番ピン（RX）を TX に接続します。](/img/cm/cm-io-debug-uart.svg)
 
-
-| CM5-IO       | 接続する  | シリアルモジュール |
-| -------------|----------|---------------|
-| **GND** (ピン6) | ---> | GND |
-| **TX** (ピン8)  | ---> | RX |
-| **RX** (ピン10) | ---> | TX |
+<figcaption>RESET ボタンを左にすると、右列のピン番号は上から 2、4、6、8、10 と偶数順に並びます。</figcaption>
+</figure>
 
 #### イーサネットポート {#cm5-io-ethernet-port}
 

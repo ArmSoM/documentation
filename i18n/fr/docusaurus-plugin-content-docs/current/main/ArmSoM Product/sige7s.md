@@ -630,18 +630,14 @@ Si c'est votre première utilisation du produit ArmSoM-Sige7s, veuillez vous fam
 
 #### 3.1 Déboguage du port série {#31-debugging-the-serial-port}
 
-Connectez le câble série USB à TTL à la prise de broche 40 sur la carte comme indiqué :
+Branchez l’adaptateur USB vers TTL sur le connecteur à 40 broches de la carte Sige7s. Croisez TX et RX et reliez les deux bornes GND.
 
-![armsom-sige7s-debug](/img/sige/armsom-sige7s-debug.jpg)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige7s-debug</div>
+![Port UART de débogage de la carte Sige7s. Reliez la broche 6 (GND) à GND, la broche 8 (TX) à RX et la broche 10 (RX) à TX.](/img/sige/sige7s-debug-uart.svg)
 
-
-| Sige7s   | Connexion | Module de port série |
-| -------- | ----- | ------ |
-| **GND(Pin6)** | ---> | GND |
-| **TX(Pin8)**  | ---> | RX |
-| **RX(Pin10)** | ---> | TX |
+<figcaption>La broche 2 est en bas à droite. Les broches de la rangée inférieure portent les numéros pairs de droite à gauche.</figcaption>
+</figure>
 
 :::tip
  Paramètres de communication série

@@ -733,18 +733,14 @@ ArmSoM-Sige6 製品を初めて使用する場合は、以下の内容をより�
 
 #### 3.1 シリアルポートのデバッグ {#31-debugging-the-serial-port}
 
-以下に示すように、USB - TTL シリアル ケーブルをベースボードの「Debug」とマークされたソケットに接続します。
+USB-TTL 変換アダプターを Sige6 の「Debug」と印字された 3 ピンヘッダー（J17）に接続します。TX と RX は交差させ、GND 同士を接続します。
 
-![armsom-sige6-debug](/img/sige/armsom-sige6-debug.png)
+<figure className="armsom-doc-figure" style={{maxWidth: '48rem'}}>
 
-<div className="armsom-image-caption">armsom-sige6-デバッグ</div>
+![Sige6 のデバッグ UART（J17）の配線。1 番ピン（GND）を GND に、2 番ピン（RX）を TX に、3 番ピン（TX）を RX に接続します。](/img/sige/sige6-debug-uart.svg)
 
-
-| Sige6   | 接続 | シリアルポートモジュール |
-| -------- | ----- | ------ |
-| **GND** | ---> | GND |
-| **TX**  | ---> | RX |
-| **RX**  | ---> | TX |
+<figcaption>USB ポートを下にすると、J17 のピンは左から GND、RX、TX の順に並びます。</figcaption>
+</figure>
 
 :::tip
 
