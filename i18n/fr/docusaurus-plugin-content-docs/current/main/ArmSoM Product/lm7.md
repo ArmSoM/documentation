@@ -57,7 +57,7 @@ Avec le puissant écosystème et la variété des modules d'extension, ArmSoM pe
 
 ### Paramètres clés  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 quad-core Cortex-A76 @ 2.4GHz + quad-core Cortex-A55 @ 1.8GHz, 8nm process  
 - **GPU**: ARM Mali-G610 MP4
 - **NPU**: Puissance de calcul jusqu'à 6 TOPS (INT8), supporte le calcul mixte INT4/INT8/INT16
@@ -243,7 +243,7 @@ Les informations d'interface sur cette page ont été vérifiées par rapport au
             <th rowspan="3">Interface audio</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>Voies 8 I2S0/I2S1:Support TX et RX,résolution audio 16-32 bit, débit d'échantillonnage jusqu'à 192KHz</li><li>Voies 2 I2S2/I2S3:Support TX et RX, Résolution audio 16-32 bit, débit d'échantillonnage jusqu'à 192KHz </li></th>
+            <th colspan="2"><li>Voies 8 I2S0/I2S1:Support TX et RX,résolution audio 16-32 bit, débit d'échantillonnage jusqu'à 192kHz</li><li>Voies 2 I2S2/I2S3:Support TX et RX, Résolution audio 16-32 bit, débit d'échantillonnage jusqu'à 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -253,7 +253,7 @@ Les informations d'interface sur cette page ont été vérifiées par rapport au
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>Jusqu'à 8 canaux, résolution audio 16-24 bit, débit d'échantillonnage jusqu'à 192KHz</li><li>Support PDM master mode de réception</li></th>
+            <th colspan="2"><li>Jusqu'à 8 canaux, résolution audio 16-24 bit, débit d'échantillonnage jusqu'à 192kHz</li><li>Support PDM master mode de réception</li></th>
         </tr>
         <tr>
             <th>Port réseau</th>

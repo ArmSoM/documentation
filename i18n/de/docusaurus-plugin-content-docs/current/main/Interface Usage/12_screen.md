@@ -157,7 +157,7 @@ Informationen zum HD-Bildschirm ArmSoM Display 10 finden Sie beispielsweise in d
 
 #### 12.4.1.1.  Debugging-Schrittanalyse {#12411--debugging-step-analysis}
 
-Der Beleuchtungsprozess des Mipi-Bildschirms verwendet ArmSoM-Sige5 als Beispiel, Github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+Der Beleuchtungsprozess des Mipi-Bildschirms verwendet ArmSoM-Sige5 als Beispiel, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Schritt 1: Schalten Sie zunächst die Hintergrundbeleuchtung des Bildschirms ein**
 

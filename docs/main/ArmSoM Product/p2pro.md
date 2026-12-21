@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 Audio and IoT Development Board Documentation"
 description: The ArmSoM-P2pro is powered by the Rockchip RK3308B-S, which comes with a 64-bit quad-core ARM Cortex-A35 processor, USB, Ethernet, Bluetooth, wireless connectivity and a voice detection engine.With rich audio interfaces (such as MIC/PDM/SPDIF/I2S),RK3308 is ideal product for IoT and voice applications. 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -39,12 +39,12 @@ The ArmSoM-P2pro is powered by the Rockchip RK3308B-S, which comes with a 64-bit
 - **CPU**: Quad-core ARM Cortex-A35@ 1.2GHz, 28nm
 - **RAM**: 512MB DDR3
 - **Flash**: 8GB eMMC, optional
-- **WiFi&Bluetooth**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
+- **Wi-Fi&Bluetooth**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
 - **Operating voltage**: Wide range input voltage, 5V (voltage tolerance ±5%)  
 - **Operating temperature**: 0°C ~ 70°C
 - **Operating system**: 
   - **Officially supported by Rockchip**: Debian11, Buildroot
-  - **Third party support**: istoreos (openwrt)
+  - **Third party support**: istoreos (OpenWrt)
 - **Weight**: 42g
 - **Size**: 52.5mm × 65mm 
 
@@ -86,10 +86,10 @@ The PoE module and eMMC module of P2pro are optional accessories.
 
 |         Model         |                        ArmSoM-p2 pro                         |
 | :-------------------: | :----------------------------------------------------------: |
-|          SoC          |                      RockChip RK3308B-S                      |
+|          SoC          |                      Rockchip RK3308B-S                      |
 |          CPU          |               Quad-core ARM Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
-|         Flash         |      8GB, eMMC optional. Support MicroSD card expansion      |
+|         Flash         |      8GB, eMMC optional. Support microSD card expansion      |
 |      Networking       | 1x 100Mbit/s Ethernet(PoE optional),802.11 a/b/g/n/ac & BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0,1x USB Type-C                   |
 |      Audio Input      |        8x MIC(40PIN Header),1x PDM/I2S(40PIN Header)         |
@@ -191,7 +191,7 @@ Network disk address:
 
 | logo  | Description  | Download|
 |:--------: | :---------: | :--------:  | 
-|Openwrt | **Openwrt for P2pro :** <br/>Openwrt is a highly modular and automated embedded Linux system with powerful network components and scalability. |[Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|OpenWrt | **OpenWrt for P2pro :** <br/>OpenWrt is a highly modular and automated embedded Linux system with powerful network components and scalability. |[Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Hardware Resources
 
@@ -339,7 +339,7 @@ armsom@armsom:~$ nmcli dev wifi
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
-| p2pro wifi       | 2.4G  | 5G |
+| p2pro Wi-Fi       | 2.4G  | 5G |
 | --------------- | ----- | ------ |
 | debian | Tx 25 Mbps Rx 46 Mbps | Tx 130 Mbps Rx 132 Mbps  |
 | istoreos  | Tx 131 Mbps Rx 130 Mbps | Tx 194 Mbps Rx 193 Mbps|

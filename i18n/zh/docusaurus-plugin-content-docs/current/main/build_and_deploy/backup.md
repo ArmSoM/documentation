@@ -90,7 +90,7 @@ sudo apt-get install rsync
 
 ### 1.2.2 同步开发板文件
 
-**ping一下开发板，确保ubuntu主机和开发板能够ping通。** **接着在Ubuntu主机上创建一个目录,用于存放导出的开发板文件系统。**
+**ping一下开发板，确保Ubuntu主机和开发板能够ping通。** **接着在Ubuntu主机上创建一个目录,用于存放导出的开发板文件系统。**
 
 ```
 lhd@lhd:~/3576_rootfs_test$ mkdir rootfs
@@ -107,11 +107,11 @@ sudo rsync -avx root@192.168.100.123:/ rootfs
 * **root为开发板的用户名**
 * **192.168.100.123为开发板的ip地址，这个按照自己板子的实际情况定**
 * **/：根目录是开发板的根目录**
-* **rootfs：这里是ubuntu主机上创建的rootfs文件夹的路径**
+* **rootfs：这里是Ubuntu主机上创建的rootfs文件夹的路径**
 
 **执行这一步一定需要root用户才行，前面也有讲到怎么配置root用户用于ssh登录。**
 
-**同步的过程需要点时间，执行完命令后可以将开发板的文件系统同步到ubuntu主机上。**
+**同步的过程需要点时间，执行完命令后可以将开发板的文件系统同步到Ubuntu主机上。**
 
 ### 1.2.3 创建镜像文件
 
@@ -180,7 +180,7 @@ rk3576_rootfs.img 上的文件系统大小已经调整为 1556652 个块（每�
 ## 1.3 部署固件
 
 **得到固件之后需要测试一下以及部署固件 重新烧录根文件系统镜像到开发板进行测试** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

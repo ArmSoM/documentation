@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1。アプリケーションのデプロイ {#1-deploy-application}
-アプリケーションを作成し、起動時に自動的に開始するようにする必要がよくあります。これは、Systemd サービスをセットアップすることで実現できます。以下では、単純な hello.service の作成を例として使用し、ArmSoM ボード上で独自の Systemd サービスをセットアップする手順を説明します。
+アプリケーションを作成し、起動時に自動的に開始するようにする必要がよくあります。これは、Systemd サービスをセットアップすることで実現できます。以下では、単純な hello-armsom.service の作成を例として使用し、ArmSoM ボード上で独自の Systemd サービスをセットアップする手順を説明します。
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">1.1 スクリプトを書く</a><a href="#doc-section-2">1.2 プロフィールを作成</a><a href="#doc-section-3">1.3 hello-armsom.service を有効にする</a><a href="#doc-section-4">2.1 debパッケージの構成構造</a><a href="#doc-section-5">2.2 deb パッケージをビルドする</a><a href="#doc-section-6">2.3 deb パッケージを変更する</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-このスクリプトで実装される機能は、「Hello, ArmSoM!」というメッセージを出力することです。文字列を毎秒 3 回 /tmp/wello.log ファイルに書き込みます。
+スクリプトは `/tmp/hello.log` に `hello,armsom!` を1秒ごとに計3回追記します。
 
 スクリプトに実行権限を追加します。
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 プロフィールを作成 {#12-create-profile}
-hello armom を作成します。 /etc/systemd/system/ディレクトリ内のサービス構成ファイル:
+サービスファイル `/etc/systemd/system/hello-armsom.service` を作成します。
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-ExecutStart フィールドは、hello armsom の自己起動スクリプトを定義します。サービスサービスとして/opt/hello.sh。 hello を有効にすると、起動後にサービス起動関数/opt/hello.shが実行されます
+`ExecStart` は、`hello-armsom.service` の起動時に systemd が `/opt/hello.sh` を実行するように指定します。
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 hello-armsom.service を有効にする {#13-enable-hello-armsomservice}
-'sudo systemctl list unit files - type=service | grep hello' コマンドを入力し、hello.service がサービス一覧に追加されているか確認します。
+次のコマンドで、systemd の一覧に `hello-armsom.service` があるか確認します。
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-こんにちは。サービスは無効な状態です。上記のコマンドを入力しても何も表示されない場合は、作成したサービスに問題があるため、慎重に調査する必要があります。
+この例では `hello-armsom.service` の状態は `disabled` です。表示されない場合はファイル名と保存先を確認してください。
 systemd をリロードしてサービスを有効にします。
 ```
 # Reload systemd configuration
@@ -106,7 +106,7 @@ Deb パッケージは、Linux システムのインストール パッケージ
 Deb パッケージは通常、次の 2 つの部分に分かれています。
 
 1. インストール内容は Linux のルート ディレクトリに似ており、ソフトウェアを Linux システムのファイル ディレクトリにインストールする必要があることを示しています。
-2. 制御情報 (DEBIAN ディレクトリに置かれます)。通常、DEBIAN ディレクトリには次のようないくつかのファイルがあります。
+2. 制御情報 (Debian ディレクトリに置かれます)。通常、Debian ディレクトリには次のようないくつかのファイルがあります。
 - 変更ログ: このファイルには、deb パッケージの作成者、バージョン、最終更新日などの情報が記録されます。
 - コントロール: ファイルには、パッケージ名、バージョン番号、アーキテクチャ、メンテナ、説明などの情報が記録されます。
 - 著作権: ファイルには著作権情報が記録されています。

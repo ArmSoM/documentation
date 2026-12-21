@@ -41,7 +41,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 
 :::tip
- Rockchip RK3588s
+ Rockchip RK3588S
 강력한 생태계와 다양한 확장 액세서리를 기반으로 하는 ArmSoM는 사용자가 아이디어에서 프로토타입, 대량 생산까지 쉽게 진행할 수 있도록 도와주므로 제작자, 몽상가, 취미생활자에게 이상적인 창의적인 플랫폼이 됩니다.
 
 :::
@@ -54,7 +54,7 @@ armsom-cm7s v1.1 CN2 핀 2 및 4가 작동하지 않습니다. 다음 v1.2 버�
 
 ### 주요 매개변수 {#key-parameters}
 
-* **SOC**：Rockchip RK3588S (8nm LP 공정)
+* **SoC**：Rockchip RK3588S (8nm LP 공정)
 * **CPU**：8-코어 64-비트（4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**：ARM Mali-G610 3D GPU, OpenGL ES3 지원2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**：6 TOPS 컴퓨팅 성능, 혼합 INT4/INT8/INT16 작업 지원
@@ -165,7 +165,7 @@ CM7s는 맞춤형 캐리어 설계를 위해 보드 간 커넥터를 통해 디�
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>록칩 RK3588S</li></th>
         </tr>
         <tr>

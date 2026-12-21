@@ -60,7 +60,7 @@ eMMC Структура раздела:
 └─/dev/mmcblk0boot1 # Bootloader partition 2 (4MB)
 ```
 
-### 17.2.2 Карта памяти MicroSD {#1722-microsd-card-storage}
+### 17.2.2 Карта памяти microSD {#1722-microsd-card-storage}
 Sige7 имеет встроенный слот для карт MicroSD. Теоретически он поддерживает карты объемом до 2TB. Как и eMMC, он управляется подсистемой MMC и выглядит как `/dev/mmcblk1`.
 
 Варианты использования SD-карт:

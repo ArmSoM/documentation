@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Allwinner A733 シングルボード コンピュータのドキュメント"
 description: "ArmSoM-Sige6 は、デュアルコア Arm Cortex-A76 とヘキサコア Arm Cortex-A55 を備えた高性能アーキテクチャを特徴とする Allwinner A733 オクタコア プロセッサを搭載しています。ピーク周波数 2.0GHz の 12nm プロセス上に構築され、3 TOPS NPU と Imagination BXM-4-64 MC1 GPU が統合され、強力な AI およびマルチメディア処理機能を提供します。"
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -113,7 +113,7 @@ Sige6 ハードウェア仕様
 </tr>
 <tr >
 <th>フラッシュ</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI フラッシュ: 64Mb、128Mb、256Mb (オプション)<li>MicroSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI フラッシュ: 64Mb、128Mb、256Mb (オプション)<li>microSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -662,7 +662,7 @@ Class 10 の 8 GB カード、開発用の 32 GB カード、連続運転用の�
 | フェニックスUSBプロ | 窓 |  量産アップグレード ツール、USB 1 ～ 8 プログラミングをサポート |
 
 #### 2.2 燃焼方法 {#22-burning-method}
-フラッシュには 2 つの方法があります。USB ケーブルを使用して eMMC にフラッシュする方法と、カード リーダーを使用して MicroSD にフラッシュする方法です。どちらかを選択できます。
+フラッシュには 2 つの方法があります。USB ケーブルを使用して eMMC にフラッシュする方法と、カード リーダーを使用して microSD にフラッシュする方法です。どちらかを選択できます。
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 USB 経由で eMMC に書き込む {#221-burning-to-emmc-via-usb-cable}
@@ -805,16 +805,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-すべてのArmSoM-Sige シリーズ製品はオンボード WIFI モジュールであり、外部ネットワーク ポートを必要とせず、[標準 4 世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell)
+すべてのArmSoM-Sige シリーズ製品はオンボード Wi-Fi モジュールであり、外部ネットワーク ポートを必要とせず、[標準 4 世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**サーバー バージョンのミラーはコマンド経由で WiFi に接続します**
+**サーバー バージョンのミラーはコマンド経由で Wi-Fi に接続します**
 
 1. まず、Linux システムにログインします。これを行うには 3 つの方法があります
  - ArmSoM-SigeX がネットワーク ケーブルに接続されている場合、SSH 経由でLinux システムにリモートでログインできます。
  - ArmSoM-SigeX がデバッグシリアルポートに接続されている場合、シリアルターミナルポートを使用してLinux システムにログインできます
  - ArmSoM-SigeX をHDMI モニターに接続すると、HDMI ディスプレイ端末システム経由でLinux にログインできます。
 
-2. nmcli dev wifi コマンドを使用して近くの WIFI ホットスポットをスキャンします
+2. nmcli dev Wi-Fi コマンドを使用して近くの Wi-Fi ホットスポットをスキャンします
 
 ```bash
 # 1. Open the WIFI
@@ -830,17 +830,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. nmcli コマンドを使用して、スキャンされた WIFI に接続します。
+3. nmcli コマンドを使用して、スキャンされた Wi-Fi に接続します。
 
-- wifi_name 接続したいWiFiホットスポットの名前を変更します。
-- wifi_passwd 接続したいWiFiホットスポットのパスワードを変更します
+- wifi_name 接続したいWi-Fiホットスポットの名前を変更します。
+- wifi_passwd 接続したいWi-Fiホットスポットのパスワードを変更します
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. WiFi IP アドレスは、ip addr show wlan0 コマンドを使用して表示できます。
+4. Wi-Fi IP アドレスは、ip addr show wlan0 コマンドを使用して表示できます。
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -854,7 +854,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. ping コマンドは WiFi ネットワークの接続をテストでき、Ctrl+C ショートカットを押すと ping コマンドを中断できます。
+5. ping コマンドは Wi-Fi ネットワークの接続をテストでき、Ctrl+C ショートカットを押すと ping コマンドを中断できます。
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -868,14 +868,14 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.WiFi を使用した後、切断したい場合は、次のコマンドを実行できます。wifi_name は接続した WiFi の名前です。
+6.WiFi を使用した後、切断したい場合は、次のコマンドを実行できます。wifi_name は接続した Wi-Fi の名前です。
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**サーバー バージョンのミラーは WiFi にグラフィカルに接続します**
+**サーバー バージョンのミラーは Wi-Fi にグラフィカルに接続します**
 
 1. Linux システムにログインするには 3 つの方法があります
 - 開発ボードがネットワーク ケーブルに接続されている場合は、SSH 経由で Linux システムにリモートでログインできます。
@@ -900,14 +900,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 接続する WiFi ホットスポットを選択し、パスワードを入力します。 WIFI 接続が成功すると、接続された WIFI の名前の前に「*」が表示されます。
+4. 接続する Wi-Fi ホットスポットを選択し、パスワードを入力します。 Wi-Fi 接続が成功すると、接続された Wi-Fi の名前の前に「*」が表示されます。
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-成功</div>
 
 
-5. WiFi IP アドレスは、ip addr show wlan0 コマンドを使用して表示できます。
+5. Wi-Fi IP アドレスは、ip addr show wlan0 コマンドを使用して表示できます。
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -921,7 +921,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. ping コマンドは WiFi ネットワークの接続をテストでき、Ctrl+C ショートカットを押すと ping コマンドを中断できます。
+6. ping コマンドは Wi-Fi ネットワークの接続をテストでき、Ctrl+C ショートカットを押すと ping コマンドを中断できます。
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -938,8 +938,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **デスクトップイメージのテスト方法**
 
-1. ネットワーク設定アイコンをクリックします [ネットワークの選択] デスクトップの右上にあります。 WIFIをテストするときは、ネットワークケーブルに接続しないでください。
-2. WiFi に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認できます。
+1. ネットワーク設定アイコンをクリックします [ネットワークの選択] デスクトップの右上にあります。 Wi-Fiをテストするときは、ネットワークケーブルに接続しないでください。
+2. Wi-Fi に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認できます。
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 
@@ -975,7 +975,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>
@@ -1296,7 +1296,7 @@ armsom@armsom:~$ sudo ./build clean
 armsom@armsom:~$ sudo ./build
 ```
 
-- コンパイル後の test gpio readall コマンドの出力は次のようになります。
+- コンパイル後の test GPIO readall コマンドの出力は次のようになります。
 ```bash
  armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+

@@ -137,7 +137,7 @@ kernel\arch\arm64\boot\dts\rockchip\rk3588-armsom-aim7.dts
 ## 14.3 RTL8125B-Chip {#143-rtl8125b-chip}
 
 - In der ArmSoM-Serie verwenden die Modelle ArmSoM-Sige7 und ArmSoM-W3 den Netzwerk-Controller-Chip RTL8125B.
-- RTL8125B ist ein PCIE-zu-RJ45-Netzwerk-Controller-Chip. Beim Low-Level-Debugging muss nur der PCIE konfiguriert werden.
+- RTL8125B ist ein PCIE-zu-RJ45-Netzwerk-Controller-Chip. Beim Low-Level-Debugging muss nur der PCIe konfiguriert werden.
 
 ### 14.3.1 DTS-Knotenkonfiguration {#1431-dts-node-configuration}
 

@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. Implantar aplicativo {#1-deploy-application}
-Muitas vezes temos a necessidade de criar um aplicativo e fazê-lo iniciar automaticamente na inicialização. Isso pode ser conseguido configurando um serviço Systemd. Abaixo, usarei a criação de um hello.service simples como exemplo para guiá-lo na configuração de seu próprio serviço Systemd em uma placa ArmSoM.
+Muitas vezes temos a necessidade de criar um aplicativo e fazê-lo iniciar automaticamente na inicialização. Isso pode ser conseguido configurando um serviço Systemd. Abaixo, usarei a criação de um hello-armsom.service simples como exemplo para guiá-lo na configuração de seu próprio serviço Systemd em uma placa ArmSoM.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">1.1 escrever scripts</a><a href="#doc-section-2">1.2 criar perfil</a><a href="#doc-section-3">1.3 ativar hello-armsom.service</a><a href="#doc-section-4">2.1 A estrutura de composição do pacote deb</a><a href="#doc-section-5">2.2 Construir pacote deb</a><a href="#doc-section-6">2.3 Modificar pacote deb</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-A função implementada por este script é imprimir o "Hello, ArmSoM!" string três vezes por segundo no arquivo /tmp/wello.log.
+O script acrescenta `hello,armsom!` a `/tmp/hello.log` uma vez por segundo, três vezes ao todo.
 
 Adicione permissões de execução ao script:
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 criar perfil {#12-create-profile}
-Crie um olá braço. arquivo de configuração de serviço no diretório/etc/systemd/system/:
+Crie o arquivo de serviço `/etc/systemd/system/hello-armsom.service`.
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-O campo ExecutStart define o script de inicialização automática para o hello armsom. serviço serviço como/opt/hello.sh. Quando ativamos o hello. função de inicialização do serviço,/opt/hello.sh será executada após a inicialização
+`ExecStart` instrui o systemd a executar `/opt/hello.sh` quando `hello-armsom.service` é iniciado.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 ativar hello-armsom.service {#13-enable-hello-armsomservice}
-Digite o comando 'sudo systemctl list unit files - type=service | grep hello' para verificar se hello.service foi adicionado à lista de serviços
+Execute o comando a seguir para verificar se o systemd lista `hello-armsom.service`.
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-Você pode ver isso Olá. o serviço está em um estado desativado. Se não houver exibição após inserir o comando acima, o serviço que você criou está com problema e precisa ser investigado cuidadosamente.
+No exemplo, `hello-armsom.service` aparece como `disabled`. Se o serviço não aparecer, verifique o nome e o local do arquivo.
 Recarregue o systemd e ative os serviços:
 ```
 # Reload systemd configuration
@@ -106,7 +106,7 @@ Use o comando: ` dpkg - l ` para visualizar o sistema e quais pacotes deb estão
 Os pacotes Deb são geralmente divididos em duas partes:
 
 1. O conteúdo da instalação é semelhante ao diretório raiz de Linux, indicando que o software precisa ser instalado no diretório de arquivos do sistema Linux.
-2. Informações de controle (colocadas no diretório DEBIAN), geralmente existem vários arquivos no diretório DEBIAN como segue.
+2. Informações de controle (colocadas no diretório Debian), geralmente existem vários arquivos no diretório Debian como segue.
 - Changelog: O arquivo registra informações como autor, versão e data da última atualização do pacote deb;
 - Controle: O arquivo registra informações como nome do pacote, número da versão, arquitetura, mantenedor e descrição;
 - Direitos autorais: O arquivo registra algumas informações de direitos autorais;
@@ -138,7 +138,7 @@ armsom-service/
 
 6 directories, 5 files
 ```
-DEBIAN/controle:
+Debian/controle:
 ```
 Package: armsom-service
 Version: 1.0.0-1

@@ -58,7 +58,7 @@ ARM PC、エッジコンピューティング、クラウドサーバー、人�
 
 ### 主要なパラメータ  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 クアッドコア Cortex-A76 @ 2.4GHz + クアッドコア Cortex-A55 @ 1.8GHz、8nm プロセス  
 - **GPU**：ARMマリ-G610 MP4
 - **NPU**: 最大 6 TOPS (INT8) の演算能力、INT4/INT8/INT16 混合コンピューティングをサポート
@@ -244,7 +244,7 @@ ArmSoM～LM7は非常に小さく、クレジットカードの約半分のサ�
             <th rowspan="3">オーディオインターフェース</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 レーン I2S0/I2S1：TX および RX をサポート、オーディオ解像度 16-32 ビット、サンプリングレートは最大 192KHz</li><li>2 レーン I2S2/I2S3：TX および RX をサポート、オーディオ解像度 16-32 ビット、サンプリングレートは最大 192KHz </li></th>
+            <th colspan="2"><li>8 レーン I2S0/I2S1：TX および RX をサポート、オーディオ解像度 16-32 ビット、サンプリングレートは最大 192kHz</li><li>2 レーン I2S2/I2S3：TX および RX をサポート、オーディオ解像度 16-32 ビット、サンプリングレートは最大 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -254,7 +254,7 @@ ArmSoM～LM7は非常に小さく、クレジットカードの約半分のサ�
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>最大 8 チャンネル、オーディオ解像度 16-24 ビット、サンプリングレート最大 192KHz</li><li>PDMマスター受信モードをサポート</li></th>
+            <th colspan="2"><li>最大 8 チャンネル、オーディオ解像度 16-24 ビット、サンプリングレート最大 192kHz</li><li>PDMマスター受信モードをサポート</li></th>
         </tr>
         <tr>
             <th>ネットワークポート</th>
@@ -411,7 +411,7 @@ ArmSoM-W3 の最初の公式リリース発表はここでご覧ください:  [
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian W3 :** <br/>  Armbian は、さまざまなシングルボード コンピューター用の可変ユーザー空間構成で、動作するカーネルを備えたすぐに使用できるイメージを作成できるコンピューティング ビルド フレームワークです。サポートされている一部のボードに対してさまざまな事前ビルド イメージが提供されます。これらは通常、Debian または Ubuntu のフレーバーが付いています。 | [アルビアンイメージ](https://armbian.com/boards/armsom-w3) |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **W3 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **W3 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [Ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
 
 
 ### LM7 ハードウェア リソース  {#lm7-hardware-resources}

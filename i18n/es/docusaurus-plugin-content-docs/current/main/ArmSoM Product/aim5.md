@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 Documentación del módulo de cómputo"
-description: "ArmSoM-AIM5 adopta el procesador de plataforma AIOT de alto rendimiento Rockchip RK3576 de segunda generación 8nm"
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+description: "ArmSoM-AIM5 adopta el procesador de plataforma AIoT de alto rendimiento Rockchip RK3576 de segunda generación 8nm"
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -37,7 +37,7 @@ Es aplicable a ARM PC, informática de vanguardia, dispositivos móviles persona
 
 ### Parámetros clave {#key-parameters}
 
-- SOC: Rockchip RK3576
+- SoC: Rockchip RK3576
 - CPU: Integrado con quad core Cortex-A72 @ 2.2GHz y quad core Cortex-A53 @ 1.8GHz, así como un coprocesador NEON independiente.
 - GPU: GPU ARM Mali G52 MC3.
 - NPU: Con una potencia de cálculo de hasta 6TOPs (INT8), admite operaciones mixtas de INT4/INT8/INT16.
@@ -166,7 +166,7 @@ Todos los pines de AIM5 son compatibles con NVIDIA Jetson TX2 y NVIDIA Jetson Na
 | CPU  |<div className='armsom-color'>ARM®Cortex®-A72 de cuatro núcleos + ARM®Cortex®-A53 de cuatro núcleos</div> | Procesador MPCore ARM® Cortex®-A57 de cuatro núcleos  | 
 | GPU        |  GPU ARM Mali G52 MC3  |GPU Maxwell de 128 núcleos  |
 | NPU | 6TOPs（INT8） | - |
-| Memoria           |8/16GB 32bit LPDDR4x, 2112Mhz   | 4GB 64-bit LPDDR4, 1600MHz                                   | 
+| Memoria           |8/16GB 32bit LPDDR4X, 2112MHz   | 4GB 64-bit LPDDR4, 1600MHz                                   |
 | Almacenamiento          |  Tarjeta microSD, 32/64/128GB eMMC 5.1 almacenamiento flash | Tarjeta microSD, 16GB eMMC 5.1 almacenamiento flash                    |
 | Codificación de vídeo   | <div className='armsom-color'>Admite H.264 y H.265, siendo JPEG el más alto 4K@60fps</div>| 250 MP/seg, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Decodificación de vídeo   | <div className='armsom-color'>8K@30fps o 4K@120fps H.264, H.265, VP9, AV1 y AVS2, máximo 4K JPEG</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -535,7 +535,7 @@ Visite la página de introducción de recursos de Google Drive para obtener la i
 
 ##### Grabar la imagen en una microSD con un lector de tarjetas {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Uso de Etcher para escribir la imagen del sistema operativo en MicroSD**
+**Uso de Etcher para escribir la imagen del sistema operativo en microSD**
 
 Este método es adecuado para escribir el sistema en una tarjeta SD y está disponible en los sistemas operativos Windows, macOS y Linux x64.
 
@@ -548,10 +548,10 @@ Preparación de consejos
 
 :::
 
-**Uso de Etcher para escribir la imagen del sistema operativo en MicroSD**
+**Uso de Etcher para escribir la imagen del sistema operativo en microSD**
 
 1. Descargue balenaEtcher desde [sitio web de balena](https://etcher.balena.io/), seleccionando la versión para su sistema operativo host. La versión Linux está en formato AppImage.
-2. Inserte la tarjeta MicroSD en el lector MicroSD.
+2. Inserte la tarjeta microSD en el lector microSD.
 3. Abra la ventana de Etcher, seleccione "Flash desde archivo" y busque la imagen descargada. Haga doble clic para seleccionarlo.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -559,7 +559,7 @@ Preparación de consejos
 <div className="armsom-image-caption">balenaEtcher-flash-desde-archivo</div>
 
 
-4. Haga clic en "Seleccionar destino" para elegir la tarjeta MicroSD en la que desea grabar.
+4. Haga clic en "Seleccionar destino" para elegir la tarjeta microSD en la que desea grabar.
 5. Haga clic en "Flash" y espere a que se complete el proceso; esto puede llevar algún tiempo.
 6. Tras la grabación exitosa, verá un mensaje de confirmación.
 
@@ -575,7 +575,7 @@ Preparación de consejos
 
 :::
 
-**Uso de Win32DiskImager para escribir la imagen del sistema operativo en MicroSD**
+**Uso de Win32DiskImager para escribir la imagen del sistema operativo en microSD**
 
 1. [Descargar](https://win32diskimager.org/) la herramienta Win32DiskImager.
 2. Abra Win32DiskImager.
@@ -603,7 +603,7 @@ Descomprima el paquete de software Driver Assistant y haga doble clic en DriverI
 
 Haga clic en "Instalación del controlador" para iniciar la instalación. Si no está seguro de si ya está instalada una versión anterior del controlador, primero haga clic en "Desinstalar controlador" para eliminarla y luego haga clic en "Instalar controlador".
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Instalación de Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">asistente de instalación del controlador</div>
 
@@ -616,7 +616,7 @@ Después de descomprimir el paquete, se puede utilizar sin instalación; haga do
 
 El software tiene tres secciones principales: descargar la imagen (para grabar la imagen según la dirección), actualizar el firmware y funciones avanzadas.
 
-###### Modo MASKROM/Loader para grabar imágenes {#aim-io-maskromloader-mode-for-image-burning}
+###### Modo Maskrom/Loader para grabar imágenes {#aim-io-maskromloader-mode-for-image-burning}
 
 Este modo es adecuado para productos a los que no se les ha quemado el sistema o donde el sistema quemado está dañado y no puede ejecutarse. **(Aplicable a todas las situaciones)**.
 
@@ -656,12 +656,12 @@ Comience a quemar el sistema.
 1. Seleccione la opción "Descargar imagen".
 2. Confirme que la placa ha entrado en modo Maskrom.
 3. Haga clic en la celda en blanco para seleccionar los archivos MiniLoaderAll e Imagen que desea utilizar; el MiniLoaderAll y la imagen correspondientes se almacenan en Google Drive.
-4. En la opción "Almacenamiento", seleccione el medio de destino EMMC, seleccione "Forzar escritura por dirección" y luego haga clic en "Ejecutar".
+4. En la opción "Almacenamiento", seleccione el medio de destino eMMC, seleccione "Forzar escritura por dirección" y luego haga clic en "Ejecutar".
 5. Espere a que se complete la escritura, después de lo cual el dispositivo se reiniciará automáticamente, como se muestra en el lado derecho de la imagen con "Descargar imagen OK".
 
 #### Sistema Debian ardiente {#aim-io-burning-debian-system}
 
-##### Usar un lector de tarjetas para grabar en MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Usar un lector de tarjetas para grabar en microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### Instalación de SDDiskTool {#aim-io-installing-sddisktool}
 
@@ -714,7 +714,7 @@ Abrimos la herramienta de grabación RKDevTool y configuramos el producto para q
 <div className="armsom-image-caption">herramienta-flash-de-recuperación</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Herramienta de flasheo Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">herramienta-flash-mascarilla</div>
 

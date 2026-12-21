@@ -1,8 +1,8 @@
 ---
 title: "ArmSoM CM3 | RK3568 コンピューティングモジュールのドキュメント"
 image: /img/armsom-social-card.png
-description: "ArmSoM ～ CM3 は、クアッドコア Cortex-A55 CPU、Mali-G52 GPU、最大 8GB LPDDR4x および 128GB eMMC を搭載したRockchip RK3568 システムオンモジュールです。組み込み Linux および Android キャリアボード プロジェクト向けに設計されています。"
-keywords: [armsom, armsom-cm3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+description: "ArmSoM ～ CM3 は、クアッドコア Cortex-A55 CPU、Mali-G52 GPU、最大 8GB LPDDR4X および 128GB eMMC を搭載したRockchip RK3568 システムオンモジュールです。組み込み Linux および Android キャリアボード プロジェクト向けに設計されています。"
+keywords: [ArmSoM, armsom-cm3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "CM3"
 sidebar_position: 5
 slug: /armsom-cm3

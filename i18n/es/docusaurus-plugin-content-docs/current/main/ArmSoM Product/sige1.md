@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige1 | RK3528 Documentación de computadora de placa única"
 description: "ArmSoM-Sige1 adopta el Rockchip RK3528, un decodificador inteligente de nueva generación y un chip de aplicación multimedia. Se puede utilizar en cajas IPTV/OTT, terminales en la nube y productos convergentes. Es un reproductor 4K de alto rendimiento y bajo consumo con capacidad de decodificación de hasta 4K@60fps y también es compatible con los estándares AVS2 y HDR Vivid."
-keywords: [armsom, armsom-sige1, maker kit, rockchip, rk3528 product introduction]
+keywords: [ArmSoM, armsom-sige1, maker kit, Rockchip, rk3528 product introduction]
 sidebar_label: "Sige1"
 sidebar_position: 2
 slug: /armsom-sige1
@@ -45,7 +45,7 @@ ArmSoM-Sige1 adopta el Rockchip RK3528, un decodificador inteligente de nueva ge
 - **VPU/Decodificación**:
   - **Decodificación de hardware**: Admite reproducción a 60fps de vídeo de ultra alta definición de 4K con hasta 10 píxeles de bits. Admite estándares de vídeo, incluidos H.265, H.264, AVS2, etc.
   - **Codificación de hardware**: Admite captura de 60fps de vídeo de alta definición de 1080p. Admite codificación H.265 y H.264.
-- **RAM**: 1GB / 2GB / 4GB 32 bits LPDDR4x
+- **RAM**: 1GB / 2GB / 4GB 32 bits LPDDR4X
 - **destello**: 0GB / 8GB / 16GB / 32GB / 64GB eMMC
 - **WIFI/BT**: IEEE integrado 802.11a/b/g/n/ac/ax WIFI6 y BT5.3 [sin43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **Voltaje de funcionamiento**: Voltaje de entrada de amplio rango, de 4.5V a 18V (error de voltaje ±5%)
@@ -116,8 +116,8 @@ En el Sige1, hay dos interfaces tipo C que parecen idénticas, pero solo una de 
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3528</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3528</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -133,11 +133,11 @@ En el Sige1, hay dos interfaces tipo C que parecen idénticas, pero solo una de 
         </tr>
         <tr >
             <th>RAM</th>
-            <th><li>1GB / 2GB / 4GB 32-bit LPDDR4x, máximo admitido 4GB</li></th>
+            <th><li>1GB / 2GB / 4GB 32-bit LPDDR4X, máximo admitido 4GB</li></th>
         </tr>
         <tr >
             <th>destello</th>
-            <th><li>0GB / 8GB / 16GB / 32GB / 64GB eMMC</li><li> admite expansión de tarjeta MicroSD</li></th>
+            <th><li>0GB / 8GB / 16GB / 32GB / 64GB eMMC</li><li> admite expansión de tarjeta microSD</li></th>
         </tr>
          <tr>
             <th>Red</th>
@@ -229,14 +229,14 @@ En el Sige1, hay dos interfaces tipo C que parecen idénticas, pero solo una de 
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz y Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz y Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Corteza-A55 x4 @2GHz | Rockchip RK3528 <br/> Corteza-A53 x4 @2GHz | 
 | GPU | BRAZO Mali-G610 MP4  | GPU ARM Mali G52 MC3 | Armar Mali‑G52‑2EE | ARM Mali-450 GPU |
 | NPU | 6TOPS@INT8(3 Núcleo NPU)  | 6TOPS@INT8(2 Núcleo NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-bit LPDDR4x |  2/4GB 32-bit LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 2/4GB 32-bit LPDDR4X |  2/4GB 32-bit LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | Tarjeta TF | Ranura Molex, versión de especificaciones 2.x/3.x/4.x(SDSC/SDHC/SDXC)| si| si |   si|
 | Salida | 1x HDMI 2.1, soporta 8K@60fps <br/> 1x MIPI DSI hasta 4K@60fps <br/> 1x DP 1.4 hasta 8K@30fps | 1x HDMI 2.1, soporta 4K@120fps <br/> 1x MIPI DSI, hasta 2K@60fps <br/>  1x DP1.4, hasta 4K@120fps | 1x MIPI DSI hasta 2K@60fps <br/> 1x HDMI OUT2.0, admite 4K@60fps |  1x HDMI OUT2.0b, soporta 4K@60fps|
 | Decodificador |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 y AVS2, etc. hasta 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Codificador | 8K@30fps H.265 / H.264| H.264 y H.265 hasta 4K@60fps| 1080P60 H.264/H.265 | H.264 y H.265 arriba to1080@60fps|
-| wifi | Módulo AP6275P Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB | Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB |   Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB | Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB|
-| PCIE | PCIe 3.0 4-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible | PCIe 2.1 1-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible | PCIe 3.0 2-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible |  - |
+| Wi-Fi | Módulo AP6275P Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB | Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB |   Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB | Módulo SYN43752 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO con RSDB|
+| PCIe | PCIe 3.0 4-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible | PCIe 2.1 1-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible | PCIe 3.0 2-carriles <br/> M.2 Clave M 2280 NVMe SSD compatible |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Gigabit Ethernet y 2.5G Ethernet| Gigabit Ethernet y 2.5G Ethernet|
 | USB Anfitrión | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Conector de alimentación y 1x USB Tipo-C 3.0（DP1.4/OTG） | 1x USB-C Conector de alimentación y 1x USB Tipo-C 3.0（DP1.4/OTG）| 1x USB-C Conector de alimentación y 1x USB3.0 OTG |  1x USB-C Conector de alimentación y 1x USB2.0 OTG|
@@ -457,14 +457,14 @@ El manual de usuario de Sige ayuda a los usuarios a comprender el uso básico de
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -653,9 +653,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-Los productos de la serie ArmSoM-Sige vienen con un módulo WIFI integrado, por lo que no hay necesidad de dispositivos de red externos. Ellos usan un [antena estándar de 4generación](https://www.armsom.org/product-page/sige7-metal-shell).
+Los productos de la serie ArmSoM-Sige vienen con un módulo Wi-Fi integrado, por lo que no hay necesidad de dispositivos de red externos. Ellos usan un [antena estándar de 4generación](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Conexión a WIFI a través de la línea de comando en la imagen del servidor**
+**Conexión a Wi-Fi a través de la línea de comando en la imagen del servidor**
 
 1. Primero, inicie sesión en el sistema Linux utilizando uno de los siguientes métodos:
    - Si el ArmSoM-SigeX está conectado a un cable de red, podrá iniciar sesión de forma remota mediante SSH.
@@ -712,7 +712,7 @@ Los productos de la serie ArmSoM-Sige vienen con un módulo WIFI integrado, por 
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Conexión a WIFI a través de GUI en la imagen del servidor**
+**Conexión a Wi-Fi a través de GUI en la imagen del servidor**
 
 1. Inicie sesión en el sistema Linux utilizando uno de los siguientes métodos:
    - Si la placa de desarrollo está conectada a un cable de red, puede iniciar sesión de forma remota a través de SSH.
@@ -731,7 +731,7 @@ Los productos de la serie ArmSoM-Sige vienen con un módulo WIFI integrado, por 
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Elija el punto de acceso WIFI al que desea conectarse e ingrese la contraseña. Después de una conexión exitosa, aparecerá un asterisco “*” junto al nombre del WIFI conectado:
+4. Elija el punto de acceso Wi-Fi al que desea conectarse e ingrese la contraseña. Después de una conexión exitosa, aparecerá un asterisco “*” junto al nombre del Wi-Fi conectado:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -764,8 +764,8 @@ Los productos de la serie ArmSoM-Sige vienen con un módulo WIFI integrado, por 
 
 **Método de prueba para imagen de escritorio**
 
-1. Haga clic en el icono de configuración de red en el escritorio (asegúrese de no conectar un cable de red mientras prueba WIFI).
-2. Después de conectarse a WIFI, abra un navegador para verificar si puede acceder a Internet:
+1. Haga clic en el icono de configuración de red en el escritorio (asegúrese de no conectar un cable de red mientras prueba Wi-Fi).
+2. Después de conectarse a Wi-Fi, abra un navegador para verificar si puede acceder a Internet:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -798,7 +798,7 @@ Los productos de la serie ArmSoM-Sige vienen con un módulo WIFI integrado, por 
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Punto de acceso WIFI</h2>
+            <h2>Punto de acceso Wi-Fi</h2>
         </div>
     </div>
 </a>

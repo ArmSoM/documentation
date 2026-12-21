@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J Документация по промышленному вычислительному модулю"
 image: /img/armsom-social-card.png
 description: "ArmSoM-CM1 — это продукт промышленного класса с трёхъядерным прикладным процессором RK3506J Cortex-A7. Он работает в диапазоне температур от -40°C до 85°C и специально разработан для промышленных шлюзов, HMI, ПЛК, портативных POS-систем и приложений управления дисплеями бытовой техники."
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -74,7 +74,7 @@ RK3506J находит широкое применение в различных
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>РокЧип RK3506j</li></td>
+            <td><li>РокЧип RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 Трехъядерный процессор Cortex-A7 и одноядерный процессор Cortex-M0</li></td>
         </tr>
@@ -86,7 +86,7 @@ RK3506J находит широкое применение в различных
         </tr>
         <tr >
             <th scope="row">Хранение</th>
-            <td><li>256/512MB Флэш-память NAND</li><li>Поддержка расширения карты MicroSD</li></td>
+            <td><li>256/512MB Флэш-память NAND</li><li>Поддержка расширения карты microSD</li></td>
             <th scope="row">Видеовыход</th>
             <td><li>1 x MIPI DSI (2Лейн, 1.5Gbps)</li></td>
         </tr>
@@ -163,10 +163,10 @@ RK3506J находит широкое применение в различных
     </tbody>
 </table>
 
-### RK3506j Блок-схема {#rk3506j-block-diagram}
+### RK3506J Блок-схема {#rk3506j-block-diagram}
 <details>
     <summary>
-      RK3506j Блок-схема
+      RK3506J Блок-схема
     </summary>
         <img
   src="/img/forge/rk3506j.png"
@@ -427,7 +427,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ### WIFI {#wifi}
 
-#### WI-FI станция {#wifi-station}
+#### Wi-Fi станция {#wifi-station}
 
 Режим Wi-Fi Station — это режим работы, который позволяет устройству Wi-Fi подключаться к сети Wi-Fi и взаимодействовать с другими устройствами.
 

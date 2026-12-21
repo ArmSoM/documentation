@@ -50,14 +50,14 @@ With the powerful ecosystem and variety of extension modules, ArmSoM can help us
 
 ### Key Parameters 
 
-- SOC: Rockchip RK3588
+- SoC: Rockchip RK3588
 - CPU: RK3588 quad-core Cortex-A76 @ 2.4GHz + quad-core Cortex-A55 @ 1.8GHz, 8nm process  
 - GPU: ARM Mali-G610 MP4
 - NPU: Computing power up to 6 TOPS (INT8), supports INT4/INT8/INT16 mixed computing
 - VPU/Codec:  
   - Hardware decoding: 8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8  
   - Hardware encoding: 8K@30fps H.265 / H.264
-- RAM: 8GB/16GB/32GB (max 32GB) 64bit LPDDR4x
+- RAM: 8GB/16GB/32GB (max 32GB) 64bit LPDDR4X
 - Flash: 32GB/64GB/128GB eMMC
 - Interface type: 260pin SO-DIMM connector, compatible with Jetson TX2 NX
 - **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
@@ -195,7 +195,7 @@ AIM7 features a 260-pin SO-DIMM form factor designed for compatibility with sele
 | CPU  |<div className='armsom-color'>Quad-core ARM®Cortex®-A76 + Quad-core ARM®Cortex®-A55</div> | Quad-core ARM® Cortex®-A57 MPCore processor  | 
 | GPU        |  ARM Mali-G610 MP4  |128-core Maxwell GPU  |
 | NPU | 6TOPs（INT8） | - |
-| Memory           |8GB/32GB 64-bit LPDDR4x, 2112MHz   | 4GB 64-bit LPDDR4, 1600MHz                                   | 
+| Memory           |8GB/32GB 64-bit LPDDR4X, 2112MHz   | 4GB 64-bit LPDDR4, 1600MHz                                   |
 | Storage          |  microSD card, 32GB eMMC 5.1 flash storage | microSD card, 16GB eMMC 5.1 flash storage                    |
 | Video Encoding   | <div className='armsom-color'>8K@30fps H.265 / H.264</div>| 250 MP/sec, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Video Decoding   | <div className='armsom-color'>8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -517,7 +517,7 @@ Table 12. PCIe 2.1 pin descriptions
 |169|	PCIE1_RX_P/SATA30_0_RXP|	PCIe #1 Receive 0+ (PCIe Ctrl #2 Lane 0)	|Input|	PCIe PHY|
 |172|	PCIE1_TX_N|	PCIe #1 Transmit 0– (PCIe Ctrl #2 Lane 0)	|Output|	PCIe PHY|
 |174|	PCIE1_TX_P|	PCIe #1 Transmit 0+ (PCIe Ctrl #2 Lane 0)	|Output|	PCIe PHY|
-|124|	PCIE_20X1_2_WAKE|	PCIe Wake. 47kΩ pull-up to 3.3V on themodule.	|Input|	Open Drain – 3.3V|
+|124|	PCIE_20X1_2_WAKE|	PCIe Wake. 47kΩ pull-up to 3.3V on the module.	|Input|	Open Drain – 3.3V|
 |182|	PCIE_20X1_2_CLKREQ|	PCIe #1 Clock Request (PCIe Ctrl #2). 47kΩ pull-up to 3.3V on the module.	|Bidir|	Open Drain – 3.3V|
 |183|	PCIE_20X1_2_RST|PCIe #1 Reset (PCIe Ctrl #2). 4.7kΩ pull-up to 3.3V on the module.	|Output|	Open Drain – 3.3V|
 
@@ -542,7 +542,7 @@ Table 13. PCIe 3.0 pin descriptions
 |134	|PCIE0_TX0_N	|PCIe #0 Transmit 0– (PCIe Ctrl #0 Lane 0) |Output|	PCIe PHY|
 |136	|PCIE0_TX0_P	|PCIe #0 Transmit 0+ (PCIe Ctrl #0 Lane 0) |Output|	PCIe PHY|
 |177|GND|	Ground  |	|	|
-|179|PCIE_30X4_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|179|PCIE_30X4_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |180	|PCIE_30X4_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |181	|PCIE_30X4_RST    |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |135 |GND|	Ground  |	|	|
@@ -552,7 +552,7 @@ Table 13. PCIe 3.0 pin descriptions
 |140	|PCIE0_TX1_N	|PCIe #0 Transmit 1– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |142	|PCIE0_TX1_P	|PCIe #0 Transmit 1+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |125 |GND|	Ground  |	|	|
-|127|PCIE_30X1_0_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|127|PCIE_30X1_0_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |212	|PCIE_30X1_0_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |195|PCIE_30X1_0_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |147 |GND|	Ground  |	|	|
@@ -562,7 +562,7 @@ Table 13. PCIe 3.0 pin descriptions
 |146 |GND|	Ground  |	|	|
 |148	|PCIE0_TX2_N	|PCIe #0 Transmit 2– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |150	|PCIE0_TX2_P	|PCIe #0 Transmit 2+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
-|130|PCIE_30X2_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|130|PCIE_30X2_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |120	|PCIE_30X2_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |195128|PCIE_30X2_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |153 |GND|	Ground  |	|	|
@@ -571,7 +571,7 @@ Table 13. PCIe 3.0 pin descriptions
 |152 |GND|	Ground  |	|	|
 |154	|PCIE0_TX3_N	|PCIe #0 Transmit 3– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |156	|PCIE0_TX3_P	|PCIe #0 Transmit 3+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
-|199|PCIE_30X1_1_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|199|PCIE_30X1_1_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |211	|PCIE_30X1_1_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |197|PCIE_30X1_1_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 </details>
@@ -704,7 +704,7 @@ Table 15. GPIO pin descriptions
     <summary>
         I2C interface
     </summary>
-Table 16. i2s pin descriptions
+Table 16. I2S pin descriptions
 
 |Pin| 	Pin name|	Signal description|	Direction|	Pin type
 |---|------------|-------------------|--------------|--------------|
@@ -1160,7 +1160,7 @@ Visit the Google Drive resource introduction page to obtain the system image: [G
 
 ##### Write the image to microSD using a card reader {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Using Etcher to Write the Operating System Image to MicroSD**
+**Using Etcher to Write the Operating System Image to microSD**
 
 This method is suitable for writing the system to an SD card and is available on Windows, macOS, and Linux x64 operating systems.
 
@@ -1171,10 +1171,10 @@ This method is suitable for writing the system to an SD card and is available on
 4. Insert the SD card into the SD reader and connect it to your computer’s USB port
 :::
 
-**Using Etcher to Write the Operating System Image to MicroSD**
+**Using Etcher to Write the Operating System Image to microSD**
 
 1. Download balenaEtcher from the [balena website](https://etcher.balena.io/), selecting the version for your host operating system. The Linux version is in AppImage format.
-2. Insert the MicroSD card into the MicroSD reader.
+2. Insert the microSD card into the microSD reader.
 3. Open the Etcher window, select "Flash from file," and locate your downloaded image. Double-click to select it.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -1182,7 +1182,7 @@ This method is suitable for writing the system to an SD card and is available on
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. Click "Select target" to choose the MicroSD card you want to burn to.
+4. Click "Select target" to choose the microSD card you want to burn to.
 5. Click "Flash" and wait for the process to complete; this may take some time.
 6. Upon successful burning, you will see a confirmation message.
 
@@ -1196,7 +1196,7 @@ This method is suitable for writing the system to an SD card and is available on
 2. If the image writing fails, please try again.
 :::
 
-**Using Win32DiskImager to Write the Operating System Image to MicroSD**
+**Using Win32DiskImager to Write the Operating System Image to microSD**
 
 1. [Download](https://win32diskimager.org/) the Win32DiskImager tool.
 2. Open Win32DiskImager.
@@ -1224,9 +1224,9 @@ Unzip the Driver Assistant software package and double-click DriverInstall.exe t
 
 Click "Driver Install" to start the installation. If you're unsure whether an old version of the driver is already installed, first click "Driver Uninstall" to remove it, then click "Driver Install."
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Install Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">Install Driver Assistant</div>
 
 
 ###### Installing RKDevTool {#aim-io-installing-rkdevtool}
@@ -1237,7 +1237,7 @@ After unzipping the package, it can be used without installation; double-click R
 
 The software has three main sections: download the image (to burn the image according to the address), upgrade the firmware, and advanced functions.
 
-###### MASKROM/Loader Mode for Image Burning {#aim-io-maskromloader-mode-for-image-burning}
+###### Maskrom/Loader Mode for Image Burning {#aim-io-maskromloader-mode-for-image-burning}
 
 This mode is suitable for products that have not had a system burned or where the burned system is corrupted and cannot run **(Applicable to all situations)**.
 
@@ -1260,7 +1260,7 @@ Shorting pins 10 and 11 to enter loader mode.
 <div className="armsom-image-caption">aimio-recovery</div>
 
 
-Hold down the maskrom button on the aim7 to enter maskrom mode.
+Hold down the Maskrom button on the aim7 to enter Maskrom mode.
 
 ![aimio-maskrom](/img/aim/aimio-maskrom.png)
 
@@ -1277,12 +1277,12 @@ Start burning the system.
 1. Select the "Download Image" option.
 2. Confirm that the board has entered Maskrom mode.
 3. Click the blank cell to select the MiniLoaderAll and Image files to use; the corresponding MiniLoaderAll and Image are stored on Google Drive.
-4. In the "Storage" option, select the target medium EMMC, and select "Force Write by Address," then click "Execute."
+4. In the "Storage" option, select the target medium eMMC, and select "Force Write by Address," then click "Execute."
 5. Wait for the writing to complete, after which the device will automatically reboot, as shown in the right side of the image with "Download image OK."
 
 #### Burning Debian System {#aim-io-burning-debian-system}
 
-##### Using a Card Reader to Burn to MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Using a Card Reader to Burn to microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### Installing SDDiskTool {#aim-io-installing-sddisktool}
 
@@ -1333,9 +1333,9 @@ We open the RKDevTool burning tool and set the product to enter burning mode.
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom flash tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom flash tool</div>
 
 
 The flashing progress will be displayed on the right, and upon completion, it will prompt you:
@@ -2158,7 +2158,7 @@ OEM&ODM, please contact: sales@armsom.org
 ## What do others say about the AIM7?
 
 - [itsfoss](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: A Promising Upcoming Rockchip Device for AI Development
-- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): The ArmSom AI Module 7
+- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): The ArmSoM AI Module 7
 - [Technically Unsure](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 & AIMIO (RK3588): Benchmarks & DeepSeek in Action
 - [sbc compare](https://sbc.compare/5-armsom-aim7-8gb): AIM7  Benchmark Comparison  on sbc.compare
 

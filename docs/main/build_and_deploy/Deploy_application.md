@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. Deploy application
-We often have the need to create an application and make it start automatically upon boot. This can be achieved by setting up a Systemd service. Below, I'll use the creation of a simple hello.service as an example to guide you through setting up your own Systemd service on an ArmSoM board.
+We often have the need to create an application and make it start automatically upon boot. This can be achieved by setting up a Systemd service. Below, I'll use the creation of a simple hello-armsom.service as an example to guide you through setting up your own Systemd service on an ArmSoM board.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">1.1 write scripts</a><a href="#doc-section-2">1.2 create profile</a><a href="#doc-section-3">1.3 enable hello-armsom.service</a><a href="#doc-section-4">2.1 The composition structure of the deb package</a><a href="#doc-section-5">2.2 Build deb package</a><a href="#doc-section-6">2.3 Modify deb package</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-The function implemented by this script is to print the "Hello, ArmSoM!" string three times every second to the/tmp/wello.log file.
+The script appends `hello,armsom!` to `/tmp/hello.log` once per second, three times in total.
 
 Add execution permissions to the script:
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 create profile
-Create a hello armsom. service configuration file in the/etc/systemd/system/directory:
+Create the service file `/etc/systemd/system/hello-armsom.service`.
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-The ExecutStart field defines the self starting script for the hello armsom. service service as/opt/hello.sh. When we enable the hello. service startup function,/opt/hello.sh will be executed after startup
+`ExecStart` tells systemd to run `/opt/hello.sh` when `hello-armsom.service` starts.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 enable hello-armsom.service
-Enter the command 'sudo systemctl list unit files - type=service | grep hello' to check if hello.service has been added to the service list
+Run the following command to check whether systemd lists `hello-armsom.service`.
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-You can see that Hello. service is in a disabled state. If there is no display after entering the above command, then the service you created has a problem and needs to be carefully investigated.
+The example shows `hello-armsom.service` as `disabled`. If the service is missing, check the file name and location.
 Reload systemd and enable services:
 ```
 # Reload systemd configuration
@@ -79,7 +79,7 @@ sudo systemctl status hello-armsom.service
 sudo journalctl -u hello-armsom.service -f
 ```
 
-Enter the command above to see that Hello. service is running
+Check the status of `hello-armsom.service` with the following command.
 ```
 armsom@armsom:~$ sudo systemctl status hello-armsom.service
 ○ hello-armsom.service - Hello Armsom Service
@@ -106,7 +106,7 @@ Use the command: ` dpkg - l ` to view the system and which deb packages are inst
 Deb packages are generally divided into two parts:
 
 1. The installation content is similar to the root directory of Linux, indicating that the software needs to be installed in the file directory on the Linux system.
-2. Control information (placed in the DEBIAN directory), usually there are several files in the DEBIAN directory as follows.
+2. Control information (placed in the Debian directory), usually there are several files in the Debian directory as follows.
 - Changelog: The file records information such as the author, version, and last update date of the deb package;
 - Control: The file records information such as package name, version number, architecture, maintainer, and description;
 - Copyright: The file records some copyright information;
@@ -138,7 +138,7 @@ armsom-service/
 
 6 directories, 5 files
 ```
-DEBIAN/control:
+Debian/control:
 ```
 Package: armsom-service
 Version: 1.0.0-1

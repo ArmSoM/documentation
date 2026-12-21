@@ -37,7 +37,7 @@ PCIe（Peripheral Component Interconnect Express）是一种用于连接主板�
 <div className="armsom-image-caption">pcie-control</div>
 
 
-RK3588 PCIe 的硬件资源及软件上 pcie 控制器节点、 PHY 节点对应关系如图：
+RK3588 PCIe 的硬件资源及软件上 PCIe 控制器节点、 PHY 节点对应关系如图：
 
 ![pcie-node](/img/general-tutorial/interface-usage/pcie-node.png)
 
@@ -56,8 +56,8 @@ RK3588 PCIe 的硬件资源及软件上 pcie 控制器节点、 PHY 节点对应
 <div className="armsom-image-caption">pcie-armsom-w3</div>
 
 
-###  3.2 ArmSoM-W3开发板PCie相关的DTS配置：
-一般根据原理图在 DTS 中配置PCie的供电引脚、复位引脚，选择正确的 pcie 控制器节点以及 PHY 节点使能。
+###  3.2 ArmSoM-W3开发板PCIe相关的DTS配置：
+一般根据原理图在 DTS 中配置PCIe的供电引脚、复位引脚，选择正确的 PCIe 控制器节点以及 PHY 节点使能。
 - 在kernel/arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dts中配置如下：
 
 
@@ -151,7 +151,7 @@ RK3588 PCIe 的硬件资源及软件上 pcie 控制器节点、 PHY 节点对应
 
 - pcie30phy、combphy1_ps：PHY 节点
 	
-- pcie3x4、pcie2x1l0、 pcie2x1l2 ：pcie控制器节点
+- pcie3x4、pcie2x1l0、 pcie2x1l2 ：PCIe控制器节点
 	
 - reset-gpios：复位引脚属性
 	
@@ -174,7 +174,7 @@ armsom@armsom:~$ lspci
 0004:41:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller (rev 05)
 ```
 
-pcie接口接高速固态硬盘（SSD）的情景较多，这里以Intel Corporation生产的非易失性内存（NVMe）控制器为例，详解NVMe控制器的使用方法。
+PCIe接口接高速固态硬盘（SSD）的情景较多，这里以Intel Corporation生产的非易失性内存（NVMe）控制器为例，详解NVMe控制器的使用方法。
 
 ### 16.4.1 NVMe控制器使用
 

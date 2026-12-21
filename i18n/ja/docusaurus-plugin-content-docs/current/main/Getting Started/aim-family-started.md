@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM シリーズの入門ガイド"
 sidebar_position: 18
 slug: /aim-family-started
@@ -195,7 +195,7 @@ Baidu Cloud リソース ページにアクセスして、システム イメー
 
 1. balenaEtcher を次からダウンロードします。 [バレナ公式サイト](https://etcher.balena.io/)をクリックし、適切なホスト システムを選択します。 Linux バージョンは AppImage 形式です。
 
-2. MicroSD カードを MicroSD カード リーダーに挿入します。
+2. microSD カードを microSD カード リーダーに挿入します。
 
 3. Etcher ウィンドウを開き、まず「ファイルからフラッシュ」を選択し、イメージをダウンロードした場所を見つけてダブルクリックして選択します。
 
@@ -204,7 +204,7 @@ Baidu Cloud リソース ページにアクセスして、システム イメー
 <div className="armsom-image-caption">balenaEtcher ファイルからのフラッシュ</div>
 
 
-4. 次に、「ターゲットの選択」をクリックして、書き込みたいMicroSDカードを選択します。
+4. 次に、「ターゲットの選択」をクリックして、書き込みたいmicroSDカードを選択します。
 5. 「フラッシュ」をクリックし、書き込みプロセスが完了するまで待ちます。これには少し時間がかかります。
 6. 書き込みが成功すると、次の図のように表示されます。
 
@@ -245,7 +245,7 @@ DriverAssistant ソフトウェア パッケージを解凍し、DriverInstall.e
 
 「ドライバーのインストール」をクリックしてドライバーのインストールを開始します。以前のバージョンのドライバーがインストールされているかどうかが不明な場合は、まず「ドライバーのアンインストール」をクリックして古いバージョンを削除し、次に「ドライバーのインストール」をクリックします。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant のインストール](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">インストールドライバーアシスタント</div>
 
@@ -297,9 +297,9 @@ RKDevTool 書き込みツールを開き、製品を書き込みモードに設�
 
 
 1. 「画像をダウンロード」オプションを選択します。
-2. ボードが MASKROM/Loader モードに入っていることを確認します。
+2. ボードが Maskrom/Loader モードに入っていることを確認します。
 3. 空白のセルをクリックして、使用する MiniLoaderAll および画像ファイルを選択します。対応する MiniLoaderAll および画像ファイルは Baidu Cloud に保存されます。
-4. 「ストレージ」オプションで、ターゲットメディア「EMMC」を選択します。
+4. 「ストレージ」オプションで、ターゲットメディア「eMMC」を選択します。
 
 ### 3。バーニングDebian システム {#3-burning-debian-system}
 
@@ -355,7 +355,7 @@ RKDevTool を使用してイメージを書き込み、製品を書き込みモ�
 <div className="armsom-image-caption">リカバリフラッシュツール</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 書き込みツール](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">マスクルーム-フラッシュツール</div>
 

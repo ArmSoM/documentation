@@ -13,7 +13,7 @@ sidebar_position: 12
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## Écran 12.1 Mipi {#121-mipi-screen}
+## Écran 12.1 MIPI {#121-mipi-screen}
 
 ArmSoM produits avec MIPI-DSI support adaptation à la [ArmSoM Affichage 10 HD] module
 
@@ -61,7 +61,7 @@ armsom@armsom:~$ sudo reboot
 
 -Vérifier si l'affichage ArmSoM 10 HD est activé**
 
-Après avoir activé le plugin arborescence de périphérique armom-sige7-display-10hd, redémarrez la carte pour afficher l'écran mipi DSI affichant les journaux système écran/terminal
+Après avoir activé le plugin arborescence de périphérique armom-sige7-display-10hd, redémarrez la carte pour afficher l'écran MIPI DSI affichant les journaux système écran/terminal
 
 :::tip
  -Q1: Si la puissance est directement débranchée et redémarrée, peut-elle entraîner une défaillance de démarrage de fichiers non modifiés ou de système de superposition? -A1: Lorsque la débranchation ou l'arrêt forcé est effectué, il peut y avoir une situation où les fichiers ne sont pas synchronisés de la mémoire (RAM) aux périphériques de stockage (comme les disques durs, les SSD) en temps opportun. C'est parce que les systèmes d'exploitation stockent généralement temporairement les données en mémoire et les écrivent périodiquement sur disque. Pour éviter ce problème, il est recommandé d'exécuter la commande « sync » avant de s'arrêter pour s'assurer que toutes les données ont été écrites sur le disque, puis débrancher ou arrêter. 
@@ -121,7 +121,7 @@ Il s'agit de limites de spécification d'interface, pas de modes garantis pour c
 
 ## Méthodes de débogage de l'écran 12.4 {#124-screen-debugging-methods}
 
-### Écran 12.4.1 Mipi {#1241-mipi-screen}
+### Écran 12.4.1 MIPI {#1241-mipi-screen}
 
 Lors du débogage des écrans MIPI, il est généralement nécessaire de prêter une attention particulière à la puissance de l'écran sur la séquence d'initialisation (` panel in sequence `) et la séquence d'initialisation de l'alimentation hors tension (` panel exit sequence `).
 
@@ -140,7 +140,7 @@ Par exemple, pour l'écran HD ArmSoM Display 10, veuillez consulter la documenta
 
 #### 12.4.1.1. Analyse des étapes de débogage {#12411--debugging-step-analysis}
 
-Le processus d'éclairage de l'écran mipi prend ArmSoM-Sige5 comme exemple, github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+Le processus d'éclairage de l'écran MIPI prend ArmSoM-Sige5 comme exemple, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Étape 1 : d'abord, allumez le rétroéclairage de l'écran**
 

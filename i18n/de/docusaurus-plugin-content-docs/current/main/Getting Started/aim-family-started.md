@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "Erste Schritte mit der AIM-Serie"
 sidebar_position: 18
 slug: /aim-family-started
@@ -245,7 +245,7 @@ Entpacken Sie das DriverAssistant-Softwarepaket und doppelklicken Sie auf Driver
 
 Klicken Sie auf „Treiber installieren“, um mit der Installation des Treibers zu beginnen. Wenn Sie nicht sicher sind, ob eine frühere Version des Treibers installiert wurde, klicken Sie zunächst auf „Treiber deinstallieren“, um die alte Version zu entfernen, und klicken Sie dann auf „Treiber installieren“.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant installieren](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">Install-Driver-Assistant</div>
 
@@ -258,7 +258,7 @@ Nach dem Entpacken des Pakets können Sie es ohne Installation verwenden. Doppel
 
 Die Software besteht hauptsächlich aus drei Abschnitten: Bild herunterladen (Bild nach Adresse brennen), Firmware aktualisieren und erweiterte Funktionen.
 
-##### 2.1.4. Bild im MASKROM/Loader-Modus brennen {#214-burning-image-in-maskromloader-mode}
+##### 2.1.4. Bild im Maskrom/Loader-Modus brennen {#214-burning-image-in-maskromloader-mode}
 
 Dieser Modus eignet sich für Produkte, die noch nicht mit einem System gebrannt wurden oder bei denen das gebrannte System beschädigt ist und nicht laufen kann **(für alle Situationen geeignet).**
 
@@ -297,9 +297,9 @@ Beginnen Sie mit dem Brennen des Systems:
 
 
 1. Wählen Sie die Option „Bild herunterladen“.
-2. Bestätigen Sie, dass die Karte in den MASKROM/Loader-Modus gewechselt ist.
+2. Bestätigen Sie, dass die Karte in den Maskrom/Loader-Modus gewechselt ist.
 3. Klicken Sie auf die leeren Zellen, um die zu verwendenden MiniLoaderAll- und Image-Dateien auszuwählen. Die entsprechenden MiniLoaderAll- und Image-Dateien werden in der Baidu Cloud gespeichert.
-4. Wählen Sie in der Option „Speicher“ das Zielmedium „EMMC“ aus
+4. Wählen Sie in der Option „Speicher“ das Zielmedium „eMMC“ aus
 
 ### 3. Brennendes Debian System {#3-burning-debian-system}
 
@@ -355,9 +355,9 @@ Wir werden das RKDevTool verwenden, um das Image zu brennen und das Produkt in d
 <div className="armsom-image-caption">Wiederherstellungs-Flash-Tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom-Flash-Tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom-Flash-Tool</div>
 
 
 Der Brennfortschritt wird rechts angezeigt. Sobald der Vorgang abgeschlossen ist, benachrichtigt Sie das Tool:

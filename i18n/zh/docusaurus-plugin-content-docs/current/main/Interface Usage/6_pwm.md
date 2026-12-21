@@ -51,7 +51,7 @@ ArmSoM系列板子40pin上都有PWM引脚，以下以 Sige7 为例子，[Sige7 4
 
 PWM接口在默认情况是关闭状态的，需要使能才能使用
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 PWM 设备树插件
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 PWM 设备树插件
 
 如果你希望检查或启用 PWM 相关设备树插件，可以按照以下步骤操作：
 
@@ -94,15 +94,15 @@ root@armsom-sige5:/home/armsom# sudo reboot
 
 对于 PWM 的 kernel 和 user space 使⽤说明在 Documentation/pwm.txt 有说明，下⾯重点提下 user space 部分。就像 pwm.txt ⽂档⾥⾯说的，PWM 提供了⽤⼾层的接口，在 /sys/class/pwm/ 节点下⾯，PWM 驱动加载成功后，会在 /sys/class/pwm/ ⽬录下产⽣ pwmchip0 ⽬录；向 export ⽂件写⼊ 0，就是打开 pwm 定时器 0，会产⽣⼀个 pwm0 ⽬录，相反的往 unexport 写⼊ 0 就会关闭 pwm 定时器了，同时 pwm0 ⽬录会被删除,该⽬录下有以下⼏个⽂件：
 
-- enable：写⼊ 1 使能 pwm，写⼊ 0 关闭 pwm；
+- enable：写⼊ 1 使能 PWM，写⼊ 0 关闭 PWM；
 - polarity：有 normal 或 inversed 两个参数选择，表⽰输出引脚电平翻转；
 - duty_cycle：在 normal 模式下，表⽰⼀个周期内⾼电平持续的时间（单位：纳秒），在 reversed 模式下，表⽰⼀个周期中低电平持续的时间（单位：纳秒)；
-- period：表⽰ pwm 波的周期(单位：纳秒)；
-- oneshot_count：表⽰ one-shot 模式的 pwm 波形个数，数值不能超过255；
+- period：表⽰ PWM 波的周期(单位：纳秒)；
+- oneshot_count：表⽰ one-shot 模式的 PWM 波形个数，数值不能超过255；
 
 ### 6.3.1 检查PWM设备
 
-使能pwm通信接口后，可以用以下命令查看pwm是否开启
+使能PWM通信接口后，可以用以下命令查看PWM是否开启
 
 ```
 root@armsom:~# ls /sys/class/pwm/
@@ -117,11 +117,11 @@ platform/fd8b0020.pwm, 1 PWM device
 platform/fd8b0010.pwm, 1 PWM device
  pwm-0   (pwm-fan             ): requested period: 50000 ns duty: 0 ns polarity: normal
 ```
-系统默认开启风扇pwm，当开启多个pwm设备树插件时，pwm控制器值越小，系统分配的pwmchip越小,比如上述例子里面
+系统默认开启风扇PWM，当开启多个PWM设备树插件时，PWM控制器值越小，系统分配的pwmchip越小,比如上述例子里面
 pwmchip1对应pwm2-m1,pwmchip2对应pwm5-m2，而pwm-fan对应的节点是pwm1对应pwmchip0。
 
 
-### 6.3.2 pwm控制方式
+### 6.3.2 PWM控制方式
 
 以下是 pwmchip1 的例⼦，设置 pwm2 输出频率 100K，占空⽐ 50%，极性为正极性，One-shot 模式输出：
 

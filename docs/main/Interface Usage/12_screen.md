@@ -13,7 +13,7 @@ sidebar_position: 12
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## 12.1 Mipi Screen
+## 12.1 MIPI Screen
 
 ArmSoM products with MIPI-DSI support adaptation to the [ArmSoM Display 10 HD] module
 
@@ -61,7 +61,7 @@ armsom@armsom:~$ sudo reboot
 
 -Verify if ArmSoM Display 10 HD is enabled**
 
-After enabling the armsom-sige7-display-10hd device tree plugin, restart the board to view the mipi DSI screen displaying the system screen/terminal logs
+After enabling the armsom-sige7-display-10hd device tree plugin, restart the board to view the MIPI DSI screen displaying the system screen/terminal logs
 
 :::tip
 -Q1: If the power is directly unplugged and restarted, may it result in unmodified files or overlay system startup failure?
@@ -127,7 +127,7 @@ Usually, the instruction manual of a display device specifies the specifications
 
 ## 12.4 Screen Debugging Methods
 
-### 12.4.1 Mipi Screen
+### 12.4.1 MIPI Screen
 
 When debugging MIPI screens, it is generally necessary to pay special attention to the screen's power on initialization sequence (` panel in sequence `) and power off initialization sequence (` panel exit sequence `).
 
@@ -147,7 +147,7 @@ For example, for the ArmSoM Display 10 HD screen, please refer to the relevant d
 
 #### 12.4.1.1.  Debugging step analysis
 
-The lighting process of mipi screen takes ArmSoM-Sige5 as an example, github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+The lighting process of MIPI screen takes ArmSoM-Sige5 as an example, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Step 1: First, turn on the screen backlight**
 

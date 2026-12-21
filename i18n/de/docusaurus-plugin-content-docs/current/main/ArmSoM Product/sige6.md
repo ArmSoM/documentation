@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Dokumentation zum Allwinner A733 Single-Board-Computer"
 description: "ArmSoM-Sige6 wird vom Allwinner A733 Octa-Core-Prozessor angetrieben, der über eine Hochleistungsarchitektur mit Dual-Core-Arm-Cortex-A76 und Hexa-Core-Arm-Cortex-A55 verfügt. Es basiert auf einem 12nm-Prozess mit einer Spitzenfrequenz von 2.0GHz und integriert eine 3 TOPS NPU und eine Imagination BXM-4-64 MC1 GPU, die leistungsstarke KI- und Multimedia-Verarbeitungsfunktionen bietet."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -662,7 +662,7 @@ Stecken Sie den Strom in den mit „PWR IN“ gekennzeichneten Anschluss und ach
 | PhoenixUSBpro | Fenster |  Upgrade-Tool für die Massenproduktion, unterstützt USB Eins-zu-Acht-Programmierung |
 
 #### 2.2 Brennmethode {#22-burning-method}
-Es gibt zwei Möglichkeiten zum Flashen: Verwenden eines USB-Kabels zum Flashen auf eMMC oder Verwenden eines Kartenlesers zum Flashen auf MicroSD. Sie können eines davon auswählen.
+Es gibt zwei Möglichkeiten zum Flashen: Verwenden eines USB-Kabels zum Flashen auf eMMC oder Verwenden eines Kartenlesers zum Flashen auf microSD. Sie können eines davon auswählen.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 eMMC über USB flashen {#221-burning-to-emmc-via-usb-cable}
@@ -814,7 +814,7 @@ Alle Produkte der ArmSoM-Sige-Serie sind Onboard-WIFI-Module, erfordern keine ex
  - Wenn ArmSoM-SigeX mit dem seriellen Debug-Port verbunden ist, können Sie sich über den seriellen Terminal-Port beim Linux-System anmelden
  - Wenn Sie ArmSoM-SigeX an einen HDMI-Monitor anschließen, können Sie sich über das HDMI-Anzeigeterminalsystem bei Linux anmelden
 
-2. Verwenden Sie den Befehl nmcli dev wifi, um nahegelegene WLAN-Hotspots zu scannen
+2. Verwenden Sie den Befehl nmcli dev Wi-Fi, um nahegelegene WLAN-Hotspots zu scannen
 
 ```bash
 # 1. Open the WIFI

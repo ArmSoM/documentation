@@ -142,7 +142,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 - Соответствующий узел: imx415 ---&gt; <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 
-- Связь связей: датчик ---&gt; csi2 dphy ----&gt; хост mipi csi ---&gt; vicap
+- Связь связей: датчик ---&gt; csi2 dphy ----&gt; хост MIPI csi ---&gt; vicap
 
 - Анализ надежного соединения: датчик камеры ---&gt; dphy ---&gt; модуль mipi_csi2 анализирует протокол mipi ---&gt; vicap <font color="red" size="3">(узел rkcif представляет vicap)</font>
 
@@ -406,7 +406,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 
 ## 11.7 Разработка приложений для камеры {#117-camera-application-development}
 
-Клиенты могут разрабатывать приложения, связанные с камерами, в соответствии со своими потребностями. Ниже приведен пример приложения с двумя камерами, разработанного с использованием QT:
+Клиенты могут разрабатывать приложения, связанные с камерами, в соответствии со своими потребностями. Ниже приведен пример приложения с двумя камерами, разработанного с использованием Qt:
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "Primeros pasos con la serie AIM"
 sidebar_position: 18
 slug: /aim-family-started
@@ -195,7 +195,7 @@ Preparación de consejos
 
 1. Descargue balenaEtcher desde [sitio web oficial de balena](https://etcher.balena.io/)y seleccione el sistema host apropiado. La versión Linux está en formato AppImage.
 
-2. Inserte la tarjeta MicroSD en el lector de tarjetas MicroSD.
+2. Inserte la tarjeta microSD en el lector de tarjetas microSD.
 
 3. Abra la ventana de Etcher, primero seleccione "Flash desde archivo", busque la ubicación donde descargó la imagen y haga doble clic para seleccionarla.
 
@@ -204,7 +204,7 @@ Preparación de consejos
 <div className="armsom-image-caption">balenaEtcher-flash-desde-archivo</div>
 
 
-4. Luego haga clic en "Seleccionar destino" y elija la tarjeta MicroSD que desea grabar.
+4. Luego haga clic en "Seleccionar destino" y elija la tarjeta microSD que desea grabar.
 5. Haga clic en "Flash" y espere a que se complete el proceso de grabación. Esto llevará algún tiempo.
 6. Una vez que la grabación sea exitosa, se mostrará como se muestra a continuación:
 
@@ -245,7 +245,7 @@ Descomprima el paquete de software DriverAssistant y haga doble clic en DriverIn
 
 Haga clic en "Instalar controlador" para comenzar a instalar el controlador. Si no está seguro de si se instaló una versión anterior del controlador, primero haga clic en "Desinstalar controlador" para eliminar la versión anterior y luego haga clic en "Instalar controlador".
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Instalación de Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">asistente de instalación del controlador</div>
 
@@ -258,7 +258,7 @@ Después de descomprimir el paquete, podrá usarlo sin instalación. Haga doble 
 
 El software tiene principalmente tres secciones: Descargar imagen (grabar imagen por dirección), Actualizar firmware y Funciones avanzadas.
 
-##### 2.1.4. Grabación de imágenes en modo MASKROM/Loader {#214-burning-image-in-maskromloader-mode}
+##### 2.1.4. Grabación de imágenes en modo Maskrom/Loader {#214-burning-image-in-maskromloader-mode}
 
 Este modo es adecuado para productos que aún no se han quemado con un sistema o donde el sistema quemado está dañado y no puede funcionar. **(apto para todas las situaciones).**
 
@@ -274,7 +274,7 @@ Abra la herramienta de grabación RKDevTool y configure el producto en modo de g
 6. If unsuccessful, repeat steps 2-5.
 ```
 
-**Entrando al modo MASKROM**
+**Entrando al modo Maskrom**
 ```
 1. Prepare a Type-C cable for burning the image.
 2. Disconnect all cables that might power the product, such as the power cable, USB cable, etc.
@@ -297,9 +297,9 @@ Comience a grabar el sistema:
 
 
 1. Seleccione la opción "Descargar imagen".
-2. Confirme que la placa haya ingresado al modo MASKROM/Loader.
+2. Confirme que la placa haya ingresado al modo Maskrom/Loader.
 3. Haga clic en las celdas en blanco para seleccionar los archivos MiniLoaderAll e Imagen que desea utilizar. Los archivos MiniLoaderAll e Image correspondientes se almacenan en Baidu Cloud.
-4. En la opción "Almacenamiento", seleccione el medio de destino "EMMC
+4. En la opción "Almacenamiento", seleccione el medio de destino "eMMC
 
 ### 3. Sistema Debian ardiente {#3-burning-debian-system}
 
@@ -355,7 +355,7 @@ Usaremos RKDevTool para grabar la imagen y poner el producto en modo de grabaci�
 <div className="armsom-image-caption">herramienta-flash-de-recuperación</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Herramienta de flasheo Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">herramienta-flash-mascarilla</div>
 

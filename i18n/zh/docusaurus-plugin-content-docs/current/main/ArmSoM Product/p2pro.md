@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro｜RK3308 音频与物联网开发板文档"
 description: ArmSoM-P2pro 采用Rockchip RK3308B-S，它配备了64位四核ARM Cortex-A35处理器，USB、以太网、蓝牙、无线连接和语音检测引擎，并具有丰富的音频接口（如MIC/PDM/SPDIF/I2S），使其非常适合物联网和语音应用程序
-keywords: [armsom, armsom-p2pro, maker kit, rockchip, rk3308语音应用]
+keywords: [ArmSoM, armsom-p2pro, maker kit, Rockchip, rk3308语音应用]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -32,16 +32,16 @@ ArmSoM-P2pro 采用Rockchip RK3308B-S，它配备了64位四核ARM Cortex-A35处
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3308
+- **SoC**：瑞芯微 RK3308
 - **CPU**：四核ARM Cortex-A35@ 1.2GHz，28纳米制程
 - **RAM**：512MB DDR3
 - **Flash**：8GB eMMC，选配
-- **WiFi&蓝牙**：802.11 a/b/g/n/ac & BT5.0 (AP6256)
+- **Wi-Fi&蓝牙**：802.11 a/b/g/n/ac & BT5.0 (AP6256)
 - **工作电压**：具有宽范围的输入电压，5V（电压误差±5%）
 - **工作温度**：0℃ ~ 80℃
 - **操作系统**：
   - **Rockchip官方支持**：Debian11，Buildroot
-  - **第三方支持**：istoreos(openwrt)
+  - **第三方支持**：istoreos(OpenWrt)
 - **重量**：42g
 - **大小**：52.5mm × 65mm
 
@@ -80,10 +80,10 @@ P2pro的POE模块和eMMC模块为选配
 
 |Model|ArmSoM-p2 pro|
 | :--------: | :----------:|
-|SOC	|RockChip RK3308B-S |
+|SoC	|Rockchip RK3308B-S |
 |CPU	|Quad-core ARM Cortex-A35@1.3GHz |
 |RAM	|256MB/512MB, DDR3|
-|FLash|8GB, eMMC选配。支持MicroSD卡扩展|
+|FLash|8GB, eMMC选配。支持microSD卡扩展|
 |网络	|1x 100Mbit/s Ethernet（支持选配PoE），802.11 a/b/g/n/ac & BT5.0 (AP6256)|
 |USB|1x USB 2.0，1x USB Type-C|
 |Audio输入|8x MIC(40PIN Header)，1x PDM/I2S(40PIN Header)|
@@ -179,7 +179,7 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 
 | 标识 | 介绍 | 固件下载 |
 |:--------: | :---------: | :--------:  | 
-| Openwrt | **适用于 P2pro 的 Openwrt：** <br/>Openwrt是一个高度模块化、高度自动化的嵌入式Linux系统，拥有强大的网络组件和扩展性。 |[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)  |
+| OpenWrt | **适用于 P2pro 的 OpenWrt：** <br/>OpenWrt是一个高度模块化、高度自动化的嵌入式Linux系统，拥有强大的网络组件和扩展性。 |[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)  |
 
 ### 硬件资料
 
@@ -330,7 +330,7 @@ armsom@armsom:~$ nmcli dev wifi
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
-| p2pro wifi       | 2.4G  | 5G |
+| p2pro Wi-Fi       | 2.4G  | 5G |
 | --------------- | ----- | ------ |
 | debian | Tx 25 Mbps Rx 46 Mbps | Tx 130 Mbps Rx 132 Mbps  |
 | istoreos  | Tx 131 Mbps Rx 130 Mbps | Tx 194 Mbps Rx 193 Mbps|

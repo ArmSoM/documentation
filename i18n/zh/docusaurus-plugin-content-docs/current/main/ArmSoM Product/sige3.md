@@ -1,6 +1,6 @@
 ---
 title: "ArmSoM Sige3｜RK3568B2 单板计算机文档"
-description: ArmSoM-Sige3 采用的Rockchip RK3568B2 是一款高性能低功耗四核应用处理器，专为个人移动互联网设备和 AloT 设备而设计。Sige3 最高支持 4K@60 的 HDMI、MIPI DSI、MIPI CSI、USB 端口、千兆以太网、2.5G网口、PCIe 3.0、40 pin GPIO 扩展座、RTC
+description: ArmSoM-Sige3 采用的Rockchip RK3568B2 是一款高性能低功耗四核应用处理器，专为个人移动互联网设备和 AIoT 设备而设计。Sige3 最高支持 4K@60 的 HDMI、MIPI DSI、MIPI CSI、USB 端口、千兆以太网、2.5G网口、PCIe 3.0、40 pin GPIO 扩展座、RTC
 keywords: [armsom-sige3, RK3568 Development Boards, rk3568 SBC]
 sidebar_label: "Sige3"
 sidebar_position: 2
@@ -26,7 +26,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## 简介
 
-ArmSoM-Sige3 采用的Rockchip RK3568B2 是一款高性能低功耗四核应用处理器，专为个人移动互联网设备和 AloT 设备而设计。
+ArmSoM-Sige3 采用的Rockchip RK3568B2 是一款高性能低功耗四核应用处理器，专为个人移动互联网设备和 AIoT 设备而设计。
 Sige3 最高支持 4K@60 的 HDMI、MIPI DSI、MIPI CSI、USB 端口、千兆以太网、2.5G网口、PCIe 3.0、40 pin GPIO 扩展座、RTC。 
 
 ![ArmSoM-Sige3](/img/sige/sige3-bananer.jpg)
@@ -36,13 +36,13 @@ Sige3 最高支持 4K@60 的 HDMI、MIPI DSI、MIPI CSI、USB 端口、千兆以
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3568B2
+- **SoC**：瑞芯微 RK3568B2
 - **CPU**: 四核Cortex-A55 @ 2GHz
 - **GPU**：ARM Mali G52
 - **VPU/编解码**：
   - **硬解码**：H.265/VP9 (HEVC) 硬件解码（最高 4Kp60）
   - **硬编码**：H.264 硬件解码（最高 1080p60）
-- **RAM**：2/4/8 GB 32bit LPDDR4x
+- **RAM**：2/4/8 GB 32bit LPDDR4X
 - **Flash**：8/16/32/64 GB eMMC
 - **WIFI/BT**:  板载 IEEE 802.11a/b/g/n/ac/ax WIFI6 and BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **工作电压**：具有宽范围的输入电压，从4.5V到18V（电压误差±5%）
@@ -108,8 +108,8 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3568B2</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3568B2</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -125,11 +125,11 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
         </tr>
         <tr >
             <th>RAM</th>
-            <th><li>2/4/8 GB 32bit LPDDR4x </li></th>
+            <th><li>2/4/8 GB 32bit LPDDR4X </li></th>
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>8/16/32/64 GB eMMC</li><li>支持MicroSD卡扩展</li></th>
+            <th><li>8/16/32/64 GB eMMC</li><li>支持microSD卡扩展</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -166,11 +166,11 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
         </tr>
         <tr>
             <th>按键</th>
-            <th><li>1x Reset键，支持重启</li><li>1x Maskrom键，支持进入maskrom烧录模式</li><li>1x PWRON键，支持休眠唤醒</li></th>
+            <th><li>1x Reset键，支持重启</li><li>1x Maskrom键，支持进入Maskrom烧录模式</li><li>1x PWRON键，支持休眠唤醒</li></th>
         </tr>
         <tr>
             <th>系统</th>
-            <th><li>Rockchip官方支持：Debian11, buildroot</li><li>第三方支持：Armbian</li></th>
+            <th><li>Rockchip官方支持：Debian11, Buildroot</li><li>第三方支持：Armbian</li></th>
         </tr>
         <tr>
             <th>尺寸</th>
@@ -195,14 +195,14 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 up to 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 up to 2.0GHz | 
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM Mali-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-bit LPDDR4x |  2/4GB 32-bit LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 2/4GB 32-bit LPDDR4X |  2/4GB 32-bit LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes |   Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | 1x MIPI DSI up to 2K@60fps <br/> 1x HDMI OUT2.0, supports 4K@60fps |  1x HDMI OUT2.0b, supports 4K@60fps|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| 1080P60 H.264/H.265 | H.264 and H.265 up to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB |   SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Gigabit Ethernet & 2.5G Ethernet| Gigabit Ethernet & 2.5G Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C Power jack & 1x USB3.0 OTG |  1x USB-C Power jack & 1x USB2.0 OTG|
@@ -213,7 +213,7 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
 
 </details>
 
-### RK3568b2框图
+### RK3568B2框图
 
 <details>
     <summary>
@@ -267,7 +267,7 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2    | GND | 地 | 
 |3    | PWM | PWM控制 |
 </details>
@@ -577,17 +577,17 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige 系列产品都是onboard WIFI模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
+ArmSoM-Sige 系列产品都是onboard Wi-Fi模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**服务器版镜像通过命令连接 WIFI**
+**服务器版镜像通过命令连接 Wi-Fi**
 
-1. 先登录 linux 系统，有下面三种方式
- - 如果ArmSoM-SigeX 连接了网线，可以通过 ssh 远程登录 linux 系统
- - 如果ArmSoM-SigeX 连接好了调试串口，可以使用串口终端登录 linux 系统
- - 如果连接了ArmSoM-SigeX 到HDMI显示器，可以通过HDMI显示的终端登录到linux
+1. 先登录 Linux 系统，有下面三种方式
+ - 如果ArmSoM-SigeX 连接了网线，可以通过 ssh 远程登录 Linux 系统
+ - 如果ArmSoM-SigeX 连接好了调试串口，可以使用串口终端登录 Linux 系统
+ - 如果连接了ArmSoM-SigeX 到HDMI显示器，可以通过HDMI显示的终端登录到Linux
 系统
 
-2. 使用 nmcli dev wifi 命令扫描周围的 WIFI 热点
+2. 使用 nmcli dev Wi-Fi 命令扫描周围的 Wi-Fi 热点
 
 ```
 # 1. Open the WIFI
@@ -603,17 +603,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. 使用 nmcli 命令连接扫描到的 WIFI
+3. 使用 nmcli 命令连接扫描到的 Wi-Fi
 
- - wifi_name 换成需要连接的 WIFI 热点的名字
- - wifi_passwd 换成需要连接的 WIFI 热点的密码
+ - wifi_name 换成需要连接的 Wi-Fi 热点的名字
+ - wifi_passwd 换成需要连接的 Wi-Fi 热点的密码
 
 ```
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f"。
 ```
 
-4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+4. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -625,7 +625,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+5. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```
 armsom@armsom:~$ ping www.baidu.com
@@ -640,14 +640,14 @@ PING www.a.shifen.com (183.2.172.185): 56 data bytes
 round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 ```
 
-**服务器版镜像通过图形化方式连接 WIFI**
+**服务器版镜像通过图形化方式连接 Wi-Fi**
 
-1. 登录 linux 系统，有下面三种方式
-- 如果开发板连接了网线，可以通过 ssh 远程登录 linux 系统
-- 如果开发板连接好了调试串口，可以使用串口终端登录 linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
-- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到linux系统
+1. 登录 Linux 系统，有下面三种方式
+- 如果开发板连接了网线，可以通过 ssh 远程登录 Linux 系统
+- 如果开发板连接好了调试串口，可以使用串口终端登录 Linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
+- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到Linux系统
 
-2. 在命令行中输入 nmtui 命令打开 wifi 连接的界面
+2. 在命令行中输入 nmtui 命令打开 Wi-Fi 连接的界面
 
 ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
@@ -665,14 +665,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 选择想要连接的 WIFI 热点，输入密码。WIFI 连接成功后会在已连接的 WIFI 名称前显示一个“*”
+4. 选择想要连接的 Wi-Fi 热点，输入密码。Wi-Fi 连接成功后会在已连接的 Wi-Fi 名称前显示一个“*”
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+5. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -684,7 +684,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+6. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ ping www.baidu.com
@@ -701,8 +701,8 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 **桌面版镜像的测试方法**
 
-1. 点击桌面上的网络配置图标（测试 WIFI 时请不要连接网线）
-2. 连接好 WIFI 后，可以打开浏览器查看是否能上网
+1. 点击桌面上的网络配置图标（测试 Wi-Fi 时请不要连接网线）
+2. 连接好 Wi-Fi 后，可以打开浏览器查看是否能上网
 
 ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -738,7 +738,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI 热点</h2>
+            <h2>Wi-Fi 热点</h2>
         </div>
     </div>
 </a>
@@ -767,7 +767,7 @@ armsom@armsom:~$ pair yourDeviceMAC
 | 分辨率  | 8Kp60 | 4Kp120 |4Kp60|4Kp60|
 
 1. 使用 HDMI 线连接 ArmSoM-Sige 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -922,7 +922,7 @@ Sige 提供了一个40pin针脚的GPIO座子，兼容于市面上大部分传感
 
 下载 wiringOP 的代码 [wiring-armbian](https://github.com/ArmSoM/wiring-armbian)
 
-- 测试 gpio readall 命令的输出如下
+- 测试 GPIO readall 命令的输出如下
 
 :::note
 以下为旧版 WiringOP 的 Sige7 示例输出，不能作为当前板卡的接线依据。其中 13/15 脚的旧映射不适用于当前 V1.1 原理图：13=GPIO3_C0（112），15=GPIO3_B7（111）。请以本产品引脚定义为准，并核对安装的 WiringOP 板型映射。其他 Sige 型号不要套用此示例编号。
@@ -1086,7 +1086,7 @@ ArmSoM-Sige7/5/3 分辨率最高分辨率可达 4K@60Hz
 
 2. 打开 10.1 寸 MIPI LCD 屏幕配置的方法
 
-- linux 镜像默认是没有打开 mipi lcd 屏幕的配置的，如果需要使用 mipi lcd 屏幕，需要手动打开才行。
+- Linux 镜像默认是没有打开 MIPI lcd 屏幕的配置的，如果需要使用 MIPI lcd 屏幕，需要手动打开才行。
 
 - 使用nano 打开/boot/armbianEnv.txt文件：
 
@@ -1115,7 +1115,7 @@ overlays=armsom-sige3-display-10hd // Sige3
 
 #### 定频 {#sige-manual-定频}
 ##### CPU 定频 {#sige-manual-cpu-定频}
-ArmSoM-Sige7 的cpu是4个A55+4个A76，分为3组单独管理，节点分别是：
+ArmSoM-Sige7 的CPU是4个A55+4个A76，分为3组单独管理，节点分别是：
 
 ```
 /sys/devices/system/cpu/cpufreq/policy0:（对应4个A55：CPU0-3）

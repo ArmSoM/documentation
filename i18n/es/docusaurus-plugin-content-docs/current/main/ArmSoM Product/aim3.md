@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3 | Documentación del módulo de cómputo RK3568B2"
 image: /img/armsom-social-card.png
 description: "ArmSoM-AIM3"
-keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -33,8 +33,8 @@ ArmSoM-AIM3 es un sistema en chip (SoC) de uso general de gama media a alta que 
   - 1080p60 H.264 codificación
 
 ### Especificaciones clave {#key-specifications}
-- **SOC**: Rockchip RK3568
-- **Memoria**: 2/4/8GB LPDDR4x
+- **SoC**: Rockchip RK3568
+- **Memoria**: 2/4/8GB LPDDR4X
 - **Almacenamiento**: 8/16/32/64GB eMMC
 - **Tensión de entrada del módulo**: Se recomiendan 4.0V; no superar 5.5V. Corriente de entrada de pico: 3A.
 - **Temperatura de funcionamiento**: 0℃ ~ 60℃

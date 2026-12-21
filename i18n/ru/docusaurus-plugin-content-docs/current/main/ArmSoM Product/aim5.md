@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 Документация по вычислительному модулю"
-description: "ArmSoM-AIM5 использует высокопроизводительный процессор платформы AIOT 8нм Rockchip RK3576 второго поколения"
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+description: "ArmSoM-AIM5 использует высокопроизводительный процессор платформы AIoT 8нм Rockchip RK3576 второго поколения"
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -166,7 +166,7 @@ ArmSoM-AIM5 использует высокопроизводительный п
 | CPU  |<div className='armsom-color'>Четырехъядерный процессор ARM®Cortex®-A72 + Четырехъядерный процессор ARM®Cortex®-A53</div> | Четырехъядерный процессор ARM® Cortex®-A57 MPCore  | 
 | GPU        |  Графический процессор ARM Mali G52 MC3  |128-ядерный графический процессор Maxwell  |
 | NPU | 6ТОП(INT8) | - |
-| Память           |8/16GB 32бит LPDDR4x, 2112МГц   | 4GB 64-бит LPDDR4, 1600MHz                                   | 
+| Память           |8/16GB 32бит LPDDR4X, 2112МГц   | 4GB 64-бит LPDDR4, 1600MHz                                   |
 | Хранение          |  Карта microSD, 32/64/128GB eMMC 5.1 флэш-память | Карта microSD, 16GB eMMC 5.1 флэш-память                    |
 | Кодирование видео   | <div className='armsom-color'>Поддерживает H.264 и H.265, причем JPEG является самым высоким 4K@60fps.</div>| 250 Мп/сек, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Декодирование видео   | <div className='armsom-color'>8K@30fps или 4K@120fps H.264, H.265, VP9, AV1 и AVS2, максимум 4K JPEG</div> | 500 Мп/с, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -524,7 +524,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 Посетите вводную страницу ресурса Google Диска, чтобы получить образ системы: [Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 
 :::tip
-1. Имя пользователя и пароль по умолчанию для официальных изображений — Armsom/armsom или root/root.
+1. Имя пользователя и пароль по умолчанию для официальных изображений — ArmSoM/armsom или root/root.
 2. Ubuntu, Armbian и OpenWrt предлагают больше возможностей для энтузиастов открытого исходного кода, предоставляемых ArmSoM.
 
 :::
@@ -535,7 +535,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 ##### Запись образа на microSD с помощью кардридера {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Использование Etcher для записи образа операционной системы на MicroSD**
+**Использование Etcher для записи образа операционной системы на microSD**
 
 Этот метод подходит для записи системы на SD-карту и доступен в операционных системах Windows, macOS и Linux x64.
 
@@ -548,10 +548,10 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 :::
 
-**Использование Etcher для записи образа операционной системы на MicroSD**
+**Использование Etcher для записи образа операционной системы на microSD**
 
 1. Загрузите balenaEtcher с сайта [сайт балены](https://etcher.balena.io/), выбрав версию для вашей операционной системы. Версия Linux имеет формат AppImage.
-2. Вставьте карту MicroSD в устройство чтения MicroSD.
+2. Вставьте карту microSD в устройство чтения microSD.
 3. Откройте окно Etcher, выберите «Прошить из файла» и найдите загруженное изображение. Дважды щелкните, чтобы выбрать его.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -559,7 +559,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 <div className="armsom-image-caption">balenaEtcher-flash-из-файла</div>
 
 
-4. Нажмите «Выбрать цель», чтобы выбрать карту MicroSD, на которую вы хотите записать.
+4. Нажмите «Выбрать цель», чтобы выбрать карту microSD, на которую вы хотите записать.
 5. Нажмите «Прошить» и дождитесь завершения процесса; это может занять некоторое время.
 6. В случае успешной записи вы увидите сообщение с подтверждением.
 
@@ -575,7 +575,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 :::
 
-**Использование Win32DiskImager для записи образа операционной системы на MicroSD**
+**Использование Win32DiskImager для записи образа операционной системы на microSD**
 
 1. [Скачать](https://win32diskimager.org/) инструмент Win32DiskImager.
 2. Откройте Win32DiskImager.
@@ -603,7 +603,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 Нажмите «Установить драйвер», чтобы начать установку. Если вы не уверены, установлена ​​ли уже старая версия драйвера, сначала нажмите «Удалить драйвер», чтобы удалить его, затем нажмите «Установить драйвер».
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Установка Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">помощник по установке драйверов</div>
 
@@ -656,12 +656,12 @@ Please refer to the product-related instructions for operations; the methods to 
 1. Выберите опцию «Загрузить изображение».
 2. Убедитесь, что плата перешла в режим Maskrom.
 3. Щелкните пустую ячейку, чтобы выбрать файлы MiniLoaderAll и Image для использования; соответствующие MiniLoaderAll и Image хранятся на Google Диске.
-4. В разделе «Хранилище» выберите целевой носитель EMMC, выберите «Принудительная запись по адресу», затем нажмите «Выполнить».
+4. В разделе «Хранилище» выберите целевой носитель eMMC, выберите «Принудительная запись по адресу», затем нажмите «Выполнить».
 5. Дождитесь завершения записи, после чего устройство автоматически перезагрузится, как показано в правой части изображения с надписью «Загрузить изображение ОК».
 
 #### Горящая система Debian {#aim-io-burning-debian-system}
 
-##### Использование картридера для записи на MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Использование картридера для записи на microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### Установка SDDiskTool {#aim-io-installing-sddisktool}
 
@@ -714,7 +714,7 @@ Please refer to the product-related instructions for operations; the methods to 
 <div className="armsom-image-caption">инструмент восстановления-flash</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Утилита прошивки Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">маскарум-flash-инструмент</div>
 

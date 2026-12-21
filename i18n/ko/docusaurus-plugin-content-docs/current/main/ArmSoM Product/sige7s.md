@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S | RK3588S 단일 보드 컴퓨터 문서"
-description: "ArmSoM-Sige7s은 차세대 플래그십 옥타 코어 64비트 프로세서인 Rockchip RK3588s로 구동됩니다. I2C, SPI, UART, CAN 등 임베디드 업계에서 일반적으로 사용되는 통신 버스를 포괄하는 다양한 하드웨어 인터페이스를 갖추고 있습니다. 멀티미디어의 경우 마이크로 HDMI 포트는 60fps에서 최대 8K의 비디오 출력을 지원합니다. 최대 2.4GHz의 클럭을 자랑하는 옥타 코어 CPU는 서버 및 게이트웨이와 같은 애플리케이션의 일일 멀티태스킹 요구 사항을 처리합니다. 통합 NPU는 6 TOPS 컴퓨팅 성능을 제공하여 다양한 모델 알고리즘의 성능을 크게 향상시킵니다."
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s product overview]
+description: "ArmSoM-Sige7s은 차세대 플래그십 옥타 코어 64비트 프로세서인 Rockchip RK3588S로 구동됩니다. I2C, SPI, UART, CAN 등 임베디드 업계에서 일반적으로 사용되는 통신 버스를 포괄하는 다양한 하드웨어 인터페이스를 갖추고 있습니다. 멀티미디어의 경우 마이크로 HDMI 포트는 60fps에서 최대 8K의 비디오 출력을 지원합니다. 최대 2.4GHz의 클럭을 자랑하는 옥타 코어 CPU는 서버 및 게이트웨이와 같은 애플리케이션의 일일 멀티태스킹 요구 사항을 처리합니다. 통합 NPU는 6 TOPS 컴퓨팅 성능을 제공하여 다양한 모델 알고리즘의 성능을 크게 향상시킵니다."
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S product overview]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -31,7 +31,7 @@ Rockchip RK3588S 옥타코어 프로세서 · 6 TOPS NPU · 최대 32 GB 메모�
 
 ## 개요 {#overview}
 
-ArmSoM-Sige7s은 Rockchip의 최신 플래그십 RK3588s, 옥타 코어 64비트 프로세서로 구동되며, 최대 주파수는 2.4GHz, 6 TOPS NPU, 최대 32GB RAM입니다. 
+ArmSoM-Sige7s은 Rockchip의 최신 플래그십 RK3588S, 옥타 코어 64비트 프로세서로 구동되며, 최대 주파수는 2.4GHz, 6 TOPS NPU, 최대 32GB RAM입니다.
 
 ![ArmSoM-sige7s](/img/sige/sige7s-bananer.png)
 
@@ -45,7 +45,7 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
 
 ### 주요 매개변수 {#key-parameter}
 
-- **SoC**: Rockchip RK3588s
+- **SoC**: Rockchip RK3588S
 - **CPU**: 4x Cortex-A76 @ 2.4GHz + 4x Cortex-A55 @ 1.8GHz, 8nm
 - **GPU**: ARM Mali-G610 MP4 
 - **NPU**: 최대 6 TOPS (INT8), INT4/INT8/INT16 혼합 컴퓨팅 지원
@@ -91,12 +91,12 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>Rockchip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s 쿼드 코어 Cortex-A76 @ 2.4GHz + 쿼드 코어 Cortex-A55 @ 1.8GHz, 8nm 프로세스</li></th>
+            <th><li>RK3588S 쿼드 코어 Cortex-A76 @ 2.4GHz + 쿼드 코어 Cortex-A55 @ 1.8GHz, 8nm 프로세스</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -104,7 +104,7 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS @ INT8 (3 NPU 코어)</li><li>INT4 / INT8 / INT16 혼합 작업 지원</li><li>딥 러닝 프레임워크 지원: TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN 등</li></th>
+            <th><li>6 TOPS @ INT8 (3 NPU 코어)</li><li>INT4 / INT8 / INT16 혼합 작업 지원</li><li>딥 러닝 프레임워크 지원: TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN 등</li></th>
         </tr>
          <tr>
             <th>VPU/코덱</th>
@@ -116,11 +116,11 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (최대 32GB까지 구성 가능) 64-bit LPDDR4 / LPDDR4x</li></th>
+            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (최대 32GB까지 구성 가능) 64-bit LPDDR4 / LPDDR4X</li></th>
         </tr>
         <tr>
             <th>플래시</th>
-            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>MicroSD 카드 확장 지원</li></th>
+            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>microSD 카드 확장 지원</li></th>
         </tr>
         <tr>
             <th>네트워킹</th>
@@ -174,11 +174,11 @@ SoC는 최대 8K 비디오 디코딩 및 8K@30fps H.264/H.265 인코딩을 지�
 </table>
 </details>
 
-### RK3588s 블록 다이어그램 {#rk3588s-block-diagram}
+### RK3588S 블록 다이어그램 {#rk3588s-block-diagram}
 
 <details>
     <summary>
-        RK3588s 블록 다이어그램
+        RK3588S 블록 다이어그램
     </summary>
     <img
   src="/img/sige/rk3588s.png"
@@ -358,11 +358,11 @@ Sige7s 회로도, DXF 및 기타 하드웨어 파일을 받으세요. `Cloud dri
 :::tip
  버전 변경 내역
 V1.1 
-* VOL_IC: U27/U7/U6301변경 부품 핀;
-* USB：TypeC1에서 U15를 TypeC0으로 변경합니다. USB3의 CN31. 0 USB2로 변경하세요. 0;
-* 40PIN：추가 UART 보호; J 2&CN2&CN32를 WF0으로 변경합니다. 8;
-* CAM：DEL R6352, CSI _1 I2C3 변경 t o I2C4;
-* WIFI 모듈: AP6275S가 AP6275P로 변경됩니다.
+* VOL_IC: U27/U7/U6301 변경 부품 핀;
+* USB: U15 (TypeC1 → TypeC0), CN31 (USB 3.0 → USB 2.0)
+* 40PIN: UART 보호 추가. J2, CN2, CN32 → WF0.8
+* CAM：DEL R6352, CSI_1 I2C3 변경 to I2C4;
+* Wi-Fi 모듈: AP6275S가 AP6275P로 변경됩니다.
 
 :::
 
@@ -640,7 +640,7 @@ rtt min/avg/max/mdev = 155.723/156.571/157.717/0.699 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-ArmSoM-Sige7s은 온보드 WiFi 모듈 및 안테나이므로 외부 네트워크 장치나 외부 안테나가 필요하지 않습니다.
+ArmSoM-Sige7s은 온보드 Wi-Fi 모듈 및 안테나이므로 외부 네트워크 장치나 외부 안테나가 필요하지 않습니다.
 
 **서버 버전 이미지는 명령을 통해 Wi-Fi에 연결됩니다.**
 
@@ -649,7 +649,7 @@ ArmSoM-Sige7s은 온보드 WiFi 모듈 및 안테나이므로 외부 네트워�
  - ArmSoM-Sige7s이 디버그 직렬 포트에 연결되어 있으면 직렬 터미널을 사용하여 Linux 시스템에 로그인할 수 있습니다.
  - ArmSoM~Sige7s이 HDMI 모니터에 연결되어 있는 경우, HDMI에 표시된 단말기를 통해 Linux 시스템에 로그인할 수 있습니다.
 
-2. nmcli dev wifi 명령을 사용하여 근처 Wi-Fi 핫스팟을 검색합니다.
+2. nmcli dev Wi-Fi 명령을 사용하여 근처 Wi-Fi 핫스팟을 검색합니다.
 
 ```bash
 # 1. Open the WIFI
@@ -713,7 +713,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**서버 에디션 이미지는 그래픽 인터페이스 WIFI를 통해 연결됩니다.**
+**서버 에디션 이미지는 그래픽 인터페이스 Wi-Fi를 통해 연결됩니다.**
 
 1. Linux 시스템에 로그인하는 방법에는 세 가지가 있습니다.
 - 개발보드가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 Linux 시스템에 로그인할 수 있습니다. 

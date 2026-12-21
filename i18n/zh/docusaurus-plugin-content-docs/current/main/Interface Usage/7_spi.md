@@ -36,7 +36,7 @@ SPI 协议使用主从架构（Master-Slave），由一个主设备控制一个�
 
 ## 7.2 SPI 使用实例
 
-### 7.2.1 spi引脚
+### 7.2.1 SPI引脚
 
 ArmSoM系列板子40pin上都有SPI外设，以下以 Sige7 为例子，[Sige7 40PIN定义](https://docs.armsom.org/zh/armsom-sige7#%E5%BC%95%E8%84%9A%E5%AE%9A%E4%B9%89)
 
@@ -52,7 +52,7 @@ ArmSoM系列板子40pin上都有SPI外设，以下以 Sige7 为例子，[Sige7 4
 
 SPI接口在默认情况是关闭状态的，需要使能才能使用
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 SPI 设备树插件，确保 SPI 总线可以在启动时正确加载。
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 SPI 设备树插件，确保 SPI 总线可以在启动时正确加载。
 
 如果你希望检查或启用 SPI 相关设备树插件，可以按照以下步骤操作：
 
@@ -87,7 +87,7 @@ armsom@armsom:~$ sudo reboot
 
 - **验证 SPI 是否启用**
 
-使能spi设备树插件之后重新启动板卡，通过SPI设备文件来判断spi驱动是否加载成功。
+使能SPI设备树插件之后重新启动板卡，通过SPI设备文件来判断SPI驱动是否加载成功。
 
 ```
 armsom@armsom:~$ ls /dev/spi*
@@ -270,7 +270,7 @@ rsd 实际可配延迟为 0，5ns，10ns，15ns，rx-sample-delay 设定 12ns，
 - CPU idle 调度
 
 建议优化⽅向：
-1. 开启 auto runtime，延时设置为 500ms，具体值以实测为准，修改点为 dts 节点添加rockchip,autosuspend-delay-ms 属性
+1. 开启 auto runtime，延时设置为 500ms，具体值以实测为准，修改点为 dts 节点添加Rockchip,autosuspend-delay-ms 属性
 
 2. 降低 CPU 负载：改⽤ IRQ 传输，相对 DMA 可能会有优势，补丁参考 “改为 IRQ 传输” 小节
 

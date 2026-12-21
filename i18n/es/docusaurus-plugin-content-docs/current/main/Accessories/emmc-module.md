@@ -98,6 +98,6 @@ Si no se detecta el módulo, apáguelo y verifique ambos conectores primero, lue
 
 ArmSoM tienda oficial Taobao: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-Seleccionar **EMMC模块（64GB）** en la página del producto. Para un kit de placa, verifique su contenido antes de pedir el módulo por separado.
+Seleccionar **eMMC模块（64GB）** en la página del producto. Para un kit de placa, verifique su contenido antes de pedir el módulo por separado.
 
 OEM/ODM y consultas al por mayor: [sales@armsom.org](mailto:sales@armsom.org)

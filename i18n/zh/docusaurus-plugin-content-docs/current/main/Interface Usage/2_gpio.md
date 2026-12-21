@@ -212,7 +212,7 @@ gpiomon 3 19#监控第一组中3号控制器的引脚状态
 
 下载 wiringOP 的代码 [wiring-armbian](https://github.com/ArmSoM/wiring-armbian)
 
-- 测试 gpio readall 命令的输出如下
+- 测试 GPIO readall 命令的输出如下
 
 :::note
 以下为旧版 WiringOP 的 Sige7 示例输出，不能作为当前板卡的接线依据。其中 13/15 脚的旧映射不适用于当前 V1.1 原理图：13=GPIO3_C0（112），15=GPIO3_B7（111）。请以本产品引脚定义为准，并核对安装的 WiringOP 板型映射。其他 Sige 型号不要套用此示例编号。

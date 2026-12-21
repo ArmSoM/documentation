@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S Ohio RK3588S Documentation informatique à un seul service"
-description: "Le ArmSoM-Sige7s est alimenté par le Rockchip RK3588s, un processeur octacore phare de nouvelle génération 64-bit. Il dispose d'un riche éventail d'interfaces matérielles, couvrant les bus de communication couramment utilisés dans l'industrie intégrée, tels que I2C, SPI, UART et CAN. Pour le multimédia, le port micro HDMI prend en charge la sortie vidéo jusqu'à 8K sur 60fps. Son processeur octa-core, qui est monté jusqu'à 2.4GHz, répond aux besoins quotidiens de multitâche pour des applications telles que les serveurs et les passerelles. Le NPU intégré fournit 6 TOPS de puissance de calcul, améliorant considérablement les performances de différents algorithmes de modèles."
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s product overview]
+description: "Le ArmSoM-Sige7s est alimenté par le Rockchip RK3588S, un processeur octacore phare de nouvelle génération 64-bit. Il dispose d'un riche éventail d'interfaces matérielles, couvrant les bus de communication couramment utilisés dans l'industrie intégrée, tels que I2C, SPI, UART et CAN. Pour le multimédia, le port micro HDMI prend en charge la sortie vidéo jusqu'à 8K sur 60fps. Son processeur octa-core, qui est monté jusqu'à 2.4GHz, répond aux besoins quotidiens de multitâche pour des applications telles que les serveurs et les passerelles. Le NPU intégré fournit 6 TOPS de puissance de calcul, améliorant considérablement les performances de différents algorithmes de modèles."
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S product overview]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -45,7 +45,7 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
 
 ### Paramètres clés {#key-parameter}
 
-- **SoC**: Rockchip RK3588s
+- **SoC**: Rockchip RK3588S
 - **CPU**: 4x Cortex-A76 @ 2.4GHz + 4x Cortex-A55 @ 1.8GHz, 8nm
 - **GPU**: ARM Mali-G610 MP4 
 - **NPU**: Jusqu'à 6 TOPS (INT8), prend en charge le calcul mixte INT4/INT8/INT16
@@ -91,12 +91,12 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>Rockchip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s Quad-core Cortex-A76 @ 2.4GHz + Quad-core Cortex-A55 @ 1.8GHz, 8nm process</li></th>
+            <th><li>RK3588S Quad-core Cortex-A76 @ 2.4GHz + Quad-core Cortex-A55 @ 1.8GHz, 8nm process</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -104,7 +104,7 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS @ INT8 (noyaux NPU 3)</li><li>Supporte les opérations mixtes INT4 / INT8 / INT16</li><li>Supporte les cadres d'apprentissage profond : TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN, etc.</li></th>
+            <th><li>6 TOPS @ INT8 (noyaux NPU 3)</li><li>Supporte les opérations mixtes INT4 / INT8 / INT16</li><li>Supporte les cadres d'apprentissage profond : TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN, etc.</li></th>
         </tr>
          <tr>
             <th>VPU / Codec</th>
@@ -116,11 +116,11 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (configuration maximale jusqu'à 32GB) 64-bit LPDDR4 / LPDDR4x</li></th>
+            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (configuration maximale jusqu'à 32GB) 64-bit LPDDR4 / LPDDR4X</li></th>
         </tr>
         <tr>
             <th>Flash</th>
-            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>Prise en charge de l'extension de carte MicroSD</li></th>
+            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>Prise en charge de l'extension de carte microSD</li></th>
         </tr>
         <tr>
             <th>Réseautage</th>
@@ -174,11 +174,11 @@ Le SoC prend en charge jusqu'au décodage vidéo 8K et le codage vidéo 8K@30fps
 </table>
 </details>
 
-### Schéma de bloc RK3588s {#rk3588s-block-diagram}
+### Schéma de bloc RK3588S {#rk3588s-block-diagram}
 
 <details>
     <summary>
-        Schéma de bloc RK3588s
+        Schéma de bloc RK3588S
     </summary>
     <img
   src="/img/sige/rk3588s.png"
@@ -358,10 +358,10 @@ Obtenez les schémas Sige7s, DXF et autres fichiers matériels. `Cloud drive pat
 :::tip
  Historique des modifications de version V1.1 
 * VOL_IC: U27/U7/U6301 broche de changement de pièce;
-* USB:U15 fr o m TypeC1 change t o TypeC0; CN31 fr o m USB3. 0 changement t o USB2. 0;
-* 40PIN:add UART Pr ot ect; J 2&CN2&CN32 changement t o WF0. 8;
-* CAM:DEL R6352, CSI _1 I2C3 changement t o I2C4;
-* Module WIFI: AP6275S changement à AP6275P; 
+* USB:U15 from TypeC1 change to TypeC0; CN31 from USB3.0 changement to USB2.0;
+* 40PIN:add UART protection; J2, CN2, CN32 changement to WF0.8;
+* CAM:DEL R6352, CSI_1 I2C3 changement to I2C4;
+* Module Wi-Fi: AP6275S changement à AP6275P;
 :::
 
 <span id="doc-section-5" className="armsom-section-anchor" />
@@ -632,7 +632,7 @@ rtt min/avg/max/mdev = 155.723/156.571/157.717/0.699 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-ArmSoM-Sige7s est un module WiFi et une antenne embarqués, pas besoin d'un périphérique réseau externe ou d'une antenne externe.
+ArmSoM-Sige7s est un module Wi-Fi et une antenne embarqués, pas besoin d'un périphérique réseau externe ou d'une antenne externe.
 
 **L'image de la version du serveur se connecte au Wi-Fi via la commande**
 
@@ -641,7 +641,7 @@ ArmSoM-Sige7s est un module WiFi et une antenne embarqués, pas besoin d'un pér
  - Si le ArmSoM-Sige7s est connecté à un port série de débogage, vous pouvez utiliser un terminal série pour vous connecter au système Linux.
  - Si le ArmSoM-Sige7s est connecté à un moniteur HDMI, vous pouvez vous connecter au système Linux à travers le terminal affiché sur HDMI.
 
-2. Utilisez la commande nmcli dev wifi pour scanner les points d'accès Wi-Fi à proximité
+2. Utilisez la commande nmcli dev Wi-Fi pour scanner les points d'accès Wi-Fi à proximité
 
 ```bash
 # 1. Open the WIFI
@@ -705,7 +705,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**L'image de l'édition serveur se connecte par une interface graphique WIFI**
+**L'image de l'édition serveur se connecte par une interface graphique Wi-Fi**
 
 1. Il y a trois façons de se connecter à un système Linux
 - Si la carte de développement est connectée à un câble réseau, vous pouvez vous connecter au système Linux à distance via SSH. 
@@ -808,7 +808,7 @@ rtt min/avg/max/mdev = 160.909/171.260/193.269/13.133 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI Hotspot</h2>
+            <h2>Wi-Fi Hotspot</h2>
         </div>
     </div>
 </a>

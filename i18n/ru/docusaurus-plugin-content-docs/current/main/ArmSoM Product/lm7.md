@@ -58,7 +58,7 @@ import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 ### Ключевые параметры  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 четырехъядерный процессор Cortex-A76 @ 2.4GHz + четырехъядерный процессор Cortex-A55 @ 1.8GHz, 8нм техпроцесс  
 - **GPU**: ARM Mali-G610 MP4
 - **NPU**: Вычислительная мощность до 6 TOPS (INT8), поддерживает смешанные вычисления INT4/INT8/INT16.

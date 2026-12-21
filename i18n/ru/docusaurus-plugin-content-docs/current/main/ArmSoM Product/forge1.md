@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 | RK3506J Документация Совета по промышленному развитию"
 description: "В ArmSom-Forge1 используется высокопроизводительный встроенный чип промышленного класса Rockchip RK3506 следующего поколения, имеющий многоядерную гетерогенную конструкцию с тремя ядрами Cortex-A7 и одним ядром Cortex-M0 с основными частотами 1.5GHz и 200MHz соответственно. Этот чип широко используется в промышленном управлении, промышленной связи, взаимодействии человека и машины и других областях благодаря своей высокой интеграции, низкому энергопотреблению, высокой производительности в реальном времени и богатым ресурсам интерфейса."
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -76,7 +76,7 @@ Forge1​​ — это продукт промышленного уровня, 
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
+            <th>SoC</th>
             <th><li>РокЧип RK3506J</li></th>  
         </tr>  
         <tr>  
@@ -93,7 +93,7 @@ Forge1​​ — это продукт промышленного уровня, 
         </tr>  
         <tr>  
             <th>Хранение</th>  
-            <th><li>512MB NAND</li><li>Поддержка расширения карты MicroSD</li></th>  
+            <th><li>512MB NAND</li><li>Поддержка расширения карты microSD</li></th>
         </tr>  
         <tr>  
             <th>сеть</th>  

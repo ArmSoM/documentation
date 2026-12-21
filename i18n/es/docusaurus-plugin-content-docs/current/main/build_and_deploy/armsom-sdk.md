@@ -23,7 +23,7 @@ Para crear una imagen microSD, ejecuta `./build.sh lunch` e introduce el número
 # 2. Configuración del entorno de desarrollo del SDK {#2-sdk-development-environment-setup}
 La descripción del entorno de desarrollo es la siguiente:
 ArmSom-SDK está desarrollado y probado en base al sistema Ubuntu. Durante el proceso de desarrollo, se utiliza principalmente Ubuntu 22.04. Se recomienda que los usuarios utilicen Ubuntu 20.04 o Ubuntu 22.04.
-El sistema de la PC está predeterminado en Windows 11, y cuando se utilizan las herramientas de actualización de RockChip, se requiere el sistema Windows.
+El sistema de la PC está predeterminado en Windows 11, y cuando se utilizan las herramientas de actualización de Rockchip, se requiere el sistema Windows.
 Configuración de hardware recomendada: sistema de 64 bits, espacio en el disco duro mayor que 80GB. Si realiza varias compilaciones, se necesitará más espacio en el disco duro.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 Instalar paquetes de software dependientes del SDK</a><a href="#doc-section-2">2.2 Instalar repositorio</a><a href="#doc-section-3">2.3 Configuración de Git</a><a href="#doc-section-4">2.4 Cambiar a Python 3</a><a href="#doc-section-5">4.1 Actualizar todo el SDK usando el repositorio</a><a href="#doc-section-6">4.2 Actualizar repositorios de código fuente individuales usando Git</a></nav>
@@ -204,7 +204,7 @@ El sistema de configuración del kernel Linux consta de tres partes:
 
 - Archivos de configuración: proporcionan a los usuarios opciones de configuración. Por ejemplo, los archivos Kconfig definen elementos de configuración. Durante la compilación, el archivo arch/arm64/configs/armsom_linux_rk3588_defconfig se utiliza para asignar valores a estos elementos de configuración.
 
-- Herramientas de configuración: incluye el intérprete de comandos de configuración y la interfaz de usuario de configuración (Linux proporciona interfaces de configuración de usuario basadas en la interfaz de caracteres, la interfaz gráfica de Ncurses y la interfaz gráfica de Xwindows, correspondientes a make config, make menuconfig y make xconfig respectivamente).
+- Herramientas de configuración: incluye el intérprete de comandos de configuración y la interfaz de usuario de configuración (Linux proporciona interfaces de configuración de usuario basadas en la interfaz de caracteres, la interfaz gráfica de Ncurses y la interfaz gráfica de X Window System, correspondientes a make config, make menuconfig y make xconfig respectivamente).
 
 Para personalizar el archivo de configuración, puede modificar la definición de RK_KERNEL_DEFCONFIG en el archivo correspondiente en dispositivo/rockchip/rk3588/ en la placa.
 ```

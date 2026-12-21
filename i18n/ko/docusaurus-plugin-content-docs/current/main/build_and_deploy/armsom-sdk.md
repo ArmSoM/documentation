@@ -23,7 +23,7 @@ microSD 이미지를 만들려면 `./build.sh lunch`를 실행하세요. Forge1�
 # 2. SDK 개발 환경 설정 {#2-sdk-development-environment-setup}
 개발 환경 설명은 다음과 같습니다.
 ArmSom-SDK는 Ubuntu 시스템을 기반으로 개발 및 테스트되었습니다. 개발 과정에서는 Ubuntu 22.04를 주로 사용합니다. 사용자는 Ubuntu 20.04 또는 Ubuntu 22.04를 사용하는 것이 좋습니다.
-PC 시스템은 Windows 11가 기본으로 설정되어 있으며, RockChip의 플래싱 툴을 사용할 경우에는 Windows 시스템이 필요합니다.
+PC 시스템은 Windows 11가 기본으로 설정되어 있으며, Rockchip의 플래싱 툴을 사용할 경우에는 Windows 시스템이 필요합니다.
 권장 하드웨어 구성: 64비트 시스템, 80GB보다 큰 하드 디스크 공간. 여러 빌드를 수행하는 경우 더 큰 하드 디스크 공간이 필요합니다.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 SDK 종속 소프트웨어 패키지 설치</a><a href="#doc-section-2">2.2 저장소 설치</a><a href="#doc-section-3">2.3 Git 구성</a><a href="#doc-section-4">2.4 Python으로 전환 3</a><a href="#doc-section-5">4.1 repo를 사용하여 전체 SDK 업데이트</a><a href="#doc-section-6">4.2 Git을 사용하여 개별 소스 코드 저장소 업데이트</a></nav>
@@ -204,7 +204,7 @@ Linux 커널 구성 시스템은 세 부분으로 구성됩니다.
 
 - 구성 파일: 사용자에게 구성 옵션을 제공합니다. 예를 들어 Kconfig 파일은 구성 항목을 정의합니다. 컴파일하는 동안 arch/arm64/configs/armsom_linux_rk3588_defconfig 파일은 이러한 구성 항목에 값을 할당하는 데 사용됩니다.
 
-- 구성 도구: 구성 명령 해석기 및 구성 사용자 인터페이스를 포함합니다(Linux는 각각 make config, make menuconfig 및 make xconfig에 해당하는 문자 인터페이스, Ncurses 그래픽 인터페이스 및 Xwindows 그래픽 인터페이스를 기반으로 하는 사용자 구성 인터페이스를 제공합니다).
+- 구성 도구: 구성 명령 해석기 및 구성 사용자 인터페이스를 포함합니다(Linux는 각각 make config, make menuconfig 및 make xconfig에 해당하는 문자 인터페이스, Ncurses 그래픽 인터페이스 및 X Window System 그래픽 인터페이스를 기반으로 하는 사용자 구성 인터페이스를 제공합니다).
 
 구성 파일을 사용자 정의하려면 보드의 device/rockchip/rk3588/에서 해당 파일의 RK_KERNEL_DEFCONFIG 정의를 수정하면 됩니다.
 ```

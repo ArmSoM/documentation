@@ -54,7 +54,7 @@ With the powerful ecosystem and variety of extension modules, ArmSoM can help us
 
 ### Key Parameters 
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 quad-core Cortex-A76 @ 2.4GHz + quad-core Cortex-A55 @ 1.8GHz, 8nm process  
 - **GPU**: ARM Mali-G610 MP4
 - **NPU**: Computing power up to 6 TOPS (INT8), supports INT4/INT8/INT16 mixed computing
@@ -239,7 +239,7 @@ The interface information on this page was checked against the internal ArmSoM-L
             <th rowspan="3">Audio interface</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 lanes I2S0/I2S1：Support TX and RX，Audio resolution 16-32 bit, sampling rate up to 192KHz</li><li>2 lanes I2S2/I2S3：Support TX and RX，Audio resolution 16-32 bit, sampling rate up to 192KHz </li></th>
+            <th colspan="2"><li>8 lanes I2S0/I2S1：Support TX and RX，Audio resolution 16-32 bit, sampling rate up to 192kHz</li><li>2 lanes I2S2/I2S3：Support TX and RX，Audio resolution 16-32 bit, sampling rate up to 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -249,7 +249,7 @@ The interface information on this page was checked against the internal ArmSoM-L
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>Up to 8 channels, audio resolution 16-24 bit, sampling rate up to 192KHz</li><li>Support PDM master receive mode</li></th>
+            <th colspan="2"><li>Up to 8 channels, audio resolution 16-24 bit, sampling rate up to 192kHz</li><li>Support PDM master receive mode</li></th>
         </tr>
         <tr>
             <th>Network port</th>

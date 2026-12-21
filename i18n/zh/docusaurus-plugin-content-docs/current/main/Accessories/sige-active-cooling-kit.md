@@ -187,9 +187,9 @@ Sige1/3/5/7 款配用 3505S 鼓风机。
 
 | **Sleeve Bearing** | **Test Temperature** | **Test Time (hours)** |
 |--------------------|-----------------------|------------------------|
-| Hydraumatic        | 25°C                  | 33,000                 |
-| Hydraumatic        | 40°C                  | 25,000                 |
-| Hydraumatic        | 60°C                  | 20,000                 |
+| Hydraulic        | 25°C                  | 33,000                 |
+| Hydraulic        | 40°C                  | 25,000                 |
+| Hydraulic        | 60°C                  | 20,000                 |
 
 #### 3.2.3 风扇静压和气流曲线 {#风扇静压和气流曲线}
 

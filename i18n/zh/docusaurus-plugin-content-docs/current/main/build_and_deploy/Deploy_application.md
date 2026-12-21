@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. Systemd服务
-我们经常有这样的需求，自己写好一个应用，想要它实现开机自启动的功能， 那么我们可以通过创建一个Systemd服务来实现,下面我以创建一个简单的hello.service服务为例子，
+我们经常有这样的需求，自己写好一个应用，想要它实现开机自启动的功能， 那么我们可以通过创建一个Systemd服务来实现,下面我以创建一个简单的hello-armsom.service服务为例子，
 教大家在ArmSoM板卡创建自己的Systemd服务。
 
 <nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">1.1 编写脚本</a><a href="#doc-section-2">1.2 创建配置文件</a><a href="#doc-section-3">1.3 使能hello-armsom.service</a><a href="#doc-section-4">2.1 deb包的组成结构</a><a href="#doc-section-5">2.2 构建deb包</a><a href="#doc-section-6">2.3 修改deb包</a></nav>
@@ -25,7 +25,7 @@ do
     sleep 1
 done
 ```
-该脚本实现的功能是每隔1秒就打印“Hello,ArmSoM!”字符串打印三次到/tmp/hello.log文件中。
+脚本每秒向 `/tmp/hello.log` 追加一次 `hello,armsom!`，共写入三次。
 
 给脚本添加执行权限：
 ```
@@ -35,7 +35,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 创建配置文件
-在/etc/systemd/system/目录下创建一个hello-armsom.service配置文件：
+创建服务文件 `/etc/systemd/system/hello-armsom.service`。
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -51,17 +51,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-其中ExecStart字段定义了hello-armsom.service服务的自启动脚本为/opt/hello.sh， 当我们使能了hello.service开机自启功能，在开机后便会执行/opt/hello.sh
+`ExecStart` 指定 systemd 在 `hello-armsom.service` 启动时执行 `/opt/hello.sh`。
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 使能hello-armsom.service
-输入命令“sudo systemctl list-unit-files –type=service | grep hello” 查看hello.service是否被添加到了服务列表
+运行以下命令，检查 systemd 是否已列出 `hello-armsom.service`。
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-可以看到hello.service处于disable状态，如果你输入上面命令后没有任何显示， 那你创建的服务就有问题，需要仔细排查。
+示例中 `hello-armsom.service` 的状态为 `disabled`。如果未列出该服务，请检查文件名和保存位置。
 重新加载 systemd 并启用服务：
 ```
 # 重新加载systemd配置
@@ -80,7 +80,7 @@ sudo systemctl status hello-armsom.service
 sudo journalctl -u hello-armsom.service -f
 ```
 
-输入上面命令即可看到hello.service处于运行状态
+输入上面命令即可看到hello-armsom.service处于运行状态
 ```
 armsom@armsom:~$ sudo systemctl status hello-armsom.service
 ○ hello-armsom.service - Hello Armsom Service
@@ -98,7 +98,7 @@ hello,armsom!
 ```
 
 # 2.安装deb包
-deb包是在linux系统下的一种安装包，有时我们在网上下载的Linux软件安装包也会以deb包的形式出现， 由于它是基于tar包的，所以同样会记录着文件的权限信息（读、写、可执行）、所有者、用户组等。
+deb包是在Linux系统下的一种安装包，有时我们在网上下载的Linux软件安装包也会以deb包的形式出现， 由于它是基于tar包的，所以同样会记录着文件的权限信息（读、写、可执行）、所有者、用户组等。
 使用命令：`dpkg -l` 来查看系统以及安装了哪些deb包。
 
 <span id="doc-section-4" className="armsom-section-anchor" />
@@ -106,9 +106,9 @@ deb包是在linux系统下的一种安装包，有时我们在网上下载的Lin
 ## 2.1 deb包的组成结构
 deb包一般分成两部分：
 
-1. 安装的内容，这部分类似linux的根目录，表示需要将软件安装到linux系统上的文件目录。
+1. 安装的内容，这部分类似Linux的根目录，表示需要将软件安装到Linux系统上的文件目录。
 
-2. 控制信息（放在DEBIAN目录下），通常DEBIAN目录下有如下几个文件。
+2. 控制信息（放在Debian目录下），通常Debian目录下有如下几个文件。
 
 - changelog: 文件记录了deb包的作者、版本以及最后一次更新日期等信息；
 
@@ -146,7 +146,7 @@ armsom-service/
 
 6 directories, 5 files
 ```
-DEBIAN/control文件内容如下所示:
+Debian/control文件内容如下所示:
 ```
 Package: armsom-service
 Version: 1.0.0-1

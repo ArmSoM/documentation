@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J Industrial Compute Module Documentation"
 image: /img/armsom-social-card.png
 description: ArmSoM-CM1 is an industrial-grade product featuring the RK3506J tri-core Cortex-A7 application processor. It operates within a temperature range of -40°C to 85°C and is specifically designed for industrial gateways, HMIs, PLCs, handheld POS systems, and home appliance display control applications.
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -26,7 +26,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ArmSoM-CM1 is a computer-on-module (COM) based on the Rockchip RK3506J (tri-core Cortex-A7 + single-core Cortex-M0). It features a rich set of peripheral interfaces such as SAI, USB2 OTG, RMII, and CAN. This module meets minimum system requirements and includes an onboard Type-C power & programming port, MIPI DSI display interface, and an SD card expansion slot.
 
-The ArmSoM-CM1 Kit consists of the CM1 module paired with the CM1-IO carrier board, offering even richer peripheral resources: dual 10/100 Ethernet ports, dual USB2.0 Host ports, onboard WiFi, MIPI DSI display interface, headphone jack, microphone input, and 72 GPIOs routed from the core module.
+The ArmSoM-CM1 Kit consists of the CM1 module paired with the CM1-IO carrier board, offering even richer peripheral resources: dual 10/100 Ethernet ports, dual USB2.0 Host ports, onboard Wi-Fi, MIPI DSI display interface, headphone jack, microphone input, and 72 GPIOs routed from the core module.
 
 <figure className="armsom-doc-figure"><a href="/img/cm/armsom-cm1.jpg" target="_blank" rel="noopener noreferrer"><img src="/img/cm/armsom-cm1.jpg" alt="CM1 module and development kit" loading="lazy" /></a><figcaption>CM1 module and development kit · Click to view image</figcaption></figure>
 
@@ -72,7 +72,7 @@ The RK3506J finds wide application across various fields, including industrial c
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>RockChip RK3506j</li></td>
+            <td><li>Rockchip RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 Tri-core Cortex-A7 Processor & single-core Cortex-M0</li></td>
         </tr>
@@ -84,7 +84,7 @@ The RK3506J finds wide application across various fields, including industrial c
         </tr>
         <tr >
             <th scope="row">Storage</th>
-            <td><li>256/512MB NAND Flash</li><li>Supports MicroSD Card Expansion</li></td>
+            <td><li>256/512MB NAND Flash</li><li>Supports microSD Card Expansion</li></td>
             <th scope="row">Video Output</th>
             <td><li>1 x MIPI DSI (2Lane, 1.5Gbps)</li></td>
         </tr>
@@ -92,7 +92,7 @@ The RK3506J finds wide application across various fields, including industrial c
             <th scope="row">40-PIN & 44-PIN</th>
             <td><li>Exposes all remaining functions of the RK3506J chip</li></td>
             <th scope="row">Buttons</th>
-            <td><li>1x Maskrom Key (for entering maskrom programming mode)</li></td>
+            <td><li>1x Maskrom Key (for entering Maskrom programming mode)</li></td>
         </tr>
         <tr>
             <th scope="row">Power Supply</th>
@@ -161,10 +161,10 @@ The RK3506J finds wide application across various fields, including industrial c
     </tbody>
 </table>
 
-### RK3506j Block Diagram
+### RK3506J Block Diagram
 <details>
     <summary>
-      RK3506j Block Diagram
+      RK3506J Block Diagram
     </summary>
         <img
   src="/img/forge/rk3506j.png"

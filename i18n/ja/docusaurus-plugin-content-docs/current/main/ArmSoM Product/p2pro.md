@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 オーディオおよび IoT 開発ボードのドキュメント"
 description: "ArmSoM-P2pro は、Rockchip RK3308B-S を搭載しており、64 ビット クアッドコア ARM Cortex-A35 プロセッサー、USB、イーサネット、Bluetooth、ワイヤレス接続、音声検出エンジンが搭載されています。豊富なオーディオ インターフェイス ( MIC/PDM/SPDIF/I2S)、RK3308 は、IoT および音声アプリケーションに最適な製品です。" 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2プロ"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -39,12 +39,12 @@ ArmSoM-P2pro は、Rockchip RK3308B-S を搭載しており、64 ビット ク�
 - **CPU**: クアッドコア ARM Cortex-A35@ 1.2GHz、28nm
 - **RAM**: 512MB DDR3
 - **フラッシュ**: 8GB eMMC、オプション
-- **WiFi&Bluetooth**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
+- **Wi-Fi&Bluetooth**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
 - **動作電圧**: 広範囲入力電圧、5V (電圧許容差 ±5%)  
 - **動作温度**: 0°C ~ 70°C
 - **オペレーティングシステム**: 
   - **Rockchip によって正式にサポートされています**: Debian11、Buildroot
-  - **サードパーティのサポート**: istoreos (openwrt)
+  - **サードパーティのサポート**: istoreos (OpenWrt)
 - **重量**: 42g
 - **サイズ**: 52.5mm × 65mm 
 
@@ -91,7 +91,7 @@ P2pro の PoE モジュールと eMMC モジュールはオプションのアク
 |          SoC          |                      ロックチップ RK3308B-S                      |
 |          CPU          |               クアッドコアARM Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB、DDR3                       |
-|         フラッシュ         |      8GB、eMMC はオプションです。 MicroSDカードの拡張をサポート      |
+|         フラッシュ         |      8GB、eMMC はオプションです。 microSDカードの拡張をサポート      |
 |      ネットワーキング       | 1x 100Mbit/s イーサネット (PoE オプション)、802.11 a/b/g/n/ac および BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0、1x USB Type-C                   |
 |      オーディオ入力      |        8x MIC(40PIN ヘッダー)、1x PDM/I2S(40PIN ヘッダー)         |
@@ -193,7 +193,7 @@ ArmSoM チームは、公式オペレーティング システムとして Debia
 
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
-|開く | **P2pro 用 Openwrt :** <br/>Openwrt は、強力なネットワーク コンポーネントと拡張性を備えた、高度にモジュール化された自動化された組み込み Linux システムです。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|開く | **P2pro 用 OpenWrt :** <br/>OpenWrt は、強力なネットワーク コンポーネントと拡張性を備えた、高度にモジュール化された自動化された組み込み Linux システムです。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### ハードウェアリソース {#hardware-resources}
 

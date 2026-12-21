@@ -185,9 +185,9 @@ After continuous operation at a specified constant temperature, the average life
 
 | **Sleeve Bearing** | **Test Temperature** | **Test Time (hours)** |
 |--------------------|-----------------------|------------------------|
-| Hydraumatic        | 25°C                  | 33,000                 |
-| Hydraumatic        | 40°C                  | 25,000                 |
-| Hydraumatic        | 60°C                  | 20,000                 |
+| Hydraulic        | 25°C                  | 33,000                 |
+| Hydraulic        | 40°C                  | 25,000                 |
+| Hydraulic        | 60°C                  | 20,000                 |
 
 #### 3.2.3 Fan Static Pressure and Airflow Curves {#fan-static-pressure-and-airflow-curves}
 

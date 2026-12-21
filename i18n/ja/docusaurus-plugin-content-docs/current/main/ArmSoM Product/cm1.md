@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J 産業用コンピューティングモジュールのドキュメント"
 image: /img/armsom-social-card.png
 description: "ArmSoM-CM1 は、RK3506J トリコア Cortex-A7 アプリケーション プロセッサを搭載した産業グレードの製品です。 -40°C ～ 85°C の温度範囲内で動作し、産業用ゲートウェイ、HMI、PLC、ハンドヘルド POS システム、家電ディスプレイ制御アプリケーション向けに特別に設計されています。"
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -28,7 +28,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ArmSoM ～ CM1 は、Rockchip RK3506J (トライコア Cortex-A7 + シングルコア Cortex-M0) に基づくコンピューター オン モジュール (COM) です。 SAI、USB2 OTG、RMII、CAN などの豊富な周辺インターフェイスを備えています。このモジュールは最小システム要件を満たしており、オンボード Type-C 電源およびプログラミング ポート、MIPI DSI ディスプレイ インターフェイス、SD カード拡張スロットが含まれています。
 
-ArmSoM-CM1 キットは、CM1-IO キャリアボードとペアになったCM1 モジュールで構成され、さらに豊富な周辺リソースを提供します: デュアル10/100 イーサネットポート、デュアル USB2.0 ホストポート、オンボード WiFi、MIPI DSI ディスプレイ インターフェイス、ヘッドフォン ジャック、マイク入力、およびコア モジュールから配線された 72 GPIOs。
+ArmSoM-CM1 キットは、CM1-IO キャリアボードとペアになったCM1 モジュールで構成され、さらに豊富な周辺リソースを提供します: デュアル10/100 イーサネットポート、デュアル USB2.0 ホストポート、オンボード Wi-Fi、MIPI DSI ディスプレイ インターフェイス、ヘッドフォン ジャック、マイク入力、およびコア モジュールから配線された 72 GPIOs。
 
 <figure className="armsom-doc-figure"><a href="/img/cm/armsom-cm1.jpg" target="_blank" rel="noopener noreferrer"><img src="/img/cm/armsom-cm1.jpg" alt="CM1 module and development kit" loading="lazy" /></a><figcaption>CM1 モジュールと開発キット · クリックして画像を表示</figcaption></figure>
 
@@ -74,7 +74,7 @@ RK3506J は、産業用制御、スマート アプライアンスのディス�
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>ロックチップ RK3506j</li></td>
+            <td><li>ロックチップ RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 トライコア Cortex-A7 プロセッサー & シングルコア Cortex-M0</li></td>
         </tr>
@@ -86,7 +86,7 @@ RK3506J は、産業用制御、スマート アプライアンスのディス�
         </tr>
         <tr >
             <th scope="row">ストレージ</th>
-            <td><li>256/512MB NAND フラッシュ</li><li>MicroSDカード拡張をサポート</li></td>
+            <td><li>256/512MB NAND フラッシュ</li><li>microSDカード拡張をサポート</li></td>
             <th scope="row">ビデオ出力</th>
             <td><li>1 x MIPI DSI (2レーン、1.5Gbps)</li></td>
         </tr>
@@ -163,10 +163,10 @@ RK3506J は、産業用制御、スマート アプライアンスのディス�
     </tbody>
 </table>
 
-### RK3506j ブロック図 {#rk3506j-block-diagram}
+### RK3506J ブロック図 {#rk3506j-block-diagram}
 <details>
     <summary>
-      RK3506j ブロック図
+      RK3506J ブロック図
     </summary>
         <img
   src="/img/forge/rk3506j.png"
@@ -272,7 +272,7 @@ ArmSoM チームは、公式 CM1 オペレーティング システムの基盤�
 
 | ロゴ | 説明 | ダウンロード|
 |:--------: | :---------: | :--------: |
-|ビルドルート | **CM1 の buildroot:** <br/> Linux カーネル 6.1、RT スレッド 4.1 をサポート、 <br/> ベアメタルプログラムのサポート、マルチコアヘテロジニアスAMPのサポート、 <br/> Preempt-RT/Xenomai リアルタイム パッチ、 <br/> 軽量 UI フレームワーク LVGL。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|ビルドルート | **CM1 の Buildroot:** <br/> Linux カーネル 6.1、RT スレッド 4.1 をサポート、 <br/> ベアメタルプログラムのサポート、マルチコアヘテロジニアスAMPのサポート、 <br/> Preempt-RT/Xenomai リアルタイム パッチ、 <br/> 軽量 UI フレームワーク LVGL。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 
 ### ハードウェアリソース {#hardware-resources}
 

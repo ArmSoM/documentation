@@ -29,7 +29,7 @@ MIPI-CSI 接口主要由以下组件组成：
 
 ArmSoM 产品带MIPI-CSI的都支持适配了 [ArmSoM camera-module1](./armsom-camera-module1)模组
 
-ArmSoM 产品的mipi csi接口的1脚对摄像头模组的1脚
+ArmSoM 产品的MIPI csi接口的1脚对摄像头模组的1脚
 
 ![cm5-camera](/img/general-tutorial/interface-usage/cm5-camera.png)
 
@@ -40,7 +40,7 @@ ArmSoM 产品的mipi csi接口的1脚对摄像头模组的1脚
 
 MIPI-CSI 接口在默认情况是关闭状态的，需要使能才能使用
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 MIPI-CSI 设备树插件。
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 MIPI-CSI 设备树插件。
 
 如果你希望检查或启用 MIPI-CSI 相关设备树插件，可以按照以下步骤操作：
 
@@ -109,9 +109,9 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 
 
-- rk3588支持2个isp硬件，每个isp设备可虚拟出多个虚拟节点，软件上通过回读的方式，依次从ddr读取每一路的图像数据进isp处理。对于多摄方案，建议将数据流平均分配到两个isp上。
+- rk3588支持2个isp硬件，每个isp设备可虚拟出多个虚拟节点，软件上通过回读的方式，依次从DDR读取每一路的图像数据进isp处理。对于多摄方案，建议将数据流平均分配到两个isp上。
 
-- 回读：指数据经过vicap采集到ddr，应用获取到数据后，将buffer地址推送给isp，isp再从ddr获取图像数据。
+- 回读：指数据经过vicap采集到DDR，应用获取到数据后，将buffer地址推送给isp，isp再从DDR获取图像数据。
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 11.3 RK3588 的camera通路:
@@ -141,7 +141,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 	
 - 对应节点：imx415 ---> <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 	
-- 链接关系：sensor---> csi2 dphy---->mipi csi host--->vicap
+- 链接关系：sensor---> csi2 dphy---->MIPI csi host--->vicap
 	
 - 实线链路解析： Camera sensor ---> dphy ---> 通过mipi_csi2模块解析mipi协议---> vicap <font color="red" size="3">( rkcif节点代表vicap )</font>
 	
@@ -155,7 +155,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 ## 11.5 查看摄像头信息
 
-### 11.5.1 查看Camera是否挂载到i2c总线下
+### 11.5.1 查看Camera是否挂载到I2C总线下
 
 ```bash
 root@armsom:/# i2cdetect -y 5
@@ -183,7 +183,7 @@ armsom@armsom:~$ grep ov13850 /sys/class/video4linux/v*/name
 /sys/class/video4linux/v4l-subdev2/name:m00_b_ov13850 5-0010
 ```
 
-查找Camera对应的vedio节点：
+查找Camera对应的video节点：
 ```bash
 armsom@armsom:~$ grep "" /sys/class/video4linux/v*/name | grep mainpath
 /sys/class/video4linux/video22/name:rkisp_mainpath
@@ -391,7 +391,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 ```
 
 ## 11.7 Camera应用程序开发
-客户可以根据自己的需求进行Camera相关的应用程序开发，如下是使用QT开发的双摄同显应用程序：
+客户可以根据自己的需求进行Camera相关的应用程序开发，如下是使用Qt开发的双摄同显应用程序：
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

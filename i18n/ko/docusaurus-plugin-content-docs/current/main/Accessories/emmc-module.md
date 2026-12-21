@@ -98,6 +98,6 @@ df -h /
 
 ArmSoM 타오바오 공식 매장: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-선택 **EMMC模块（64GB）** 제품 페이지에서. 보드 키트의 경우 모듈을 별도로 주문하기 전에 내용물을 확인하십시오.
+선택 **eMMC模块（64GB）** 제품 페이지에서. 보드 키트의 경우 모듈을 별도로 주문하기 전에 내용물을 확인하십시오.
 
 OEM/ODM 및 대량 문의: [sales@armsom.org](mailto:sales@armsom.org)

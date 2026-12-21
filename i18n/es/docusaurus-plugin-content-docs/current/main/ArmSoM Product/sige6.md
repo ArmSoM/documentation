@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Documentación de la computadora de placa única Allwinner A733"
 description: "ArmSoM-Sige6 funciona con el procesador octa-core Allwinner A733, que presenta una arquitectura de alto rendimiento con Arm Cortex-A76 de doble núcleo y Arm Cortex-A55 de hexa-core. Construido sobre un proceso de 12nm con una frecuencia máxima de 2.0GHz, integra una NPU 3 TOPS y una GPU Imagination BXM-4-64 MC1, lo que proporciona potentes capacidades de procesamiento multimedia e IA."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -113,7 +113,7 @@ Sige6 Especificaciones de hardware
 </tr>
 <tr >
 <th>destello</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (Opcional)<li>Admite expansión de tarjeta MicroSD</li><li>M.2 Conector M-KEY: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (Opcional)<li>Admite expansión de tarjeta microSD</li><li>M.2 Conector M-KEY: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -496,7 +496,7 @@ armsom@armsom:~$ ./build.sh pack
 ```
 Ruta de generación de firmware: ~/T527_AIOT_V1.4.8/out/a733_linux_armsom_sige6_uart0.img
 #### Cómo compilar una partición específica por sí sola {#how-to-compile-a-specific-partition-on-its-own}
-1.Compilar U-boot
+1.Compilar U-Boot
 ```bash
 armsom@armsom:~$ ./build.sh bootloader
 ```
@@ -662,7 +662,7 @@ Conecte la alimentación al puerto etiquetado "PWR IN" y asegúrese de utilizar 
 | PhoenixUSBpro | ventanas |  Herramienta de actualización de producción en masa, admite USB programación de uno a ocho |
 
 #### 2.2 Método de grabación {#22-burning-method}
-Hay dos formas de flashear: usar un cable USB para flashear a eMMC o usar un lector de tarjetas para flashear a MicroSD. Puedes elegir cualquiera de los dos.
+Hay dos formas de flashear: usar un cable USB para flashear a eMMC o usar un lector de tarjetas para flashear a microSD. Puedes elegir cualquiera de los dos.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 Grabar la imagen en eMMC por USB {#221-burning-to-emmc-via-usb-cable}
@@ -805,16 +805,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-Todos los productos de la serie ArmSoM-Sige son módulos WIFI integrados, no requieren puertos de red externos y utilizan[antenas estándar 4 de generación](https://www.armsom.org/product-page/sige7-metal-shell)
+Todos los productos de la serie ArmSoM-Sige son módulos Wi-Fi integrados, no requieren puertos de red externos y utilizan[antenas estándar 4 de generación](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**El espejo de la versión del servidor se conecta a WiFi mediante un comando**
+**El espejo de la versión del servidor se conecta a Wi-Fi mediante un comando**
 
 1. Primero, inicie sesión en el sistema Linux. Hay tres maneras de hacer esto.
  - Si ArmSoM-SigeX está conectado a un cable de red, puede iniciar sesión remotamente en el sistema Linux a través de SSH
  - Si ArmSoM-SigeX está conectado al puerto serie de depuración, puede iniciar sesión en el sistema Linux utilizando el puerto del terminal serie
  - Si conecta ArmSoM-SigeX a un monitor HDMI, puede iniciar sesión en Linux a través del terminal de visualización HDMI Sistema
 
-2. Utilice el comando nmcli dev wifi para escanear puntos de acceso WIFI cercanos
+2. Utilice el comando nmcli dev Wi-Fi para escanear puntos de acceso Wi-Fi cercanos
 
 ```bash
 # 1. Open the WIFI
@@ -830,17 +830,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. Utilice el comando nmcli para conectarse al WIFI escaneado
+3. Utilice el comando nmcli para conectarse al Wi-Fi escaneado
 
-- wifi_name Cambia el nombre del punto de acceso WiFi al que deseas conectarte
-- wifi_passwd Cambie la contraseña del punto de acceso WiFi al que desea conectarse
+- wifi_name Cambia el nombre del punto de acceso Wi-Fi al que deseas conectarte
+- wifi_passwd Cambie la contraseña del punto de acceso Wi-Fi al que desea conectarse
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. Puede ver la dirección IP de WiFi usando el comando ip addr show wlan0
+4. Puede ver la dirección IP de Wi-Fi usando el comando ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -854,7 +854,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. El comando ping puede probar la conectividad de la red WiFi y puede interrumpir el comando ping presionando el acceso directo Ctrl+C.
+5. El comando ping puede probar la conectividad de la red Wi-Fi y puede interrumpir el comando ping presionando el acceso directo Ctrl+C.
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -868,14 +868,14 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.Después de usar WiFi, si desea desconectarse, puede ejecutar el siguiente comando, donde wifi_name es el nombre del WiFi al que se conectó
+6.Después de usar Wi-Fi, si desea desconectarse, puede ejecutar el siguiente comando, donde wifi_name es el nombre del Wi-Fi al que se conectó
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**El espejo de la versión del servidor se conecta gráficamente a WiFi**
+**El espejo de la versión del servidor se conecta gráficamente a Wi-Fi**
 
 1. Hay tres formas de iniciar sesión en el sistema Linux
 - Si la placa de desarrollo está conectada a un cable de red, puede iniciar sesión de forma remota en el sistema Linux a través de SSH
@@ -900,14 +900,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">conexión-wifi-nmcli</div>
 
 
-4. Seleccione el punto de acceso WiFi al que desea conectarse e ingrese la contraseña. Después de una conexión WIFI exitosa, aparecerá un "*" antes del nombre del WIFI conectado.
+4. Seleccione el punto de acceso Wi-Fi al que desea conectarse e ingrese la contraseña. Después de una conexión Wi-Fi exitosa, aparecerá un "*" antes del nombre del Wi-Fi conectado.
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-éxito</div>
 
 
-5. Puede ver la dirección IP de WiFi usando el comando ip addr show wlan0
+5. Puede ver la dirección IP de Wi-Fi usando el comando ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -921,7 +921,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. El comando ping puede probar la conectividad de la red WiFi y puede interrumpir el comando ping presionando el acceso directo Ctrl+C.
+6. El comando ping puede probar la conectividad de la red Wi-Fi y puede interrumpir el comando ping presionando el acceso directo Ctrl+C.
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -938,8 +938,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **Métodos de prueba para imágenes de imágenes de escritorio.**
 
-1. Haga clic en el icono de configuración de red [Seleccionar red] en la parte superior derecha del escritorio. Al probar WIFI, no lo conecte a un cable de red.
-2. Después de conectarse a WiFi, puede abrir un navegador para verificar si puede acceder a Internet
+1. Haga clic en el icono de configuración de red [Seleccionar red] en la parte superior derecha del escritorio. Al probar Wi-Fi, no lo conecte a un cable de red.
+2. Después de conectarse a Wi-Fi, puede abrir un navegador para verificar si puede acceder a Internet
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 
@@ -975,7 +975,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Punto de acceso WIFI</h2>
+            <h2>Punto de acceso Wi-Fi</h2>
         </div>
     </div>
 </a>

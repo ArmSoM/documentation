@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 Dokumentation des Audio- und IoT-Entwicklungsboards"
 description: "Der ArmSoM-P2pro wird vom Rockchip RK3308B-S angetrieben, der mit einem 64-Bit-Quad-Core-ARM-Cortex-A35-Prozessor, USB, Ethernet, Bluetooth, drahtloser Konnektivität und einer Spracherkennungs-Engine ausgestattet ist. Mit umfangreichen Audioschnittstellen (wie z MIC/PDM/SPDIF/I2S),RK3308 ist das ideale Produkt für IoT- und Sprachanwendungen." 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -44,7 +44,7 @@ Der ArmSoM-P2pro wird vom Rockchip RK3308B-S angetrieben, der mit einem 64-Bit-Q
 - **Betriebstemperatur**: 0°C ~ 70°C
 - **Betriebssystem**: 
   - **Offiziell unterstützt von Rockchip**: Debian11, Buildroot
-  - **Unterstützung durch Dritte**: istoreos (openwrt)
+  - **Unterstützung durch Dritte**: istoreos (OpenWrt)
 - **Gewicht**: 42g
 - **Größe**: 52.5mm × 65mm 
 
@@ -88,7 +88,7 @@ Das PoE-Modul und das eMMC-Modul von P2pro sind optionales Zubehör.
 
 |         Modell         |                        ArmSoM-p2 pro                         |
 | :-------------------: | :----------------------------------------------------------: |
-|          SoC          |                      RockChip RK3308B-S                      |
+|          SoC          |                      Rockchip RK3308B-S                      |
 |          CPU          |               Quad-Core-ARM Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
 |         Blitz         |      8GB, eMMC optional. Unterstützt die Erweiterung der MicroSD-Karte      |
@@ -193,7 +193,7 @@ Adresse der Netzwerkfestplatte:
 
 | Logo  | Beschreibung  | Herunterladen|
 |:--------: | :---------: | :--------:  | 
-|Openwrt | **Openwrt für P2pro:** <br/>Openwrt ist ein hochmodulares und automatisiertes eingebettetes Linux-System mit leistungsstarken Netzwerkkomponenten und Skalierbarkeit. |[Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|OpenWrt | **OpenWrt für P2pro:** <br/>OpenWrt ist ein hochmodulares und automatisiertes eingebettetes Linux-System mit leistungsstarken Netzwerkkomponenten und Skalierbarkeit. |[Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Hardware-Ressourcen {#hardware-resources}
 

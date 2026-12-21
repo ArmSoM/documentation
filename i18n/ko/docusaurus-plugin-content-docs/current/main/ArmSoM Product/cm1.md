@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J 산업용 컴퓨팅 모듈 문서"
 image: /img/armsom-social-card.png
 description: "ArmSoM-CM1은 RK3506J 트라이 코어 Cortex-A7 애플리케이션 프로세서를 갖춘 산업용 등급 제품입니다. -40°C~85°C의 온도 범위에서 작동하며 산업용 게이트웨이, HMI, PLC, 휴대용 POS 시스템 및 가전 제품 디스플레이 제어 애플리케이션용으로 특별히 설계되었습니다."
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -74,7 +74,7 @@ RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Mac
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>록칩 RK3506j</li></td>
+            <td><li>록칩 RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 트라이코어 Cortex-A7 프로세서 및 싱글코어 Cortex-M0</li></td>
         </tr>
@@ -86,7 +86,7 @@ RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Mac
         </tr>
         <tr >
             <th scope="row">저장</th>
-            <td><li>256/512MB 낸드 플래시</li><li>MicroSD 카드 확장 지원</li></td>
+            <td><li>256/512MB 낸드 플래시</li><li>microSD 카드 확장 지원</li></td>
             <th scope="row">비디오 출력</th>
             <td><li>1 x MIPI DSI (2레인, 1.5Gbps)</li></td>
         </tr>
@@ -163,10 +163,10 @@ RK3506J는 산업 제어, 스마트 기기 디스플레이 제어, HMI(Human-Mac
     </tbody>
 </table>
 
-### RK3506j 블록 다이어그램 {#rk3506j-block-diagram}
+### RK3506J 블록 다이어그램 {#rk3506j-block-diagram}
 <details>
     <summary>
-      RK3506j 블록 다이어그램
+      RK3506J 블록 다이어그램
     </summary>
         <img
   src="/img/forge/rk3506j.png"

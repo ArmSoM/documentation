@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J Dokumentation des industriellen Rechenmoduls"
 image: /img/armsom-social-card.png
 description: "ArmSoM-CM1 ist ein Produkt in Industriequalität mit dem RK3506J Tri-Core-Cortex-A7-Anwendungsprozessor. Es arbeitet in einem Temperaturbereich von -40°C bis 85°C und ist speziell für Industrie-Gateways, HMIs, SPS, tragbare POS-Systeme und Display-Steuerungsanwendungen für Haushaltsgeräte konzipiert."
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -74,7 +74,7 @@ Der RK3506J findet breite Anwendung in verschiedenen Bereichen, darunter industr
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>RockChip RK3506j</li></td>
+            <td><li>Rockchip RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 Tri-Core-Cortex-A7-Prozessor und Single-Core-Cortex-M0</li></td>
         </tr>
@@ -163,10 +163,10 @@ Der RK3506J findet breite Anwendung in verschiedenen Bereichen, darunter industr
     </tbody>
 </table>
 
-### RK3506j Blockdiagramm {#rk3506j-block-diagram}
+### RK3506J Blockdiagramm {#rk3506j-block-diagram}
 <details>
     <summary>
-      RK3506j Blockdiagramm
+      RK3506J Blockdiagramm
     </summary>
         <img
   src="/img/forge/rk3506j.png"

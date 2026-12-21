@@ -129,7 +129,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>ロックチップ RK3588</li></th>
         </tr>
         <tr>
@@ -142,7 +142,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 NPUコア)</li><li>INT4/INT8/INT16混合コンピューティングをサポート</li><li>TensorFlow、MXNet、PyTorch、Caffe、Tflite、Onnx NN、Android NN などのフレームワークをサポート</li></th>
+            <th><li>6 TOPS@INT8(3 NPUコア)</li><li>INT4/INT8/INT16混合コンピューティングをサポート</li><li>TensorFlow、MXNet、PyTorch、Caffe、TFLite、ONNX NN、Android NN などのフレームワークをサポート</li></th>
         </tr>
          <tr>
             <th>VPU/コーデック</th>
@@ -158,7 +158,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
         </tr>
         <tr >
             <th>フラッシュ</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>MicroSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット：PCIe3.0 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>microSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット：PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -227,14 +227,14 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz および Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz および Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM マリ-G610 MP4  | ARM マリ G52 MC3 GPU | アームマリ‑G52‑2EE | ARM マリ-450 GPU |
 | NPU | 6TOPS@INT8(3 NPUコア)  | 6TOPS@INT8(2 NPUコア) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4x | 4/8/16GB 32ビット LPDDR4x | 2/4GB 32ビット LPDDR4x |  2/4GB 32ビット LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4X | 4/8/16GB 32ビット LPDDR4X | 2/4GB 32ビット LPDDR4X |  2/4GB 32ビット LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TFカード | Molex スロット、仕様バージョン 2.x/3.x/4.x(SDSC/SDHC/SDXC)| はい| はい |   はい|
 | 出力 | 1x HDMI 2.1、8K@60fps をサポート <br/> 1x MIPI DSI 最大 4K@60fps <br/> 1x DP 1.4 〜 8K@30fps | 1x HDMI 2.1、4K@120fps をサポート <br/> 1x MIPI DSI、最大 2K@60fps <br/>  1x DP1.4、最大4K@120fps | 1x MIPI DSI 最大 2K@60fps <br/> 1x HDMI OUT2.0、4K@60fps をサポート |  1x HDMI OUT2.0b、4K@60fps をサポート|
 | デコーダ |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264、H.265、VP9、AV1、AVS2など8K@30fpsor4K@120fpsまで| 4KP60 H.265/H.264/VP9  |  H.265、H.264、AVS2 4K@60fps|
 | エンコーダ | 8K@30fps H.265 / H.264| H.264 および H.265 から 4K@60fps| 1080P60 H.264/H.265 | H.264 および H.265 to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) |   SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き)|
-| PCIE | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
+| PCIe | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
 | イーサネット | 2x 2.5G イーサネット |   2x ギガビット イーサネット| ギガビット イーサネット & 2.5G イーサネット| ギガビット イーサネット & 2.5G イーサネット|
 | USB ホスト | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C 電源ジャック & 1x USB3.0 OTG |  1x USB-C 電源ジャック & 1x USB2.0 OTG|
@@ -337,17 +337,17 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16 |  GND  |   電源グランドと信号グランド |
 |2     | MIPI_CSI1_RX_D3N   |     MIPI RX レーン 3 の出力 N |
-|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
+|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
 |5     | MIPI_CSI1_RX_D2N |   MIPI RX レーン 2 の出力 N |
 |6     | MIPI_CSI1_RX_D2P|   MIPI RX レーン 2 の出力 P |
 |8     | MIPI_CSI1_RX_CLK1N|   MIPI RX クロック入力 N |
-|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX クロック iuput P |
+|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX クロック input P |
 |11    | MIPI_CSI1_RX_D1N |   MIPI RX レーン 1 の入力 N |
 |12    | MIPI_CSI1_RX_D1P |   MIPI RX レーン 1 の出力 P |
-|14    | MIPI_CSI1_RX_D0N|    MIPI RX レーン 0 の iuput N |
-|15    | MIPI_CSI1_RX_D0P |    MIPI RX レーン 0 の iuput P |
+|14    | MIPI_CSI1_RX_D0N|    MIPI RX レーン 0 の input N |
+|15    | MIPI_CSI1_RX_D0P |    MIPI RX レーン 0 の input P |
 |17    | MIPI_CSI1_RX_CLK0N|   MIPI RX クロック入力 N |
-|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX クロック iuput P |
+|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX クロック input P |
 |19    | MIPI_VSYNC        |    |
 |20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V、センサーのクロック出力 / GPIO |
 |21    | MIPI_HSYNC        |    |
@@ -471,7 +471,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian Sige7(bpi-m7) :** <br/>  Armbian は、さまざまなシングルボード コンピューター用の可変ユーザー空間構成で、動作するカーネルを備えたすぐに使用できるイメージを作成できるコンピューティング ビルド フレームワークです。サポートされている一部のボードに対してさまざまな事前ビルド イメージが提供されます。これらは通常、Debian または Ubuntu のフレーバーが付いています。 | [アルビアン](https://armbian.com/boards/armsom-sige7)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Sige7 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Sige7 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [Ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |アーチ Linux | **Arch Linux インストーラー 作成者: kwankiu :** <br/>Arch Linux は、GNU/Linux ディストリビューションの汎用性を利用して独自に開発されたもので、ローリング リリース モデルに従って、ほとんどのソフトウェアの最新の安定したバージョンを提供するよう努めています。デフォルトのインストールは最小限の基本システムであり、意図的に必要なもののみを追加するようにユーザーが構成します。 |イメージをフラッシュし、インストーラーの指示に従うだけです。<br/>注: このインストーラーにはインターネット接続が必要です。 (イーサネットドライバーのロードに時間がかかる場合があり、インストーラーは数回再試行しますが、これは正常です。) [ダウンロード](https://github.com/kwankiu/archlinux-installer/releases) |
 | ![openSUSE](https://static.opensuse.org/favicon.svg) | **openSUSE:** <br/>デスクトップ ユーザー、開発者、システム管理者にとって洗練された選択肢です。 | [ダウンロード](https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/) |
 |[レデ](https://github.com/coolsnowwolf/lede) | **Sige7 のリード:** <br/>lede は、強力なネットワーク コンポーネントと拡張性を備えた、高度にモジュール化された自動化された組み込み Linux システムです。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
@@ -545,10 +545,10 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
  バージョン変更履歴
 V1.1 
 * VOL_IC: U27/U7/U6301 部品ピンを変更します。
-* USB：U15 を TypeC1 から TypeC0 に変更。 USB3からのCN31。 0 USB2 に変更します。 0;
-* 40PIN：UART保護を追加します。 J 2&CN2&CN32 を WF0 に変更します。 8;
-* CAM：DEL R6352、CSI _1 I2C3 を I2C4 に変更します。
-* WIFI モジュール: AP6275S から AP6275P に変更。
+* USB: U15 (TypeC1 → TypeC0), CN31 (USB 3.0 → USB 2.0)
+* 40PIN: UART 保護を追加。J2, CN2, CN32 → WF0.8
+* CAM：DEL R6352、CSI_1 I2C3 を I2C4 に変更します。
+* Wi-Fi モジュール: AP6275S から AP6275P に変更。
 
 :::
 
@@ -574,14 +574,14 @@ Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的�
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -769,9 +769,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
+ArmSoM-Sige シリーズ製品にはオンボード Wi-Fi モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**サーバーイメージのコマンドライン経由でWIFIに接続する**
+**サーバーイメージのコマンドライン経由でWi-Fiに接続する**
 
 1. まず、次のいずれかの方法を使用して、Linux システムにログインします。
    - ArmSoM-SigeX がネットワーク ケーブルに接続されている場合、SSH 経由でリモート ログインできます。
@@ -828,7 +828,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**サーバーイメージ上のGUI経由でWIFIに接続する**
+**サーバーイメージ上のGUI経由でWi-Fiに接続する**
 
 1. 次のいずれかの方法を使用して、Linux システムにログインします。
    - 開発ボードがネットワーク ケーブルに接続されている場合は、SSH 経由でリモート ログインできます。
@@ -847,7 +847,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 接続するWIFIホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された WIFI 名の横にアスタリスク「*」が表示されます。
+4. 接続するWi-Fiホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された Wi-Fi 名の横にアスタリスク「*」が表示されます。
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -880,8 +880,8 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
 **デスクトップイメージのテスト方法**
 
-1. デスクトップのネットワーク構成アイコンをクリックします (WIFI のテスト中はネットワーク ケーブルを接続しないように注意してください)。
-2. WIFI に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
+1. デスクトップのネットワーク構成アイコンをクリックします (Wi-Fi のテスト中はネットワーク ケーブルを接続しないように注意してください)。
+2. Wi-Fi に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -914,7 +914,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>
@@ -1130,7 +1130,7 @@ armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 
 Sige 製品は、市場のほとんどのセンサーと互換性のある 40-PIN GPIO ヘッダーを提供します。   
 
-##### 配線 - armbian の説明書 {#sige-manual-wiring-armbian-instructions}
+##### 配線 - Armbian の説明書 {#sige-manual-wiring-armbian-instructions}
 
 からwiringOPコードをダウンロードします [配線アームビアン](https://github.com/ArmSoM/wiring-armbian).
 
@@ -1691,9 +1691,9 @@ OEM&ODM、お問い合わせください: sales@armsom.org
 - [腕](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR は、組み込み Arm SoC に基づくシステム上の組み込み Linux/BSD エコシステムのニーズを満たすように調整されています。
 - [cnxソフトウェア](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 – デュアル 2.5GbE、M.2 NVMe ストレージ、HDMI 2.1 などを備えた薄型 Rockchip RK3588 SBC
 - [ノートチェック](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 は、8K ビデオ出力を備えた新しい Pico-ITX サイズのシングルボード コンピューターとしてデビューします
-- [リリプティング](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 ルーターボードが $165 で入手可能になりました (RK3588 プロセッサー、デュアル 2.5 Gb イーサネット、WiFi 6 および BT 5.2)
+- [リリプティング](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 ルーターボードが $165 で入手可能になりました (RK3588 プロセッサー、デュアル 2.5 Gb イーサネット、Wi-Fi 6 および BT 5.2)
 - [その化石](https://itsfoss.com/arosom-sige7-review/): この SBC は Raspberry Pi 5 に恥をかかせる
-- [電子実験室](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSom Sige7 レビュー - A Rockchip RK3588 SBC、デュアル 2.5GbE イーサネット、NVMe ストレージ、およびトリプル ディスプレイ出力
+- [電子実験室](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSoM Sige7 レビュー - A Rockchip RK3588 SBC、デュアル 2.5GbE イーサネット、NVMe ストレージ、およびトリプル ディスプレイ出力
 - [雑誌メハトロニカ](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): アームサム Sige7 レンツィヤ
 - [スク](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): アームサム Sige7
 - [技術的に不明](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 vs Raspberry Pi 5: 究極のシングルボードバトル – 覇者は誰だ?

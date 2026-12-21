@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3 | RK3568B2 Compute Module Documentation"
 image: /img/armsom-social-card.png
 description: ArmSoM-AIM3
-keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -31,8 +31,8 @@ ArmSoM-AIM3 is a mid-to-high-end general-purpose System-on-Chip (SoC) featuring 
   - 1080p60 H.264 encoding
 
 ### Key Specifications
-- **SOC**: Rockchip RK3568
-- **Memory**: 2/4/8GB LPDDR4x
+- **SoC**: Rockchip RK3568
+- **Memory**: 2/4/8GB LPDDR4X
 - **Storage**: 8/16/32/64GB eMMC
 - **Module input voltage**: 4.0V recommended; must not exceed 5.5V. Peak input current: 3A.
 - **Operating Temp**: 0℃ ~ 60℃
@@ -168,14 +168,14 @@ ArmSoM provides the following official system images. Select the matching produc
 | OS | Description | Download |
 |:---:|:---|:---:|
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 for AIM3:** <br/>Debian 12 (Bookworm) system images. Open the matching product folder in the shared drive; available versions and desktop variants are listed there. | [Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![android](/img/sige/android.png) | **Android 12 for AIM3:**  Enhanced privacy controls & AI-powered features | Coming Soon |
+| ![Android](/img/sige/android.png) | **Android 12 for AIM3:**  Enhanced privacy controls & AI-powered features | Coming Soon |
 
 [Flash a system image](./getting-start/flash-img)
 
 ### Community Images
 | OS | Description | Download |
 |:---:|:---|:---:|
-| ![armbian](/img/armbian-logo.png) | **Armbian for AIM3:**  Customizable Linux builds for SBCs | [Armbian Image](https://armbian.com/boards?vendor=armsom) |
+| ![Armbian](/img/armbian-logo.png) | **Armbian for AIM3:**  Customizable Linux builds for SBCs | [Armbian Image](https://armbian.com/boards?vendor=armsom) |
 
 ### Hardware Resources {#hardware-resources}
 

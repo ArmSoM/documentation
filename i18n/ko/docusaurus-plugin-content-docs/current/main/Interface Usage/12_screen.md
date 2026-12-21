@@ -63,7 +63,7 @@ armsom@armsom:~$ sudo reboot
 
 - ArmSoM 디스플레이 10 HD가 활성화되어 있는지 확인**
 
-armsom-sige7-display-10hd 장치 트리 플러그인을 활성화한 후 보드를 다시 시작하면 시스템 화면/터미널 로그를 표시하는 mipi DSI 화면을 볼 수 있습니다.
+armsom-sige7-display-10hd 장치 트리 플러그인을 활성화한 후 보드를 다시 시작하면 시스템 화면/터미널 로그를 표시하는 MIPI DSI 화면을 볼 수 있습니다.
 
 :::tip
 
@@ -157,7 +157,7 @@ MIPI 화면을 디버깅할 때 일반적으로 화면의 초기화 순서에 �
 
 #### 12.4.1.1.  디버깅 단계 분석 {#12411--debugging-step-analysis}
 
-mipi 화면의 조명 프로세스는 ArmSoM-Sige5를 예로 들어 설명합니다. github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+MIPI 화면의 조명 프로세스는 ArmSoM-Sige5를 예로 들어 설명합니다. GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **1단계: 먼저 화면 백라이트를 켜세요.**
 

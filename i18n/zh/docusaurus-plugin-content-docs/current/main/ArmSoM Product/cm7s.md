@@ -36,7 +36,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 <div className="armsom-image-caption">ArmSoM-CM7s</div>
 
 
-:::tip Rockchip RK3588s
+:::tip Rockchip RK3588S
 依托强大的生态系统以及各式各样的扩展配件，ArmSoM 可以帮助用户轻松实现从创意到原型再到批量生产的交付，是创客、梦想家、业余爱好者的理想创意平台。
 :::
 
@@ -46,7 +46,7 @@ armsom-cm7sv1.1 CN2 第2pin和第4pin不工作，将在下个v1.2 版本修复
 
 ### 关键参数
 
-* **SOC**：Rockchip RK3588S（8nm LP制程）
+* **SoC**：Rockchip RK3588S（8nm LP制程）
 * **CPU**：8核64位（4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**：ARM Mali-G610 3D GPU，支持 OpenGL ES3.2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**：6TOPS 算力，支持 INT4/INT8/INT16 混合运算
@@ -151,8 +151,8 @@ CM7s 通过板对板连接器引出显示、摄像头、USB 和存储扩展信�
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588S</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -648,10 +648,10 @@ rtt min/avg/max/mdev = 311.040/311.447/311.866/0.296 ms
 
 #### 3.3 HDMI
 
-CM7s-IO 最高支持hdmi 8Kp60
+CM7s-IO 最高支持HDMI 8Kp60
 
 1. 使用 HDMI 线连接 CM7s-IO 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -855,7 +855,7 @@ armsom@armsom:~$ sudo vi /etc/armbian-release
 BOARD=armsom-cm7s
 ```
 
-- 测试 gpio readall 命令的输出如下
+- 测试 GPIO readall 命令的输出如下
 ```bash
  armsom@armsom:~$ sudo gpio readall
  +------+-----+----------+--------+---+  ArmSoM-CM7s +---+--------+----------+-----+------+
@@ -1258,7 +1258,7 @@ CM7s MIPI-DSI 分辨率最高分辨率可达 2K@60Hz
 <div className="armsom-image-caption">cm5-io-display-10-hd</div>
 
 
-2. linux 镜像默认是没有打开 mipi lcd 屏幕的配置的，如果需要使用 mipi lcd 屏幕，需要手动打开
+2. Linux 镜像默认是没有打开 MIPI lcd 屏幕的配置的，如果需要使用 MIPI lcd 屏幕，需要手动打开
 
 ```bash
 armsom@armsom:~$ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt

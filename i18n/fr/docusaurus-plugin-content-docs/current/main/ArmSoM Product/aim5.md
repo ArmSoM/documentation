@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 Calculer la documentation du module "
-description: "ArmSoM-AIM5 adopte Rockchip RK3576 deuxième génération 8nm haute performance processeur de plate-forme AIOT"
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+description: "ArmSoM-AIM5 adopte Rockchip RK3576 deuxième génération 8nm haute performance processeur de plate-forme AIoT"
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -37,7 +37,7 @@ Il est applicable aux PC ARM, aux ordinateurs de bord, aux appareils Internet mo
 
 ### Paramètres clés {#key-parameters}
 
-- SOC: Rockchip RK3576
+- SoC: Rockchip RK3576
 - CPU: Intégré avec le cœur quad Cortex-A72 @ 2.2GHz et le cœur quad Cortex-A53 @ 1.8GHz, ainsi qu'un coprocesseur NEON séparé.
 - GPU: ARM Mali G52 MC3 GPU.
 - NPU: Avec une puissance de calcul allant jusqu'à 6TOPs (INT8), il supporte les opérations mixtes de INT4/INT8/INT16.
@@ -132,7 +132,7 @@ L’alimentation doit fournir le courant de crête de 3A du module, avec une mar
             <th>Réseau</th>
             <th>
               <li>1 GMAC, avec interface RGMII / RMII</li>
-              <li>taux de transfert de données upports 10/100/1000Mbps</li>
+              <li>taux de transfert de données supports 10/100/1000Mbps</li>
             </th>
         </tr>
         <tr>
@@ -164,7 +164,7 @@ L’alimentation doit fournir le courant de crête de 3A du module, avec une mar
 | CPU  |<div className='armsom-color'>ARM®Cortex®-A72 + ARM®Cortex®-A53</div> | Processeur ARM® Cortex®-A57 MPCore Quad-core  | 
 | GPU        |  ARM Mali G52 MC3 GPU  |128-core GPU Maxwell  |
 | NPU | 6TOPS(INT8) | - |
-| Mémoire           |8/16GB 32bit LPDDR4x, 2112Mhz   | 4GB 64-bit LPDDR4, 1600MHz                                   | 
+| Mémoire           |8/16GB 32bit LPDDR4X, 2112MHz   | 4GB 64-bit LPDDR4, 1600MHz                                   |
 | Stockage          |  carte microSD, 32/64/128GB eMMC 5.1 stockage flash | carte microSD, stockage flash 16GB eMMC 5.1                    |
 | Encodage vidéo   | <div className='armsom-color'>Prend en charge H.264 et H.265, avec JPEG étant le plus haut 4K@60fps</div>| 250 MP/sec, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Décodage vidéo   | <div className='armsom-color'>8K@30fps ou 4K@120fps H.264, H.265, VP9, AV1 et AVS2, maximum 4K JPEG</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -528,7 +528,7 @@ Visitez la page d'introduction de la ressource Google Drive pour obtenir l'image
 
 ##### Écrire l’image sur une carte microSD avec un lecteur de cartes {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Utilisation d'Etcher pour écrire l'image du système d'exploitation à MicroSD**
+**Utilisation d'Etcher pour écrire l'image du système d'exploitation à microSD**
 
 Cette méthode est adaptée pour écrire le système sur une carte SD et est disponible sur Windows, macOS et Linux x64 systèmes d'exploitation.
 
@@ -540,10 +540,10 @@ Préparation de l ' embout
 4. Insérez la carte SD dans le lecteur SD et connectez-la à votre ordinateur.Port USB 
 :::
 
-**Utilisation d'Etcher pour écrire l'image du système d'exploitation à MicroSD**
+**Utilisation d'Etcher pour écrire l'image du système d'exploitation à microSD**
 
 1. Télécharger balenaEtcher de la [site web balena](https://etcher.balena.io/), en sélectionnant la version pour votre système d'exploitation hôte. La version Linux est en format AppImage.
-2. Insérez la carte MicroSD dans le lecteur MicroSD.
+2. Insérez la carte microSD dans le lecteur microSD.
 3. Ouvrez la fenêtre Etcher, sélectionnez « Flash à partir du fichier » et localisez votre image téléchargée. Double-cliquez pour le sélectionner.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -551,7 +551,7 @@ Préparation de l ' embout
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. Cliquez sur « Sélectionner la cible » pour choisir la carte MicroSD à laquelle vous voulez graver.
+4. Cliquez sur « Sélectionner la cible » pour choisir la carte microSD à laquelle vous voulez graver.
 5. Cliquez sur « Flash » et attendez que le processus soit terminé; cela peut prendre un certain temps.
 6. Une fois que vous aurez réussi à graver, vous verrez un message de confirmation.
 
@@ -566,7 +566,7 @@ Préparation de l ' embout
 2. Si l'écriture de l'image échoue, veuillez réessayer. 
 :::
 
-**Utilisation de Win32DiskImager pour écrire l'image du système d'exploitation à MicroSD**
+**Utilisation de Win32DiskImager pour écrire l'image du système d'exploitation à microSD**
 
 1. [Télécharger](https://win32diskimager.org/) l'outil Win32DiskImager.
 2. Ouvrez Win32DiskImager.
@@ -594,7 +594,7 @@ Décompresser le logiciel Driver Assistant et double-cliquez sur DriverInstall.e
 
 Cliquez sur "Installer le pilote" pour démarrer l'installation. Si vous ne savez pas si une ancienne version du pilote est déjà installée, cliquez d'abord sur "Désinstaller le pilote" pour la supprimer, puis sur "Installer le pilote".
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Installation de Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">install-conducteur-assistant</div>
 
@@ -607,7 +607,7 @@ Après avoir dézippé le paquet, il peut être utilisé sans installation; doub
 
 Le logiciel comporte trois sections principales : télécharger l'image (pour graver l'image en fonction de l'adresse), mettre à jour le firmware et les fonctions avancées.
 
-###### Mode MASKROM/Loader pour la gravure d'images {#aim-io-maskromloader-mode-for-image-burning}
+###### Mode Maskrom/Loader pour la gravure d'images {#aim-io-maskromloader-mode-for-image-burning}
 
 Ce mode convient aux produits qui n'ont pas subi de combustion ou où le système est corrompu et ne peut pas fonctionner **(Applicable à toutes les situations)**.
 
@@ -647,7 +647,7 @@ Commencez à brûler le système.
 1. Sélectionnez l'option "Télécharger l'image".
 2. Confirmez que le tableau a entré le mode Maskrom.
 3. Cliquez sur la cellule vide pour sélectionner les fichiers MiniLoaderAll et Image à utiliser; les fichiers MiniLoaderAll et Image correspondants sont stockés sur Google Drive.
-4. Dans l'option "Storage", sélectionnez le support cible EMMC, puis sélectionnez "Force Write by Address", puis cliquez sur "Exécuter".
+4. Dans l'option "Storage", sélectionnez le support cible eMMC, puis sélectionnez "Force Write by Address", puis cliquez sur "Exécuter".
 5. Attendez que l'écriture soit terminée, après quoi l'appareil redémarre automatiquement, comme indiqué dans le côté droit de l'image avec "Télécharger l'image OK."
 
 #### Gravation du système Debian {#aim-io-burning-debian-system}
@@ -704,7 +704,7 @@ Nous ouvrons l'outil de gravure RKDevTool et définissons le produit pour entrer
 <div className="armsom-image-caption">outil de récupération-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Outil de flashage Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">outil de masque-flash-tool</div>
 

@@ -141,7 +141,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 - Noeud correspondant: imx415 ---&gt; <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 
-- Relation de liaison : capteur---&gt; csi2 dphy----&gt;mipi csi host---&gt;vicap
+- Relation de liaison : capteur---&gt; csi2 dphy----&gt;MIPI csi host---&gt;vicap
 
 - Analyse de liaison solide : Capteur de caméra ---&gt; dphy ---&gt; Module mipi_csi2 analyse le protocole mipi ---&gt; vicap <font color="red" size="3">( le nœud rkcif représente vicap )</font>
 
@@ -404,7 +404,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 
 ## Développement d'applications de caméras 11.7 {#117-camera-application-development}
 
-Les clients peuvent développer des applications liées à la caméra en fonction de leurs besoins. Voici un exemple d'application à double caméra développée à l'aide de QT :
+Les clients peuvent développer des applications liées à la caméra en fonction de leurs besoins. Voici un exemple d'application à double caméra développée à l'aide de Qt :
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

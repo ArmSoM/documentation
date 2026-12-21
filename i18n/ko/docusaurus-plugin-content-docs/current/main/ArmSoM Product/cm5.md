@@ -30,7 +30,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## CM5 개요 {#overview}
 
-ArmSoM-CM5은 Rockchip RK3576 2세대 8nm 고성능 AIOT 플랫폼을 기반으로 하는 컴퓨팅 모듈입니다. 이 제품은 전용 NEON 보조 프로세서인 6 TOPS NPU와 함께 쿼드 코어 Cortex-A72 @ 2.2GHz 및 쿼드 코어 Cortex-A53 @ 1.8GHz를 통합하고 최대 16GB의 대용량 메모리를 지원합니다. 4K 비디오 인코딩 및 디코딩을 지원하고 풍부한 인터페이스 세트를 갖추고 있으며 다양한 운영 체제를 지원합니다.
+ArmSoM-CM5은 Rockchip RK3576 2세대 8nm 고성능 AIoT 플랫폼을 기반으로 하는 컴퓨팅 모듈입니다. 이 제품은 전용 NEON 보조 프로세서인 6 TOPS NPU와 함께 쿼드 코어 Cortex-A72 @ 2.2GHz 및 쿼드 코어 Cortex-A53 @ 1.8GHz를 통합하고 최대 16GB의 대용량 메모리를 지원합니다. 4K 비디오 인코딩 및 디코딩을 지원하고 풍부한 인터페이스 세트를 갖추고 있으며 다양한 운영 체제를 지원합니다.
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -54,7 +54,7 @@ ArmSoM-CM5 v1.2의 핀 21에 문제가 있는데 v1.3에서는 수정되었습�
 
 ### 주요 사양 {#key-specifications}
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** 쿼드 코어 Cortex-A72 @ 2.2GHz, 쿼드 코어 Cortex-A53 @ 1.8GHz 및 전용 NEON 보조 프로세서를 통합합니다.
 - **GPU:** ARM 말리 G52 MC3 GPU.
 - **NPU:** 최대 6 TOPS(INT8) 컴퓨팅 성능, INT4/INT8/INT16 혼합 정밀도 계산 지원.
@@ -124,7 +124,7 @@ ArmSoM-CM5 v1.2의 핀 21에 문제가 있는데 v1.3에서는 수정되었습�
 :::tip
 - 보드-보드 커넥터로 설계되었습니다.
 - RK3576 칩의 PIN 제한으로 인해 1 HDMI 및 1 DSI만 지원하는 반면, Raspberry Pi CM4는 최대 2 HDMI 및 2 DSI를 지원합니다.
-- AmrSoM-CM5에는 Raspberry Pi CM4에 비해 추가 PCIe 및 USB3이 있습니다.
+- ArmSoM-CM5에는 Raspberry Pi CM4에 비해 추가 PCIe 및 USB3이 있습니다.
 
 Raspberry Pi CM4 베이스보드를 사용할 수 있습니다.
 
@@ -172,7 +172,7 @@ Raspberry Pi CM4 베이스보드를 사용할 수 있습니다.
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>록칩 RK3576</li></th>
         </tr>
         <tr>
@@ -185,7 +185,7 @@ Raspberry Pi CM4 베이스보드를 사용할 수 있습니다.
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>INT4, INT8, INT16, FP16, BF16 및 TF32 혼합 정밀도 지원</li><li>딥 러닝 프레임워크 지원: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN 등</li></th>
+            <th><li>6 TOPS@INT8</li><li>INT4, INT8, INT16, FP16, BF16 및 TF32 혼합 정밀도 지원</li><li>딥 러닝 프레임워크 지원: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN 등</li></th>
         </tr>
          <tr>
             <th>VPU/코덱</th>
@@ -201,7 +201,7 @@ Raspberry Pi CM4 베이스보드를 사용할 수 있습니다.
         </tr>
         <tr >
             <th>플래시</th>
-            <th><li>32/64/128GB eMMC</li><li>캐리어 보드 카드 슬롯을 통한 MicroSD 확장</li><li>PCIe 2.1 ×1 NVMe CM5-IO의 M.2 M-Key 소켓을 통한 SSD</li></th>
+            <th><li>32/64/128GB eMMC</li><li>캐리어 보드 카드 슬롯을 통한 microSD 확장</li><li>PCIe 2.1 ×1 NVMe CM5-IO의 M.2 M-Key 소켓을 통한 SSD</li></th>
         </tr>
         <tr>
             <th>디스플레이</th>
@@ -228,7 +228,7 @@ Raspberry Pi CM4 베이스보드를 사용할 수 있습니다.
         </tr>
         <tr>
             <th>오디오</th>
-            <th><li>SPDIF_Tx x1</li><li>CM5-IO의 ES8388 코덱에서 제공되는 아날로그 왼쪽/오른쪽 오디오</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>CM5-IO의 ES8388 코덱에서 제공되는 아날로그 왼쪽/오른쪽 오디오</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">기타</th>
@@ -758,9 +758,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WiFi {#cm5-io-wifi}
 
-CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그것은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
+CM5 키트에는 온보드 Wi-Fi 모듈이 포함되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그것은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**명령줄을 통해 서버 이미지를 사용하여 WiFi에 연결**
+**명령줄을 통해 서버 이미지를 사용하여 Wi-Fi에 연결**
 
 1. 먼저 Linux 시스템에 로그인하세요. 다음 세 가지 방법 중 하나로 이 작업을 수행할 수 있습니다.
    - CM5 키트가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -778,7 +778,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. 사용 `nmcli` 검색된 WiFi 네트워크에 연결하는 명령:
 
@@ -817,7 +817,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**그래픽 인터페이스를 통해 서버 이미지를 사용하여 WiFi에 연결**
+**그래픽 인터페이스를 통해 서버 이미지를 사용하여 Wi-Fi에 연결**
 
 1. Linux 시스템에 로그인하세요. 다음 세 가지 방법 중 하나로 이 작업을 수행할 수 있습니다.
    - CM5 키트가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -826,7 +826,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 
 2. 명령줄에 다음을 입력합니다. `nmtui` WiFi 연결 인터페이스를 여는 명령입니다.
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -834,11 +834,11 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 
 3. "연결 활성화"를 선택하고 Enter를 누르십시오.
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 연결하려는 WiFi 핫스팟을 선택하고 비밀번호를 입력하세요. 연결되면 연결된 WiFi 네트워크 옆에 별표(*)가 나타납니다.
+4. 연결하려는 Wi-Fi 핫스팟을 선택하고 비밀번호를 입력하세요. 연결되면 연결된 Wi-Fi 네트워크 옆에 별표(*)가 나타납니다.
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. 사용 `ip addr show wlan0` WiFi 연결의 IP 주소를 보는 명령입니다.
 
@@ -872,7 +872,7 @@ CM5 키트에는 온보드 WiFi 모듈이 포함되어 있으므로 외부 네�
 1. 바탕 화면의 네트워크 구성 아이콘을 클릭합니다. (Wi-Fi 테스트 시 네트워크 케이블이 분리되어 있는지 확인하세요.)
 2. Wi-Fi에 성공적으로 연결되면 브라우저를 열어 인터넷에 접속할 수 있는지 확인할 수 있습니다.
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **네트워크 설정**
 **네트워크 설정**

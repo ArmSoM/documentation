@@ -30,7 +30,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## CM5 Обзор {#overview}
 
-ArmSoM-CM5 — это вычислительный модуль, работающий на базе высокопроизводительной AIOT-платформы 8нм второго поколения Rockchip RK3576. Он включает в себя четырехъядерный процессор Cortex-A72 @ 2.2GHz и четырехъядерный процессор Cortex-A53 @ 1.8GHz, а также специальный сопроцессор NEON, NPU 6 TOPS и поддерживает до 16GB большой памяти. Он поддерживает кодирование и декодирование видео 4K, имеет богатый набор интерфейсов и поддерживает различные операционные системы.
+ArmSoM-CM5 — это вычислительный модуль, работающий на базе высокопроизводительной AIoT-платформы 8нм второго поколения Rockchip RK3576. Он включает в себя четырехъядерный процессор Cortex-A72 @ 2.2GHz и четырехъядерный процессор Cortex-A53 @ 1.8GHz, а также специальный сопроцессор NEON, NPU 6 TOPS и поддерживает до 16GB большой памяти. Он поддерживает кодирование и декодирование видео 4K, имеет богатый набор интерфейсов и поддерживает различные операционные системы.
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -54,7 +54,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
 
 ### Ключевые характеристики {#key-specifications}
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** Интегрирует четырехъядерный процессор Cortex-A72 @ 2.2GHz, четырехъядерный процессор Cortex-A53 @ 1.8GHz и выделенный сопроцессор NEON.
 - **GPU:** Графический процессор ARM Mali G52 MC3.
 - **NPU:** Вычислительная мощность до 6 TOPS (INT8), поддержка вычислений смешанной точности INT4/INT8/INT16.
@@ -124,7 +124,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
 :::tip
 - Разработан как межплатный разъем.
 - Из-за ограничений PIN-кода чипа RK3576 он поддерживает только 1 HDMI и 1 DSI, тогда как Raspberry Pi CM4 поддерживает до 2 HDMI и 2 DSI.
-- AmrSoM-CM5 имеет дополнительные PCIe и USB3 по сравнению с Raspberry Pi CM4.
+- ArmSoM-CM5 имеет дополнительные PCIe и USB3 по сравнению с Raspberry Pi CM4.
 
 Вы можете использовать плинтус Raspberry Pi CM4.
 
@@ -172,7 +172,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>РокЧип RK3576</li></th>
         </tr>
         <tr>
@@ -185,7 +185,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>Поддерживает смешанную точность INT4, INT8, INT16, FP16, BF16 и TF32.</li><li>Поддерживает платформы глубокого обучения: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN и т. д.</li></th>
+            <th><li>6 TOPS@INT8</li><li>Поддерживает смешанную точность INT4, INT8, INT16, FP16, BF16 и TF32.</li><li>Поддерживает платформы глубокого обучения: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN и т. д.</li></th>
         </tr>
          <tr>
             <th>ВПУ/кодек</th>
@@ -201,7 +201,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
         </tr>
         <tr >
             <th>Вспышка</th>
-            <th><li>32/64/128GB eMMC</li><li>Расширение MicroSD через слот для карты несущей платы</li><li>PCIe 2.1 ×1 NVMe SSD через разъем M.2 M-Key на CM5-IO</li></th>
+            <th><li>32/64/128GB eMMC</li><li>Расширение microSD через слот для карты несущей платы</li><li>PCIe 2.1 ×1 NVMe SSD через разъем M.2 M-Key на CM5-IO</li></th>
         </tr>
         <tr>
             <th>Дисплей</th>
@@ -228,7 +228,7 @@ ArmSoM-CM5 — это вычислительный модуль, работаю�
         </tr>
         <tr>
             <th>Аудио</th>
-            <th><li>SPDIF_Tx x1</li><li>Аналоговый левый/правый звук, обеспечиваемый кодеком ES8388 на CM5-IO</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>Аналоговый левый/правый звук, обеспечиваемый кодеком ES8388 на CM5-IO</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">Другие</th>
@@ -778,7 +778,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. Используйте `nmcli` команда для подключения к сканируемой сети Wi-Fi:
 
@@ -826,7 +826,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 2. В командной строке введите `nmtui` команда, чтобы открыть интерфейс подключения Wi-Fi.
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -834,11 +834,11 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 3. Выберите «Активировать соединение» и нажмите Enter.
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
 4. Выберите точку доступа Wi-Fi, к которой хотите подключиться, и введите пароль. После подключения рядом с подключенной сетью Wi-Fi появится звездочка (*).
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. Используйте `ip addr show wlan0` Команда для просмотра IP-адреса WiFi-соединения.
 
@@ -872,7 +872,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 1. Нажмите значок конфигурации сети на рабочем столе (при проверке Wi-Fi убедитесь, что сетевой кабель отключен).
 2. После успешного подключения к Wi-Fi вы можете открыть браузер и проверить, есть ли у вас доступ к Интернету.
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **Настройки сети**
 **Настройки сети**

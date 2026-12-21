@@ -46,7 +46,7 @@ UART 接口在默认情况是关闭状态的，需要使能才能使用
 调试串口默认已打开，默认在40pin 的 8/10
 :::
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 UART 设备树插件，确保 UART 总线可以在启动时正确加载。
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 UART 设备树插件，确保 UART 总线可以在启动时正确加载。
 
 如果你希望检查或启用 UART 相关设备树插件，可以按照以下步骤操作：
 
@@ -112,7 +112,7 @@ kernel/drivers/soc/rockchip/fiq_debugger/rk_fiq_debugger.c
 ```
 
 ### 5.3.2 dts配置
-由于fiq_debugger和普通串口互斥，在使能fiq_debugger节点后必须禁用对应的普通串口uart节点
+由于fiq_debugger和普通串口互斥，在使能fiq_debugger节点后必须禁用对应的普通串口UART节点
 
 ```bash
 fiq_debugger: fiq-debugger {
@@ -133,8 +133,8 @@ fiq_debugger: fiq-debugger {
 };
 ```
 以下对几个参数进行说明：
-- rockchip,serial-id：使用的UART编号。修改serial-id到不同UART，fiq_debugger设备也会注册成ttyFIQ0设备。
-- rockchip,irq-mode-enable：配置为1使用irq中断，配置为0使用fiq中断。
+- Rockchip,serial-id：使用的UART编号。修改serial-id到不同UART，fiq_debugger设备也会注册成ttyFIQ0设备。
+- Rockchip,irq-mode-enable：配置为1使用irq中断，配置为0使用fiq中断。
 - interrupts：配置的辅助中断，保持默认即可。
 
 ### 5.3.3 测试

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 | RK3506J 산업 개발위원회 문서"
 description: "ArmSom-Forge1는 Rockchip RK3506 차세대 고성능 산업용 등급 임베디드 칩을 채택했으며, 주요 주파수는 각각 1.5GHz 및 200MHz인 3개의 Cortex-A7 코어와 1개의 Cortex-M0 코어를 갖춘 멀티 코어 이기종 설계를 특징으로 합니다. 이 칩은 높은 통합성, 낮은 전력 소비, 높은 실시간 성능 및 풍부한 인터페이스 리소스로 인해 산업 제어, 산업 통신, 인간-기계 상호 작용 및 기타 분야에서 널리 사용됩니다."
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -76,7 +76,7 @@ RS485​, ​​USB2​​, ​​RMII​(Reduced Media Independent Interface), 
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
+            <th>SoC</th>
             <th><li>록칩 RK3506J</li></th>  
         </tr>  
         <tr>  
@@ -93,7 +93,7 @@ RS485​, ​​USB2​​, ​​RMII​(Reduced Media Independent Interface), 
         </tr>  
         <tr>  
             <th>저장</th>  
-            <th><li>512MB 낸드</li><li>MicroSD 카드 확장 지원</li></th>  
+            <th><li>512MB 낸드</li><li>microSD 카드 확장 지원</li></th>
         </tr>  
         <tr>  
             <th>네트워킹</th>  

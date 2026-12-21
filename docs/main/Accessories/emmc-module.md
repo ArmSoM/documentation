@@ -92,6 +92,6 @@ If the module is not detected, power off and check both connectors first, then c
 
 ArmSoM official Taobao store: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-Select **EMMC模块（64GB）** on the product page. For a board kit, check its contents before ordering the module separately.
+Select **eMMC模块（64GB）** on the product page. For a board kit, check its contents before ordering the module separately.
 
 OEM/ODM and bulk enquiries: [sales@armsom.org](mailto:sales@armsom.org)

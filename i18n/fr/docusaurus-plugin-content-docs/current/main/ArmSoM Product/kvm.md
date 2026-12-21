@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM KVM - Documentation de la plate-forme de développement de KVM à distance"
 description: "ArmSoM-KVM KVM sur IP Conception de passerelle de contrôle industriel avec Rockchip RK3568. ArmSoM-KVM est un appareil KVM IP conçu pour la surveillance et le contrôle à distance des appareils industriels. Il peut connecter la vidéo, la souris et le clavier de l'ordinateur de contrôle industriel de la machine de la ligne de production à la console distante sur un réseau pour réaliser la gestion à distance de la machine. L'appareil fournit également un port pour se connecter à la console locale. Supporte la gestion locale des machines."
-keywords: [armsom, armsom-kvm, PIKVM, rockchip, RK3568]
+keywords: [ArmSoM, armsom-kvm, PIKVM, Rockchip, RK3568]
 sidebar_label: "KVM"
 sidebar_position: 11
 slug: /armsom-kvm
@@ -75,7 +75,7 @@ Le ArmSoM-KVM fournit deux interfaces de communication série RS-232 et deux int
 
 |Modèle|ArmSoM-KVM|
 | :--------: | :----------:|
-|SOC	|Rockchip RK3568 CPU Quad-core ARM Cortex-A55 2GHz |
+|SoC	|Rockchip RK3568 CPU Quad-core ARM Cortex-A55 2GHz |
 |CPU	|Mali-G52 1-Core-2EE OpenGL ES3.2 Vu1kn 1.1 OpenCL 2.0 |
 |RAM	|2G DDR4|
 |FLash|Flash 16G eMMC|
@@ -145,7 +145,7 @@ Les systèmes suivants ont été testés et vérifiés par le responsable ArmSoM
 
 Adresse du disque réseau : [Dossier racine du lecteur Google](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 
-**debain taureaux**  
+**Debian taureaux**
 
 Emplacement du micrologiciel: 3. Linux image/debian/ArmSoM-P2pro  
 

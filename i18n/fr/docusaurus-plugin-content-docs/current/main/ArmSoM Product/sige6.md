@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 Exclusivité Allwinner A733 Documentation informatique à un seul service"
 description: "ArmSoM-Sige6 est propulsé par le processeur Allwinner A733 octa-core, avec une architecture haute performance avec un bras double Cortex-A76 et un bras hexa-core Cortex-A55. Construit sur un procédé 12nm avec une fréquence de pointe de 2.0GHz, il intègre un processeur NPU 3 TOPS et un processeur BXM-4-64 MC1 GPU offrant de puissantes capacités de traitement d'IA et multimédia."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -113,7 +113,7 @@ Spécifications matérielles Sige6
 </tr>
 <tr >
 <th>Flash</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (facultatif)<li>Prise en charge de l'extension de carte MicroSD</li><li>M.2 M-KEY Douille: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (facultatif)<li>Prise en charge de l'extension de carte microSD</li><li>M.2 M-KEY Douille: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -385,7 +385,7 @@ Connecteur 0.8mm(J19)
 
 |Épingle |Attribution |   Descriptif |
  :--------: | :---------: | :--------: |
-|1    | VCC_5V0 | Puissance ouput 5V |
+|1    | VCC_5V0 | Puissance output 5V |
 |2 | FAN retour commuté | Retour bas côté avec interrupteur PWM; connectez ici le plomb négatif du ventilateur, pas une sortie logique PWM |
 </details>
 
@@ -662,7 +662,7 @@ Branchez l'alimentation dans le port marqué "PWR IN", et assurez-vous d'utilise
 | PhoenixUSBpro | fenêtres |  Outil de mise à niveau de production de masse, prend en charge la programmation de USB un à huit |
 
 #### Méthode de gravure 2.2 {#22-burning-method}
-Il y a deux façons de flasher : utiliser un câble USB pour flasher sur eMMC ou utiliser un lecteur de carte pour flasher sur MicroSD. Vous pouvez choisir l'un ou l'autre.
+Il y a deux façons de flasher : utiliser un câble USB pour flasher sur eMMC ou utiliser un lecteur de carte pour flasher sur microSD. Vous pouvez choisir l'un ou l'autre.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 Flasher l’eMMC via USB {#221-burning-to-emmc-via-usb-cable}
@@ -801,16 +801,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-Tous les produits de la série ArmSoM-Sige sont des modules WIFI embarqués, ne nécessitent pas de ports réseau externes et utilisent[Antennes standard de la génération 4](https://www.armsom.org/product-page/sige7-metal-shell)
+Tous les produits de la série ArmSoM-Sige sont des modules Wi-Fi embarqués, ne nécessitent pas de ports réseau externes et utilisent[Antennes standard de la génération 4](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**Le miroir de version serveur se connecte au WiFi via la commande**
+**Le miroir de version serveur se connecte au Wi-Fi via la commande**
 
 1. Tout d'abord, connectez-vous au système Linux. Il y a trois façons de faire cela
  - Si ArmSoM-SigeX est connecté à un câble réseau, vous pouvez vous connecter à distance au système Linux via SSH
  - Si ArmSoM-SigeX est connecté au port série de débogage, vous pouvez vous connecter au système Linux en utilisant le port terminal série
  - Si vous connectez ArmSoM-SigeX à un moniteur HDMI, vous pouvez vous connecter à Linux via le terminal d'affichage HDMI Système
 
-2. Utilisez la commande nmcli dev wifi pour scanner les points d'accès WIFI à proximité
+2. Utilisez la commande nmcli dev Wi-Fi pour scanner les points d'accès Wi-Fi à proximité
 
 ```bash
 # 1. Open the WIFI
@@ -826,17 +826,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmclli-scan</div>
 
 
-3. Utilisez la commande nmcli pour vous connecter au WIFI scanné
+3. Utilisez la commande nmcli pour vous connecter au Wi-Fi scanné
 
-- wifi_name Changer le nom du point d'accès WiFi auquel vous souhaitez vous connecter
-- wifi_passwd Changez le mot de passe pour le point d'accès WiFi auquel vous voulez vous connecter
+- wifi_name Changer le nom du point d'accès Wi-Fi auquel vous souhaitez vous connecter
+- wifi_passwd Changez le mot de passe pour le point d'accès Wi-Fi auquel vous voulez vous connecter
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. Vous pouvez voir l'adresse IP WiFi en utilisant la commande ip addr show wlan0
+4. Vous pouvez voir l'adresse IP Wi-Fi en utilisant la commande ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -850,7 +850,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. La commande ping peut tester la connectivité du réseau WiFi, et vous pouvez interrompre la commande ping en appuyant sur le raccourci Ctrl+C
+5. La commande ping peut tester la connectivité du réseau Wi-Fi, et vous pouvez interrompre la commande ping en appuyant sur le raccourci Ctrl+C
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -864,14 +864,14 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.Après avoir utilisé le WiFi, si vous voulez vous déconnecter, vous pouvez exécuter la commande suivante, où wifi_name est le nom du WiFi auquel vous vous êtes connecté.
+6.Après avoir utilisé le Wi-Fi, si vous voulez vous déconnecter, vous pouvez exécuter la commande suivante, où wifi_name est le nom du Wi-Fi auquel vous vous êtes connecté.
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**Le miroir de version serveur se connecte graphiquement au WiFi**
+**Le miroir de version serveur se connecte graphiquement au Wi-Fi**
 
 1. Il y a trois façons de se connecter au système Linux
 - Si la carte de développement est connectée à un câble réseau, vous pouvez vous connecter à distance au système Linux via SSH
@@ -896,14 +896,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">Connexion wifi-nmcli</div>
 
 
-4. Sélectionnez le point d'accès WiFi auquel vous voulez vous connecter et entrez le mot de passe. Après une connexion WIFI réussie, un "*" apparaîtra avant le nom du WIFI connecté.
+4. Sélectionnez le point d'accès Wi-Fi auquel vous voulez vous connecter et entrez le mot de passe. Après une connexion Wi-Fi réussie, un "*" apparaîtra avant le nom du Wi-Fi connecté.
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmclli-succès</div>
 
 
-5. Vous pouvez voir l'adresse IP WiFi en utilisant la commande ip addr show wlan0
+5. Vous pouvez voir l'adresse IP Wi-Fi en utilisant la commande ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -917,7 +917,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. La commande ping peut tester la connectivité du réseau WiFi, et vous pouvez interrompre la commande ping en appuyant sur le raccourci Ctrl+C
+6. La commande ping peut tester la connectivité du réseau Wi-Fi, et vous pouvez interrompre la commande ping en appuyant sur le raccourci Ctrl+C
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -934,8 +934,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **Méthodes d'essai pour les images de bureau**
 
-1. Cliquez sur l'icône de configuration du réseau [Sélectionner un réseau] en haut à droite du bureau. Lors du test WIFI, veuillez ne pas vous connecter à un câble réseau.
-2. Après vous être connecté au WiFi, vous pouvez ouvrir un navigateur pour vérifier si vous pouvez accéder à Internet
+1. Cliquez sur l'icône de configuration du réseau [Sélectionner un réseau] en haut à droite du bureau. Lors du test Wi-Fi, veuillez ne pas vous connecter à un câble réseau.
+2. Après vous être connecté au Wi-Fi, vous pouvez ouvrir un navigateur pour vérifier si vous pouvez accéder à Internet
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 
@@ -971,7 +971,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI Hotspot</h2>
+            <h2>Wi-Fi Hotspot</h2>
         </div>
     </div>
 </a>

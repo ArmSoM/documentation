@@ -63,7 +63,7 @@ armsom@armsom:~$ sudo reboot
 
 -Проверьте, включен ли ArmSoM Дисплей 10 HD**
 
-После включения плагина дерева устройств Armom-sige7-display-10hd перезапустите плату, чтобы просмотреть экран mipi DSI, отображающий системный экран/журналы терминала.
+После включения плагина дерева устройств Armom-sige7-display-10hd перезапустите плату, чтобы просмотреть экран MIPI DSI, отображающий системный экран/журналы терминала.
 
 :::tip
 
@@ -157,7 +157,7 @@ HDMI включено по умолчанию
 
 #### 12.4.1.1.  Анализ этапов отладки {#12411--debugging-step-analysis}
 
-В качестве примера процесса освещения экрана mipi взяты ArmSoM-Sige5, github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+В качестве примера процесса освещения экрана MIPI взяты ArmSoM-Sige5, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Шаг 1: Сначала включите подсветку экрана.**
 

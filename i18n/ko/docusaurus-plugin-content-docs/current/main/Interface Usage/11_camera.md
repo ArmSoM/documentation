@@ -142,7 +142,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 - 해당 노드: imx415 ---&gt; <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 
-- 링크 관계: 센서---&gt; csi2 dphy---&gt;mipi csi 호스트---&gt;vicap
+- 링크 관계: 센서---&gt; csi2 dphy---&gt;MIPI csi 호스트---&gt;vicap
 
 - 솔리드 링크 분석: 카메라 센서 ---&gt; dphy ---&gt; mipi_csi2 모듈이 mipi 프로토콜을 구문 분석합니다 ---&gt; vicap <font color="red" size="3">(rkcif 노드는 vicap을 나타냄)</font>
 
@@ -406,7 +406,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 
 ## 11.7 카메라 애플리케이션 개발 {#117-camera-application-development}
 
-고객은 필요에 따라 카메라 관련 애플리케이션을 개발할 수 있습니다. 다음은 QT를 사용하여 개발된 듀얼 카메라 애플리케이션의 예입니다.
+고객은 필요에 따라 카메라 관련 애플리케이션을 개발할 수 있습니다. 다음은 Qt를 사용하여 개발된 듀얼 카메라 애플리케이션의 예입니다.
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6｜Allwinner A733 单板计算机文档"
 description: ArmSoM-Sige6 采用了全志 A733 八核处理器，集成八核高性能 CPU，双核 Arm Cortex-A76 + 六核 Arm Cortex-A55 大小核架构，12nm 制程，最高主频 2.0GHz；并集成 3 TOPS NPU 及 Imagination BXM-4-64 MC1 GPU，可提供强大的 AI 和多媒体处理能力。
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733产品介绍]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733产品介绍]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -37,7 +37,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
 
 ### 关键参数
 
-- **SOC**：全志 A733-HN3
+- **SoC**：全志 A733-HN3
 - **CPU**： 双核 Cortex-A76@2.0GHz + 六核 Cortex-A55@1.8GHz，12纳米制程
 - **GPU**：Imagination BXM-4-64 MC1; 支持 OpenGL ES 3.2、Vulkan 1.3、OpenCL 3.0
 - **NPU**：3 TOPS AI 加速引擎
@@ -81,7 +81,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>全志 A733</li></th>
         </tr>
         <tr>
@@ -106,7 +106,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>32GB/64GB/128GB eMMC</li>SPI Flash：64Mb、128Mb、256Mb 可选<li>支持MicroSD卡扩展</li><li>M.2 M-KEY Socket：PCIe3.0 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li>SPI Flash：64Mb、128Mb、256Mb 可选<li>支持microSD卡扩展</li><li>M.2 M-KEY Socket：PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -175,7 +175,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
 | **CPU 架构** | 双核 Cortex-A76@2.0GHz + 六核 Cortex-A55@1.8GHz|	双核 Cortex-A76@2.0GHz + 六核 Cortex-A55@1.8GHz |	双核 Cortex-A76@2.0GHz + 六核 Cortex-A55@1.8GHz |
 | **GPU / NPU** | BXM-4-64 / 3 TOPS |BXM-4-64 / 3 TOPS |BXM-4-64 / 3 TOPS |
 | **内存 (LPDDR5)** | 2GB/4GB/6GB/8GB/12GB/16GB(最高支持 16GB) | 最高支持 16GB | 2GB / 4GB / 6GB / 8GB / 12GB / 16GB |
-| **系统存储(EMMc)** | 16GB/32GB/64GB/128GB 可选 | 16GB/32GB/64GB/128GB 可选 | 16GB/32GB/64GB/128GB 可选
+| **系统存储(eMMC)** | 16GB/32GB/64GB/128GB 可选 | 16GB/32GB/64GB/128GB 可选 | 16GB/32GB/64GB/128GB 可选
 | **板载闪存 (SPI)** | 64Mb、128Mb、256Mb 可选 | 128Mb (默认) / 256Mb 可选 | 8MB SPI NOR Flash |
 | **高速接口 (M.2)** | **1x M.2 Key M 接口(PCIe 3.0 2- lanes)** | **1x M.2 Key M 接口(PCIe 3.0 2- lanes)** | 1x M.2 Key M 接口(PCIe 3.0 1- lanes) |
 | **以太网** | 1x 千兆网口（支持 PoE，需外接 PoE HAT） | 1x 千兆网口（支持 PoE，需外接 PoE HAT）  | 1x 千兆网口（支持 PoE，需外接 PoE HAT） |
@@ -378,7 +378,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2 | FAN switched return | PWM 低侧开关回路，风扇负极接此脚；不是逻辑 PWM 输出 |
 </details>
 
@@ -785,17 +785,17 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI
 
-ArmSoM-Sige 系列产品都是onboard WIFI模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
+ArmSoM-Sige 系列产品都是onboard Wi-Fi模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**服务器版镜像通过命令连接 WIFI**
+**服务器版镜像通过命令连接 Wi-Fi**
 
-1. 先登录 linux 系统，有下面三种方式
- - 如果ArmSoM-Sige6 连接了网线，可以通过 ssh 远程登录 linux 系统
- - 如果ArmSoM-Sige6 连接好了调试串口，可以使用串口终端登录 linux 系统
- - 如果连接了ArmSoM-Sige6 到HDMI显示器，可以通过HDMI显示的终端登录到linux
+1. 先登录 Linux 系统，有下面三种方式
+ - 如果ArmSoM-Sige6 连接了网线，可以通过 ssh 远程登录 Linux 系统
+ - 如果ArmSoM-Sige6 连接好了调试串口，可以使用串口终端登录 Linux 系统
+ - 如果连接了ArmSoM-Sige6 到HDMI显示器，可以通过HDMI显示的终端登录到Linux
 系统
 
-2. 使用 nmcli dev wifi 命令扫描周围的 WIFI 热点
+2. 使用 nmcli dev Wi-Fi 命令扫描周围的 Wi-Fi 热点
 
 ```bash
 # 1. Open the WIFI
@@ -811,17 +811,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. 使用 nmcli 命令连接扫描到的 WIFI
+3. 使用 nmcli 命令连接扫描到的 Wi-Fi
 
- - wifi_name 换成需要连接的 WIFI 热点的名字
- - wifi_passwd 换成需要连接的 WIFI 热点的密码
+ - wifi_name 换成需要连接的 Wi-Fi 热点的名字
+ - wifi_passwd 换成需要连接的 Wi-Fi 热点的密码
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+4. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -835,7 +835,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+5. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -850,21 +850,21 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.使用完wifi，若想要断开连接，可以执行下面命令，其中wifi_name是你连接的wifi名称
+6.使用完Wi-Fi，若想要断开连接，可以执行下面命令，其中wifi_name是你连接的Wi-Fi名称
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**服务器版镜像通过图形化方式连接 WIFI**
+**服务器版镜像通过图形化方式连接 Wi-Fi**
 
-1. 登录 linux 系统，有下面三种方式
-- 如果开发板连接了网线，可以通过 ssh 远程登录 linux 系统
-- 如果开发板连接好了调试串口，可以使用串口终端登录 linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
-- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到linux系统
+1. 登录 Linux 系统，有下面三种方式
+- 如果开发板连接了网线，可以通过 ssh 远程登录 Linux 系统
+- 如果开发板连接好了调试串口，可以使用串口终端登录 Linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
+- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到Linux系统
 
-2. 在命令行中输入 nmtui 命令打开 wifi 连接的界面
+2. 在命令行中输入 nmtui 命令打开 Wi-Fi 连接的界面
 
 ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
@@ -882,14 +882,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 选择想要连接的 WIFI 热点，输入密码。WIFI 连接成功后会在已连接的 WIFI 名称前显示一个“*”
+4. 选择想要连接的 Wi-Fi 热点，输入密码。Wi-Fi 连接成功后会在已连接的 Wi-Fi 名称前显示一个“*”
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+5. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -903,7 +903,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+6. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -920,8 +920,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **桌面版镜像的测试方法**
 
-1. 点击桌面上右上角的网络配置图标【Select Network】，测试 WIFI 时请不要连接网线。
-2. 连接好 WIFI 后，可以打开浏览器查看是否能上网
+1. 点击桌面上右上角的网络配置图标【Select Network】，测试 Wi-Fi 时请不要连接网线。
+2. 连接好 Wi-Fi 后，可以打开浏览器查看是否能上网
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 
@@ -957,7 +957,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI 热点</h2>
+            <h2>Wi-Fi 热点</h2>
         </div>
     </div>
 </a>
@@ -1088,7 +1088,7 @@ Device has been removed
 | 分辨率  | 8Kp60 |4Kp60| 4Kp120 |4Kp60|4Kp60|
 
 1. 使用 HDMI 线连接 ArmSoM-Sige 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -1272,7 +1272,7 @@ armsom@armsom:~$ sudo ./build clean
 armsom@armsom:~$ sudo ./build
 ```
 
-- 编译完成后，测试 gpio readall 命令的输出如下
+- 编译完成后，测试 GPIO readall 命令的输出如下
 ```bash
  armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+
@@ -1527,7 +1527,7 @@ Sige6 的 J15 引出一组 4-lane DSI0。按 A733 Datasheet V1.01，单链路无
 
 ##### 定频
 ###### CPU 定频
-ArmSoM-Sige6 的cpu是6个A55+2个A76，分为2组单独管理，节点分别是：
+ArmSoM-Sige6 的CPU是6个A55+2个A76，分为2组单独管理，节点分别是：
 
 ```bash
 armsom@armsom:~$ ls /sys/devices/system/cpu/cpufreq/policy0:（对应6个A55：CPU0-5）

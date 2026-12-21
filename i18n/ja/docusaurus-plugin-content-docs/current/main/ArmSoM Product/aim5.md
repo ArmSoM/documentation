@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 コンピューティングモジュールのドキュメント"
-description: "ArmSoM-AIM5 はRockchip RK3576 第二世代8nm 高性能 AIOT プラットフォームプロセッサーを採用"
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+description: "ArmSoM-AIM5 はRockchip RK3576 第二世代8nm 高性能 AIoT プラットフォームプロセッサーを採用"
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -37,7 +37,7 @@ ARM PC、エッジ コンピューティング、パーソナル モバイル �
 
 ### 主要なパラメータ {#key-parameters}
 
-- SOC: Rockchip RK3576
+- SoC: Rockchip RK3576
 - CPU: クアッドコア Cortex-A72 @ 2.2GHz およびクアッドコア Cortex-A53 @ 1.8GHz に加えて、独立した NEON コプロセッサーが統合されています。
 - GPU: ARM Mali G52 MC3 GPU。
 - NPU: 最大 6TOPs (INT8) の演算能力を備え、INT4/INT8/INT16 の混合演算をサポートします。
@@ -166,7 +166,7 @@ AIM5 のすべてのピンは、同じ寸法で NVIDIA Jetson TX2 および NVID
 | CPU  |<div className='armsom-color'>クアッドコア ARM®Cortex®-A72 + クアッドコア ARM®Cortex®-A53</div> | クアッドコア ARM® Cortex®-A57 MPCore プロセッサ  | 
 | GPU        |  ARM マリ G52 MC3 GPU  |128 コア Maxwell GPU  |
 | NPU | 6TOPs（INT8） | - |
-| 記憶           |8/16GB 32ビット LPDDR4x、2112MHz   | 4GB 64 ビット LPDDR4、1600MHz                                   | 
+| 記憶           |8/16GB 32ビット LPDDR4X、2112MHz   | 4GB 64 ビット LPDDR4、1600MHz                                   |
 | ストレージ          |  microSD カード、32/64/128GB eMMC 5.1 フラッシュストレージ | microSD カード、16GB eMMC 5.1 フラッシュ ストレージ                    |
 | ビデオエンコーディング   | <div className='armsom-color'>H.264 と H.265 をサポートし、JPEG が最高の4K@60fps</div>| 250 MP/秒、1x 4K@30 (HEVC)、2x 1080p@60 (HEVC)、4x 1080p@30 (HEVC) | 
 | ビデオのデコード   | <div className='armsom-color'>8K@30fps または 4K@120fps H.264、H.265、VP9、AV1 および AVS2、最大 4K JPEG</div> | 500 MP/秒、1x 4K@60 (HEVC)、2x 4K@30 (HEVC)、4x 1080p@60 (HEVC)、8x 1080p@30 (HEVC) |
@@ -535,7 +535,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 ##### カードリーダーを使って microSD に書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Etcher を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Etcher を使用してオペレーティング システム イメージを microSD に書き込む**
 
 この方法は、システムを SD カードに書き込むのに適しており、Windows、macOS、および Linux x64 オペレーティング システムで利用できます。
 
@@ -548,10 +548,10 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 :::
 
-**Etcher を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Etcher を使用してオペレーティング システム イメージを microSD に書き込む**
 
 1. balenaEtcher を次からダウンロードします。 [バレナのウェブサイト](https://etcher.balena.io/)、ホスト オペレーティング システムのバージョンを選択します。 Linux バージョンは AppImage 形式です。
-2. MicroSD カードを MicroSD リーダーに挿入します。
+2. microSD カードを microSD リーダーに挿入します。
 3. Etcher ウィンドウを開き、「ファイルからフラッシュ」を選択し、ダウンロードしたイメージを見つけます。ダブルクリックして選択します。
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -559,7 +559,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 <div className="armsom-image-caption">balenaEtcher ファイルからのフラッシュ</div>
 
 
-4. 「ターゲットの選択」をクリックして、書き込み先のMicroSDカードを選択します。
+4. 「ターゲットの選択」をクリックして、書き込み先のmicroSDカードを選択します。
 5. 「フラッシュ」をクリックし、プロセスが完了するまで待ちます。これには時間がかかる場合があります。
 6. 書き込みが成功すると、確認メッセージが表示されます。
 
@@ -575,7 +575,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 :::
 
-**Win32DiskImager を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Win32DiskImager を使用してオペレーティング システム イメージを microSD に書き込む**
 
 1. [ダウンロード](https://win32diskimager.org/) Win32DiskImager ツール。
 2. Win32DiskImager を開きます。
@@ -603,7 +603,7 @@ Driver Assistant ソフトウェア パッケージを解凍し、DriverInstall.
 
 「ドライバーのインストール」をクリックしてインストールを開始します。古いバージョンのドライバが既にインストールされているかどうかが不明な場合は、まず「ドライバのアンインストール」をクリックして削除し、次に「ドライバのインストール」をクリックします。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant のインストール](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">インストールドライバーアシスタント</div>
 
@@ -639,7 +639,7 @@ Please refer to the product-related instructions for operations; the methods to 
 <div className="armsom-image-caption">アイミオ回復</div>
 
 
-AIM5のmaskromボタンを押し続けて、maskromモードに入ります。
+AIM5のMaskromボタンを押し続けて、Maskromモードに入ります。
 
 ![aimio-maskrom](/img/aim/aimio-maskrom.png)
 
@@ -656,12 +656,12 @@ AIM5のmaskromボタンを押し続けて、maskromモードに入ります。
 1. 「画像をダウンロード」オプションを選択します。
 2. ボードがマスククロムモードに入ったことを確認します。
 3. 空白のセルをクリックして、使用する MiniLoaderAll および画像ファイルを選択します。対応する MiniLoaderAll と画像は Google ドライブに保存されます。
-4. 「ストレージ」オプションでターゲットメディアEMMCを選択し、「アドレスによる強制書き込み」を選択して「実行」をクリックします。
+4. 「ストレージ」オプションでターゲットメディアeMMCを選択し、「アドレスによる強制書き込み」を選択して「実行」をクリックします。
 5. 書き込みが完了するまで待ちます。その後、画像の右側に「Download image OK」と表示されているように、デバイスが自動的に再起動します。
 
 #### バーニングDebian システム {#aim-io-burning-debian-system}
 
-##### カードリーダーを使用してMicroSDに書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### カードリーダーを使用してmicroSDに書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### SDDiskTool のインストール {#aim-io-installing-sddisktool}
 
@@ -714,7 +714,7 @@ RKDevTool 書き込みツールを開き、製品が書き込みモードにな�
 <div className="armsom-image-caption">リカバリフラッシュツール</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 書き込みツール](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">マスクルーム-フラッシュツール</div>
 

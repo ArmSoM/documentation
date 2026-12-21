@@ -23,7 +23,7 @@ For a microSD image, run `./build.sh lunch` and enter the number next to `armsom
 # 2. SDK Development Environment Setup
 Development environment description is as follows:
 ArmSom-SDK is developed and tested based on the Ubuntu system. During the development process, Ubuntu 22.04 is mainly used. It is recommended that users use Ubuntu 20.04 or Ubuntu 22.04.
-The PC system defaults to Windows 11, and when using RockChip's flashing tools, the Windows system is required.
+The PC system defaults to Windows 11, and when using Rockchip's flashing tools, the Windows system is required.
 Recommended hardware configuration: 64-bit system, hard disk space larger than 80GB. If you perform multiple builds, larger hard disk space will be required.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 Install SDK Dependent Software Packages</a><a href="#doc-section-2">2.2 Install repo</a><a href="#doc-section-3">2.3 Git Configuration</a><a href="#doc-section-4">2.4 Switch to Python 3</a><a href="#doc-section-5">4.1 Update Entire SDK Using repo</a><a href="#doc-section-6">4.2 Update Individual Source Code Repositories Using Git</a></nav>
@@ -69,7 +69,7 @@ git config --global user.email "your mail"
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 2.4 Switch to Python 3
-If the returned version number is Python3, no further Python version switching is needed. If it is Python2 version or no python is found, you can switch using the following method:
+If the returned version number is Python3, no further Python version switching is needed. If it is Python2 version or no Python is found, you can switch using the following method:
 ```
 #Check which Python versions are installed in the current system
 ls /usr/bin/python*
@@ -203,7 +203,7 @@ The Linux kernel configuration system consists of three parts:
 
 - Configuration files: Provide users with configuration options. For example, the Kconfig files define configuration items. During compilation, the arch/arm64/configs/armsom_linux_rk3588_defconfig file is used to assign values to these configuration items.
 
-- Configuration tools: Include the configuration command interpreter and the configuration user interface (Linux provides user configuration interfaces based on character interface, Ncurses graphical interface, and Xwindows graphical interface, corresponding to make config, make menuconfig, and make xconfig respectively).
+- Configuration tools: Include the configuration command interpreter and the configuration user interface (Linux provides user configuration interfaces based on character interface, Ncurses graphical interface, and X Window System graphical interface, corresponding to make config, make menuconfig, and make xconfig respectively).
 
 To customize the configuration file, you can modify the definition of RK_KERNEL_DEFCONFIG in the corresponding file at device/rockchip/rk3588/ on the board.
 ```

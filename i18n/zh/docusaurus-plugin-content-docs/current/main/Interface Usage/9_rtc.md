@@ -107,7 +107,7 @@ root@armsom-sige5:/home/armsom# sudo i2cdetect -y 2
 ## 9.3  RTC测试
 Linux系统下包含两个时间：系统时间和RTC时间。
 
-linux命令中的date和time等命令都是用来设置系统时间的，而hwclock命令是用来设置和读写RTC时间的。
+Linux命令中的date和time等命令都是用来设置系统时间的，而hwclock命令是用来设置和读写RTC时间的。
 
 ```bash
 root@armsom-sige5:/home/armsom# hwclock -r

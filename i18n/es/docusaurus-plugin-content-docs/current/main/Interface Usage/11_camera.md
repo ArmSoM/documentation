@@ -142,7 +142,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 - Nodo correspondiente: imx415 ---&gt; <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 
-- Relación de enlace: sensor---&gt; csi2 dphy----&gt;mipi csi host---&gt;vicap
+- Relación de enlace: sensor---&gt; csi2 dphy----&gt;MIPI csi host---&gt;vicap
 
 - Análisis de enlace sólido: sensor de cámara ---&gt; dphy ---&gt; mipi_csi2 el módulo analiza el protocolo mipi ---&gt; vicap <font color="red" size="3">(El nodo rkcif representa vicap)</font>
 
@@ -406,7 +406,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 
 ## 11.7 Desarrollo de aplicaciones de cámara {#117-camera-application-development}
 
-Los clientes pueden desarrollar aplicaciones relacionadas con cámaras según sus necesidades. A continuación se muestra un ejemplo de una aplicación de doble cámara desarrollada con QT:
+Los clientes pueden desarrollar aplicaciones relacionadas con cámaras según sus necesidades. A continuación se muestra un ejemplo de una aplicación de doble cámara desarrollada con Qt:
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

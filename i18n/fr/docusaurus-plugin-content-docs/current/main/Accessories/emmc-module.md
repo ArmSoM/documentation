@@ -98,6 +98,6 @@ Si le module n'est pas détecté, éteignez et vérifiez d'abord les deux connec
 
 ArmSoM boutique officielle Taobao : [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-Sélectionnez **EMMC模块（64GB）** sur la page produit. Pour un kit carte, vérifiez son contenu avant de commander le module séparément.
+Sélectionnez **eMMC模块（64GB）** sur la page produit. Pour un kit carte, vérifiez son contenu avant de commander le module séparément.
 
 OEM/ODM et demandes en gros : [sales@armsom.org](mailto:sales@armsom.org)

@@ -58,7 +58,7 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 
 ### Schlüsselparameter  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 Quad-Core Cortex-A76 @ 2.4GHz + Quad-Core Cortex-A55 @ 1.8GHz, 8nm-Prozess  
 - **GPU**: ARM Mali-G610 MP4
 - **NPU**: Rechenleistung bis zu 6 TOPS (INT8), unterstützt INT4/INT8/INT16 Mixed Computing
@@ -243,7 +243,7 @@ Die Schnittstelleninformationen auf dieser Seite wurden mit dem internen ArmSoM-
             <th rowspan="3">Audio-Schnittstelle</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 Spuren I2S0/I2S1: Unterstützt TX und RX, Audioauflösung 16-32 Bit, Abtastrate bis zu 192KHz</li><li>2 Lanes I2S2/I2S3: Unterstützt TX und RX, Audioauflösung 16-32 Bit, Abtastrate bis zu 192KHz </li></th>
+            <th colspan="2"><li>8 Spuren I2S0/I2S1: Unterstützt TX und RX, Audioauflösung 16-32 Bit, Abtastrate bis zu 192kHz</li><li>2 Lanes I2S2/I2S3: Unterstützt TX und RX, Audioauflösung 16-32 Bit, Abtastrate bis zu 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -253,7 +253,7 @@ Die Schnittstelleninformationen auf dieser Seite wurden mit dem internen ArmSoM-
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>Bis zu 8 Kanäle, Audioauflösung 16-24 Bit, Abtastrate bis zu 192KHz</li><li>Unterstützt den PDM-Master-Empfangsmodus</li></th>
+            <th colspan="2"><li>Bis zu 8 Kanäle, Audioauflösung 16-24 Bit, Abtastrate bis zu 192kHz</li><li>Unterstützt den PDM-Master-Empfangsmodus</li></th>
         </tr>
         <tr>
             <th>Netzwerkport</th>

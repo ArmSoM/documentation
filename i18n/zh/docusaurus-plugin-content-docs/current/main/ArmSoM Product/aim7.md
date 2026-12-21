@@ -45,14 +45,14 @@ AIM7 可适用于ARM PC、边缘计算、云服务器、人工智能、云计算
 
 ### 关键参数
 
-- SOC：瑞芯微 RK3588
+- SoC：瑞芯微 RK3588
 - CPU：RK3588 四核Cortex-A76@ 2.4GHz+四核Cortex-A55@ 1.8GHz，8纳米制程
 - GPU：ARM Mali-G610 MP4
 - NPU：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算
 - VPU/编解码：
   - 硬解码：8K@60fps H.265/VP9/AVS2、 8K@30fps H.264 AVC/MVC、 4K@60fps AV1、1080P@60fps MPEG-2/-1/VC-1/VP8
   - 硬编码：8K@30fps H.265 / H.264
-- RAM：8GB/16GB/32GB（最高可配 32GB ）64bit LPDDR4x
+- RAM：8GB/16GB/32GB（最高可配 32GB ）64bit LPDDR4X
 - Flash：32GB/64GB/128GB eMMC
 - 接口类型：260pin SO-DIMM 连接器，兼容 Jetson TX2 NX
 - **核心板输入电压**：建议 4.0V，最高不得超过 5.5V；**峰值输入电流**：3A
@@ -188,7 +188,7 @@ AIM7 采用与 NVIDIA Jetson Nano / TX2 NX 相同类型的 260-pin SO-DIMM 外�
 | CPU   |<div className='armsom-color'>四核ARM® Cortex®A76+四核 ARM® Cortex®A55</div> | 四核 ARM® Cortex®A57 MPCore 处理器    | 
 | GPU    | ARM Mali-G610 MP4                 |128核Maxwell架构GPU   | 
 | NPU | 6TOPs（INT8） | - |
-| 内存容量   |8GB/32GB 64位 LPDDR4x, 2112Mhz  | 4GB 64位 LPDDR4, 1600MHz   | 
+| 内存容量   |8GB/32GB 64位 LPDDR4X, 2112MHz  | 4GB 64位 LPDDR4, 1600MHz   |
 | 存储支持  |  microSD卡、32GB/64GB eMMC 5.1 闪存   | microSD卡、16GB eMMC 5.1闪存  |
 | 视频编码  |  <div className='armsom-color'>8K@30fps H.265 / H.264</div>  | 250 MP/sec，1x 4K@30 (HEVC)，2x 1080p@60 (HEVC)，4x 1080p@30 (HEVC)  |
 | 视频解码  |  <div className='armsom-color'>8K@60fps H.265/VP9/AVS2，8K@30fps H.264 AVC/MVC，4K@60fps AV1，1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/s，1x 4K@60 (HEVC)，2x 4K@30 (HEVC)，4x 1080p@60 (HEVC)，8x 1080p@30 (HEVC)   |
@@ -509,7 +509,7 @@ Table 12. PCIe 2.1 pin descriptions
 |169|	PCIE1_RX_P/SATA30_0_RXP|	PCIe #1 Receive 0+ (PCIe Ctrl #2 Lane 0)	|Input|	PCIe PHY|
 |172|	PCIE1_TX_N|	PCIe #1 Transmit 0– (PCIe Ctrl #2 Lane 0)	|Output|	PCIe PHY|
 |174|	PCIE1_TX_P|	PCIe #1 Transmit 0+ (PCIe Ctrl #2 Lane 0)	|Output|	PCIe PHY|
-|124|	PCIE_20X1_2_WAKE|	PCIe Wake. 47kΩ pull-up to 3.3V on themodule.	|Input|	Open Drain – 3.3V|
+|124|	PCIE_20X1_2_WAKE|	PCIe Wake. 47kΩ pull-up to 3.3V on the module.	|Input|	Open Drain – 3.3V|
 |182|	PCIE_20X1_2_CLKREQ|	PCIe #1 Clock Request (PCIe Ctrl #2). 47kΩ pull-up to 3.3V on the module.	|Bidir|	Open Drain – 3.3V|
 |183|	PCIE_20X1_2_RST|PCIe #1 Reset (PCIe Ctrl #2). 4.7kΩ pull-up to 3.3V on the module.	|Output|	Open Drain – 3.3V|
 
@@ -534,7 +534,7 @@ Table 13. PCIe 3.0 pin descriptions
 |134	|PCIE0_TX0_N	|PCIe #0 Transmit 0– (PCIe Ctrl #0 Lane 0) |Output|	PCIe PHY|
 |136	|PCIE0_TX0_P	|PCIe #0 Transmit 0+ (PCIe Ctrl #0 Lane 0) |Output|	PCIe PHY|
 |177|GND|	Ground  |	|	|
-|179|PCIE_30X4_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|179|PCIE_30X4_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |180	|PCIE_30X4_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |181	|PCIE_30X4_RST    |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |135 |GND|	Ground  |	|	|
@@ -544,7 +544,7 @@ Table 13. PCIe 3.0 pin descriptions
 |140	|PCIE0_TX1_N	|PCIe #0 Transmit 1– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |142	|PCIE0_TX1_P	|PCIe #0 Transmit 1+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |125 |GND|	Ground  |	|	|
-|127|PCIE_30X1_0_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|127|PCIE_30X1_0_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |212	|PCIE_30X1_0_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |195|PCIE_30X1_0_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |147 |GND|	Ground  |	|	|
@@ -554,7 +554,7 @@ Table 13. PCIe 3.0 pin descriptions
 |146 |GND|	Ground  |	|	|
 |148	|PCIE0_TX2_N	|PCIe #0 Transmit 2– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |150	|PCIE0_TX2_P	|PCIe #0 Transmit 2+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
-|130|PCIE_30X2_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|130|PCIE_30X2_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |120	|PCIE_30X2_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |195128|PCIE_30X2_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 |153 |GND|	Ground  |	|	|
@@ -563,7 +563,7 @@ Table 13. PCIe 3.0 pin descriptions
 |152 |GND|	Ground  |	|	|
 |154	|PCIE0_TX3_N	|PCIe #0 Transmit 3– PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
 |156	|PCIE0_TX3_P	|PCIe #0 Transmit 3+ (PCIe Ctrl #0 Lane 1) |Output|	PCIe PHY|
-|199|PCIE_30X1_1_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on themodule.|Input|	Open Drain – 3.3V|
+|199|PCIE_30X1_1_WAKE    |PCIe Wake. 47kΩ pull-up to 3.3V on the module.|Input|	Open Drain – 3.3V|
 |211	|PCIE_30X1_1_CLKREQ|PCIe #0 Clock Request (PCIe Ctrl #0). 47kΩpull-up to 3.3V on the module.|Bidir|Open Drain – 3.3V|
 |197|PCIE_30X1_1_RST |PCIe #0 Reset (PCIe Ctrl #0). 4.7kΩ pull-up to3.3V on the module.|Bidir|	Open Drain – 3.3V|
 </details>
@@ -663,7 +663,7 @@ Table 14. CAN pin descriptions
     <summary>
         I2S interface
     </summary>
-Table 16. i2s pin descriptions
+Table 16. I2S pin descriptions
 
 |Pin| 	Pin name|	Signal description|	Direction|	Pin type
 |---|------------|-------------------|--------------|--------------|
@@ -1097,7 +1097,7 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以根据自己需求选择相应的镜像下载
 
 :::info
-系统镜像包括了linux内核，基本的程序等，是运行ArmSoM系列产品必须项， 所以我们需要在运行产品前为产品安装镜像
+系统镜像包括了Linux内核，基本的程序等，是运行ArmSoM系列产品必须项， 所以我们需要在运行产品前为产品安装镜像
 :::
 
 #### 获取系统镜像 {#aim-io-获取系统镜像}
@@ -1106,16 +1106,16 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 :::tip
 1. 官方镜像的默认账号/密码为armsom/armsom，root/root。
-2. Armbian，Openwrt是ArmSoM为开源爱好者提供的更多选择。
+2. Armbian，OpenWrt是ArmSoM为开源爱好者提供的更多选择。
 :::
 
-#### 烧录Armbian，Openwrt系统 {#aim-io-烧录armbianopenwrt系统}
+#### 烧录Armbian，OpenWrt系统 {#aim-io-烧录armbianopenwrt系统}
 
 ##### 读卡器烧录到microSD {#aim-io-读卡器烧录到microsd}
 
 **通过 Etcher 刷入操作系统镜像到 microSD**
 
-该方法适用于烧录系统到SD卡， Windows、MacOS、Linux x64 操作系统都可用。
+该方法适用于烧录系统到SD卡， Windows、macOS、Linux x64 操作系统都可用。
 
 :::tip 准备
     1. 一个 microSD 卡
@@ -1128,7 +1128,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 1. 从 [balena 官网](https://etcher.balena.io/) 下载 balenaEtcher ，选择指定主机系统下载，该处Linux的程序格式是 AppImage。
 
-2. 将要烧录的 MicroSD卡插入 MicroSD读卡器
+2. 将要烧录的 microSD卡插入 microSD读卡器
 
 3. 打开 etcher 窗口，首先选择 Flash from file，找到您镜像下载位置，双击选择。
 
@@ -1137,7 +1137,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. 然后点击 Select target，选择自己要烧录的 MicroSD卡。
+4. 然后点击 Select target，选择自己要烧录的 microSD卡。
 5. 点击 Flash, 烧录等待成功，这里需要一段时间。
 6. 烧录成功，会显示如图所示
 
@@ -1162,7 +1162,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 ###### 工具获取和安装 {#aim-io-工具获取和安装}
 
-烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(DriverAssitant)
+烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(Driver Assistant)
 
 点击进入链接:[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)
 
@@ -1171,15 +1171,15 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">baidu-flash-tool</div>
 
 
-###### 安装DriverAssitant {#aim-io-安装driverassitant}
+###### 安装 Driver Assistant {#aim-io-安装driverassitant}
 
-解压DriverAssitant软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
+解压 Driver Assistant 软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
 
 点击 **驱动安装** 即可开始安装驱动。如果不确定以前是否安装过旧版驱动，先点击驱动卸载移除旧版本驱动程序，再点击驱动安装。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![安装驱动助手](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">安装驱动助手</div>
 
 
 ###### 安装RKDevTool {#aim-io-安装rkdevtool}
@@ -1190,7 +1190,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 软件主要有三大部分，分别是下载镜像（可根据地址烧录镜像）、升级固件和高级功能
 
-###### MASKROM/Loader模式烧录镜像 {#aim-io-maskromloader模式烧录镜像}
+###### Maskrom/Loader模式烧录镜像 {#aim-io-maskromloader模式烧录镜像}
 
 该模式适合产品未烧录系统或烧录的系统损坏无法运行 **（适应一切状况）**
 
@@ -1213,7 +1213,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">aimio-recovery</div>
 
 
-按住aim7上maskrom按键进入maskrom模式
+按住aim7上Maskrom按键进入Maskrom模式
 
 ![aimio-maskrom](/img/aim/aimio-maskrom.png)
 
@@ -1231,7 +1231,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 1. 选择Download Image项
 2. 确认板子已经进入Maskrom模式
 3. 点击空白单元格选择待使用的 MiniLoaderAll 和 Image 文件，对应的 MiniLoaderAll 和 Image 存放在百度网盘。
-4. 在 Storage 选项中选择目标介质EMMC，并选择 强制按地址写 后点击 执行
+4. 在 Storage 选项中选择目标介质eMMC，并选择 强制按地址写 后点击 执行
 5. 等待写入完成，随后设备将自动重启，如上图右侧 Download image OK
 
 #### 烧录Debian系统 {#aim-io-烧录debian系统}
@@ -1287,9 +1287,9 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 烧录工具](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom 烧录工具</div>
 
 
 刷写进度显示在右边，完成后它会提示你：
@@ -1503,7 +1503,7 @@ armsom@armsom:~$ bluetoothctl
 | 分辨率  | 8Kp60 | 4Kp120 |
 
 1. 使用 HDMI 线连接 ArmSoM-AIM 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -1518,7 +1518,7 @@ armsom@armsom:~$ bluetoothctl
 | 分辨率  | 4Kp60 | 4Kp60 |
 
 1. 使用 DP 线连接 ArmSoM-AIM 和 Dp 显示器
-2. 启动 linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
 
 #### 6. USB {#aim-io-6-usb}
 
@@ -2121,7 +2121,7 @@ OEM&ODM,  请联系: sales@armsom.org
 ## 专家视角
 
 - [itsfoss](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: A Promising Upcoming Rockchip Device for AI Development
-- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): The ArmSom AI Module 7
+- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): The ArmSoM AI Module 7
 - [Technically Unsure](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 & AIMIO (RK3588): Benchmarks & DeepSeek in Action
 - [sbc compare](https://sbc.compare/5-armsom-aim7-8gb): AIM7  Benchmark Comparison  on sbc.compare
 

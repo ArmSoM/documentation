@@ -1,8 +1,8 @@
 ---
 title: "ArmSoM CM3 | RK3568 Documentación del módulo de cómputo"
 image: /img/armsom-social-card.png
-description: "ArmSoM-CM3 es un Rockchip RK3568 sistema en módulo con una CPU Cortex-A55 de cuatro núcleos, GPU Mali-G52, hasta 8GB LPDDR4x y 128GB eMMC. Está diseñado para proyectos de placas portadoras integradas Linux y Android."
-keywords: [armsom, armsom-cm3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+description: "ArmSoM-CM3 es un Rockchip RK3568 sistema en módulo con una CPU Cortex-A55 de cuatro núcleos, GPU Mali-G52, hasta 8GB LPDDR4X y 128GB eMMC. Está diseñado para proyectos de placas portadoras integradas Linux y Android."
+keywords: [ArmSoM, armsom-cm3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "CM3"
 sidebar_position: 5
 slug: /armsom-cm3

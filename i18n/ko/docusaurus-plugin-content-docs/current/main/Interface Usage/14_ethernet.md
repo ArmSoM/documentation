@@ -137,7 +137,7 @@ gmac0: ethernet@fe1b0000 {
 ## 14.3 RTL8125B 칩 {#143-rtl8125b-chip}
 
 - ArmSoM 시리즈에서 ArmSoM-Sige7 및 ArmSoM-W3은 RTL8125B 네트워크 컨트롤러 칩을 사용합니다.
-- RTL8125B는 PCIE-RJ45 네트워크 컨트롤러 칩입니다. 낮은 수준의 디버깅 중에는 PCIE만 구성하면 됩니다.
+- RTL8125B는 PCIE-RJ45 네트워크 컨트롤러 칩입니다. 낮은 수준의 디버깅 중에는 PCIe만 구성하면 됩니다.
 
 ### 14.3.1 DTS 노드 구성 {#1431-dts-node-configuration}
 

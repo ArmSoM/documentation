@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 | RK3506J Industrial Development Board Documentation"
 description: ArmSom-Forge1 adopts the Rockchip RK3506 next-generation high-performance industrial-grade embedded chip, featuring a multi-core heterogeneous design with three Cortex-A7 cores and one Cortex-M0 core, with main frequencies of 1.5GHz and 200MHz respectively. This chip is widely used in industrial control, industrial communication, human-machine interaction, and other fields due to its high integration, low power consumption, high real-time performance, and rich interface resources.
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -74,8 +74,8 @@ With a comprehensive set of peripheral interfaces—including ​​RS485​​,
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
-            <th><li>RockChip RK3506J</li></th>  
+            <th>SoC</th>
+            <th><li>Rockchip RK3506J</li></th>
         </tr>  
         <tr>  
             <th>CPU</th>  
@@ -91,7 +91,7 @@ With a comprehensive set of peripheral interfaces—including ​​RS485​​,
         </tr>  
         <tr>  
             <th>Storage</th>  
-            <th><li>512MB NAND</li><li>Supports MicroSD card expansion</li></th>  
+            <th><li>512MB NAND</li><li>Supports microSD card expansion</li></th>
         </tr>  
         <tr>  
             <th>Networking</th>  
@@ -502,7 +502,7 @@ For OEM & ODM, please contact: sales@armsom.org
 - [itsfoss](https://news.itsfoss.com/armsom-forge1/): ArmSoM's Forge1 Looks Like A Versatile Solution for Embedded and Multimedia Applications
 - [electronics-lab](https://www.electronics-lab.com/armsom-forge1-sbc-features-rockchip-rk3506j-soc-with-cortex-a7-m0-cores-for-industrial-and-audio-applications/)：ArmSoM Forge1 SBC Features Rockchip RK3506J SoC with Cortex-A7/M0 Cores for Industrial and Audio Applications
 - [notebookcheck](https://www.notebookcheck.com/Forge1-Neue-IoT-Alternative-zum-Raspberry-Pi-startet-guenstig.986743.0.html)：Forge1: Neue IoT-Alternative zum Raspberry Pi startet günstig
-- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSom Forge1
+- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSoM Forge1
 - [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 and Sige7 - The best ARM SBC I have ever tested!
 
 ## Notes

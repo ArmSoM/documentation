@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 | RK3506J 産業開発委員会のドキュメント"
 description: "ArmSom-Forge1 は、次世代高性能産業グレード組み込みチップRockchip RK3506 を採用しており、3 つの Cortex-A7 コアと 1 つの Cortex-M0 コアを備えたマルチコアヘテロジニアス設計を特徴とし、メイン周波数はそれぞれ1.5GHz と200MHz です。このチップは、高集積、低消費電力、高いリアルタイム性能、豊富なインターフェイス リソースにより、産業用制御、産業用通信、ヒューマン マシン インタラクションなどの分野で広く使用されています。"
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -76,7 +76,7 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
+            <th>SoC</th>
             <th><li>ロックチップ RK3506J</li></th>  
         </tr>  
         <tr>  
@@ -93,7 +93,7 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
         </tr>  
         <tr>  
             <th>ストレージ</th>  
-            <th><li>512MB NAND</li><li>MicroSDカードの拡張をサポート</li></th>  
+            <th><li>512MB NAND</li><li>microSDカードの拡張をサポート</li></th>
         </tr>  
         <tr>  
             <th>ネットワーキング</th>  

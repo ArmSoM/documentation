@@ -10,7 +10,7 @@ sidebar_position: 2
 
 # android-sdk 使用手册
 
-ArmSoM为其所有产品提供Linux和Android的SDK。这些SDK通常托管在github上。本指南以ArmSoM-CM5-IO为例，演示如何获取和编译SDK固件，参考 [SDK 仓库 README](https://github.com/ArmSoM/rk3576-andriod-sdk/blob/main/README.md) 。SDK 通过 GitHub Releases 以分卷压缩包形式发布，以下命令均在 Linux 开发主机上执行。
+ArmSoM为其所有产品提供Linux和Android的SDK。这些SDK通常托管在GitHub上。本指南以ArmSoM-CM5-IO为例，演示如何获取和编译SDK固件，参考 [SDK 仓库 README](https://github.com/ArmSoM/rk3576-andriod-sdk/blob/main/README.md) 。SDK 通过 GitHub Releases 以分卷压缩包形式发布，以下命令均在 Linux 开发主机上执行。
 
 <nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">2.1 获取 SDK</a><a href="#doc-section-2">2.2 解压 SDK</a><a href="#doc-section-3">2.3 配置目标开发板</a><a href="#doc-section-4">2.4 编译 SDK</a><a href="#doc-section-5">2.5 常见问题</a></nav>
 

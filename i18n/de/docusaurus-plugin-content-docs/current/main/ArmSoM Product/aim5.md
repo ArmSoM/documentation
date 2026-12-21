@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 Compute-Moduldokumentation"
 description: "ArmSoM-AIM5 übernimmt den Rockchip RK3576 8nm-Hochleistungs-AIOT-Plattformprozessor der zweiten Generation"
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -37,7 +37,7 @@ Es gilt für ARM-PCs, Edge Computing, persönliche mobile Internetgeräte und an
 
 ### Schlüsselparameter {#key-parameters}
 
-- SOC: Rockchip RK3576
+- SoC: Rockchip RK3576
 - CPU: Integriert mit Quad-Core-Cortex-A72 @ 2.2GHz und Quad-Core-Cortex-A53 @ 1.8GHz sowie einem separaten NEON-Coprozessor.
 - GPU: ARM Mali G52 MC3 GPU.
 - NPU: Mit einer Rechenleistung von bis zu 6TOPs (INT8) unterstützt es gemischte Operationen von INT4/INT8/INT16.
@@ -166,7 +166,7 @@ Alle Pins von AIM5 sind mit NVIDIA Jetson TX2 und NVIDIA Jetson Nano kompatibel 
 | CPU  |<div className='armsom-color'>Quad-Core ARM®Cortex®-A72 + Quad-Core ARM®Cortex®-A53</div> | Quad-Core ARM® Cortex®-A57 MPCore-Prozessor  | 
 | GPU        |  ARM Mali G52 MC3 GPU  |128-Core-Maxwell-GPU  |
 | NPU | 6TOPs（INT8） | - |
-| Erinnerung           |8/16GB 32bit LPDDR4x, 2112Mhz   | 4GB 64-Bit LPDDR4, 1600MHz                                   | 
+| Erinnerung           |8/16GB 32bit LPDDR4X, 2112MHz   | 4GB 64-Bit LPDDR4, 1600MHz                                   |
 | Lagerung          |  microSD-Karte, 32/64/128GB eMMC 5.1 Flash-Speicher | microSD-Karte, 16GB eMMC 5.1 Flash-Speicher                    |
 | Videokodierung   | <div className='armsom-color'>Unterstützt H.264 und H.265, wobei JPEG am höchsten ist 4K@60fps</div>| 250 MP/s, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Videodekodierung   | <div className='armsom-color'>8K@30fps oder 4K@120fps H.264, H.265, VP9, AV1 und AVS2, maximal 4K JPEG</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -535,7 +535,7 @@ Besuchen Sie die Einführungsseite der Google Drive-Ressource, um das Systemabbi
 
 ##### Systemabbild mit einem Kartenleser auf microSD schreiben {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf microSD**
 
 Diese Methode eignet sich zum Schreiben des Systems auf eine SD-Karte und ist auf den Betriebssystemen Windows, macOS und Linux x64 verfügbar.
 
@@ -548,7 +548,7 @@ Diese Methode eignet sich zum Schreiben des Systems auf eine SD-Karte und ist au
 
 :::
 
-**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf microSD**
 
 1. Laden Sie balenaEtcher herunter [Balena-Website](https://etcher.balena.io/), und wählen Sie die Version für Ihr Host-Betriebssystem aus. Die Linux-Version liegt im AppImage-Format vor.
 2. Legen Sie die MicroSD-Karte in den MicroSD-Leser ein.
@@ -575,7 +575,7 @@ Tipp, wenn das Flashen fehlschlägt
 
 :::
 
-**Verwenden von Win32DiskImager zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Win32DiskImager zum Schreiben des Betriebssystem-Images auf microSD**
 
 1. [Herunterladen](https://win32diskimager.org/) das Win32DiskImager-Tool.
 2. Öffnen Sie Win32DiskImager.
@@ -603,7 +603,7 @@ Entpacken Sie das Driver Assistant-Softwarepaket und doppelklicken Sie auf Drive
 
 Klicken Sie auf „Treiber installieren“, um die Installation zu starten. Wenn Sie nicht sicher sind, ob bereits eine alte Version des Treibers installiert ist, klicken Sie zunächst auf „Treiber deinstallieren“, um ihn zu entfernen, und klicken Sie dann auf „Treiber installieren“.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant installieren](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">Install-Driver-Assistant</div>
 
@@ -616,7 +616,7 @@ Nach dem Entpacken des Pakets kann es ohne Installation verwendet werden; Doppel
 
 Die Software besteht aus drei Hauptabschnitten: Herunterladen des Images (um das Image entsprechend der Adresse zu brennen), Aktualisieren der Firmware und erweiterte Funktionen.
 
-###### MASKROM/Loader-Modus zum Brennen von Bildern {#aim-io-maskromloader-mode-for-image-burning}
+###### Maskrom/Loader-Modus zum Brennen von Bildern {#aim-io-maskromloader-mode-for-image-burning}
 
 Dieser Modus eignet sich für Produkte, deren System nicht gebrannt wurde oder bei denen das gebrannte System beschädigt ist und nicht ausgeführt werden kann **(Gilt für alle Situationen)**.
 
@@ -656,12 +656,12 @@ Beginnen Sie mit dem Brennen des Systems.
 1. Wählen Sie die Option „Bild herunterladen“.
 2. Bestätigen Sie, dass die Karte in den Maskrom-Modus gewechselt ist.
 3. Klicken Sie auf die leere Zelle, um die zu verwendenden MiniLoaderAll- und Image-Dateien auszuwählen. Der entsprechende MiniLoaderAll und das Image werden auf Google Drive gespeichert.
-4. Wählen Sie in der Option „Speicher“ das Zielmedium EMMC aus, wählen Sie „Schreiben nach Adresse erzwingen“ und klicken Sie dann auf „Ausführen“.
+4. Wählen Sie in der Option „Speicher“ das Zielmedium eMMC aus, wählen Sie „Schreiben nach Adresse erzwingen“ und klicken Sie dann auf „Ausführen“.
 5. Warten Sie, bis der Schreibvorgang abgeschlossen ist. Anschließend wird das Gerät automatisch neu gestartet, wie auf der rechten Seite des Bildes mit „Bild herunterladen OK“ gezeigt.
 
 #### Brennendes Debian-System {#aim-io-burning-debian-system}
 
-##### Verwenden eines Kartenlesers zum Brennen auf MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Verwenden eines Kartenlesers zum Brennen auf microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### SDDiskTool installieren {#aim-io-installing-sddisktool}
 
@@ -714,9 +714,9 @@ Wir öffnen das Brenntool RKDevTool und versetzen das Produkt in den Brennmodus.
 <div className="armsom-image-caption">Wiederherstellungs-Flash-Tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom-Flash-Tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom-Flash-Tool</div>
 
 
 Der blinkende Fortschritt wird rechts angezeigt und nach Abschluss werden Sie aufgefordert:

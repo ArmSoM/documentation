@@ -92,6 +92,6 @@ df -h /
 
 ArmSoM 淘宝官方店：[https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-进入商品页后选择 **EMMC模块（64GB）**。购买开发板套装时，请先核对套餐是否已包含该模块，避免重复购买。
+进入商品页后选择 **eMMC模块（64GB）**。购买开发板套装时，请先核对套餐是否已包含该模块，避免重复购买。
 
 OEM/ODM 与批量采购：[sales@armsom.org](mailto:sales@armsom.org)

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S | RK3588S Documentação do computador de placa única"
-description: "O ArmSoM-Sige7s é alimentado pelo Rockchip RK3588s, um processador octa-core 64-bit carro-chefe da nova geração. Ele apresenta uma rica variedade de interfaces de hardware, cobrindo barramentos de comunicação comumente usados ​​na indústria embarcada, como I2C, SPI, UART e CAN. Para multimídia, a porta micro HDMI suporta saída de vídeo de até 8K a 60fps. Sua CPU octa-core, com clock de até 2.4GHz, atende às necessidades diárias de multitarefa para aplicativos como servidores e gateways. O NPU integrado oferece 6 TOPS de poder de computação, melhorando significativamente o desempenho de vários algoritmos de modelo."
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s product overview]
+description: "O ArmSoM-Sige7s é alimentado pelo Rockchip RK3588S, um processador octa-core 64-bit carro-chefe da nova geração. Ele apresenta uma rica variedade de interfaces de hardware, cobrindo barramentos de comunicação comumente usados ​​na indústria embarcada, como I2C, SPI, UART e CAN. Para multimídia, a porta micro HDMI suporta saída de vídeo de até 8K a 60fps. Sua CPU octa-core, com clock de até 2.4GHz, atende às necessidades diárias de multitarefa para aplicativos como servidores e gateways. O NPU integrado oferece 6 TOPS de poder de computação, melhorando significativamente o desempenho de vários algoritmos de modelo."
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S product overview]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -31,7 +31,7 @@ Processador Rockchip RK3588S de oito núcleos · 6 TOPS NPU · Até 32 GB de RAM
 
 ## Visão geral {#overview}
 
-O ArmSoM-Sige7s é alimentado pelo mais recente carro-chefe do Rockchip, RK3588s, processador octa-core 64-bit, com uma frequência máxima de 2.4GHz, um 6 TOPS NPU e até 32GB de RAM. 
+O ArmSoM-Sige7s é alimentado pelo mais recente carro-chefe do Rockchip, RK3588S, processador octa-core 64-bit, com uma frequência máxima de 2.4GHz, um 6 TOPS NPU e até 32GB de RAM.
 
 ![ArmSoM-sige7s](/img/sige/sige7s-bananer.png)
 
@@ -45,7 +45,7 @@ O SoC suporta decodificação de vídeo de até 8K e codificação 8K@30fps H.26
 
 ### Parâmetro chave {#key-parameter}
 
-- **SoC**: Rockchip RK3588s
+- **SoC**: Rockchip RK3588S
 - **CPU**: 4x Cortex-A76 @ 2.4GHz + 4x Cortex-A55 @ 1.8GHz, 8nm
 - **GPU**: ARM Mali-G610 MP4 
 - **NPU**: Até 6 TOPS (INT8), suporta computação mista INT4/INT8/INT16
@@ -91,12 +91,12 @@ O SoC suporta decodificação de vídeo de até 8K e codificação 8K@30fps H.26
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>Rockchip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s Cortex-A76 de quatro núcleos @ 2.4GHz + Cortex-A55 de quatro núcleos @ 1.8GHz, processo 8nm</li></th>
+            <th><li>RK3588S Cortex-A76 de quatro núcleos @ 2.4GHz + Cortex-A55 de quatro núcleos @ 1.8GHz, processo 8nm</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -104,7 +104,7 @@ O SoC suporta decodificação de vídeo de até 8K e codificação 8K@30fps H.26
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS @ INT8 (3 núcleos NPU)</li><li>Suporta operações mistas INT4/INT8/INT16</li><li>Suporta estruturas de aprendizagem profunda: TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN, etc.</li></th>
+            <th><li>6 TOPS @ INT8 (3 núcleos NPU)</li><li>Suporta operações mistas INT4/INT8/INT16</li><li>Suporta estruturas de aprendizagem profunda: TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN, etc.</li></th>
         </tr>
          <tr>
             <th>VPU/Codec</th>
@@ -116,11 +116,11 @@ O SoC suporta decodificação de vídeo de até 8K e codificação 8K@30fps H.26
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (Configuração máxima até 32GB) 64 bits LPDDR4 / LPDDR4x</li></th>
+            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (Configuração máxima até 32GB) 64 bits LPDDR4 / LPDDR4X</li></th>
         </tr>
         <tr>
             <th>Flash</th>
-            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>Suporta expansão de cartão MicroSD</li></th>
+            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>Suporta expansão de cartão microSD</li></th>
         </tr>
         <tr>
             <th>Rede</th>
@@ -174,11 +174,11 @@ O SoC suporta decodificação de vídeo de até 8K e codificação 8K@30fps H.26
 </table>
 </details>
 
-### RK3588s Diagrama de blocos {#rk3588s-block-diagram}
+### RK3588S Diagrama de blocos {#rk3588s-block-diagram}
 
 <details>
     <summary>
-        RK3588s Diagrama de blocos
+        RK3588S Diagrama de blocos
     </summary>
     <img
   src="/img/sige/rk3588s.png"
@@ -358,11 +358,11 @@ Obtenha os esquemas Sige7s, DXF e outros arquivos de hardware. `Cloud drive path
 :::tip
  Histórico de alterações de versão
 V1.1 
-* VOL_IC: Pino da peça de troca U27/U7/U6301;
-* USB：U15 de TypeC1 muda para TypeC0; CN31 de um USB3. 0 mude para USB2. 0;
-* 40PIN：adicionar UARTProteção; J 2&CN2&CN32 mudam para WF0. 8;
-* CAM：DEL R6352, CSI _1 I2C3 mude para I2C4；
-* Módulo WIFI: AP6275S muda para AP6275P;
+* VOL_IC: Pino da peça de troca U27/U7/U6301 ;
+* USB：U15 de TypeC1 muda para TypeC0; CN31 de um USB3.0 mude para USB2.0;
+* 40PIN：adicionar UART Proteção; J2, CN2, CN32 mudam para WF0.8;
+* CAM：DEL R6352, CSI_1 I2C3 mude para I2C4；
+* Módulo Wi-Fi: AP6275S muda para AP6275P;
 
 :::
 
@@ -640,7 +640,7 @@ Apenas usuários regulares precisam usar o sudo; o usuário root não.
 
 #### 3.3 WIFI {#33-wifi}
 
-ArmSoM-Sige7s é um módulo WiFi integrado e antena, sem necessidade de um dispositivo de rede externo ou antena externa.
+ArmSoM-Sige7s é um módulo Wi-Fi integrado e antena, sem necessidade de um dispositivo de rede externo ou antena externa.
 
 **A imagem da versão do servidor se conecta ao Wi-Fi via comando**
 
@@ -649,7 +649,7 @@ ArmSoM-Sige7s é um módulo WiFi integrado e antena, sem necessidade de um dispo
  - Se ArmSoM-Sige7s estiver conectado a uma porta serial de depuração, você poderá usar um terminal serial para efetuar login no sistema Linux.
  - Se ArmSoM-Sige7s estiver conectado a um monitor HDMI, você poderá efetuar login no sistema Linux através do terminal exibido em HDMI.
 
-2. Use o comando nmcli dev wifi para verificar pontos de acesso Wi-Fi próximos
+2. Use o comando nmcli dev Wi-Fi para verificar pontos de acesso Wi-Fi próximos
 
 ```bash
 # 1. Open the WIFI
@@ -713,7 +713,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**A imagem da edição do servidor se conecta através de uma interface gráfica WIFI**
+**A imagem da edição do servidor se conecta através de uma interface gráfica Wi-Fi**
 
 1. Existem três maneiras de fazer login em um sistema Linux
 - Se a placa de desenvolvimento estiver conectada a um cabo de rede, você poderá fazer login no sistema Linux remotamente via SSH. 

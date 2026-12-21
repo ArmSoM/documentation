@@ -58,7 +58,7 @@ ARM PC, 엣지 컴퓨팅, 클라우드 서버, 인공지능, 클라우드 컴퓨
 
 ### 주요 매개변수  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 쿼드코어 Cortex-A76 @ 2.4GHz + 쿼드코어 Cortex-A55 @ 1.8GHz, 8nm 프로세스  
 - **GPU**: ARM Mali-G610 MP4
 - **NPU**: 최대 6 TOPS (INT8) 컴퓨팅 파워, INT4/INT8/INT16 혼합 컴퓨팅 지원
@@ -243,7 +243,7 @@ ArmSoM-LM7의 크기는 신용카드 크기의 절반 정도인 매우 작은 �
             <th rowspan="3">오디오 인터페이스</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 레인 I2S0/I2S1: TX 및 RX 지원, 오디오 해상도 16-32 비트, 샘플링 속도 최대 192KHz</li><li>2 레인 I2S2/I2S3: TX 및 RX 지원, 오디오 해상도 16-32 비트, 샘플링 속도 최대 192KHz </li></th>
+            <th colspan="2"><li>8 레인 I2S0/I2S1: TX 및 RX 지원, 오디오 해상도 16-32 비트, 샘플링 속도 최대 192kHz</li><li>2 레인 I2S2/I2S3: TX 및 RX 지원, 오디오 해상도 16-32 비트, 샘플링 속도 최대 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -253,7 +253,7 @@ ArmSoM-LM7의 크기는 신용카드 크기의 절반 정도인 매우 작은 �
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>최대 8 채널, 오디오 해상도 16-24 비트, 샘플링 속도 최대 192KHz</li><li>PDM 마스터 수신 모드 지원</li></th>
+            <th colspan="2"><li>최대 8 채널, 오디오 해상도 16-24 비트, 샘플링 속도 최대 192kHz</li><li>PDM 마스터 수신 모드 지원</li></th>
         </tr>
         <tr>
             <th>네트워크 포트</th>

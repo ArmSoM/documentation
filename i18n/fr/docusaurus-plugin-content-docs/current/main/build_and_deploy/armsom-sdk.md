@@ -21,7 +21,7 @@ Pour créer une image microSD, lancez `./build.sh lunch` et saisissez le numéro
 :::
 
 # 2. Développement SDK Environnement Configuration {#2-sdk-development-environment-setup}
-Description de l'environnement de développement est la suivante: ArmSom-SDK est développé et testé sur la base du système Ubuntu. Pendant le processus de développement, Ubuntu 22.04 est principalement utilisé. Il est recommandé aux utilisateurs d'utiliser Ubuntu 20.04 ou Ubuntu 22.04. Le système PC par défaut pour Windows 11, et lorsque vous utilisez les outils flashing de RockChip, le système Windows est nécessaire. Configuration matérielle recommandée : système 64-bit, espace disque dur plus grand que 80GB. Si vous effectuez plusieurs constructions, un espace disque dur plus grand sera nécessaire.
+Description de l'environnement de développement est la suivante: ArmSom-SDK est développé et testé sur la base du système Ubuntu. Pendant le processus de développement, Ubuntu 22.04 est principalement utilisé. Il est recommandé aux utilisateurs d'utiliser Ubuntu 20.04 ou Ubuntu 22.04. Le système PC par défaut pour Windows 11, et lorsque vous utilisez les outils flashing de Rockchip, le système Windows est nécessaire. Configuration matérielle recommandée : système 64-bit, espace disque dur plus grand que 80GB. Si vous effectuez plusieurs constructions, un espace disque dur plus grand sera nécessaire.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 Installer les progiciels dépendants SDK</a><a href="#doc-section-2">2.2 Installer repo</a><a href="#doc-section-3">Configuration de 2.3 Git</a><a href="#doc-section-4">2.4 Commuter vers Python 3</a><a href="#doc-section-5">4.1 Update Tout le SDK Utilisation de repo</a><a href="#doc-section-6">4.2 Mettre à jour les répertoires de codes source individuels utilisant Git</a></nav>
 
@@ -192,7 +192,7 @@ Le système de configuration du noyau Linux se compose de trois parties:
 
 - Fichiers de configuration : Fournir aux utilisateurs des options de configuration. Par exemple, les fichiers Kconfig définissent les éléments de configuration. Pendant la compilation, le fichier arch/arm64/configs/armsom_linux_rk3588_defconfig est utilisé pour attribuer des valeurs à ces éléments de configuration.
 
-- Outils de configuration : Inclure l'interpréteur de commande de configuration et l'interface utilisateur de configuration (Linux fournit des interfaces de configuration utilisateur basées sur l'interface de caractères, l'interface graphique Ncurses et l'interface graphique Xwindows, correspondant respectivement à faire la configuration, faire menuconfig et faire xconfig).
+- Outils de configuration : Inclure l'interpréteur de commande de configuration et l'interface utilisateur de configuration (Linux fournit des interfaces de configuration utilisateur basées sur l'interface de caractères, l'interface graphique Ncurses et l'interface graphique X Window System, correspondant respectivement à faire la configuration, faire menuconfig et faire xconfig).
 
 Pour personnaliser le fichier de configuration, vous pouvez modifier la définition de RK_KERNEL_DEFCONFIG dans le fichier correspondant à l'appareil/rockchip/rk3588/ sur le tableau.
 ```
