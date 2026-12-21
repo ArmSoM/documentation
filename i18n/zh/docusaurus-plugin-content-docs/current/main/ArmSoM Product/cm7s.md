@@ -729,7 +729,7 @@ CM7s-IO 最高支持hdmi 8Kp60
 
 
 :::tip
-使用 HDMI 转 VGA 显示时，CM5 Kit 和Linux系统是不需要做任何设置的，只需要开发板 HDMI 接口能正常显示就可以了。所以如果测试有问题，请检查 HDMI 转 VGA 转换器、VGA 线以及显示器是否有问题。
+使用 HDMI 转 VGA 显示时，CM7s Kit 和Linux系统是不需要做任何设置的，只需要开发板 HDMI 接口能正常显示就可以了。所以如果测试有问题，请检查 HDMI 转 VGA 转换器、VGA 线以及显示器是否有问题。
 :::
 
 #### 3.4 DP 显示（Type-C）

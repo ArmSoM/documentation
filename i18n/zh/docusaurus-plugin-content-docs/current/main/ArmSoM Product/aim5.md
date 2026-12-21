@@ -1546,9 +1546,7 @@ ArmSoM-AIM5 将至少生产到 2034 年 8 月。
 
 ## 样品购买
 
-CrowdSupply : [https://www.crowdsupply.com/armsom/rk3588-ai-module7](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
-
-ArmSoM 独立站: [https://www.armsom.org/product-page/aim7](https://www.armsom.org/product-page/aim7)
+如需购买 AIM5 样品，请[联系 ArmSoM 销售团队](https://www.armsom.org/contact-us)确认价格和交期。
 
 ArmSoM 速卖通官方店: 
 

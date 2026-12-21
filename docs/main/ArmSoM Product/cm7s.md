@@ -678,8 +678,8 @@ After the CM7s starts up, there are three ways to check the IP address:
 
 - Connect an HDMI monitor, log into the system, and use the terminal to enter the `ip a` command to check the IP address.
 - Connect a [debug serial port](./armsom-cm7s#31-debugging-serial-port) and use the terminal to enter the `ip a` command to check the IP address.
-- If you do not have a debug serial port or an HDMI monitor, you can also check the IP address of the CM5 Kit's Ethernet port through the router's management interface. However, sometimes the IP address may not be visible on the router. If the IP address is not visible, troubleshoot as follows:
-    - First, check if the Linux system has started normally. If the green light on the CM5 Kit is steady, it has generally started correctly.
+- If you do not have a debug serial port or an HDMI monitor, you can also check the IP address of the CM7s Kit's Ethernet port through the router's management interface. However, sometimes the IP address may not be visible on the router. If the IP address is not visible, troubleshoot as follows:
+    - First, check if the Linux system has started normally. If the green light on the CM7s Kit is steady, it has generally started correctly.
     - Check if the Ethernet cable is securely connected, or try a different cable.
     - Try using a different router, as issues have been encountered where routers cannot properly assign IP addresses or the assigned IP address does not show up on the router.
     - If no other router is available, you will need to connect an HDMI monitor or use a debug serial port to check the IP address.
@@ -734,7 +734,7 @@ If there is no HDMI display, first check whether the installed system includes a
 
 
 :::tip
-When using HDMI-to-VGA display output, no settings are required on the CM5 Kit or in Linux; the development board's HDMI output only needs to work properly. If the test fails, check the HDMI-to-VGA adapter, VGA cable, and monitor.
+When using HDMI-to-VGA display output, no settings are required on the CM7s Kit or in Linux; the development board's HDMI output only needs to work properly. If the test fails, check the HDMI-to-VGA adapter, VGA cable, and monitor.
 :::
 
 #### 3.4 DP Display (Type-C)

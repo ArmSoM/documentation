@@ -1549,9 +1549,7 @@ ArmSoM-AIM5 will remain in production through at least August 2034.
 
 ## Purchase Samples 
 
-CrowdSupply : [https://www.crowdsupply.com/armsom/rk3588-ai-module5](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
-
-ArmSoM online shop: [https://www.armsom.org/product-page/aim5](https://www.armsom.org/product-page/aim7)
+For AIM5 sample pricing and lead times, [contact the ArmSoM sales team](https://www.armsom.org/contact-us).
  
 ArmSoM Aliexpress online shop: [https://www.aliexpress.com/item/3256805434864544.html](https://www.aliexpress.com/item/3256805434864544.html) 
 

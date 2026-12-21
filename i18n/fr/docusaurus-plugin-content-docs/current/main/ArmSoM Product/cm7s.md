@@ -680,8 +680,8 @@ Après le démarrage de CM7s, il y a trois façons de vérifier l'adresse IP :
 
 - Connectez un moniteur HDMI, connectez-vous au système et utilisez le terminal pour entrer dans le `ip a` commande pour vérifier l'adresse IP.
 - Connexion à un [debug port série](./armsom-cm7s#31-debugging-serial-port) et utiliser le terminal pour entrer dans le `ip a` commande pour vérifier l'adresse IP.
-- Si vous n'avez pas de port série de débogage ou de moniteur HDMI, vous pouvez également vérifier l'adresse IP du port Ethernet du kit CM5 via l'interface de gestion du routeur. Cependant, parfois, l'adresse IP peut ne pas être visible sur le routeur. Si l'adresse IP n'est pas visible, dépanner comme suit:
-    - Tout d'abord, vérifiez si le système Linux a commencé normalement. Si le feu vert du kit CM5 est stable, il a généralement démarré correctement.
+- Si vous n'avez pas de port série de débogage ou de moniteur HDMI, vous pouvez également vérifier l'adresse IP du port Ethernet du kit CM7s via l'interface de gestion du routeur. Cependant, parfois, l'adresse IP peut ne pas être visible sur le routeur. Si l'adresse IP n'est pas visible, dépanner comme suit:
+    - Tout d'abord, vérifiez si le système Linux a commencé normalement. Si le feu vert du kit CM7s est stable, il a généralement démarré correctement.
     - Vérifiez si le câble Ethernet est connecté de façon sécurisée ou essayez un autre câble.
     - Essayez d'utiliser un routeur différent, car des problèmes ont été rencontrés lorsque les routeurs ne peuvent pas attribuer correctement des adresses IP ou que l'adresse IP attribuée ne s'affiche pas sur le routeur.
     - Si aucun autre routeur n'est disponible, vous devrez connecter un moniteur HDMI ou utiliser un port série de débogage pour vérifier l'adresse IP.
@@ -734,7 +734,7 @@ CM7s-IO prend en charge HDMI jusqu'à 8Kp60.
 
 
 :::tip
- Lorsque vous utilisez la sortie d'affichage HDMI-à-VGA, aucun réglage n'est requis sur le kit CM5 ou dans Linux; la sortie HDMI de la carte de développement doit fonctionner correctement. Si le test échoue, vérifiez l'adaptateur HDMI-à-VGA, le câble VGA et le moniteur. 
+ Lorsque vous utilisez la sortie d'affichage HDMI-à-VGA, aucun réglage n'est requis sur le kit CM7s ou dans Linux; la sortie HDMI de la carte de développement doit fonctionner correctement. Si le test échoue, vérifiez l'adaptateur HDMI-à-VGA, le câble VGA et le moniteur.
 :::
 
 #### Affichage DP 3.4 (type-C) {#34-dp-display-type-c}

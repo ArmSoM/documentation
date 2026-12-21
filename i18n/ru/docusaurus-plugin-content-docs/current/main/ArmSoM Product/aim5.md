@@ -1571,9 +1571,7 @@ ArmSoM-AIM5 будут оставаться в производстве как �
 
 ## Приобретение образцов  {#purchase-samples}
 
-CrowdSupply: [https://www.crowdsupply.com/armsom/rk3588-ai-module5](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
-
-ArmSoM интернет-магазин: [https://www.armsom.org/product-page/aim5](https://www.armsom.org/product-page/aim7)
+Чтобы узнать стоимость и сроки поставки образцов AIM5, [свяжитесь с отделом продаж ArmSoM](https://www.armsom.org/contact-us).
  
 ArmSoM Интернет-магазин Алиэкспресс: [https://www.aliexpress.com/item/3256805434864544.html](https://www.aliexpress.com/item/3256805434864544.html) 
 

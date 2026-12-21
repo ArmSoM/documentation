@@ -691,8 +691,8 @@ Después de que se inicia CM7s, hay tres formas de verificar la dirección IP:
 
 - Conecte un monitor HDMI, inicie sesión en el sistema y use el terminal para ingresar al `ip a` comando para verificar la dirección IP.
 - Conecte un [depurar puerto serie](./armsom-cm7s#31-debugging-serial-port) y use la terminal para ingresar al `ip a` comando para verificar la dirección IP.
-- Si no tiene un puerto serie de depuración o un monitor HDMI, también puede verificar la dirección IP del puerto Ethernet del kit CM5 a través de la interfaz de administración del enrutador. Sin embargo, a veces es posible que la dirección IP no sea visible en el enrutador. Si la dirección IP no es visible, solucione el problema de la siguiente manera:
-    - Primero, verifique si el sistema Linux se ha iniciado normalmente. Si la luz verde del kit CM5 está fija, generalmente ha arrancado correctamente.
+- Si no tiene un puerto serie de depuración o un monitor HDMI, también puede verificar la dirección IP del puerto Ethernet del kit CM7s a través de la interfaz de administración del enrutador. Sin embargo, a veces es posible que la dirección IP no sea visible en el enrutador. Si la dirección IP no es visible, solucione el problema de la siguiente manera:
+    - Primero, verifique si el sistema Linux se ha iniciado normalmente. Si la luz verde del kit CM7s está fija, generalmente ha arrancado correctamente.
     - Compruebe si el cable Ethernet está bien conectado o pruebe con un cable diferente.
     - Intente utilizar un enrutador diferente, ya que se han encontrado problemas en los que los enrutadores no pueden asignar direcciones IP correctamente o la dirección IP asignada no aparece en el enrutador.
     - Si no hay otro enrutador disponible, deberá conectar un monitor HDMI o usar un puerto serie de depuración para verificar la dirección IP.
@@ -754,7 +754,7 @@ Si no aparece HDMI, primero verifique si el sistema instalado incluye un entorno
 
 :::tip
 
-Cuando se utiliza la salida de pantalla HDMI a VGA, no se requieren configuraciones en el kit CM5 o en Linux; La salida HDMI de la placa de desarrollo solo necesita funcionar correctamente. Si la prueba falla, verifique el adaptador HDMI a VGA, el cable VGA y el monitor.
+Cuando se utiliza la salida de pantalla HDMI a VGA, no se requieren configuraciones en el kit CM7s o en Linux; La salida HDMI de la placa de desarrollo solo necesita funcionar correctamente. Si la prueba falla, verifique el adaptador HDMI a VGA, el cable VGA y el monitor.
 
 :::
 

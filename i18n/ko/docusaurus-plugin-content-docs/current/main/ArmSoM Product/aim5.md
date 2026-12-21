@@ -1571,9 +1571,7 @@ ArmSoM-AIM5는 적어도 8월 2034까지 생산됩니다.
 
 ## 샘플 구매  {#purchase-samples}
 
-크라우드공급: [https://www.crowdsupply.com/armsom/rk3588-ai-module5](https://www.crowdsupply.com/armsom/rk3588-ai-module7)
-
-ArmSoM 온라인 상점: [https://www.armsom.org/product-page/aim5](https://www.armsom.org/product-page/aim7)
+AIM5 샘플 가격과 납기는 [ArmSoM 영업팀](https://www.armsom.org/contact-us)에 문의하세요.
  
 ArmSoM Aliexpress 온라인 상점: [https://www.aliexpress.com/item/3256805434864544.html](https://www.aliexpress.com/item/3256805434864544.html) 
 

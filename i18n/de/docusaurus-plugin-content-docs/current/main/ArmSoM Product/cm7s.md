@@ -691,8 +691,8 @@ Nach dem Start des CM7s gibt es drei Möglichkeiten, die IP-Adresse zu überprü
 
 - Schließen Sie einen HDMI-Monitor an, melden Sie sich am System an und geben Sie über das Terminal ein `ip a` Befehl zum Überprüfen der IP-Adresse.
 - Verbinden Sie a [Debuggen Sie die serielle Schnittstelle](./armsom-cm7s#31-debugging-serial-port) und geben Sie über das Terminal das ein `ip a` Befehl zum Überprüfen der IP-Adresse.
-- Wenn Sie nicht über einen seriellen Debug-Anschluss oder einen HDMI-Monitor verfügen, können Sie die IP-Adresse des Ethernet-Anschlusses des CM5-Kits auch über die Verwaltungsschnittstelle des Routers überprüfen. Allerdings kann es manchmal vorkommen, dass die IP-Adresse auf dem Router nicht sichtbar ist. Wenn die IP-Adresse nicht sichtbar ist, beheben Sie den Fehler wie folgt:
-    - Überprüfen Sie zunächst, ob das Linux-System normal gestartet ist. Wenn das grüne Licht am CM5 Kit dauerhaft leuchtet, ist es im Allgemeinen ordnungsgemäß gestartet.
+- Wenn Sie nicht über einen seriellen Debug-Anschluss oder einen HDMI-Monitor verfügen, können Sie die IP-Adresse des Ethernet-Anschlusses des CM7s-Kits auch über die Verwaltungsschnittstelle des Routers überprüfen. Allerdings kann es manchmal vorkommen, dass die IP-Adresse auf dem Router nicht sichtbar ist. Wenn die IP-Adresse nicht sichtbar ist, beheben Sie den Fehler wie folgt:
+    - Überprüfen Sie zunächst, ob das Linux-System normal gestartet ist. Wenn das grüne Licht am CM7s Kit dauerhaft leuchtet, ist es im Allgemeinen ordnungsgemäß gestartet.
     - Überprüfen Sie, ob das Ethernet-Kabel fest angeschlossen ist, oder versuchen Sie es mit einem anderen Kabel.
     - Versuchen Sie es mit einem anderen Router, da Probleme aufgetreten sind, bei denen Router IP-Adressen nicht richtig zuweisen können oder die zugewiesene IP-Adresse nicht auf dem Router angezeigt wird.
     - Wenn kein anderer Router verfügbar ist, müssen Sie einen HDMI-Monitor anschließen oder einen seriellen Debug-Port verwenden, um die IP-Adresse zu überprüfen.
@@ -754,7 +754,7 @@ Sollte keine HDMI-Anzeige vorhanden sein, prüfen Sie zunächst, ob das installi
 
 :::tip
 
-Bei Verwendung der HDMI-zu-VGA-Anzeigeausgabe sind keine Einstellungen am CM5 Kit oder in Linux erforderlich; Der HDMI-Ausgang des Entwicklungsboards muss nur ordnungsgemäß funktionieren. Wenn der Test fehlschlägt, überprüfen Sie den HDMI-zu-VGA-Adapter, das VGA-Kabel und den Monitor.
+Bei Verwendung der HDMI-zu-VGA-Anzeigeausgabe sind keine Einstellungen am CM7s Kit oder in Linux erforderlich; Der HDMI-Ausgang des Entwicklungsboards muss nur ordnungsgemäß funktionieren. Wenn der Test fehlschlägt, überprüfen Sie den HDMI-zu-VGA-Adapter, das VGA-Kabel und den Monitor.
 
 :::
 
