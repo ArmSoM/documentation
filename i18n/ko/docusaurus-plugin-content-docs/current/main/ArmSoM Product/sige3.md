@@ -387,7 +387,7 @@ ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미�
 | 로고  | 설명  | 다운로드|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian의 경우 Sige3 :** <br/>  Armbian은 사용자가 다양한 단일 보드 컴퓨터에 대한 가변 사용자 공간 구성에서 작동하는 커널을 사용하여 즉시 사용 가능한 이미지를 생성할 수 있는 컴퓨팅 빌드 프레임워크입니다. 지원되는 일부 보드에 대해 다양한 사전 빌드 이미지를 제공합니다. 보통 Debian 또는 Ubuntu 맛이 납니다. | [armbian 이미지](https://armbian.com/boards/armsom-sige3)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Sige3용 ubuntu-rockchip :** <br/> 이 프로젝트의 목표는 Rockchip RK3588 기기에 기본 Ubuntu 환경을 제공하는 것입니다. 익숙한 환경을 위한 Ubuntu 서버 또는 데스크톱 이미지로 지금 시작해 보세요. | [우분투-록칩 이미지](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip** <br/> Sige3에는 Rockchip RK3568B2이 탑재되어 있습니다. 다운로드하기 전에 릴리스 페이지에서 ArmSoM Sige3용 이미지가 있는지 확인하세요. | [우분투-록칩 이미지](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |[리드](https://github.com/coolsnowwolf/lede) | **Sige3에 대한 주도:** <br/>lede는 강력한 네트워크 구성 요소와 확장성을 갖춘 고도로 모듈화되고 자동화된 임베디드 Linux 시스템입니다. |[Google 드라이브 루트 폴더](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### 하드웨어 리소스  {#hardware-resources}

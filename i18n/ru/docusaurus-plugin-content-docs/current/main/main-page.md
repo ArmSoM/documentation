@@ -113,7 +113,7 @@ import HomeTasks from "@site/src/components/HomeTasks";
 | [Sige1](/armsom-sige1) | Rockchip RK3528 | Начальный уровень Linux, базовые сетевые и легкие приложения |
 | [Sige3](/armsom-sige3) | Rockchip RK3568B2 | Общая разработка встраиваемых систем, расширение сетей и периферийных устройств |
 | [Sige5](/armsom-sige5) | Rockchip RK3576 | Общие вычисления и периферийный искусственный интеллект с NPU 6 TOPS |
-| [Sige6](/armsom-sige6) | Оллвиннер А733 | Платформа Allwinner, выбранная с учетом экосистемы программного обеспечения. |
+| [Sige6](/armsom-sige6) | Оллвиннер A733 | Платформа Allwinner, выбранная с учетом экосистемы программного обеспечения. |
 | [Sige7S](/armsom-sige7s) | Rockchip RK3588S | Высокопроизводительные вычисления и искусственный интеллект в компактном формате |
 | [Sige7](/armsom-sige7) | Rockchip RK3588 | Производительность и высокоскоростное расширение, включая двойное хранилище 2.5GbE и PCIe 3.0 |
 
@@ -172,7 +172,7 @@ Sige1 и Sige3 охватывают начальный уровень и общ�
 
 <div class="armsom-product-gallery armsom-product-gallery--3">
 
-| [ArmSoM-Sige6](/armsom-sige6)<br/>Оллвиннер А733 | [ArmSoM-Sige7](/armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](/armsom-sige7s)<br/>Rockchip RK3588S |
+| [ArmSoM-Sige6](/armsom-sige6)<br/>Оллвиннер A733 | [ArmSoM-Sige7](/armsom-sige7)<br/>Rockchip RK3588 | [ArmSoM-Sige7S](/armsom-sige7s)<br/>Rockchip RK3588S |
 | --- | --- | --- |
 | ![ArmSoM Sige6](/img/sige/armsom-sige6.png) | ![ArmSoM Sige7](/img/sige/armsom-sige7.png) | ![ArmSoM Sige7S](/img/sige/armsom-sige7s.png) |
 
@@ -186,7 +186,7 @@ Sige1 и Sige3 охватывают начальный уровень и общ�
 |        | Sige7s |Sige7  | Sige6 |  Sige5 | Sige3 |Sige1 |
 | --------- | --- | --- |--- | --- |  --- | --- |
 | Процесс SoC | 8нм | 8нм | 12нм | 8нм | 22нм | 28нм |  
-| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz и Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz | Оллвиннер А733 <br/> Cortex-A76 x2 @ 2.0GHz и Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 до 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 до 2.0GHz | 
+| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz и Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz | Оллвиннер A733 <br/> Cortex-A76 x2 @ 2.0GHz и Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 до 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 до 2.0GHz |
 | GPU | АРМ Мали-G610 MP4 |  АРМ Мали-G610 MP4  | Воображение BXM-4-64 MC1 |Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
 | NPU | 6 TOPS@INT8(3 ядро NPU) | 6TOPS@INT8(3 ядро NPU)  | 3 TOPS |6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
 | RAM |  2GB/4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
@@ -316,7 +316,7 @@ CM5-IO, AIM-IO и W3 на базе LM7 предоставляют соответ
 |[ArmSoM-Sige1](/armsom-sige1)  [Rockchip RK3528]|[ArmSoM-CM5](/armsom-cm5)  [Rockchip RK3576] <br/> [ArmSoM-CM5-IO](/armsom-cm5#cm5-io)  [CM5 Набор для изготовления]|[ArmSoM-Forge1](/armsom-forge1)  [Rockchip RK3506J] | [дисплей-10-hd](/armsom-display-10-hd)|
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Комплект AIM Maker]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Модуль камеры 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Комплект AIM Maker]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM Комплект активного охлаждения](/sige-active-cooling-kit) |
-|[ArmSoM-Sige6](/armsom-sige6)  [Оллвиннер А733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 Набор для изготовления]| ---- | [ArmSoM Модуль камеры 2](/armsom-camera-module2) |
+|[ArmSoM-Sige6](/armsom-sige6)  [Оллвиннер A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 Набор для изготовления]| ---- | [ArmSoM Модуль камеры 2](/armsom-camera-module2) |
 |[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Чехол Sige Diy 1](/sige-diy-case1)  |
 |[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC Модуль](/armsom-emmc-module) |
 ## Центр документации   {#documentation-center}

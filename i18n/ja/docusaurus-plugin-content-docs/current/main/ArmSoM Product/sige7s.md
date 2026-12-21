@@ -369,14 +369,14 @@ V1.0 の回路図と照らし合わせて確認。図中の番号は物理的な
     </div>
 </a>
 
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7s.dts" class="card-link">
+<a href="https://github.com/ArmSoM/rockchip-kernel/blob/linux-6.1-stan-rkr6.1/arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dts" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Sige7s メインライン Linux</h2>
-            <p>トーバルズ・リナックス</p>
+            <h2>Sige7s デバイスツリー</h2>
+            <p>ArmSoM Linux 6.1 · RK3588S</p>
         </div>
     </div>
 </a>

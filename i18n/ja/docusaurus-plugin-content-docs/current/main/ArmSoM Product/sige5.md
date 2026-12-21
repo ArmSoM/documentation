@@ -527,7 +527,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian の Sige5 :** <br/>  Armbian は、さまざまなシングルボード コンピューター用の可変ユーザー空間構成で、動作するカーネルを備えたすぐに使用できるイメージを作成できるコンピューティング ビルド フレームワークです。サポートされている一部のボードに対してさまざまな事前ビルド イメージが提供されます。これらは通常、Debian または Ubuntu のフレーバーが付いています。 | [アルビアンイメージ](https://armbian.com/boards/armsom-sige5)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Sige5 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-rockchip イメージ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Sige5 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3576 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-rockchip イメージ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |[レデ](https://github.com/coolsnowwolf/lede) | **Sige5 のリード:** <br/>lede は、強力なネットワーク コンポーネントと拡張性を備えた、高度にモジュール化された自動化された組み込み Linux システムです。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### ハードウェアリソース  {#hardware-resources}

@@ -367,14 +367,14 @@ Pins 3/5 pass through U34, pins 32/40 through U35, and pins 8/10 through U36 (RS
     </div>
 </a>
 
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7s.dts" class="card-link">
+<a href="https://github.com/ArmSoM/rockchip-kernel/blob/linux-6.1-stan-rkr6.1/arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dts" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Sige7s mainline linux</h2>
-            <p>torvalds linux</p>
+            <h2>Sige7s device tree</h2>
+            <p>ArmSoM Linux 6.1 · RK3588S</p>
         </div>
     </div>
 </a>

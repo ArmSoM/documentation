@@ -410,7 +410,7 @@ ArmSoM-Sige1 использует Rockchip RK3528, интеллектуальн�
 | логотип  | Описание  | Скачать|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian для Sige1 :** <br/>  Armbian — это платформа сборки вычислений, которая позволяет пользователям создавать готовые к использованию образы с работающими ядрами в переменных конфигурациях пользовательского пространства для различных одноплатных компьютеров. Он предоставляет различные предварительные образы для некоторых поддерживаемых плат. Обычно это ароматизаторы Debian или Ubuntu. | [изображение армянина](https://armbian.com/boards/armsom-sige1)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Ubuntu-Rockchip для Sige1:** <br/> Целью этого проекта является предоставление возможностей Ubuntu по умолчанию для устройств Rockchip RK3588. Начните сегодня с образа сервера или рабочего стола Ubuntu для знакомой среды. | [образ Ubuntu-Rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip** <br/> В плате Sige1 используется Rockchip RK3528. Перед загрузкой проверьте, указан ли на странице релиза образ для ArmSoM Sige1. | [образ Ubuntu-Rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |[леде](https://github.com/coolsnowwolf/lede) | **Леде для Sige1 :** <br/>lede — это модульная и автоматизированная встроенная система Linux с мощными сетевыми компонентами и возможностью масштабирования. |[Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Аппаратные ресурсы  {#hardware-resources}

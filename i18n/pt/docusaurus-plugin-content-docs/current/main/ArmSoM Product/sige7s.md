@@ -369,14 +369,14 @@ Os pinos 3/5 passam por U34, os pinos 32/40 por U35 e os pinos 8/10 por U36 (RS0
     </div>
 </a>
 
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7s.dts" class="card-link">
+<a href="https://github.com/ArmSoM/rockchip-kernel/blob/linux-6.1-stan-rkr6.1/arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dts" class="card-link">
     <div class="card">
         <div class="icon">
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Sige7s linux principal</h2>
-            <p>torvalds linux</p>
+            <h2>Árvore de dispositivos da Sige7s</h2>
+            <p>ArmSoM Linux 6.1 · RK3588S</p>
         </div>
     </div>
 </a>

@@ -385,7 +385,7 @@ Adresse du disque réseau :
 | logo  | Descriptif  | Télécharger|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian pour Sige3 :** <br/>  Armbian est un cadre de construction informatique qui permet aux utilisateurs de créer des images prêtes à utiliser avec des noyaux de travail dans des configurations d'espaces variables pour différents ordinateurs à carte unique. Il fournit diverses images pré-construire pour certaines cartes prises en charge. Ce sont généralement Debian ou Ubuntu aromatisés. | [image armbian](https://armbian.com/boards/armsom-sige3)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip pour Sige3 :** <br/> Ce projet vise à fournir une expérience Ubuntu par défaut pour les appareils Rockchip RK3588. Commencez dès aujourd'hui avec un serveur Ubuntu ou une image de bureau pour un environnement familier. | [image ubuntu-rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip** <br/> La carte Sige3 utilise le Rockchip RK3568B2. Avant de télécharger une image, vérifiez que la page des versions indique sa compatibilité avec la carte ArmSoM Sige3. | [image ubuntu-rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |[lede](https://github.com/coolsnowwolf/lede) | **lede pour Sige3 :** <br/>lede est un système Linux intégré hautement modulaire et automatisé avec de puissants composants réseau et une évolutivité. |[Dossier racine du lecteur Google](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Matériel  {#hardware-resources}

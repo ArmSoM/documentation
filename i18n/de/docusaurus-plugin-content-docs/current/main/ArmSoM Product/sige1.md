@@ -410,7 +410,7 @@ Adresse der Netzwerkfestplatte:
 | Logo  | Beschreibung  | Herunterladen|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian für Sige1 :** <br/>  Armbian ist ein Computing-Build-Framework, das es Benutzern ermöglicht, gebrauchsfertige Images mit funktionierenden Kerneln in variablen User-Space-Konfigurationen für verschiedene Einplatinencomputer zu erstellen. Es stellt verschiedene vorgefertigte Images für einige unterstützte Boards bereit. Diese sind normalerweise mit dem Geschmack Debian oder Ubuntu aromatisiert. | [Armbian-Bild](https://armbian.com/boards/armsom-sige1)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **Ubuntu-Rockchip für Sige1:** <br/> Ziel dieses Projekts ist es, ein standardmäßiges Ubuntu-Erlebnis für Rockchip RK3588-Geräte bereitzustellen. Beginnen Sie noch heute mit einem Ubuntu Server- oder Desktop-Image für eine vertraute Umgebung. | [Ubuntu-Rockchip-Bild](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip** <br/> Das Sige1 verwendet den Rockchip RK3528. Prüfen Sie vor dem Download, ob auf der Release-Seite ein Image für das ArmSoM Sige1 aufgeführt ist. | [Ubuntu-Rockchip-Bild](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 |[lede](https://github.com/coolsnowwolf/lede) | **lede für Sige1 :** <br/>lede ist ein hochmodulares und automatisiertes eingebettetes Linux-System mit leistungsstarken Netzwerkkomponenten und Skalierbarkeit. |[Stammordner von Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Hardware-Ressourcen  {#hardware-resources}
