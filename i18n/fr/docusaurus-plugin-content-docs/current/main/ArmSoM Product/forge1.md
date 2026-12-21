@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 Ohio RK3506J Conseil du développement industriel Documentation"
 description: "ArmSom-Forge1 adopte la puce intégrée de qualité industrielle de nouvelle génération Rockchip RK3506, avec un design hétérogène multi-cœur avec trois cœurs Cortex-A7 et un cœur Cortex-M0, avec les fréquences principales de 1.5GHz et 200MHz respectivement. Cette puce est largement utilisée dans le contrôle industriel, la communication industrielle, l'interaction homme-machine et d'autres domaines en raison de sa forte intégration, faible consommation d'énergie, haute performance en temps réel et riches ressources d'interface."
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -75,8 +75,8 @@ Avec un ensemble complet d'interfaces périphériques – dont RS485 , USB2 , RM
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
-            <th><li>RockChip RK3506J</li></th>  
+            <th>SoC</th>
+            <th><li>Rockchip RK3506J</li></th>
         </tr>  
         <tr>  
             <th>CPU</th>  
@@ -92,7 +92,7 @@ Avec un ensemble complet d'interfaces périphériques – dont RS485 , USB2 , RM
         </tr>  
         <tr>  
             <th>Stockage</th>  
-            <th><li>NAND 512MB</li><li>Prise en charge de l'extension de carte MicroSD</li></th>  
+            <th><li>NAND 512MB</li><li>Prise en charge de l'extension de carte microSD</li></th>
         </tr>  
         <tr>  
             <th>Réseautage</th>  
@@ -514,7 +514,7 @@ Pour OEM et ODM, veuillez contacter : sales@armsom.org
 - [sesfoss](https://news.itsfoss.com/armsom-forge1/): ArmSoM Forge1 ressemble à une solution polyvalente pour les applications intégrées et multimédias
 - [électronique-lab](https://www.electronics-lab.com/armsom-forge1-sbc-features-rockchip-rk3506j-soc-with-cortex-a7-m0-cores-for-industrial-and-audio-applications/):ArmSoM Forge1 SBC Caractéristiques Rockchip RK3506J SoC avec Core Cortex-A7/M0 pour applications industrielles et audio
 - [contrôle de l'ordinateur portable](https://www.notebookcheck.com/Forge1-Neue-IoT-Alternative-zum-Raspberry-Pi-startet-guenstig.986743.0.html):Forge1 : Neue IoT-Alternative zum Raspberry Pi startet günstig
-- [TAOofmac](https://taoofmac.com/space/reviews/2025/07/26/2145):Le ArmSom Forge1
+- [TAOofmac](https://taoofmac.com/space/reviews/2025/07/26/2145):Le ArmSoM Forge1
 - [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 et Sige7 - Le meilleur ARM SBC que j'ai jamais testé !
 
 ## Annexe {#notes}

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM KVM | Remote KVM Development Platform Documentation"
 description: ArmSoM-KVM KVM over IP Industrial control gateway design with Rockchip RK3568. ArmSoM-KVM is an IP KVM device designed for remote monitoring and control of industrial devices. It can connect the video, mouse, and keyboard of the industrial control computer of the production line machine to the remote console over a network to realize remote management of the machine. The device also provides a port for connecting to the local console. Supports local management of machines.
-keywords: [armsom, armsom-kvm, PIKVM, rockchip, RK3568]
+keywords: [ArmSoM, armsom-kvm, PIKVM, Rockchip, RK3568]
 sidebar_label: "KVM"
 sidebar_position: 11
 slug: /armsom-kvm
@@ -73,7 +73,7 @@ Video support HDMI,VGA,DP and DVI,support 4 expansion boards
 
 |Model|ArmSoM-KVM|
 | :--------: | :----------:|
-|SOC	|Rockchip RK3568 Quad-core ARM Cortex-A55 CPU 2GHz |
+|SoC	|Rockchip RK3568 Quad-core ARM Cortex-A55 CPU 2GHz |
 |CPU	|Mali-G52 1-Core-2EE OpenGL ES3.2 Vu1kn 1.1 OpenCL 2.0 |
 |RAM	|2G DDR4|
 |FLash|16G eMMC flash|
@@ -137,7 +137,7 @@ The following systems have been tested and verified by ArmSoM official:
 
 Network disk address: [Google Drive root folder](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 
-**debain bullseye**  
+**Debian Bullseye**
 
 Firmware location: 3. Linux image/debian/ArmSoM-P2pro  
 

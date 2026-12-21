@@ -2,7 +2,7 @@
 title: "ArmSoM CM1 | RK3506J Documentação do módulo de computação industrial"
 image: /img/armsom-social-card.png
 description: "ArmSoM-CM1 é um produto de nível industrial com o processador de aplicação RK3506J tri-core Cortex-A7. Ele opera em uma faixa de temperatura de -40°C a 85°C e é projetado especificamente para gateways industriais, IHMs, PLCs, sistemas POS portáteis e aplicações de controle de display de eletrodomésticos."
-keywords: [armsom, armsom-CM1, RK3506J Development Boards, RK3506J Core board, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -27,7 +27,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ArmSoM-CM1 é um computador em módulo (COM) baseado no Rockchip RK3506J (tri-core Cortex-A7 + single-core Cortex-M0). Possui um rico conjunto de interfaces periféricas, como SAI, USB2 OTG, RMII e CAN. Este módulo atende aos requisitos mínimos do sistema e inclui uma porta de alimentação e programação Type-C integrada, interface de display DSI MIPI e um slot de expansão para cartão SD.
 
-O kit ArmSoM-CM1 consiste no módulo CM1 emparelhado com a placa transportadora CM1-IO, oferecendo recursos periféricos ainda mais ricos: portas Ethernet duplas 10/100, portas host USB2.0 duplas, WiFi integrado, MIPI Interface de exibição DSI, fone de ouvido, entrada de microfone e 72 GPIOs roteados a partir do módulo principal.
+O kit ArmSoM-CM1 consiste no módulo CM1 emparelhado com a placa transportadora CM1-IO, oferecendo recursos periféricos ainda mais ricos: portas Ethernet duplas 10/100, portas host USB2.0 duplas, Wi-Fi integrado, MIPI Interface de exibição DSI, fone de ouvido, entrada de microfone e 72 GPIOs roteados a partir do módulo principal.
 
 <figure className="armsom-doc-figure"><a href="/img/cm/armsom-cm1.jpg" target="_blank" rel="noopener noreferrer"><img src="/img/cm/armsom-cm1.jpg" alt="CM1 module and development kit" loading="lazy" /></a><figcaption>Módulo CM1 e kit de desenvolvimento · Clique para ver a imagem</figcaption></figure>
 
@@ -73,7 +73,7 @@ O RK3506J encontra ampla aplicação em vários campos, incluindo controle indus
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>RockChip RK3506j</li></td>
+            <td><li>Rockchip RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 Processador Cortex-A7 de três núcleos e Cortex-M0 de núcleo único</li></td>
         </tr>
@@ -85,7 +85,7 @@ O RK3506J encontra ampla aplicação em vários campos, incluindo controle indus
         </tr>
         <tr >
             <th scope="row">Armazenamento</th>
-            <td><li>256/512MBNANDFlash</li><li>Suporta expansão de cartão MicroSD</li></td>
+            <td><li>256/512MBNANDFlash</li><li>Suporta expansão de cartão microSD</li></td>
             <th scope="row">Saída de vídeo</th>
             <td><li>1 x MIPI DSI (2Pista, 1.5Gbps)</li></td>
         </tr>
@@ -162,10 +162,10 @@ O RK3506J encontra ampla aplicação em vários campos, incluindo controle indus
     </tbody>
 </table>
 
-### RK3506j Diagrama de blocos {#rk3506j-block-diagram}
+### RK3506J Diagrama de blocos {#rk3506j-block-diagram}
 <details>
     <summary>
-      RK3506j Diagrama de blocos
+      RK3506J Diagrama de blocos
     </summary>
         <img
   src="/img/forge/rk3506j.png"

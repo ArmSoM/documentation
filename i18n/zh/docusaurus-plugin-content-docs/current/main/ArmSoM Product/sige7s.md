@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S｜RK3588S 单板计算机文档"
-description: ArmSoM-Sige7s采用Rockchip RK3588s新一代旗舰级八核64位处理器具有丰富的硬件接口，涵盖嵌入式行业常用通信总线，如I2C、SPI、UART、CAN等。在多媒体音视频方面，micro HDMI最高支持8K60帧视频输出。8核芯CPU最高2.4Ghz能够满足日常多任务需求，如服务器、网关等应用场景。内置NPU具有6T算力，极大增强各类模型算法实现。
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s产品介绍]
+description: ArmSoM-Sige7s采用Rockchip RK3588S新一代旗舰级八核64位处理器具有丰富的硬件接口，涵盖嵌入式行业常用通信总线，如I2C、SPI、UART、CAN等。在多媒体音视频方面，micro HDMI最高支持8K60帧视频输出。8核芯CPU最高2.4GHz能够满足日常多任务需求，如服务器、网关等应用场景。内置NPU具有6T算力，极大增强各类模型算法实现。
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S产品介绍]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -36,7 +36,7 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3588s
+- **SoC**：瑞芯微 RK3588S
 - **CPU**：RK3588S 四核 Cortex-A76 @ 2.4GHz + 四核 Cortex-A55 @ 1.8GHz，8nm 制程
 - **GPU**：ARM Mali-G610 MP4
 - **NPU**：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算
@@ -80,12 +80,12 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s 四核Cortex-A76@ 2.4GHz+四核Cortex-A55@ 1.8GHz，8纳米制程</li></th>
+            <th><li>RK3588S 四核Cortex-A76@ 2.4GHz+四核Cortex-A55@ 1.8GHz，8纳米制程</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -93,7 +93,7 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 NPU core)</li><li>支持 INT4/INT8/INT16 混合运算</li><li>支持深度学习框架：TensorFlow/MXNet/PyTorch/Caffe/Tflite/Onnx NN/Android NN 等</li></th>
+            <th><li>6 TOPS@INT8(3 NPU core)</li><li>支持 INT4/INT8/INT16 混合运算</li><li>支持深度学习框架：TensorFlow/MXNet/PyTorch/Caffe/TFLite/ONNX NN/Android NN 等</li></th>
         </tr>
          <tr>
             <th>VPU/编解码</th>
@@ -109,7 +109,7 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>16GB/32GB/64GB/128GB eMMC</li><li>支持MicroSD卡扩展</li></th>
+            <th><li>16GB/32GB/64GB/128GB eMMC</li><li>支持microSD卡扩展</li></th>
         </tr>
         <tr>
             <th>网络</th>
@@ -145,7 +145,7 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
         </tr>
         <tr>
             <th>按键</th>
-            <th><li>1x PWRON键，支持休眠唤醒</li><li>1x Maskrom键，支持进入maskrom烧录模式</li></th>
+            <th><li>1x PWRON键，支持休眠唤醒</li><li>1x Maskrom键，支持进入Maskrom烧录模式</li></th>
         </tr>
         <tr>
             <th>系统</th>
@@ -163,10 +163,10 @@ RK3588S 搭载八核 64 位 CPU，主频最高 2.4 GHz。芯片支持 8K 视频�
 </table>
 </details>
 
-### RK3588s框图
+### RK3588S框图
 <details>
     <summary>
-      RK3588s框图
+      RK3588S框图
     </summary>
         <img
   src="/img/sige/rk3588s.png"
@@ -479,13 +479,13 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 </div>
 
 ### 2. 烧录方式选择
-ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到emmc或SD卡两种方式，以及如何擦除SPIFlash
+ArmSoM-sige7s 支持从eMMC启动或SD卡启动,下面介绍将固件烧录到eMMC或SD卡两种方式，以及如何擦除SPIFlash
 
 <FlashOptions model="sige7s" />
 
 <span id="emmc-flashing" className="armsom-section-anchor" />
 
-#### 2.1 将固件烧录到emmc
+#### 2.1 将固件烧录到eMMC
 - 要进入 Maskrom 模式，用跳线帽或一根杜邦线短接 Maskrom 和 GND。要进入 Loader 模式，则短接 Recovery 和 GND。
 - 烧录时，用 USB-A 双公头数据线将电脑连接到蓝色 **USB 3.0 上层接口**（双层插座中离电路板较远的一层）。将电源接到标有 POWER IN 的 USB-C 供电口。
 
@@ -496,7 +496,7 @@ ArmSoM-sige7s 支持从emmc启动或SD卡启动,下面介绍将固件烧录到em
 </div>
 
 
-1. 按上述操作连接好以后，我们先安装USB驱动，打开RK驱动助手(DriverAssitant)，执行①②③操作：                      
+1. 按上述操作连接好以后，我们先安装USB驱动，打开RK驱动助手(Driver Assistant)，执行①②③操作：
 
 <div className="sige7s-flash-figure">
 
@@ -664,17 +664,17 @@ rtt min/avg/max/mdev = 155.723/156.571/157.717/0.699 ms
 
 #### 3.3 WIFI
 
-ArmSoM-Sige7s是onboard WIFI模块和天线，不需要外接网口设备，不需要外接天线
+ArmSoM-Sige7s是onboard Wi-Fi模块和天线，不需要外接网口设备，不需要外接天线
 
-**服务器版镜像通过命令连接 WIFI**
+**服务器版镜像通过命令连接 Wi-Fi**
 
-1. 先登录 linux 系统，有下面三种方式
- - 如果ArmSoM-Sige7s 连接了网线，可以通过 ssh 远程登录 linux 系统
- - 如果ArmSoM-Sige7s 连接好了调试串口，可以使用串口终端登录 linux 系统
- - 如果连接了ArmSoM-Sige7s 到HDMI显示器，可以通过HDMI显示的终端登录到linux
+1. 先登录 Linux 系统，有下面三种方式
+ - 如果ArmSoM-Sige7s 连接了网线，可以通过 ssh 远程登录 Linux 系统
+ - 如果ArmSoM-Sige7s 连接好了调试串口，可以使用串口终端登录 Linux 系统
+ - 如果连接了ArmSoM-Sige7s 到HDMI显示器，可以通过HDMI显示的终端登录到Linux
 系统
 
-2. 使用 nmcli dev wifi 命令扫描周围的 WIFI 热点
+2. 使用 nmcli dev Wi-Fi 命令扫描周围的 Wi-Fi 热点
 
 ```bash
 # 1. Open the WIFI
@@ -690,17 +690,17 @@ armsom@armsom:~$ sudo nmcli dev wifi connect "wifi_name" password "wifi_password
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. 使用 nmcli 命令连接扫描到的 WIFI
+3. 使用 nmcli 命令连接扫描到的 Wi-Fi
 
- - wifi_name 换成需要连接的 WIFI 热点的名字
- - wifi_passwd 换成需要连接的 WIFI 热点的密码
+ - wifi_name 换成需要连接的 Wi-Fi 热点的名字
+ - wifi_passwd 换成需要连接的 Wi-Fi 热点的密码
 
 ```bash
 armsom@armsom:~$ sudo nmcli dev wifi connect "wifi_name" password "wifi_password"
 Device 'wlan0' successfully activated with '31dbde81-1528-4d2b-839b-422cf88cb7d4'.
 ```
 
-4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+4. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -716,7 +716,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+5. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ sudo ping -I wlan0 www.baidu.com
@@ -731,21 +731,21 @@ PING www.wshifen.com (103.235.46.115) from 192.168.1.205 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 160.909/171.260/193.269/13.133 ms
 ```
 
-6.使用完wifi，若想要断开连接，可以执行下面命令，其中wifi_name是你连接的wifi名称
+6.使用完Wi-Fi，若想要断开连接，可以执行下面命令，其中wifi_name是你连接的Wi-Fi名称
 ```bash
 armsom@armsom:~$ sudo nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
 ```
 
 
-**服务器版镜像通过图形化方式连接 WIFI**
+**服务器版镜像通过图形化方式连接 Wi-Fi**
 
-1. 登录 linux 系统，有下面三种方式
-- 如果开发板连接了网线，可以通过 ssh 远程登录 linux 系统
-- 如果开发板连接好了调试串口，可以使用串口终端登录 linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
-- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到linux系统
+1. 登录 Linux 系统，有下面三种方式
+- 如果开发板连接了网线，可以通过 ssh 远程登录 Linux 系统
+- 如果开发板连接好了调试串口，可以使用串口终端登录 Linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
+- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到Linux系统
 
-2. 在命令行中输入 nmtui 命令打开 wifi 连接的界面
+2. 在命令行中输入 nmtui 命令打开 Wi-Fi 连接的界面
 
 ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
@@ -763,14 +763,14 @@ armsom@armsom:~$ sudo nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 选择想要连接的 WIFI 热点，输入密码。WIFI 连接成功后会在已连接的 WIFI 名称前显示一个“*”
+4. 选择想要连接的 Wi-Fi 热点，输入密码。Wi-Fi 连接成功后会在已连接的 Wi-Fi 名称前显示一个“*”
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+5. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -786,7 +786,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+6. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ sudo ping -I wlan0 www.baidu.com
@@ -804,8 +804,8 @@ rtt min/avg/max/mdev = 160.909/171.260/193.269/13.133 ms
 
 **桌面版镜像的测试方法**
 
-1. 点击桌面上右上角的网络配置图标【Select Network】，测试 WIFI 时请不要连接网线。
-2. 连接好 WIFI 后，可以打开浏览器查看是否能上网
+1. 点击桌面上右上角的网络配置图标【Select Network】，测试 Wi-Fi 时请不要连接网线。
+2. 连接好 Wi-Fi 后，可以打开浏览器查看是否能上网
 
 ![wifi-desktop-sig7s](/img/general-tutorial/wifi-desktop-sig7s.jpg)
 
@@ -841,7 +841,7 @@ rtt min/avg/max/mdev = 160.909/171.260/193.269/13.133 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI 热点</h2>
+            <h2>Wi-Fi 热点</h2>
         </div>
     </div>
 </a>
@@ -976,7 +976,7 @@ sige7s接 HDMI 或 DP 屏，有两种方式可选：
 <div className="armsom-image-caption">sige7s-MiniDP-b</div>
 
 
-##### 3. 启动 linux 系统后如果显示器有图像输出说明 HDMI 和 DP 接口使用正常
+##### 3. 启动 Linux 系统后如果显示器有图像输出说明 HDMI 和 DP 接口使用正常
 
 :::tip
 - 很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -1147,7 +1147,7 @@ armsom@armsom:~$ ./build clean
 armsom@armsom:~$ ./build
 ```
 
-- 编译完成后，测试 gpio readall 命令的输出如下
+- 编译完成后，测试 GPIO readall 命令的输出如下
 ```bash
  armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+
@@ -1470,7 +1470,7 @@ sudo reboot
 
 ##### 定频
 ###### CPU 定频
-ArmSoM-Sige7s 的cpu是4个A55+4个A76，分为3组单独管理，节点分别是：
+ArmSoM-Sige7s 的CPU是4个A55+4个A76，分为3组单独管理，节点分别是：
 
 
 <details className="armsom-long-code"><summary>展开完整代码 / 命令与输出（原文保留）</summary>

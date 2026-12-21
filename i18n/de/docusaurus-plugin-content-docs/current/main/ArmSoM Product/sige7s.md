@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S | RK3588S Single-Board-Computer-Dokumentation"
-description: "Der ArmSoM-Sige7s wird vom Rockchip RK3588s angetrieben, einem Flaggschiff-Octa-Core-64-Bit-Prozessor der neuen Generation. Es verfügt über eine große Auswahl an Hardware-Schnittstellen, die häufig in der Embedded-Industrie verwendete Kommunikationsbusse abdecken, wie z. B. I2C, SPI, UART und CAN. Für Multimedia unterstützt der Micro-HDMI-Anschluss eine Videoausgabe bis zu 8K bei 60fps. Seine mit bis zu 2.4GHz getaktete Octa-Core-CPU bewältigt die täglichen Multitasking-Anforderungen für Anwendungen wie Server und Gateways. Die integrierte NPU liefert 6 TOPS Rechenleistung und steigert so die Leistung verschiedener Modellalgorithmen erheblich."
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s product overview]
+description: "Der ArmSoM-Sige7s wird vom Rockchip RK3588S angetrieben, einem Flaggschiff-Octa-Core-64-Bit-Prozessor der neuen Generation. Es verfügt über eine große Auswahl an Hardware-Schnittstellen, die häufig in der Embedded-Industrie verwendete Kommunikationsbusse abdecken, wie z. B. I2C, SPI, UART und CAN. Für Multimedia unterstützt der Micro-HDMI-Anschluss eine Videoausgabe bis zu 8K bei 60fps. Seine mit bis zu 2.4GHz getaktete Octa-Core-CPU bewältigt die täglichen Multitasking-Anforderungen für Anwendungen wie Server und Gateways. Die integrierte NPU liefert 6 TOPS Rechenleistung und steigert so die Leistung verschiedener Modellalgorithmen erheblich."
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S product overview]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -30,7 +30,7 @@ Rockchip RK3588S mit acht Kernen · 6 TOPS NPU · Bis zu 32 GB RAM
 
 ## Übersicht {#overview}
 
-Der ArmSoM-Sige7s wird von Rockchips neuestem Flaggschiff RK3588s angetrieben, einem 64-Bit-Octa-Core-Prozessor mit einer maximalen Frequenz von 2.4GHz, einer 6 TOPS NPU und bis zu 32GB RAM. 
+Der ArmSoM-Sige7s wird von Rockchips neuestem Flaggschiff RK3588S angetrieben, einem 64-Bit-Octa-Core-Prozessor mit einer maximalen Frequenz von 2.4GHz, einer 6 TOPS NPU und bis zu 32GB RAM.
 
 ![ArmSoM-sige7s](/img/sige/sige7s-bananer.png)
 
@@ -44,7 +44,7 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
 
 ### Schlüsselparameter {#key-parameter}
 
-- **SoC**: Rockchip RK3588s
+- **SoC**: Rockchip RK3588S
 - **CPU**: 4x Cortex-A76 @ 2.4GHz + 4x Cortex-A55 @ 1.8GHz, 8nm
 - **GPU**: ARM Mali-G610 MP4 
 - **NPU**: Bis zu 6 TOPS (INT8), unterstützt INT4/INT8/INT16 Mixed Computing
@@ -90,12 +90,12 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>Rockchip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s Quad-Core Cortex-A76 @ 2.4GHz + Quad-Core Cortex-A55 @ 1.8GHz, 8nm-Prozess</li></th>
+            <th><li>RK3588S Quad-Core Cortex-A76 @ 2.4GHz + Quad-Core Cortex-A55 @ 1.8GHz, 8nm-Prozess</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -103,7 +103,7 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS @ INT8 (3 NPU-Kerne)</li><li>Unterstützt INT4 / INT8 / INT16 gemischte Operationen</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN usw.</li></th>
+            <th><li>6 TOPS @ INT8 (3 NPU-Kerne)</li><li>Unterstützt INT4 / INT8 / INT16 gemischte Operationen</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN usw.</li></th>
         </tr>
          <tr>
             <th>VPU / Codec</th>
@@ -115,7 +115,7 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (Maximalkonfiguration bis 32GB) 64-Bit LPDDR4 / LPDDR4x</li></th>
+            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (Maximalkonfiguration bis 32GB) 64-Bit LPDDR4 / LPDDR4X</li></th>
         </tr>
         <tr>
             <th>Blitz</th>
@@ -173,11 +173,11 @@ Der SoC unterstützt bis zu 8K Videodekodierung und 8K@30fps H.264/H.265 Kodieru
 </table>
 </details>
 
-### RK3588s Blockdiagramm {#rk3588s-block-diagram}
+### RK3588S Blockdiagramm {#rk3588s-block-diagram}
 
 <details>
     <summary>
-        RK3588s Blockdiagramm
+        RK3588S Blockdiagramm
     </summary>
     <img
   src="/img/sige/rk3588s.png"
@@ -428,10 +428,10 @@ Holen Sie sich die Sige7s Schaltpläne, DXF und andere Hardwaredateien. `Cloud d
 :::tip
  Versionsänderungsverlauf
 V1.1 
-* VOL_IC: U27/U7/U6301Teilestift ändern;
-* USB：U15 von TypC1 zu TypC0 wechseln; CN31 von USB3. 0 Wechseln Sie zu USB2. 0;
-* 40PIN: UART Schutz hinzufügen; J 2&CN2&CN32 wechseln zu WF0. 8;
-* CAM:DEL R6352, CSI _1 I2C3 ändern zu o I2C4；
+* VOL_IC: U27/U7/U6301 Teilestift ändern;
+* USB：U15 von TypC1 zu TypC0 wechseln; CN31 von USB3.0 Wechseln Sie zu USB2.0;
+* 40PIN: UART Schutz hinzufügen; J2, CN2, CN32 wechseln zu WF0.8;
+* CAM:DEL R6352, CSI_1 I2C3 ändern zu I2C4；
 * WIFI-Modul: AP6275S wird zu AP6275P geändert;
 
 :::
@@ -719,7 +719,7 @@ ArmSoM-Sige7s ist ein integriertes WLAN-Modul und eine Antenne, sodass kein exte
  - Wenn das ArmSoM-Sige7s an einen seriellen Debug-Port angeschlossen ist, können Sie sich über ein serielles Terminal beim Linux-System anmelden.
  - Wenn der ArmSoM-Sige7s an einen HDMI-Monitor angeschlossen ist, können Sie sich über das auf HDMI angezeigte Terminal beim Linux-System anmelden.
 
-2. Verwenden Sie den Befehl nmcli dev wifi, um nahegelegene WLAN-Hotspots zu scannen
+2. Verwenden Sie den Befehl nmcli dev Wi-Fi, um nahegelegene WLAN-Hotspots zu scannen
 
 ```bash
 # 1. Open the WIFI
@@ -783,7 +783,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**Das Server-Edition-Image stellt eine Verbindung über eine grafische Schnittstelle WIFI her**
+**Das Server-Edition-Image stellt eine Verbindung über eine grafische Schnittstelle Wi-Fi her**
 
 1. Es gibt drei Möglichkeiten, sich bei einem Linux-System anzumelden
 - Wenn das Entwicklungsboard mit einem Netzwerkkabel verbunden ist, können Sie sich per SSH remote am Linux-System anmelden. 

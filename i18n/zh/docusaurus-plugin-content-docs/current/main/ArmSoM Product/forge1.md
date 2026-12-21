@@ -2,7 +2,7 @@
 title: "ArmSoM Forge1｜RK3506J 工业开发板文档"
 image: /img/armsom-social-card.png
 description: ArmSoM-forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器，工作温度可达 -40℃~85℃，专为工业网关、HMI、PLC、手持POS和家电显控应用而设计。
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506产品介绍]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506产品介绍]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -76,8 +76,8 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3506j</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3506J</li></th>
             <th>CPU</th>
             <th><li>RK3506 三核Cortex-A7 处理器</li></th>
         </tr>
@@ -89,7 +89,7 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
         </tr>
         <tr >
             <th>存储</th>
-            <th><li>512MB NAND</li><li>支持MicroSD卡扩展</li></th>
+            <th><li>512MB NAND</li><li>支持microSD卡扩展</li></th>
             <th>网络</th>
             <th><li>2 × 百兆以太网</li></th>
         </tr>
@@ -104,7 +104,7 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
             <th><li>1 × Type C（only power & Programming）</li>
             <li>1 × USB2.0 HOST</li></th>
             <th>按键</th>
-            <th><li>1x Maskrom键，支持进入maskrom烧录模式</li></th>
+            <th><li>1x Maskrom键，支持进入Maskrom烧录模式</li></th>
         </tr>
         <tr>
             <th>40-PIN</th>
@@ -127,10 +127,10 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
     </tbody>
 </table>
 
-### RK3506j 框图
+### RK3506J 框图
 <details>
     <summary>
-      RK3506j 框图
+      RK3506J 框图
     </summary>
         <img
   src="/img/forge/rk3506j.png"
@@ -535,7 +535,7 @@ OEM&ODM,  请联系: sales@armsom.org
 - [itsfoss](https://news.itsfoss.com/armsom-forge1/): ArmSoM's Forge1 Looks Like A Versatile Solution for Embedded and Multimedia Applications
 - [electronics-lab](https://www.electronics-lab.com/armsom-forge1-sbc-features-rockchip-rk3506j-soc-with-cortex-a7-m0-cores-for-industrial-and-audio-applications/)：ArmSoM Forge1 SBC Features Rockchip RK3506J SoC with Cortex-A7/M0 Cores for Industrial and Audio Applications
 - [notebookcheck](https://www.notebookcheck.com/Forge1-Neue-IoT-Alternative-zum-Raspberry-Pi-startet-guenstig.986743.0.html)：Forge1: Neue IoT-Alternative zum Raspberry Pi startet günstig
-- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSom Forge1
+- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSoM Forge1
 - [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 and Sige7 - The best ARM SBC I have ever tested!
 
 

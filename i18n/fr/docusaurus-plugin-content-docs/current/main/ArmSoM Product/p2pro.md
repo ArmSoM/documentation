@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro Ohio RK3308 Audio and IoT Development Board Documentation"
 description: "Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livré avec un processeur quad-core 64-bit ARM Cortex-A35, USB, Ethernet, Bluetooth, connectivité sans fil et un moteur de détection de la voix.Avec de riches interfaces audio (comme MIC/PDM/SPDIF/I2S), RK3308 est le produit idéal pour Applications IoT et vocaux." 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -38,7 +38,7 @@ Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livr
 - **CPU**: Quad-core ARM Cortex-A35@ 1.2GHz, 28nm
 - **RAM**: 512MB DDR3
 - **Flash**: 8GB eMMC, en option
-- **WiFi et Bluetooth**: 802.11 a/b/g/n/ac et BT5.0 (AP6256)
+- **Wi-Fi et Bluetooth**: 802.11 a/b/g/n/ac et BT5.0 (AP6256)
 - **Tension de fonctionnement**: Tension d'entrée large, 5V (tolérance à la tension ±5%)  
 - **Température de fonctionnement**: 0°C ~ 70°C
 - **Système d'exploitation**: 
@@ -85,10 +85,10 @@ Le ArmSoM-P2pro est alimenté par le processeur Rockchip RK3308B-S, qui est livr
 
 |         Modèle         |                        ArmSoM-p2 pro                         |
 | :-------------------: | :----------------------------------------------------------: |
-|          SoC          |                      RockChip RK3308B-S                      |
+|          SoC          |                      Rockchip RK3308B-S                      |
 |          CPU          |               MRA quadricore Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
-|         Flash         |      8GB, eMMC en option. Soutien expansion de carte MicroSD      |
+|         Flash         |      8GB, eMMC en option. Soutien expansion de carte microSD      |
 |      Réseautage       | 1x 100Mbit/s Ethernet(PoE optional), 802.11 a/b/g/n/ac & BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0,1x USB Type-C                   |
 |      Entrée audio      |        8x MIC(40PIN Header),1x PDM/I2S(40PIN Header)         |
@@ -202,7 +202,7 @@ Adresse du disque réseau :
 
 | logo  | Descriptif  | Télécharger|
 |:--------: | :---------: | :--------:  | 
-|C'est ouvert | **Openwrt pour P2pro :** <br/>Openwrt est un système Linux intégré hautement modulaire et automatisé, doté de composants réseau puissants et d'évolutivité. |[Dossier racine du lecteur Google](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|C'est ouvert | **OpenWrt pour P2pro :** <br/>OpenWrt est un système Linux intégré hautement modulaire et automatisé, doté de composants réseau puissants et d'évolutivité. |[Dossier racine du lecteur Google](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Matériel {#hardware-resources}
 
@@ -350,7 +350,7 @@ armsom@armsom:~$ nmcli dev wifi
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
-| wifi p2pro       | 2.4G  | 5G |
+| Wi-Fi p2pro       | 2.4G  | 5G |
 | --------------- | ----- | ------ |
 | debian | Tx 25 Mbps Rx 46 Mbps | Tx 130 Mbps Rx 132 Mbps  |
 | istoreos  | Tx 131 Mbps Rx 130 Mbps | Tx 194 Mbps Rx 193 Mbps|

@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM系列使用手册"
 sidebar_position: 18
 slug: /aim-family-started
@@ -44,7 +44,7 @@ AIM5、AIM7 搭配 AIM-IO 时，将 12 V、2–3 A 直流电源接入载板的 D
 AIM开发套件支持多种系统镜像，我们可以根据自己需求选择相应的镜像下载
 
 :::info
-系统镜像包括了linux内核，基本的程序等，是运行AIM开发套件必须项，所以我们需要在运行产品前为产品安装镜像
+系统镜像包括了Linux内核，基本的程序等，是运行AIM开发套件必须项，所以我们需要在运行产品前为产品安装镜像
 :::
 
 ### 1. 获取系统镜像
@@ -54,16 +54,16 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 :::tip
 1. 官方镜像的默认账号/密码为armsom/armsom，root/root。
 2. Debian系统是使用RK官方提供SDK适配编译的系统，对于有 ISP、GPU、编解码、NPU需求的用户更加合适。使用RKDevTool烧录到eMMC，或者使用SDDiskTool烧录到SD卡。
-3. Armbian，Openwrt是ArmSoM为开源爱好者提供的更多选择。
+3. Armbian，OpenWrt是ArmSoM为开源爱好者提供的更多选择。
 :::
 
-### 2. 烧录Armbian，Openwrt系统
+### 2. 烧录Armbian，OpenWrt系统
 
 #### 2.1. 读卡器烧录到microSD
 
 **通过 Etcher 刷入操作系统镜像到 microSD**
 
-该方法适用于烧录系统到SD卡，Windows、MacOS、Linux x64 操作系统都可用。
+该方法适用于烧录系统到SD卡，Windows、macOS、Linux x64 操作系统都可用。
 
 :::tip 准备
     1. 一个 microSD 卡
@@ -76,7 +76,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 
 1. 从 [balena 官网](https://etcher.balena.io/) 下载 balenaEtcher ，选择指定主机系统下载，该处Linux的程序格式是 AppImage。
 
-2. 将要烧录的 MicroSD卡插入 MicroSD读卡器
+2. 将要烧录的 microSD卡插入 microSD读卡器
 
 3. 打开 etcher 窗口，首先选择 Flash from file，找到您镜像下载位置，双击选择。
 
@@ -85,7 +85,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. 然后点击 Select target，选择自己要烧录的 MicroSD卡。
+4. 然后点击 Select target，选择自己要烧录的 microSD卡。
 5. 点击 Flash, 烧录等待成功，这里需要一段时间。
 6. 烧录成功，会显示如图所示
 
@@ -110,7 +110,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 
 ##### 2.2.1. 工具获取和安装
 
-烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(DriverAssitant)
+烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(Driver Assistant)
 
 点击进入链接:[百度网盘链接](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms)
 
@@ -119,15 +119,15 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 <div className="armsom-image-caption">baidu-flash-tool</div>
 
 
-###### 2.2.2. 安装DriverAssitant
+###### 2.2.2. 安装 Driver Assistant {#222-安装driverassitant}
 
-解压DriverAssitant软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
+解压 Driver Assistant 软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
 
 点击 **驱动安装** 即可开始安装驱动。如果不确定以前是否安装过旧版驱动，先点击驱动卸载移除旧版本驱动程序，再点击驱动安装。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![安装驱动助手](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">安装驱动助手</div>
 
 
 ###### 2.2.3. 安装RKDevTool
@@ -138,7 +138,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 
 软件主要有三大部分，分别是下载镜像（可根据地址烧录镜像）、升级固件和高级功能
 
-##### 2.1.4. MASKROM/Loader模式烧录镜像
+##### 2.1.4. Maskrom/Loader模式烧录镜像
 
 该模式适合产品未烧录系统或烧录的系统损坏无法运行 **（适应一切状况）**
 
@@ -154,7 +154,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 6. 如果不成功，重复2-5步骤。
 ```
 
-**进入MASKROM模式**
+**进入Maskrom模式**
 ```
 1. 准备Type-C线，用于镜像烧录
 2. 将所有有可能给产品供电的接线都断开，如USB线等
@@ -179,7 +179,7 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 1. 选择Download Image项
 2. 确认板子已经进入Maskrom/Loader模式
 3. 点击空白单元格选择待使用的 MiniLoaderAll 和 Image 文件，对应的 MiniLoaderAll 和 Image 存放在百度网盘。
-4. 在 Storage 选项中选择目标介质EMMC，并选择 强制按地址写 后点击 执行
+4. 在 Storage 选项中选择目标介质eMMC，并选择 强制按地址写 后点击 执行
 5. 等待写入完成，随后设备将自动重启，如上图右侧 Download image OK
 
 ### 3. 烧录Debian系统
@@ -236,9 +236,9 @@ AIM开发套件支持多种系统镜像，我们可以根据自己需求选择�
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 烧录工具](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom 烧录工具</div>
 
 
 刷写进度显示在右边，完成后它会提示你：
@@ -333,7 +333,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 | 分辨率  | 8Kp60 | 4Kp120 |
 
 1. 使用 HDMI 线连接 ArmSoM-AIM 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -348,7 +348,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 | 分辨率  | 4Kp60 | 4Kp60 |
 
 1. 使用 DP 线连接 ArmSoM-AIM 和 Dp 显示器
-2. 启动 linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
 
 ### 5.USB
 

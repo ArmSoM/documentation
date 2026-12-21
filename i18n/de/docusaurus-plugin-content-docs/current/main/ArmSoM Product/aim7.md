@@ -53,14 +53,14 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 
 ### Schlüsselparameter  {#key-parameters}
 
-- SOC: Rockchip RK3588
+- SoC: Rockchip RK3588
 - CPU: RK3588 Quad-Core Cortex-A76 @ 2.4GHz + Quad-Core Cortex-A55 @ 1.8GHz, 8nm-Prozess  
 - GPU: ARM Mali-G610 MP4
 - NPU: Rechenleistung bis zu 6 TOPS (INT8), unterstützt INT4/INT8/INT16 Mixed Computing
 - VPU/Codec:  
   - Hardware-Dekodierung: 8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8  
   - Hardware-Kodierung: 8K@30fps H.265 / H.264
-- RAM: 8GB/16GB/32GB (maximal 32GB) 64Bit LPDDR4x
+- RAM: 8GB/16GB/32GB (maximal 32GB) 64Bit LPDDR4X
 - Blitz: 32GB/64GB/128GB eMMC
 - Schnittstellentyp: 260poliger SO-DIMM-Anschluss, kompatibel mit Jetson TX2 NX
 - **Moduleingangsspannung**: 4.0V empfohlen; 5.5V dürfen nicht überschritten werden. Spitzeneingangsstrom: 3A.
@@ -200,7 +200,7 @@ AIM7 verfügt über einen 260-poligen SO-DIMM-Formfaktor, der für Kompatibilit�
 | CPU  |<div className='armsom-color'>Quad-Core ARM®Cortex®-A76 + Quad-Core ARM®Cortex®-A55</div> | Quad-Core ARM® Cortex®-A57 MPCore-Prozessor  | 
 | GPU        |  ARM Mali-G610 MP4  |128-Core-Maxwell-GPU  |
 | NPU | 6TOPs（INT8） | - |
-| Erinnerung           |8GB/32GB 64-Bit LPDDR4x, 2112MHz   | 4GB 64-Bit LPDDR4, 1600MHz                                   | 
+| Erinnerung           |8GB/32GB 64-Bit LPDDR4X, 2112MHz   | 4GB 64-Bit LPDDR4, 1600MHz                                   |
 | Lagerung          |  microSD-Karte, 32GB eMMC 5.1 Flash-Speicher | microSD-Karte, 16GB eMMC 5.1 Flash-Speicher                    |
 | Videokodierung   | <div className='armsom-color'>8K@30fps H.265 / H.264</div>| 250 MP/s, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Videodekodierung   | <div className='armsom-color'>8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -1228,7 +1228,7 @@ Besuchen Sie die Einführungsseite der Google Drive-Ressource, um das Systemabbi
 
 ##### Systemabbild mit einem Kartenleser auf microSD schreiben {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf microSD**
 
 Diese Methode eignet sich zum Schreiben des Systems auf eine SD-Karte und ist auf den Betriebssystemen Windows, macOS und Linux x64 verfügbar.
 
@@ -1241,7 +1241,7 @@ Diese Methode eignet sich zum Schreiben des Systems auf eine SD-Karte und ist au
 
 :::
 
-**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Etcher zum Schreiben des Betriebssystem-Images auf microSD**
 
 1. Laden Sie balenaEtcher herunter [Balena-Website](https://etcher.balena.io/), und wählen Sie die Version für Ihr Host-Betriebssystem aus. Die Linux-Version liegt im AppImage-Format vor.
 2. Legen Sie die MicroSD-Karte in den MicroSD-Leser ein.
@@ -1268,7 +1268,7 @@ Tipp, wenn das Flashen fehlschlägt
 
 :::
 
-**Verwenden von Win32DiskImager zum Schreiben des Betriebssystem-Images auf MicroSD**
+**Verwenden von Win32DiskImager zum Schreiben des Betriebssystem-Images auf microSD**
 
 1. [Herunterladen](https://win32diskimager.org/) das Win32DiskImager-Tool.
 2. Öffnen Sie Win32DiskImager.
@@ -1296,7 +1296,7 @@ Entpacken Sie das Driver Assistant-Softwarepaket und doppelklicken Sie auf Drive
 
 Klicken Sie auf „Treiber installieren“, um die Installation zu starten. Wenn Sie nicht sicher sind, ob bereits eine alte Version des Treibers installiert ist, klicken Sie zunächst auf „Treiber deinstallieren“, um ihn zu entfernen, und klicken Sie dann auf „Treiber installieren“.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant installieren](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">Install-Driver-Assistant</div>
 
@@ -1309,7 +1309,7 @@ Nach dem Entpacken des Pakets kann es ohne Installation verwendet werden; Doppel
 
 Die Software besteht aus drei Hauptabschnitten: Herunterladen des Images (um das Image entsprechend der Adresse zu brennen), Aktualisieren der Firmware und erweiterte Funktionen.
 
-###### MASKROM/Loader-Modus zum Brennen von Bildern {#aim-io-maskromloader-mode-for-image-burning}
+###### Maskrom/Loader-Modus zum Brennen von Bildern {#aim-io-maskromloader-mode-for-image-burning}
 
 Dieser Modus eignet sich für Produkte, deren System nicht gebrannt wurde oder bei denen das gebrannte System beschädigt ist und nicht ausgeführt werden kann **(Gilt für alle Situationen)**.
 
@@ -1349,12 +1349,12 @@ Beginnen Sie mit dem Brennen des Systems.
 1. Wählen Sie die Option „Bild herunterladen“.
 2. Bestätigen Sie, dass die Karte in den Maskrom-Modus gewechselt ist.
 3. Klicken Sie auf die leere Zelle, um die zu verwendenden MiniLoaderAll- und Image-Dateien auszuwählen. Der entsprechende MiniLoaderAll und das Image werden auf Google Drive gespeichert.
-4. Wählen Sie in der Option „Speicher“ das Zielmedium EMMC aus, wählen Sie „Schreiben nach Adresse erzwingen“ und klicken Sie dann auf „Ausführen“.
+4. Wählen Sie in der Option „Speicher“ das Zielmedium eMMC aus, wählen Sie „Schreiben nach Adresse erzwingen“ und klicken Sie dann auf „Ausführen“.
 5. Warten Sie, bis der Schreibvorgang abgeschlossen ist. Anschließend wird das Gerät automatisch neu gestartet, wie auf der rechten Seite des Bildes mit „Bild herunterladen OK“ gezeigt.
 
 #### Brennendes Debian-System {#aim-io-burning-debian-system}
 
-##### Verwenden eines Kartenlesers zum Brennen auf MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Verwenden eines Kartenlesers zum Brennen auf microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### SDDiskTool installieren {#aim-io-installing-sddisktool}
 
@@ -1407,9 +1407,9 @@ Wir öffnen das Brenntool RKDevTool und versetzen das Produkt in den Brennmodus.
 <div className="armsom-image-caption">Wiederherstellungs-Flash-Tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom-Flash-Tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom-Flash-Tool</div>
 
 
 Der blinkende Fortschritt wird rechts angezeigt und nach Abschluss werden Sie aufgefordert:
@@ -2239,7 +2239,7 @@ OEM&ODM, bitte kontaktieren Sie: sales@armsom.org
 ## Was sagen andere über den AIM7? {#what-do-others-say-about-the-aim7}
 
 - [itsfoss](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: Ein vielversprechendes kommendes Rockchip Gerät für die KI-Entwicklung
-- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): Das ArmSom AI-Modul 7
+- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): Das ArmSoM AI-Modul 7
 - [Technisch unsicher](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 & AIMIO (RK3588): Benchmarks & DeepSeek in Aktion
 - [sbc vergleichen](https://sbc.compare/5-armsom-aim7-8gb): AIM7 Benchmark-Vergleich auf sbc.compare
 

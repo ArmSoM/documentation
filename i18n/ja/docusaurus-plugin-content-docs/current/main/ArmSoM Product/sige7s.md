@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige7S | RK3588S シングルボード コンピュータのドキュメント"
-description: "ArmSoM ～ Sige7s は、新世代フラッグシップ オクタコア 64 ビット プロセッサーである Rockchip RK3588s を搭載しています。 I2C、SPI、UART、CAN など、組み込み業界で一般的に使用される通信バスをカバーする、豊富なハードウェア インターフェイスを備えています。マルチメディアの場合、マイクロ HDMI ポートは、60fps で最大 8K のビデオ出力をサポートします。最大 2.4GHz で動作するオクタコア CPU は、サーバーやゲートウェイなどのアプリケーションの日常的なマルチタスクのニーズを処理します。統合された NPU は 6 TOPS のコンピューティング能力を提供し、さまざまなモデル アルゴリズムのパフォーマンスを大幅に向上させます。"
-keywords: [armsom, armsom-sige7s, rk3588s maker kit, rockchip, rk3588s product overview]
+description: "ArmSoM ～ Sige7s は、新世代フラッグシップ オクタコア 64 ビット プロセッサーである Rockchip RK3588S を搭載しています。 I2C、SPI、UART、CAN など、組み込み業界で一般的に使用される通信バスをカバーする、豊富なハードウェア インターフェイスを備えています。マルチメディアの場合、マイクロ HDMI ポートは、60fps で最大 8K のビデオ出力をサポートします。最大 2.4GHz で動作するオクタコア CPU は、サーバーやゲートウェイなどのアプリケーションの日常的なマルチタスクのニーズを処理します。統合された NPU は 6 TOPS のコンピューティング能力を提供し、さまざまなモデル アルゴリズムのパフォーマンスを大幅に向上させます。"
+keywords: [ArmSoM, armsom-sige7s, RK3588S maker kit, Rockchip, RK3588S product overview]
 sidebar_label: "Sige7s"
 sidebar_position: 2
 slug: /armsom-sige7s
@@ -30,7 +30,7 @@ Rockchip RK3588S 8 コアプロセッサ · 6 TOPS NPU · メモリ最大 32 GB
 
 ## 概要 {#overview}
 
-ArmSoM-Sige7s は、Rockchip の最新フラッグシップ RK3588s、オクタコア 64 ビットプロセッサー、最大周波数 2.4GHz、6 TOPS NPU、最大 32GB の RAM を搭載しています。 
+ArmSoM-Sige7s は、Rockchip の最新フラッグシップ RK3588S、オクタコア 64 ビットプロセッサー、最大周波数 2.4GHz、6 TOPS NPU、最大 32GB の RAM を搭載しています。
 
 ![ArmSoM-sige7s](/img/sige/sige7s-bananer.png)
 
@@ -44,7 +44,7 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
 
 ### キーパラメータ {#key-parameter}
 
-- **SoC**: Rockchip RK3588s
+- **SoC**: Rockchip RK3588S
 - **CPU**: 4x Cortex-A76 @ 2.4GHz + 4x Cortex-A55 @ 1.8GHz、8nm
 - **GPU**：ARMマリ-G610 MP4 
 - **NPU**: 最大 6 TOPS (INT8)、INT4/INT8/INT16 混合コンピューティングをサポート
@@ -90,12 +90,12 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>Rockchip RK3588s</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588s クアッドコア Cortex-A76 @ 2.4GHz + クアッドコア Cortex-A55 @ 1.8GHz、8nm プロセス</li></th>
+            <th><li>RK3588S クアッドコア Cortex-A76 @ 2.4GHz + クアッドコア Cortex-A55 @ 1.8GHz、8nm プロセス</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -103,7 +103,7 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS @ INT8 (3 NPU コア)</li><li>INT4 / INT8 / INT16 混合演算をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、MXNet、PyTorch、Caffe、Tflite、Onnx NN、Android NN など。</li></th>
+            <th><li>6 TOPS @ INT8 (3 NPU コア)</li><li>INT4 / INT8 / INT16 混合演算をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、MXNet、PyTorch、Caffe、TFLite、ONNX NN、Android NN など。</li></th>
         </tr>
          <tr>
             <th>VPU / コーデック</th>
@@ -115,11 +115,11 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (32GB までの最大構成) 64 ビット LPDDR4 / LPDDR4x</li></th>
+            <th><li>2GB / 4GB / 8GB / 16GB / 32GB (32GB までの最大構成) 64 ビット LPDDR4 / LPDDR4X</li></th>
         </tr>
         <tr>
             <th>フラッシュ</th>
-            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>MicroSDカードの拡張をサポート</li></th>
+            <th><li>16GB / 32GB / 64GB / 128GB eMMC</li><li>microSDカードの拡張をサポート</li></th>
         </tr>
         <tr>
             <th>ネットワーキング</th>
@@ -173,11 +173,11 @@ SoC は、最大 8K ビデオ デコードと 8K@30fps H.264/H.265 エンコー�
 </table>
 </details>
 
-### RK3588s ブロック図 {#rk3588s-block-diagram}
+### RK3588S ブロック図 {#rk3588s-block-diagram}
 
 <details>
     <summary>
-        RK3588s ブロック図
+        RK3588S ブロック図
     </summary>
     <img
   src="/img/sige/rk3588s.png"
@@ -419,7 +419,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
-|![armbian-logo](/img/armbian-logo.png) | **Armbian Sige7s:** <br/> Armbian は、さまざまなシングルボード コンピューターの可変ユーザー空間構成に基づいて、ユーザーが動作するカーネルですぐに使用できるイメージを作成できるようにするコンピューティング ビルド フレームワークです。通常、Debian または Ubuntu に基づいて、サポートされている一部のシングルボード コンピューター用のさまざまな事前構築済みイメージを提供します。 | [armbian ファームウェアのダウンロード](https://armbian.com/boards?vendor=armsom)     |
+|![armbian-logo](/img/armbian-logo.png) | **Armbian Sige7s:** <br/> Armbian は、さまざまなシングルボード コンピューターの可変ユーザー空間構成に基づいて、ユーザーが動作するカーネルですぐに使用できるイメージを作成できるようにするコンピューティング ビルド フレームワークです。通常、Debian または Ubuntu に基づいて、サポートされている一部のシングルボード コンピューター用のさまざまな事前構築済みイメージを提供します。 | [Armbian ファームウェアのダウンロード](https://armbian.com/boards?vendor=armsom)     |
 
 ### ハードウェアリソース {#hardware-resources}
 
@@ -429,10 +429,10 @@ Sige7s 回路図、DXF、およびその他のハードウェア ファイルを
  バージョン変更履歴
 V1.1 
 * VOL_IC: U27/U7/U6301 部品ピンを変更します。
-* USB：U15 を TypeC1 から TypeC0 に変更。 USB3からのCN31。 0 USB2 に変更します。 0;
-* 40PIN：UART保護を追加します。 J 2&CN2&CN32 を WF0 に変更します。 8;
-* CAM：DEL R6352、CSI _1 I2C3 を I2C4 に変更します。
-* WIFI モジュール: AP6275S から AP6275P に変更。
+* USB: U15 (TypeC1 → TypeC0), CN31 (USB 3.0 → USB 2.0)
+* 40PIN: UART 保護を追加。J2, CN2, CN32 → WF0.8
+* CAM：DEL R6352、CSI_1 I2C3 を I2C4 に変更します。
+* Wi-Fi モジュール: AP6275S から AP6275P に変更。
 
 :::
 
@@ -710,7 +710,7 @@ sudo を使用する必要があるのは通常のユーザーのみです。 ro
 
 #### 3.3 WIFI {#33-wifi}
 
-ArmSoM-Sige7s はオンボード WiFi モジュールとアンテナであり、外部ネットワーク デバイスや外部アンテナは必要ありません。
+ArmSoM-Sige7s はオンボード Wi-Fi モジュールとアンテナであり、外部ネットワーク デバイスや外部アンテナは必要ありません。
 
 **サーバー版イメージはコマンド経由でWi-Fiに接続します**
 
@@ -719,7 +719,7 @@ ArmSoM-Sige7s はオンボード WiFi モジュールとアンテナであり、
  - ArmSoM ～ Sige7s がデバッグシリアルポートに接続されている場合、シリアル端末を使用して Linux システムにログインできます。
  - ArmSoM～Sige7s がHDMI モニターに接続されている場合、HDMI に表示される端末を介してLinux システムにログインできます。
 
-2. nmcli dev wifi コマンドを使用して近くの Wi-Fi ホットスポットをスキャンします
+2. nmcli dev Wi-Fi コマンドを使用して近くの Wi-Fi ホットスポットをスキャンします
 
 ```bash
 # 1. Open the WIFI
@@ -783,7 +783,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**サーバー エディション イメージは、グラフィカル インターフェイス WIFI を介して接続します。**
+**サーバー エディション イメージは、グラフィカル インターフェイス Wi-Fi を介して接続します。**
 
 1. Linux システムにログインするには 3 つの方法があります
 - 開発ボードがネットワーク ケーブルに接続されている場合、SSH 経由でリモートから Linux システムにログインできます。 
@@ -886,7 +886,7 @@ rtt min/avg/max/mdev = 160.909/171.260/193.269/13.133 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>
@@ -1194,7 +1194,7 @@ armsom@armsom:~$ ./build clean
 armsom@armsom:~$ ./build
 ```
 
-- コンパイル後の test gpio readall コマンドの出力は次のようになります。
+- コンパイル後の test GPIO readall コマンドの出力は次のようになります。
 ```bash
  armsom@armsom:~$ gpio readall
  +------+-----+----------+--------+---+  ArmSoM-Sige7s +---+--------+----------+-----+------+

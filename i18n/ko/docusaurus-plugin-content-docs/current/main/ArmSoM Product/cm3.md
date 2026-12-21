@@ -1,8 +1,8 @@
 ---
 title: "ArmSoM CM3 | RK3568 컴퓨팅 모듈 문서"
 image: /img/armsom-social-card.png
-description: "ArmSoM-CM3은 쿼드 코어 Cortex-A55 CPU, Mali-G52 GPU, 최대 8GB LPDDR4x 및 128GB eMMC을 갖춘 Rockchip RK3568 시스템 온 모듈입니다. 이는 임베디드 Linux 및 Android 캐리어 보드 프로젝트용으로 설계되었습니다."
-keywords: [armsom, armsom-cm3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+description: "ArmSoM-CM3은 쿼드 코어 Cortex-A55 CPU, Mali-G52 GPU, 최대 8GB LPDDR4X 및 128GB eMMC을 갖춘 Rockchip RK3568 시스템 온 모듈입니다. 이는 임베디드 Linux 및 Android 캐리어 보드 프로젝트용으로 설계되었습니다."
+keywords: [ArmSoM, armsom-cm3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "CM3"
 sidebar_position: 5
 slug: /armsom-cm3

@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-sige, SBC, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-sige, SBC, maker kit, Rockchip]
 sidebar_label: "Primeiros passos com a série Sige"
 sidebar_position: 17
 slug: /sige-family-started
@@ -20,14 +20,14 @@ O manual do usuário Sige ajuda os usuários a entender o uso básico dos produt
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -164,9 +164,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 ### WIFI {#wifi}
 
-Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto não há necessidade de dispositivos de rede externos. Eles usam um [antena padrão de 4 geração](https://www.armsom.org/product-page/sige7-metal-shell).
+Os produtos da série ArmSoM-Sige vêm com um módulo Wi-Fi integrado, portanto não há necessidade de dispositivos de rede externos. Eles usam um [antena padrão de 4 geração](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Conectando-se ao WIFI via linha de comando na imagem do servidor**
+**Conectando-se ao Wi-Fi via linha de comando na imagem do servidor**
 
 1. Primeiro, faça login no sistema Linux usando um dos seguintes métodos:
    - Se o ArmSoM-SigeX estiver conectado a um cabo de rede, você poderá fazer login remotamente via SSH.
@@ -223,7 +223,7 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Conectando-se ao WIFI via GUI na imagem do servidor**
+**Conectando-se ao Wi-Fi via GUI na imagem do servidor**
 
 1. Faça login no sistema Linux usando um dos seguintes métodos:
    - Se a placa de desenvolvimento estiver conectada a um cabo de rede, você poderá fazer login remotamente via SSH.
@@ -242,7 +242,7 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Escolha o ponto de acesso WIFI ao qual deseja se conectar e digite a senha. Após uma conexão bem-sucedida, um asterisco “*” aparecerá ao lado do nome do WIFI conectado:
+4. Escolha o ponto de acesso Wi-Fi ao qual deseja se conectar e digite a senha. Após uma conexão bem-sucedida, um asterisco “*” aparecerá ao lado do nome do Wi-Fi conectado:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -275,8 +275,8 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
 
 **Método de teste para imagem de desktop**
 
-1. Clique no ícone de configuração de rede na área de trabalho (certifique-se de não conectar um cabo de rede ao testar o WIFI).
-2. Depois de se conectar ao WIFI, abra um navegador para verificar se você consegue acessar a internet:
+1. Clique no ícone de configuração de rede na área de trabalho (certifique-se de não conectar um cabo de rede ao testar o Wi-Fi).
+2. Depois de se conectar ao Wi-Fi, abra um navegador para verificar se você consegue acessar a internet:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 

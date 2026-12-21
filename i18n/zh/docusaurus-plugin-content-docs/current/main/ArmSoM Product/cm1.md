@@ -2,7 +2,7 @@
 title: "ArmSoM CM1｜RK3506J 工业核心板文档"
 image: /img/armsom-social-card.png
 description: ArmSoM-CM1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器，工作温度可达 -40℃~85℃，专为工业网关、HMI、PLC、手持POS和家电显控应用而设计。
-keywords: [armsom, armsom-CM1, RK3506J  Development Boards, RK3506J Core borad, rockchip]
+keywords: [ArmSoM, armsom-CM1, RK3506J  Development Boards, RK3506J Core board, Rockchip]
 sidebar_label: "CM1"
 sidebar_position: 5
 slug: /armsom-cm1
@@ -23,7 +23,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ArmSoM-CM1 是一款计算机模块，采用RK3506J 三核Cortex-A7 + 1核Cortex-M0。拥有丰富的外围接口，如 SAI、USB2 OTG、RMII、CAN等，该模组满足最小系统要求，板载 Type-C 供电与烧录接口，MIPI DSI屏幕接口，SD扩展卡槽。
 
-ArmSoM-CM1 Kit 是由CM1 和 CM1-IO 组成，外设资源更加丰富，2路百兆以太网，2路usb2.0 Host、板载wifi、MIPI DSI 屏幕接口、耳机、麦克风，核心板上引出72路GPIO。
+ArmSoM-CM1 Kit 是由CM1 和 CM1-IO 组成，外设资源更加丰富，2路百兆以太网，2路usb2.0 Host、板载Wi-Fi、MIPI DSI 屏幕接口、耳机、麦克风，核心板上引出72路GPIO。
 
 <figure className="armsom-doc-figure"><a href="/img/cm/armsom-cm1.jpg" target="_blank" rel="noopener noreferrer"><img src="/img/cm/armsom-cm1.jpg" alt="CM1 核心板与开发套件" loading="lazy" /></a><figcaption>CM1 核心板与开发套件 · 点击查看图片</figcaption></figure>
 
@@ -67,7 +67,7 @@ RK3506J 应用领域广泛，涵盖了工业控制领域、智能家电显控、
     <tbody align="left">
         <tr>
             <th scope="row">SOC</th>
-            <td><li>RockChip RK3506j</li></td>
+            <td><li>Rockchip RK3506J</li></td>
             <th scope="row">CPU</th>
             <td><li>RK3506 三核Cortex-A7 处理器 + 1核Cortex-M0</li></td>
         </tr>
@@ -79,7 +79,7 @@ RK3506J 应用领域广泛，涵盖了工业控制领域、智能家电显控、
         </tr>
         <tr >
             <th scope="row">存储</th>
-            <td><li>256/512MB NAND</li><li>支持MicroSD卡扩展</li></td>
+            <td><li>256/512MB NAND</li><li>支持microSD卡扩展</li></td>
             <th scope="row">视频输出</th>
             <td><li>1 x MIPI DSI (2Lane 1.5Gbps)</li></td>
         </tr>
@@ -87,13 +87,13 @@ RK3506J 应用领域广泛，涵盖了工业控制领域、智能家电显控、
             <th scope="row">40-PIN & 44-PIN</th>
             <td><li>引出RK3506J芯片全部剩余功能</li></td>
             <th scope="row">按键</th>
-            <td><li>1x Maskrom键，支持进入maskrom烧录模式</li></td>
+            <td><li>1x Maskrom键，支持进入Maskrom烧录模式</li></td>
         </tr>
         <tr>
             <th scope="row">电源</th>
             <td><li>Typec 5V</li></td>
             <th scope="row">系统</th>
-            <td><li>Rockchip官方支持：buildroot</li></td>
+            <td><li>Rockchip官方支持：Buildroot</li></td>
         </tr>
         <tr>
             <th scope="row">尺寸</th>
@@ -147,7 +147,7 @@ CM1-IO 是 CM1 的配套载板，提供 USB、Wi-Fi、蓝牙、音频和双百�
             <th scope="row">电源</th>
             <td><li>Typec 5V</li><li>DC 12V</li></td>
             <th scope="row">系统</th>
-            <td><li>Rockchip官方支持：buildroot</li></td>
+            <td><li>Rockchip官方支持：Buildroot</li></td>
         </tr>
         <tr>
             <th scope="row">尺寸</th>
@@ -158,10 +158,10 @@ CM1-IO 是 CM1 的配套载板，提供 USB、Wi-Fi、蓝牙、音频和双百�
     </tbody>
 </table>
 
-### RK3506j 框图
+### RK3506J 框图
 <details>
     <summary>
-      RK3506j 框图
+      RK3506J 框图
     </summary>
         <img
   src="/img/forge/rk3506j.png"
@@ -261,7 +261,7 @@ CM1-IO 是 CM1 的配套载板，提供 USB、Wi-Fi、蓝牙、音频和双百�
 
 ### 官方镜像
 
-ArmSoM团队以 buildroot 为基础作为CM1官方操作系统。[如何烧录系统镜像？](/getting-start/flash-img)📤
+ArmSoM团队以 Buildroot 为基础作为CM1官方操作系统。[如何烧录系统镜像？](/getting-start/flash-img)📤
 
 以下系统已由ArmSoM官方测试验证：
 
@@ -443,7 +443,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI Station
 
-WiFi 的 Station 模式是一种工作模式，它使 WiFi 设备能够连接到一个 WiFi 网络并与其他设备进行通信。
+Wi-Fi 的 Station 模式是一种工作模式，它使 Wi-Fi 设备能够连接到一个 Wi-Fi 网络并与其他设备进行通信。
 
 <details className="armsom-terminal-details">
 <summary>查看完整命令与终端输出</summary>
@@ -535,7 +535,7 @@ connmanctl> services
 ```
 
 </details>
-从扫描到 WIFI 列表中，使用 connect XXXX 进行连接
+从扫描到 Wi-Fi 列表中，使用 connect XXXX 进行连接
 
 ```bash
 connmanctl> connect wifi_cc641a61e819_79647478_managed_psk

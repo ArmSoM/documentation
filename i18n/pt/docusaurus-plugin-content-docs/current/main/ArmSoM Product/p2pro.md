@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 Documentação da placa de desenvolvimento de áudio e IoT"
 description: "O ArmSoM-P2pro é alimentado pelo Rockchip RK3308B-S, que vem com um processador ARM Cortex-A35 quad-core de 64 bits, USB, Ethernet, Bluetooth, conectividade sem fio e um mecanismo de detecção de voz. MIC/PDM/SPDIF/I2S),RK3308 é o produto ideal para aplicações de IoT e voz." 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -43,7 +43,7 @@ O ArmSoM-P2pro é alimentado pelo Rockchip RK3308B-S, que vem com um processador
 - **Temperatura operacional**: 0°C ~ 70°C
 - **Sistema operacional**: 
   - **Oficialmente apoiado por Rockchip**: Debian11, Buildroot
-  - **Suporte de terceiros**: istoreos (openwrt)
+  - **Suporte de terceiros**: istoreos (OpenWrt)
 - **Peso**: 42g
 - **Tamanho**: 52.5mm × 65mm 
 
@@ -87,10 +87,10 @@ O módulo PoE e o módulo eMMC do P2pro são acessórios opcionais.
 
 |         Modelo         |                        ArmSoM-p2 pro                         |
 | :-------------------: | :----------------------------------------------------------: |
-|          SoC          |                      RockChip RK3308B-S                      |
+|          SoC          |                      Rockchip RK3308B-S                      |
 |          CPU          |               ARM quad-core Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
-|         Flash         |      8GB, eMMC opcional. Suporta expansão de cartão MicroSD      |
+|         Flash         |      8GB, eMMC opcional. Suporta expansão de cartão microSD      |
 |      Rede       | 1x 100Mbit/s Ethernet (PoE opcional),802.11 a/b/g/n/ac & BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0,1x USB Tipo-C                   |
 |      Entrada de áudio      |        8x MIC(40PIN Cabeçalho),1x PDM/I2S(40PIN Cabeçalho)         |
@@ -204,7 +204,7 @@ Endereço do disco de rede:
 
 | logotipo  | Descrição  | Baixar|
 |:--------: | :---------: | :--------:  | 
-|Openwrt | **Openwrt para P2pro:** <br/>Openwrt é um sistema Linux embarcado altamente modular e automatizado com componentes de rede poderosos e escalabilidade. |[Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|OpenWrt | **OpenWrt para P2pro:** <br/>OpenWrt é um sistema Linux embarcado altamente modular e automatizado com componentes de rede poderosos e escalabilidade. |[Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Recursos de hardware {#hardware-resources}
 
@@ -353,7 +353,7 @@ armsom@armsom:~$ nmcli dev wifi
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 ```
 
-| wi-fi p2pro       | 2.4G  | 5G |
+| Wi-Fi p2pro       | 2.4G  | 5G |
 | --------------- | ----- | ------ |
 | debian | Tx 25 Mbps Rx 46 Mbps | Tx 130 Mbps Rx 132 Mbps  |
 | istoreos  | Tx 131 Mbps Rx 130 Mbps | Tx 194 Mbps Rx 193 Mbps|

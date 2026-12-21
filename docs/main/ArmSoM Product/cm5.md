@@ -27,7 +27,7 @@ Get to know the ArmSoM-CM5 in 5 minutes.
 
 ## CM5 Overview {#overview}
 
-The ArmSoM-CM5 is a compute module powered by the Rockchip RK3576 second-generation 8nm high-performance AIOT platform. It integrates a quad-core Cortex-A72 @ 2.2GHz and a quad-core Cortex-A53 @ 1.8GHz, along with a dedicated NEON co-processor, a 6 TOPS NPU, and supports up to 16GB of large memory. It supports 4K video encoding and decoding, features a rich set of interfaces, and supports various operating systems.
+The ArmSoM-CM5 is a compute module powered by the Rockchip RK3576 second-generation 8nm high-performance AIoT platform. It integrates a quad-core Cortex-A72 @ 2.2GHz and a quad-core Cortex-A53 @ 1.8GHz, along with a dedicated NEON co-processor, a 6 TOPS NPU, and supports up to 16GB of large memory. It supports 4K video encoding and decoding, features a rich set of interfaces, and supports various operating systems.
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -47,7 +47,7 @@ There's a problem with Pin 21 on the ArmSoM-CM5 v1.2 not working properly, but i
 
 ### Key Specifications
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** Integrates quad-core Cortex-A72 @ 2.2GHz, quad-core Cortex-A53 @ 1.8GHz, and a dedicated NEON co-processor.
 - **GPU:** ARM Mali G52 MC3 GPU.
 - **NPU:** Up to 6 TOPS (INT8) computing power, supporting INT4/INT8/INT16 mixed precision computation.
@@ -117,7 +117,7 @@ The CPU stress-test currents in the table are measurements under those test cond
 :::tip
 - Designed as a board-to-board connector.
 - Due to the RK3576 chip's PIN limitations, it supports only 1 HDMI and 1 DSI, whereas the Raspberry Pi CM4 supports up to 2 HDMI and 2 DSI.
-- AmrSoM-CM5 has an additional PCIe and USB3 compared to the Raspberry Pi CM4.
+- ArmSoM-CM5 has an additional PCIe and USB3 compared to the Raspberry Pi CM4.
 
 You can use the Raspberry Pi CM4 baseboard.
 :::
@@ -164,8 +164,8 @@ Below is a comparison table between ArmSoM CM5 and Raspberry Pi CM4:
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -177,7 +177,7 @@ Below is a comparison table between ArmSoM CM5 and Raspberry Pi CM4:
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>Supports INT4, INT8, INT16, FP16, BF16, and TF32 mixed precision</li><li>Supports deep learning frameworks: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN, etc.</li></th>
+            <th><li>6 TOPS@INT8</li><li>Supports INT4, INT8, INT16, FP16, BF16, and TF32 mixed precision</li><li>Supports deep learning frameworks: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN, etc.</li></th>
         </tr>
          <tr>
             <th>VPU/Codec</th>
@@ -193,7 +193,7 @@ Below is a comparison table between ArmSoM CM5 and Raspberry Pi CM4:
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>32/64/128GB eMMC</li><li>MicroSD expansion through a carrier-board card slot</li><li>PCIe 2.1 ×1 NVMe SSD through the M.2 M-Key socket on CM5-IO</li></th>
+            <th><li>32/64/128GB eMMC</li><li>microSD expansion through a carrier-board card slot</li><li>PCIe 2.1 ×1 NVMe SSD through the M.2 M-Key socket on CM5-IO</li></th>
         </tr>
         <tr>
             <th>Display</th>
@@ -220,7 +220,7 @@ Below is a comparison table between ArmSoM CM5 and Raspberry Pi CM4:
         </tr>
         <tr>
             <th>Audio</th>
-            <th><li>SPDIF_Tx x1</li><li>Analog left/right audio provided by the ES8388 codec on CM5-IO</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>Analog left/right audio provided by the ES8388 codec on CM5-IO</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">Others</th>
@@ -358,7 +358,7 @@ Pin 28 shares `PWM2_CH6_M2 / SAI3_MCLK_M2` with fan control; these cannot be con
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2    | GND | GND |
 |3    | Switched fan return | Connected to the Q45 collector and controlled by Q45/Q46; not a direct logic-level PWM output |
 </details>
@@ -871,9 +871,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WiFi {#cm5-io-wifi}
 
-The CM5 Kit includes an onboard WiFi module, so no external network devices are required. It uses the [standard 4th generation antenna](https://www.armsom.org/product-page/sige7-metal-shell).
+The CM5 Kit includes an onboard Wi-Fi module, so no external network devices are required. It uses the [standard 4th generation antenna](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Connect to WiFi using the server image via command line**
+**Connect to Wi-Fi using the server image via command line**
 
 1. First, log in to the Linux system. You can do this in one of three ways:
    - If the CM5 Kit is connected to a network cable, you can remotely log in via SSH.
@@ -891,7 +891,7 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. Use the `nmcli` command to connect to the scanned WiFi network:
 
@@ -930,7 +930,7 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Connect to WiFi using the server image via graphical interface**
+**Connect to Wi-Fi using the server image via graphical interface**
 
 1. Log in to the Linux system. You can do this in one of three ways:
    - If the CM5 Kit is connected to a network cable, you can remotely log in via SSH.
@@ -939,7 +939,7 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
 
 2. In the command line, enter the `nmtui` command to open the WiFi connection interface.
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -947,11 +947,11 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
 
 3. Select "Activate a connection" and press Enter.
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Select the WiFi hotspot you want to connect to and enter the password. Once connected, an asterisk (*) will appear next to the connected WiFi network.
+4. Select the Wi-Fi hotspot you want to connect to and enter the password. Once connected, an asterisk (*) will appear next to the connected Wi-Fi network.
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. Use the `ip addr show wlan0` command to view the WiFi connection's IP address.
 
@@ -982,10 +982,10 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
 
 **Test method for desktop image**
 
-1. Click the network configuration icon on the desktop (make sure the network cable is disconnected when testing WiFi).
-2. After successfully connecting to WiFi, you can open a browser to check if you can access the internet.
+1. Click the network configuration icon on the desktop (make sure the network cable is disconnected when testing Wi-Fi).
+2. After successfully connecting to Wi-Fi, you can open a browser to check if you can access the internet.
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **Network Settings**
 **Network Settings**
@@ -1017,7 +1017,7 @@ The CM5 Kit includes an onboard WiFi module, so no external network devices are 
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI Hotspot</h2>
+            <h2>Wi-Fi Hotspot</h2>
         </div>
     </div>
 </a>

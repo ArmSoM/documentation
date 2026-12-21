@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Allwinner A733 Single-Board Computer Documentation"
 description: ArmSoM-Sige6 is powered by the Allwinner A733 octa-core processor, featuring a high-performance architecture with dual-core Arm Cortex-A76 and hexa-core Arm Cortex-A55. Built on a 12nm process with a peak frequency of 2.0GHz, it integrates a 3 TOPS NPU and an Imagination BXM-4-64 MC1 GPU, providing powerful AI and multimedia processing capabilities.
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -110,7 +110,7 @@ Sige6 Hardware Specifications
 </tr>
 <tr >
 <th>Flash</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (Optional)<li>Supports MicroSD card expansion</li><li>M.2 M-KEY Socket: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (Optional)<li>Supports microSD card expansion</li><li>M.2 M-KEY Socket: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -382,7 +382,7 @@ Directions are relative to the board/SoC: I = input, O = output, P = power. CSI 
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: |
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2 | FAN switched return | PWM-switched low-side return; connect the fan negative lead here, not a logic PWM output |
 </details>
 
@@ -670,7 +670,7 @@ Plug the power into the port labeled "PWR IN", and make sure to use the correct 
 | PhoenixUSBpro | windows |  Mass production upgrade tool, supports USB one-to-eight programming |
 
 #### 2.2 Burning method
-There are two ways to flash: using a USB cable to flash to eMMC or using a card reader to flash to MicroSD. You can choose either one.
+There are two ways to flash: using a USB cable to flash to eMMC or using a card reader to flash to microSD. You can choose either one.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 Flash eMMC via USB {#221-burning-to-emmc-via-usb-cable}
@@ -809,16 +809,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI
 
-All ArmSoM-Sige series products are onboard WIFI modules, do not require external network ports, and use[standard 4th generation antennas](https://www.armsom.org/product-page/sige7-metal-shell)
+All ArmSoM-Sige series products are onboard Wi-Fi modules, do not require external network ports, and use[standard 4th generation antennas](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**The server version mirror connects to WiFi via command**
+**The server version mirror connects to Wi-Fi via command**
 
 1. First, log in to the Linux system. There are three ways to do this
  - If ArmSoM-SigeX is connected to a network cable, you can remotely log in to the Linux system via SSH
  - If ArmSoM-SigeX is connected to the debugging serial port, you can log in to the Linux system using the serial terminal port
  - If you connect ArmSoM-SigeX to an HDMI monitor, you can log in to Linux via the HDMI display terminal System
 
-2. Use the nmcli dev wifi command to scan nearby WIFI hotspots
+2. Use the nmcli dev Wi-Fi command to scan nearby Wi-Fi hotspots
 
 ```bash
 # 1. Open the WIFI
@@ -834,17 +834,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. Use the nmcli command to connect to the scanned WIFI
+3. Use the nmcli command to connect to the scanned Wi-Fi
 
-- wifi_name Change the name of the WiFi hotspot you want to connect to
-- wifi_passwd Change the password to the WiFi hotspot you want to connect to
+- wifi_name Change the name of the Wi-Fi hotspot you want to connect to
+- wifi_passwd Change the password to the Wi-Fi hotspot you want to connect to
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. You can view the WiFi IP address using the ip addr show wlan0 command
+4. You can view the Wi-Fi IP address using the ip addr show wlan0 command
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -858,7 +858,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. The ping command can test the connectivity of the WiFi network, and you can interrupt the ping command by pressing the Ctrl+C shortcut
+5. The ping command can test the connectivity of the Wi-Fi network, and you can interrupt the ping command by pressing the Ctrl+C shortcut
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -872,14 +872,14 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.After using WiFi, if you want to disconnect, you can run the following command, where wifi_name is the name of the WiFi you connected to
+6.After using Wi-Fi, if you want to disconnect, you can run the following command, where wifi_name is the name of the Wi-Fi you connected to
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**The server version mirror connects to WiFi graphically**
+**The server version mirror connects to Wi-Fi graphically**
 
 1. There are three ways to log in to the Linux system
 - If the development board is connected to a network cable, you can remotely log in to the Linux system via SSH
@@ -904,14 +904,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. Select the WiFi hotspot you want to connect to and enter the password. After a successful WIFI connection, a "*" will appear before the name of the connected WIFI.
+4. Select the Wi-Fi hotspot you want to connect to and enter the password. After a successful Wi-Fi connection, a "*" will appear before the name of the connected WIFI.
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. You can view the WiFi IP address using the ip addr show wlan0 command
+5. You can view the Wi-Fi IP address using the ip addr show wlan0 command
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -925,7 +925,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. The ping command can test the connectivity of the WiFi network, and you can interrupt the ping command by pressing the Ctrl+C shortcut
+6. The ping command can test the connectivity of the Wi-Fi network, and you can interrupt the ping command by pressing the Ctrl+C shortcut
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -942,8 +942,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **Testing methods for desktop image images**
 
-1. Click the network configuration icon [Select Network] at the top right of the desktop. When testing WIFI, please do not connect to a network cable.
-2. After connecting to WiFi, you can open a browser to check if you can access the internet
+1. Click the network configuration icon [Select Network] at the top right of the desktop. When testing Wi-Fi, please do not connect to a network cable.
+2. After connecting to Wi-Fi, you can open a browser to check if you can access the internet
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 
@@ -979,7 +979,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI Hotspot</h2>
+            <h2>Wi-Fi Hotspot</h2>
         </div>
     </div>
 </a>
@@ -1290,7 +1290,7 @@ armsom@armsom:~$ sudo ./build clean
 armsom@armsom:~$ sudo ./build
 ```
 
-- After compilation, the output of the test gpio readall command is as follows
+- After compilation, the output of the test GPIO readall command is as follows
 ```bash
  armsom@armsom:~$ sudo gpio readall
  +------+-----+--------+--------+---+   ARMSOM-SIGE6   +---+--------+--------+-----+------+

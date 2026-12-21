@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Forge1 | RK3506J Dokumentation des Industrial Development Board"
 description: "ArmSom-Forge1 übernimmt den Rockchip RK3506 Hochleistungs-Embedded-Chip der nächsten Generation in Industriequalität mit einem heterogenen Multi-Core-Design mit drei Cortex-A7-Kernen und einem Cortex-M0-Kern mit Hauptfrequenzen von 1.5GHz bzw. 200MHz. Dieser Chip wird aufgrund seiner hohen Integration, seines geringen Stromverbrauchs, seiner hohen Echtzeitleistung und seiner umfangreichen Schnittstellenressourcen häufig in der industriellen Steuerung, der industriellen Kommunikation, der Mensch-Maschine-Interaktion und anderen Bereichen eingesetzt."
-keywords: [armsom, armsom-forge1, maker kit, rockchip, rk3506 product introduction]
+keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -75,8 +75,8 @@ Mit einem umfassenden Satz an Peripherieschnittstellen – darunter RS485, USB2,
     </thead>  
     <tbody align="left">  
         <tr>  
-            <th>SOC</th>  
-            <th><li>RockChip RK3506J</li></th>  
+            <th>SoC</th>
+            <th><li>Rockchip RK3506J</li></th>
         </tr>  
         <tr>  
             <th>CPU</th>  
@@ -514,7 +514,7 @@ Für OEM und ODM wenden Sie sich bitte an: sales@armsom.org
 - [itsfoss](https://news.itsfoss.com/armsom-forge1/): ArmSoM's Forge1 sieht nach einer vielseitigen Lösung für eingebettete und Multimedia-Anwendungen aus
 - [Elektronik-Labor](https://www.electronics-lab.com/armsom-forge1-sbc-features-rockchip-rk3506j-soc-with-cortex-a7-m0-cores-for-industrial-and-audio-applications/)：ArmSoM Forge1 SBC-Funktionen Rockchip RK3506J SoC mit Cortex-A7/M0-Kernen für Industrie- und Audioanwendungen
 - [Notebookcheck](https://www.notebookcheck.com/Forge1-Neue-IoT-Alternative-zum-Raspberry-Pi-startet-guenstig.986743.0.html)：Forge1: Neue IoT-Alternative zum Raspberry Pi startet günstig
-- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSom Forge1
+- [taoofmac](https://taoofmac.com/space/reviews/2025/07/26/2145)：The ArmSoM Forge1
 - [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 und Sige7 – Der beste ARM SBC, den ich je getestet habe!
 
 ## Notizen {#notes}

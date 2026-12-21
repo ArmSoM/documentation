@@ -53,7 +53,7 @@ Es gibt ein Problem mit Pin 21 auf ArmSoM-CM5 v1.2, das nicht richtig funktionie
 
 ### Wichtige Spezifikationen {#key-specifications}
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** Integriert Quad-Core Cortex-A72 @ 2.2GHz, Quad-Core Cortex-A53 @ 1.8GHz und einen dedizierten NEON-Coprozessor.
 - **GPU:** ARM Mali G52 MC3 GPU.
 - **NPU:** Bis zu 6 TOPS (INT8) Rechenleistung, unterstützt INT4/INT8/INT16-Berechnungen mit gemischter Präzision.
@@ -123,7 +123,7 @@ Die CPU-Stresstestwerte gelten für die jeweiligen Messbedingungen und sind kein
 :::tip
 - Konzipiert als Board-to-Board-Steckverbinder.
 - Aufgrund der PIN-Beschränkungen des RK3576-Chips unterstützt dieser nur 1 HDMI und 1 DSI, während der Raspberry Pi CM4 bis zu 2 HDMI und 2 DSI unterstützt.
-- AmrSoM-CM5 verfügt im Vergleich zum Raspberry Pi über einen zusätzlichen PCIe und USB3 CM4.
+- ArmSoM-CM5 verfügt im Vergleich zum Raspberry Pi über einen zusätzlichen PCIe und USB3 CM4.
 
 Sie können das Raspberry Pi CM4 Baseboard verwenden.
 
@@ -171,8 +171,8 @@ Nachfolgend finden Sie eine Vergleichstabelle zwischen ArmSoM CM5 und Raspberry 
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -184,7 +184,7 @@ Nachfolgend finden Sie eine Vergleichstabelle zwischen ArmSoM CM5 und Raspberry 
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>Unterstützt die gemischte Genauigkeit INT4, INT8, INT16, FP16, BF16 und TF32</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN usw.</li></th>
+            <th><li>6 TOPS@INT8</li><li>Unterstützt die gemischte Genauigkeit INT4, INT8, INT16, FP16, BF16 und TF32</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN usw.</li></th>
         </tr>
          <tr>
             <th>VPU/Codec</th>
@@ -227,7 +227,7 @@ Nachfolgend finden Sie eine Vergleichstabelle zwischen ArmSoM CM5 und Raspberry 
         </tr>
         <tr>
             <th>Audio</th>
-            <th><li>SPDIF_Tx x1</li><li>Analoges Links-/Rechts-Audio, bereitgestellt vom ES8388-Codec auf CM5-IO</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>Analoges Links-/Rechts-Audio, bereitgestellt vom ES8388-Codec auf CM5-IO</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">Andere</th>
@@ -906,7 +906,7 @@ Das CM5 Kit enthält ein integriertes WLAN-Modul, sodass keine externen Netzwerk
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. Benutzen Sie die `nmcli` Befehl zum Herstellen einer Verbindung zum gescannten WLAN-Netzwerk:
 
@@ -954,7 +954,7 @@ Das CM5 Kit enthält ein integriertes WLAN-Modul, sodass keine externen Netzwerk
 
 2. Geben Sie in der Befehlszeile Folgendes ein `nmtui` Befehl zum Öffnen der WiFi-Verbindungsschnittstelle.
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -962,11 +962,11 @@ Das CM5 Kit enthält ein integriertes WLAN-Modul, sodass keine externen Netzwerk
 
 3. Wählen Sie „Verbindung aktivieren“ und drücken Sie die Eingabetaste.
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
 4. Wählen Sie den WLAN-Hotspot aus, mit dem Sie eine Verbindung herstellen möchten, und geben Sie das Passwort ein. Sobald die Verbindung hergestellt ist, wird neben dem verbundenen WLAN-Netzwerk ein Sternchen (*) angezeigt.
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. Benutzen Sie die `ip addr show wlan0` Befehl, um die IP-Adresse der WLAN-Verbindung anzuzeigen.
 
@@ -1000,7 +1000,7 @@ Das CM5 Kit enthält ein integriertes WLAN-Modul, sodass keine externen Netzwerk
 1. Klicken Sie auf dem Desktop auf das Netzwerkkonfigurationssymbol (stellen Sie sicher, dass das Netzwerkkabel beim Testen von WLAN nicht angeschlossen ist).
 2. Nachdem Sie erfolgreich eine WLAN-Verbindung hergestellt haben, können Sie einen Browser öffnen, um zu prüfen, ob Sie auf das Internet zugreifen können.
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **Netzwerkeinstellungen**
 **Netzwerkeinstellungen**

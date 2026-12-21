@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige1 | RK3528 シングルボード コンピュータのドキュメント"
 description: "ArmSoM-Sige1 は、新世代のスマート セットトップ ボックスおよびマルチメディア アプリケーション チップであるRockchip RK3528 を採用しています。 IPTV/OTTボックス、クラウド端末、コンバージド製品で利用可能です。これは、4K@60fps までのデコード機能を備えた高性能、低消費電力の 4K プレーヤーであり、AVS2 および HDR Vivid 標準もサポートしています。"
-keywords: [armsom, armsom-sige1, maker kit, rockchip, rk3528 product introduction]
+keywords: [ArmSoM, armsom-sige1, maker kit, Rockchip, rk3528 product introduction]
 sidebar_label: "Sige1"
 sidebar_position: 2
 slug: /armsom-sige1
@@ -44,7 +44,7 @@ ArmSoM-Sige1 は、新世代のスマート セットトップ ボックスお�
 - **VPU/デコード**:
   - **ハードウェアデコード**: 最大10ビットピクセルの4K超高解像度ビデオの60fps再生をサポートします。 H.265、H.264、AVS2 などのビデオ規格をサポートします。
   - **ハードウェアエンコーディング**: 1080p の高解像度ビデオの60fps キャプチャをサポートします。 H.265 および H.264 エンコードをサポートします。
-- **RAM**: 1GB / 2GB / 4GB 32ビット LPDDR4x
+- **RAM**: 1GB / 2GB / 4GB 32ビット LPDDR4X
 - **フラッシュ**: 0GB / 8GB / 16GB / 32GB / 64GB eMMC
 - **WIFI/BT**: オンボード IEEE 802.11a/b/g/n/ac/ax WIFI6 および BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **動作電圧**: 4.5V ～ 18V の広範囲入力電圧 (電圧誤差 ±5%)
@@ -115,7 +115,7 @@ Sige1 には、同じように見える 2 つの Type-C インターフェイス
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>ロックチップ RK3528</li></th>
         </tr>
         <tr>
@@ -132,11 +132,11 @@ Sige1 には、同じように見える 2 つの Type-C インターフェイス
         </tr>
         <tr >
             <th>RAM</th>
-            <th><li>1GB / 2GB / 4GB 32 ビット LPDDR4x、サポートされる最大値 4GB</li></th>
+            <th><li>1GB / 2GB / 4GB 32 ビット LPDDR4X、サポートされる最大値 4GB</li></th>
         </tr>
         <tr >
             <th>フラッシュ</th>
-            <th><li>0GB / 8GB / 16GB / 32GB / 64GB eMMC</li><li> MicroSDカードの拡張をサポート</li></th>
+            <th><li>0GB / 8GB / 16GB / 32GB / 64GB eMMC</li><li> microSDカードの拡張をサポート</li></th>
         </tr>
          <tr>
             <th>ネットワーク</th>
@@ -191,7 +191,7 @@ Sige1 には、同じように見える 2 つの Type-C インターフェイス
             <th>ボタン</th>
             <th>
                 <li>1x リセットボタン、再起動をサポート</li>
-                <li>1x Maskrom ボタン、maskrom 書き込みモードへの移行をサポート</li>
+                <li>1x Maskrom ボタン、Maskrom 書き込みモードへの移行をサポート</li>
             </th>
         </tr>
         <tr>
@@ -228,14 +228,14 @@ Sige1 には、同じように見える 2 つの Type-C インターフェイス
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz および Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz および Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM マリ-G610 MP4  | ARM マリ G52 MC3 GPU | アームマリ‑G52‑2EE | ARM マリ-450 GPU |
 | NPU | 6TOPS@INT8(3 NPUコア)  | 6TOPS@INT8(2 NPUコア) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4x | 4/8/16GB 32ビット LPDDR4x | 2/4GB 32ビット LPDDR4x |  2/4GB 32ビット LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4X | 4/8/16GB 32ビット LPDDR4X | 2/4GB 32ビット LPDDR4X |  2/4GB 32ビット LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TFカード | Molex スロット、仕様バージョン 2.x/3.x/4.x(SDSC/SDHC/SDXC)| はい| はい |   はい|
 | 出力 | 1x HDMI 2.1、8K@60fps をサポート <br/> 1x MIPI DSI 最大 4K@60fps <br/> 1x DP 1.4 〜 8K@30fps | 1x HDMI 2.1、4K@120fps をサポート <br/> 1x MIPI DSI、最大 2K@60fps <br/>  1x DP1.4、最大4K@120fps | 1x MIPI DSI 最大 2K@60fps <br/> 1x HDMI OUT2.0、4K@60fps をサポート |  1x HDMI OUT2.0b、4K@60fps をサポート|
 | デコーダ |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264、H.265、VP9、AV1、AVS2など8K@30fpsor4K@120fpsまで| 4KP60 H.265/H.264/VP9  |  H.265、H.264、AVS2 4K@60fps|
 | エンコーダ | 8K@30fps H.265 / H.264| H.264 および H.265 から 4K@60fps| 1080P60 H.264/H.265 | H.264 および H.265 to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) |   SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き)|
-| PCIE | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
+| PCIe | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
 | イーサネット | 2x 2.5G イーサネット |   2x ギガビット イーサネット| ギガビット イーサネット & 2.5G イーサネット| ギガビット イーサネット & 2.5G イーサネット|
 | USB ホスト | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C 電源ジャック & 1x USB3.0 OTG |  1x USB-C 電源ジャック & 1x USB2.0 OTG|
@@ -492,14 +492,14 @@ Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的�
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -688,9 +688,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
+ArmSoM-Sige シリーズ製品にはオンボード Wi-Fi モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**サーバーイメージのコマンドライン経由でWIFIに接続する**
+**サーバーイメージのコマンドライン経由でWi-Fiに接続する**
 
 1. まず、次のいずれかの方法を使用して、Linux システムにログインします。
    - ArmSoM-SigeX がネットワーク ケーブルに接続されている場合、SSH 経由でリモート ログインできます。
@@ -747,7 +747,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**サーバーイメージ上のGUI経由でWIFIに接続する**
+**サーバーイメージ上のGUI経由でWi-Fiに接続する**
 
 1. 次のいずれかの方法を使用して、Linux システムにログインします。
    - 開発ボードがネットワーク ケーブルに接続されている場合は、SSH 経由でリモート ログインできます。
@@ -766,7 +766,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 接続するWIFIホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された WIFI 名の横にアスタリスク「*」が表示されます。
+4. 接続するWi-Fiホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された Wi-Fi 名の横にアスタリスク「*」が表示されます。
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -799,8 +799,8 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
 **デスクトップイメージのテスト方法**
 
-1. デスクトップのネットワーク構成アイコンをクリックします (WIFI のテスト中はネットワーク ケーブルを接続しないように注意してください)。
-2. WIFI に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
+1. デスクトップのネットワーク構成アイコンをクリックします (Wi-Fi のテスト中はネットワーク ケーブルを接続しないように注意してください)。
+2. Wi-Fi に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -833,7 +833,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>
@@ -1048,7 +1048,7 @@ armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
 
 Sige 製品は、市場のほとんどのセンサーと互換性のある 40-PIN GPIO ヘッダーを提供します。   
 
-##### 配線 - armbian の説明書 {#sige-manual-wiring-armbian-instructions}
+##### 配線 - Armbian の説明書 {#sige-manual-wiring-armbian-instructions}
 
 からwiringOPコードをダウンロードします [配線アームビアン](https://github.com/ArmSoM/wiring-armbian).
 

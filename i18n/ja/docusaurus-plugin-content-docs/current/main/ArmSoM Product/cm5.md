@@ -29,7 +29,7 @@ ArmSoM-CM5 を 5 分で紹介します。
 
 ## CM5 概要 {#overview}
 
-ArmSoM-CM5 は、Rockchip RK3576 第 2 世代 8nm 高性能 AIOT プラットフォームを搭載したコンピューティング モジュールです。クアッドコア Cortex-A72 @ 2.2GHz およびクアッドコア Cortex-A53 @ 1.8GHz と、専用の NEON コプロセッサーである 6 TOPS NPU が統合されており、最大 16GB の大容量メモリをサポートします。 4K ビデオのエンコードとデコードをサポートし、豊富なインターフェイスを備え、さまざまなオペレーティング システムをサポートします。
+ArmSoM-CM5 は、Rockchip RK3576 第 2 世代 8nm 高性能 AIoT プラットフォームを搭載したコンピューティング モジュールです。クアッドコア Cortex-A72 @ 2.2GHz およびクアッドコア Cortex-A53 @ 1.8GHz と、専用の NEON コプロセッサーである 6 TOPS NPU が統合されており、最大 16GB の大容量メモリをサポートします。 4K ビデオのエンコードとデコードをサポートし、豊富なインターフェイスを備え、さまざまなオペレーティング システムをサポートします。
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -53,7 +53,7 @@ ArmSoM-CM5 v1.2 のピン 21 が正しく動作しないという問題があり
 
 ### 主な仕様 {#key-specifications}
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** クアッドコア Cortex-A72 @ 2.2GHz、クアッドコア Cortex-A53 @ 1.8GHz、および専用 NEON コプロセッサーを統合します。
 - **GPU:** ARM マリ G52 MC3 GPU。
 - **NPU:** 最大 6 TOPS (INT8) の演算能力、INT4/INT8/INT16 混合精度演算をサポートします。
@@ -123,7 +123,7 @@ ArmSoM-CM5 v1.2 のピン 21 が正しく動作しないという問題があり
 :::tip
 - 基板対基板コネクタとして設計されています。
 - RK3576 チップの PIN 制限により、1 HDMI および 1 DSI のみをサポートしますが、Raspberry Pi CM4 は最大 2 HDMI および 2 DSI をサポートします。
-- AmrSoM-CM5 には、Raspberry Pi CM4 と比較して、追加の PCIe と USB3 があります。
+- ArmSoM-CM5 には、Raspberry Pi CM4 と比較して、追加の PCIe と USB3 があります。
 
 Raspberry Pi CM4 ベースボードを使用できます。
 
@@ -171,7 +171,7 @@ Raspberry Pi CM4 ベースボードを使用できます。
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>ロックチップ RK3576</li></th>
         </tr>
         <tr>
@@ -184,7 +184,7 @@ Raspberry Pi CM4 ベースボードを使用できます。
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>INT4、INT8、INT16、FP16、BF16、TF32 混合精度をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、Caffe、Tflite、Pytorch、Onnx、NNAndroid NN など。</li></th>
+            <th><li>6 TOPS@INT8</li><li>INT4、INT8、INT16、FP16、BF16、TF32 混合精度をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、Caffe、TFLite、PyTorch、ONNX、Android NN など。</li></th>
         </tr>
          <tr>
             <th>VPU/コーデック</th>
@@ -200,7 +200,7 @@ Raspberry Pi CM4 ベースボードを使用できます。
         </tr>
         <tr >
             <th>フラッシュ</th>
-            <th><li>32/64/128GB eMMC</li><li>キャリアボードカードスロットによるMicroSD拡張</li><li>PCIe 2.1 ×1 NVMe CM5-IO の M.2 M-Key ソケットを介した SSD</li></th>
+            <th><li>32/64/128GB eMMC</li><li>キャリアボードカードスロットによるmicroSD拡張</li><li>PCIe 2.1 ×1 NVMe CM5-IO の M.2 M-Key ソケットを介した SSD</li></th>
         </tr>
         <tr>
             <th>ディスプレイ</th>
@@ -227,7 +227,7 @@ Raspberry Pi CM4 ベースボードを使用できます。
         </tr>
         <tr>
             <th>オーディオ</th>
-            <th><li>SPDIF_Tx x1</li><li>CM5-IO の ES8388 コーデックによって提供されるアナログ左/右オーディオ</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>CM5-IO の ES8388 コーデックによって提供されるアナログ左/右オーディオ</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">その他</th>
@@ -886,9 +886,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WiFi {#cm5-io-wifi}
 
-CM5 キットにはオンボード WiFi モジュールが含まれているため、外部ネットワーク デバイスは必要ありません。それは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
+CM5 キットにはオンボード Wi-Fi モジュールが含まれているため、外部ネットワーク デバイスは必要ありません。それは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**コマンドライン経由でサーバーイメージを使用して WiFi に接続します**
+**コマンドライン経由でサーバーイメージを使用して Wi-Fi に接続します**
 
 1. まず、Linux システムにログインします。これは、次の 3 つの方法のいずれかで実行できます。
    - CM5 キットがネットワーク ケーブルに接続されている場合は、SSH 経由でリモート ログインできます。
@@ -906,7 +906,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. を使用します。 `nmcli` スキャンされた WiFi ネットワークに接続するコマンド:
 
@@ -945,7 +945,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**グラフィカルインターフェイス経由でサーバーイメージを使用して WiFi に接続します**
+**グラフィカルインターフェイス経由でサーバーイメージを使用して Wi-Fi に接続します**
 
 1. Linux システムにログインします。これは、次の 3 つの方法のいずれかで実行できます。
    - CM5 キットがネットワーク ケーブルに接続されている場合は、SSH 経由でリモート ログインできます。
@@ -954,7 +954,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 
 2. コマンドラインに次のように入力します。 `nmtui` WiFi 接続インターフェイスを開くコマンド。
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -962,11 +962,11 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 
 3. 「接続をアクティブにする」を選択し、Enter キーを押します。
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 接続する WiFi ホットスポットを選択し、パスワードを入力します。接続すると、接続された WiFi ネットワークの横にアスタリスク (*) が表示されます。
+4. 接続する Wi-Fi ホットスポットを選択し、パスワードを入力します。接続すると、接続された Wi-Fi ネットワークの横にアスタリスク (*) が表示されます。
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. を使用します。 `ip addr show wlan0` WiFi 接続の IP アドレスを表示するコマンド。
 
@@ -997,10 +997,10 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
 
 **デスクトップイメージのテスト方法**
 
-1. デスクトップのネットワーク構成アイコンをクリックします (WiFi をテストするときは、ネットワーク ケーブルが切断されていることを確認してください)。
-2. WiFi に正常に接続したら、ブラウザを開いてインターネットにアクセスできるかどうかを確認できます。
+1. デスクトップのネットワーク構成アイコンをクリックします (Wi-Fi をテストするときは、ネットワーク ケーブルが切断されていることを確認してください)。
+2. Wi-Fi に正常に接続したら、ブラウザを開いてインターネットにアクセスできるかどうかを確認できます。
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **ネットワーク設定**
 **ネットワーク設定**
@@ -1032,7 +1032,7 @@ CM5 キットにはオンボード WiFi モジュールが含まれているた�
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>

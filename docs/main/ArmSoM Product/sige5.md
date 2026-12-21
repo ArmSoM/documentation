@@ -25,7 +25,7 @@ Let's get to know Sige5 in 5 minutes.
 
 ## Overview
 
-ArmSoM-Sige5 adopts the second-generation 8nm high-performance AIOT platform Rockchip RK3576, with a 6 TOPS computing power NPU and support for up to 16GB of large memory. It supports 4K video encoding and decoding, offers rich interfaces including dual gigabit Ethernet ports, WiFi 6 & BT5, and various video outputs. Compatible with multiple operating systems, it is suitable for ARM-based PCs, edge computing devices, personal mobile internet devices, and other digital multimedia applications.
+ArmSoM-Sige5 adopts the second-generation 8nm high-performance AIoT platform Rockchip RK3576, with a 6 TOPS computing power NPU and support for up to 16GB of large memory. It supports 4K video encoding and decoding, offers rich interfaces including dual gigabit Ethernet ports, Wi-Fi 6 & BT5, and various video outputs. Compatible with multiple operating systems, it is suitable for ARM-based PCs, edge computing devices, personal mobile internet devices, and other digital multimedia applications.
 
 ![ArmSoM-sige5](/img/sige/sige5.png)
 
@@ -48,7 +48,7 @@ Leveraging a robust ecosystem and a variety of expansion accessories, ArmSoM hel
 - **VPU/Codec**:
   - **Hardware Decoding**: Supports H.264, H.265, VP9, AV1, and AVS2 up to 8K@30fps or 4K@120fps, and high-quality JPEG decoding up to 4K@60fps.
   - **Hardware Encoding**: Supports H.264 and H.265，JPEG up to 4K@60fps.
-- **RAM**: 8/16GB 32-bit LPDDR4x. RK3576 supports a maximum of 16GB.
+- **RAM**: 8/16GB 32-bit LPDDR4X. RK3576 supports a maximum of 16GB.
 - **Flash**: 32/64/128GB eMMC.
 - **WIFI/BT**:  Onboard IEEE 802.11a/b/g/n/ac/ax WIFI6 and BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **Operating Voltage**: Wide input voltage range, from 5V to 23V (voltage error ±5%).
@@ -118,8 +118,8 @@ There are two identical Type-C ports on Sige5,but only the Type-C (PD Only) port
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
        <tr>
              <th>CPU</th>
@@ -131,7 +131,7 @@ There are two identical Type-C ports on Sige5,but only the Type-C (PD Only) port
          </tr>
          <tr>
              <th>NPU</th>
-             <th><li>6 TOPS@INT8</li><li>Supports INT4, INT8, INT16, FP16, BF16 and TF32 hybrid operations</li><li>Supports deep learning frameworks: TensorFlow, Caffe, Tflite, Pytorch , Onnx NNAndroid NN, etc. </li></th>
+             <th><li>6 TOPS@INT8</li><li>Supports INT4, INT8, INT16, FP16, BF16 and TF32 hybrid operations</li><li>Supports deep learning frameworks: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN, etc. </li></th>
          </tr>
          <tr>
             <th>VPU/Codec</th>
@@ -147,7 +147,7 @@ There are two identical Type-C ports on Sige5,but only the Type-C (PD Only) port
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>Supports MicroSD card expansion</li><li>M.2 M-KEY Socket：PCIe2.1 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>Supports microSD card expansion</li><li>M.2 M-KEY Socket：PCIe2.1 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -200,7 +200,7 @@ There are two identical Type-C ports on Sige5,but only the Type-C (PD Only) port
         </tr>
         <tr>
             <th>Buttons</th>
-            <th><li>1x PWRON button for sleep/wake</li><li>1x Reset button for reboot</li><li>1x Maskrom button for maskrom burn-in mode</li></th>
+            <th><li>1x PWRON button for sleep/wake</li><li>1x Reset button for reboot</li><li>1x Maskrom button for Maskrom burn-in mode</li></th>
         </tr>
         <tr>
             <th>OS Support</th>
@@ -229,14 +229,14 @@ There are two identical Type-C ports on Sige5,but only the Type-C (PD Only) port
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM Mali-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-bit LPDDR4x |  2/4GB 32-bit LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 2/4GB 32-bit LPDDR4X |  2/4GB 32-bit LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes |   Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | 1x MIPI DSI up to 2K@60fps <br/> 1x HDMI OUT2.0, supports 4K@60fps |  1x HDMI OUT2.0b, supports 4K@60fps|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| 1080P60 H.264/H.265 | H.264 and H.265 up to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB |   SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Gigabit Ethernet & 2.5G Ethernet| Gigabit Ethernet & 2.5G Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C Power jack & 1x USB3.0 OTG |  1x USB-C Power jack & 1x USB2.0 OTG|
@@ -309,29 +309,29 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 | Pin | MIPI-CSI | Description |
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Power Ground &  Signal Ground |
-|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
-|5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
-|11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
+|5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
+|11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19    | MIPI_CSI1_RX_XVS        |    |
-|20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, CLock ouput for Sensor |
+|20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, Clock output for Sensor |
 |21    | MIPI_CSI1_RX_XHS        |    |
-|22    | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, CLock ouput for Sensor |
+|22    | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, Clock output for Sensor |
 |23    | MIPI_DPHY_CSI1_PDN_H(GPIO3_D0) |    1.8V, GPIO |
 |24    | I2C5_SCL_M3_MIPI_CSI1 |   1.8V, I2C Clock, pulled up to 1.8V with 2.2K on sige5 |
 |25    | I2C5_SDA_M3_MIPI_CSI1 |  1.8V, I2C Clock, pulled up to 1.8V with 2.2K on sige5 |
 |26    | MIPI_DPHY_CSI2_PDN_H(GPIO3_C7)|  1.8V, GPIO |
 |27    | MIPI_DPHY_CSI1/2_RST(GPIO3_C6)|   3.3V, GPIO |
-|28,29 | VCC_RX|   3.3V Power ouput |
-|30,31 | VCC_5V0|   5V Power ouput |
+|28,29 | VCC_RX|   3.3V Power output |
+|30,31 | VCC_5V0|   5V Power output |
 </details>
 
 <details>
@@ -343,29 +343,29 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 |Pin |   MIPI-CSI |   Description   |
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Power Ground &  Signal Ground |
-|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 iuput P |
-|5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
-|11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 input P |
+|5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
+|11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19         | MIPI_CSI1_RX_XVS        |    |
-|20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, CLock ouput for Sensor |
+|20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, Clock output for Sensor |
 |21         | MIPI_CSI1_RX_XHS        |    |
-|22         | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, CLock ouput for Sensor |
+|22         | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, Clock output for Sensor |
 |23         | MIPI_DPHY_CSI1_PDN_H(GPIO3_D0) |    1.8V, GPIO |
 |24         | I2C5_SCL_M3_MIPI_CSI1 |   1.8V, I2C Clock, pulled up to 1.8V with 2.2K on sige5 |
 |25         | I2C5_SDA_M3_MIPI_CSI1 |  1.8V, I2C Clock, pulled up to 1.8V with 2.2K on sige5 |
 |26         | MIPI_DPHY_CSI2_PDN_H(GPIO3_C7)|  1.8V, GPIO |
 |27         | MIPI_DPHY_CSI1/2_RST(GPIO3_C6)|   3.3V, GPIO |
-|28,29      | VCC_RX|   3.3V Power ouput |
-|30,31      | VCC_5V0|   5V Power ouput |
+|28,29      | VCC_RX|   3.3V Power output |
+|30,31      | VCC_5V0|   5V Power output |
 </details>
 
 <details>
@@ -377,18 +377,18 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 |Pin |   MIPI-DSI  |   Description     |
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,27,33,34      | GND                |   Power and Signal Ground | 
-|2                            | MIPI_DPHY_DSI_TX_D0N  |  MIPI1 TX Lane0 ouput N | 
-|3                            | MIPI_DPHY_DSI_TX_D0P      |   MIPI1 TX Lane0 ouput P |
-|5                            | MIPI_DPHY_DSI_TX_D1N        |    MIPI1 TX Lane1 ouput N |
-|6                            | MIPI_DPHY_DSI_TX_D1P         |   MIPI1 TX Lane1 ouput P | 
-|8                            | MIPI_DPHY_DSI_TX_CLKN   |   MIPI1 TX Clock ouput N | 
-|9                            | MIPI_DPHY_DSI_TX_CLKP           |    MIPI1 TX Clock ouput P |
-|11                           | MIPI_DPHY_DSI_TX_D2N                |   MIPI1 TX Lane2 ouput N |
-|12                           | MIPI_DPHY_DSI_TX_D2P                |   MIPI1 TX Lane2 ouput P |
-|14                           | MIPI_DPHY_DSI_TX_D3N |   MIPI1 TX Lane3 ouput N | 
-|15                           | MIPI_DPHY_DSI_TX_D3P |   MIPI1 TX Lane3 ouput P | 
+|2                            | MIPI_DPHY_DSI_TX_D0N  |  MIPI1 TX Lane0 output N |
+|3                            | MIPI_DPHY_DSI_TX_D0P      |   MIPI1 TX Lane0 output P |
+|5                            | MIPI_DPHY_DSI_TX_D1N        |    MIPI1 TX Lane1 output N |
+|6                            | MIPI_DPHY_DSI_TX_D1P         |   MIPI1 TX Lane1 output P |
+|8                            | MIPI_DPHY_DSI_TX_CLKN   |   MIPI1 TX Clock output N |
+|9                            | MIPI_DPHY_DSI_TX_CLKP           |    MIPI1 TX Clock output P |
+|11                           | MIPI_DPHY_DSI_TX_D2N                |   MIPI1 TX Lane2 output N |
+|12                           | MIPI_DPHY_DSI_TX_D2P                |   MIPI1 TX Lane2 output P |
+|14                           | MIPI_DPHY_DSI_TX_D3N |   MIPI1 TX Lane3 output N |
+|15                           | MIPI_DPHY_DSI_TX_D3P |   MIPI1 TX Lane3 output P |
 |17                           | LCD_BL_PWM1_CH1_M0  |   1.8V, GPIO/PWM |
-|18,19                        | VCC3V3_LCD |   3.3V Power ouput | 
+|18,19                        | VCC3V3_LCD |   3.3V Power output |
 |20                           | LCD_RESET|   1.8V, GPIO |
 |21                           | /NC |   No Connection | 
 |22                           | LCD_BL_EN_H  |   3.3V, GPIO |
@@ -396,8 +396,8 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 |24                           | I2C0_SDA_M1_TP |  1.8V, I2C Data, pulled up to 1.8V with 2.2K on sige5 |
 |25                           | TP_INT_L   |    1.8V, GPIO |
 |26                           | TP_RST_L  |   1.8V, GPIO |
-|28,29                        | VCC5V0_LCD |  5V Power ouput |
-|31,32                        | VCC_1V8 |  1.8V Power ouput |
+|28,29                        | VCC5V0_LCD |  5V Power output |
+|31,32                        | VCC_1V8 |  1.8V Power output |
 
 </details>
 
@@ -409,7 +409,7 @@ Checked against the V1.3 schematic. Numbers in the diagram are physical pins. NC
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2    | GND | GND |
 |3 | FAN switched return | PWM-switched low-side return, not a standalone logic PWM output |
 </details>
@@ -601,14 +601,14 @@ The Sige user manual helps users understand the basic usage of Sige products and
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -796,9 +796,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-The ArmSoM-Sige series products come with an onboard WIFI module, so there's no need for external network devices. They use a [standard 4th-generation antenna](https://www.armsom.org/product-page/sige7-metal-shell).
+The ArmSoM-Sige series products come with an onboard Wi-Fi module, so there's no need for external network devices. They use a [standard 4th-generation antenna](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Connecting to WIFI via Command Line on Server Image**
+**Connecting to Wi-Fi via Command Line on Server Image**
 
 1. First, log in to the Linux system using one of the following methods:
    - If the ArmSoM-SigeX is connected to a network cable, you can log in remotely via SSH.
@@ -855,7 +855,7 @@ The ArmSoM-Sige series products come with an onboard WIFI module, so there's no 
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Connecting to WIFI via GUI on Server Image**
+**Connecting to Wi-Fi via GUI on Server Image**
 
 1. Log in to the Linux system using one of the following methods:
    - If the development board is connected to a network cable, you can log in remotely via SSH.
@@ -874,7 +874,7 @@ The ArmSoM-Sige series products come with an onboard WIFI module, so there's no 
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Choose the WIFI hotspot you want to connect to and enter the password. After a successful connection, an asterisk “*” will appear next to the connected WIFI name:
+4. Choose the Wi-Fi hotspot you want to connect to and enter the password. After a successful connection, an asterisk “*” will appear next to the connected Wi-Fi name:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -907,8 +907,8 @@ The ArmSoM-Sige series products come with an onboard WIFI module, so there's no 
 
 **Testing Method for Desktop Image**
 
-1. Click the network configuration icon on the desktop (ensure not to connect a network cable while testing WIFI).
-2. After connecting to WIFI, open a browser to check if you can access the internet:
+1. Click the network configuration icon on the desktop (ensure not to connect a network cable while testing Wi-Fi).
+2. After connecting to Wi-Fi, open a browser to check if you can access the internet:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -941,7 +941,7 @@ The ArmSoM-Sige series products come with an onboard WIFI module, so there's no 
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI Hotspot</h2>
+            <h2>Wi-Fi Hotspot</h2>
         </div>
     </div>
 </a>
@@ -1712,7 +1712,7 @@ The ArmSoM-Sige5 will be produced at least until July 2034.
 
 ### Version Change
 
-- Starting from September 25, 2024, orders for ArmSoM-Sige5 will ship with version 1.2, featuring an updated WiFi module (SYN43752 replacing RTL8852BS).
+- Starting from September 25, 2024, orders for ArmSoM-Sige5 will ship with version 1.2, featuring an updated Wi-Fi module (SYN43752 replacing RTL8852BS).
 
 ## Purchase Samples
 

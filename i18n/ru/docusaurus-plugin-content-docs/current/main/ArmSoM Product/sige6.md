@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Документация к одноплатному компьютеру Allwinner A733"
 description: "ArmSoM-Sige6 оснащен восьмиъядерным процессором Allwinner A733 с высокопроизводительной архитектурой с двухъядерным процессором Arm Cortex-A76 и шестиядерным процессором Arm Cortex-A55. Созданный на основе 12нм техпроцесса с пиковой частотой 2.0GHz, он объединяет NPU 3 TOPS и графический процессор Imagination BXM-4-64 MC1, обеспечивая мощные возможности искусственного интеллекта и обработки мультимедиа."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -112,7 +112,7 @@ Sige6 Технические характеристики оборудовани
 </tr>
 <tr >
 <th>Вспышка</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64МБ, 128МБ, 256МБ (необязательно)<li>Поддержка расширения карты MicroSD</li><li>M.2 Разъём M-KEY: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64МБ, 128МБ, 256МБ (необязательно)<li>Поддержка расширения карты microSD</li><li>M.2 Разъём M-KEY: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -672,7 +672,7 @@ armsom@armsom:~$ ./build.sh buildroot_rootfs
 | PhoenixUSBpro | окна |  Инструмент обновления массового производства, поддерживает программирование USB от одного до восьми. |
 
 #### 2.2 Метод сжигания {#22-burning-method}
-Есть два способа прошивки: с помощью кабеля USB для прошивки на eMMC или с помощью кард-ридера для прошивки на MicroSD. Вы можете выбрать любой из них.
+Есть два способа прошивки: с помощью кабеля USB для прошивки на eMMC или с помощью кард-ридера для прошивки на microSD. Вы можете выбрать любой из них.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 Запись образа на eMMC через USB {#221-burning-to-emmc-via-usb-cable}
@@ -824,7 +824,7 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
  - Если ArmSoM-SigeX подключен к последовательному порту отладки, вы можете войти в систему Linux, используя последовательный порт терминала.
  - Если вы подключите ArmSoM-SigeX к монитору HDMI, вы сможете войти в систему Linux через систему терминала дисплея HDMI.
 
-2. Используйте команду nmcli dev wifi для сканирования близлежащих точек доступа WIFI.
+2. Используйте команду nmcli dev Wi-Fi для сканирования близлежащих точек доступа WIFI.
 
 ```bash
 # 1. Open the WIFI
@@ -850,7 +850,7 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. Вы можете просмотреть IP-адрес WiFi с помощью команды ip addr show wlan0.
+4. Вы можете просмотреть IP-адрес Wi-Fi с помощью команды ip addr show wlan0.
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -910,14 +910,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">Wi-Fi-nmcli-подключение</div>
 
 
-4. Выберите точку доступа Wi-Fi, к которой хотите подключиться, и введите пароль. После успешного подключения WIFI перед именем подключенного WIFI появится знак «*».
+4. Выберите точку доступа Wi-Fi, к которой хотите подключиться, и введите пароль. После успешного подключения Wi-Fi перед именем подключенного Wi-Fi появится знак «*».
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">Wi-Fi-nmcli-успех</div>
 
 
-5. Вы можете просмотреть IP-адрес WiFi с помощью команды ip addr show wlan0.
+5. Вы можете просмотреть IP-адрес Wi-Fi с помощью команды ip addr show wlan0.
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -948,7 +948,7 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **Методы тестирования изображений изображений рабочего стола**
 
-1. Нажмите значок конфигурации сети. [Выберите сеть] в правом верхнем углу рабочего стола. При тестировании WIFI не подключайтесь к сетевому кабелю.
+1. Нажмите значок конфигурации сети. [Выберите сеть] в правом верхнем углу рабочего стола. При тестировании Wi-Fi не подключайтесь к сетевому кабелю.
 2. После подключения к Wi-Fi вы можете открыть браузер и проверить, есть ли у вас доступ к Интернету.
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)

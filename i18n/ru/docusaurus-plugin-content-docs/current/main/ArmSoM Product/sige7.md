@@ -128,7 +128,7 @@ Sige 7 применяется для различных приложений, т
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>РокЧип RK3588</li></th>
         </tr>
         <tr>
@@ -141,7 +141,7 @@ Sige 7 применяется для различных приложений, т
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 ядро NPU)</li><li>Поддерживает смешанные вычисления INT4/INT8/INT16.</li><li>Поддерживает такие платформы, как TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN и т. д.</li></th>
+            <th><li>6 TOPS@INT8(3 ядро NPU)</li><li>Поддерживает смешанные вычисления INT4/INT8/INT16.</li><li>Поддерживает такие платформы, как TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN и т. д.</li></th>
         </tr>
          <tr>
             <th>ВПУ/кодек</th>
@@ -157,7 +157,7 @@ Sige 7 применяется для различных приложений, т
         </tr>
         <tr >
             <th>Вспышка</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>Поддержка расширения карты MicroSD</li><li>M.2 Разъем M-KEY: PCIe3.0 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>Поддержка расширения карты microSD</li><li>M.2 Разъем M-KEY: PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -226,14 +226,14 @@ Sige 7 применяется для различных приложений, т
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | АРМ Мали-G610 MP4  | Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
 | NPU | 6TOPS@INT8(3 ядро NPU)  | 6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4X | 4/8/16GB 32-бит LPDDR4X | 2/4GB 32-бит LPDDR4X |  2/4GB 32-бит LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Да| Да |   Да|
 | Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
 | Декодер |  8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 и AVS2 и т. д. до 8K@30fps or4K@120fps| 4КП60 Х.265/Х.264/ВП9  |  H.265, H.264, AVS2 4K@60fps|
 | Кодер | 8K@30fps H.265 / H.264| H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
 | Wi-Fi | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
-| PCIE | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
+| PCIe | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
 | USB Хозяин | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
@@ -336,17 +336,17 @@ Sige 7 применяется для различных приложений, т
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16 |  GND  |   Заземление питания и сигнальное заземление |
 |2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 iввод N |
-|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
+|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
 |5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 вход N |
-|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX Clock iuput N |
-|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX Clock iuput P |
+|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX Clock input N |
+|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX Clock input P |
 |11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 ввод N |
 |12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 iupput P |
 |14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 iввод N |
-|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX Clock iuput N |
-|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX Clock iuput P |
+|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX Clock input N |
+|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX Clock input P |
 |19    | MIPI_VSYNC        |    |
 |20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, выход часов для датчика / GPIO |
 |21    | MIPI_HSYNC        |    |
@@ -615,10 +615,10 @@ ArmSoM предоставляет следующие официальные об
  История изменения версий
 V1.1 
 * VOL_IC: U27/U7/U6301 замените штифт детали;
-* USB: U15 с TypeC1 изменить на TypeC0; CN31 от USB3. 0 измените на USB2. 0;
-* 40PIN: добавьте UART Защита; J 2&CN2&CN32 измените на WF0. 8;
-* CAM:DEL R6352, CSI _1 I2C3 изменить на I2C4;
-* Модуль WIFI: замена AP6275S на AP6275P;
+* USB: U15 с TypeC1 изменить на TypeC0; CN31 от USB3.0 измените на USB2.0;
+* 40PIN: добавьте UART Защита; J2, CN2, CN32 измените на WF0.8;
+* CAM:DEL R6352, CSI_1 I2C3 изменить на I2C4;
+* Модуль Wi-Fi: замена AP6275S на AP6275P;
 
 :::
 
@@ -644,14 +644,14 @@ V1.1
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -841,7 +841,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 Продукты серии ArmSoM-Sige оснащены встроенным модулем Wi-Fi, поэтому нет необходимости во внешних сетевых устройствах. Они используют [стандартная антенна 4-го поколения](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Подключение к WIFI через командную строку в образе сервера**
+**Подключение к Wi-Fi через командную строку в образе сервера**
 
 1. Сначала войдите в систему Linux одним из следующих способов:
    - Если ArmSoM-SigeX подключен к сетевому кабелю, вы можете войти в систему удаленно через SSH.
@@ -898,7 +898,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Подключение к WIFI через графический интерфейс на образе сервера**
+**Подключение к Wi-Fi через графический интерфейс на образе сервера**
 
 1. Войдите в систему Linux одним из следующих способов:
    - Если плата разработки подключена к сетевому кабелю, вы можете войти в систему удаленно через SSH.
@@ -917,7 +917,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Выберите точку доступа WIFI, к которой хотите подключиться, и введите пароль. После успешного подключения рядом с именем подключенного WIFI появится звездочка «*»:
+4. Выберите точку доступа Wi-Fi, к которой хотите подключиться, и введите пароль. После успешного подключения рядом с именем подключенного Wi-Fi появится звездочка «*»:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -950,8 +950,8 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 **Метод тестирования изображения рабочего стола**
 
-1. Нажмите значок конфигурации сети на рабочем столе (не подключайте сетевой кабель во время тестирования WIFI).
-2. После подключения к WIFI откройте браузер и проверьте, есть ли у вас доступ к Интернету:
+1. Нажмите значок конфигурации сети на рабочем столе (не подключайте сетевой кабель во время тестирования Wi-Fi).
+2. После подключения к Wi-Fi откройте браузер и проверьте, есть ли у вас доступ к Интернету:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -1761,9 +1761,9 @@ OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
 - [рука](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR адаптирован для удовлетворения потребностей встроенной экосистемы Linux/BSD в системах на базе встроенных SoC Arm.
 - [cnx-программное обеспечение](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 — тонкий Rockchip RK3588 SBC с двумя 2.5GbE, M.2 NVMe хранилищем, HDMI 2.1 и другими
 - [блокнотпроверка](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 дебютирует как новый одноплатный компьютер размера Pico-ITX с видеовыходами 8K
-- [лилипутация](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): плата маршрутизатора ArmSoM-Sige7 теперь доступна по цене 165 долларов США (процессор RK3588, двойной Ethernet 2.5 Gb, WiFi 6 и BT 5.2)
+- [лилипутация](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): плата маршрутизатора ArmSoM-Sige7 теперь доступна по цене 165 долларов США (процессор RK3588, двойной Ethernet 2.5 Gb, Wi-Fi 6 и BT 5.2)
 - [Итсфосс](https://itsfoss.com/arosom-sige7-review/): Этот SBC посрамляет Raspberry Pi 5
-- [лаборатория электроники](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Обзор ArmSom Sige7 — A Rockchip RK3588 SBC с двумя 2.5GbE Ethernet, NVMe хранилищем и тройным выходом дисплея
+- [лаборатория электроники](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): Обзор ArmSoM Sige7 — A Rockchip RK3588 SBC с двумя 2.5GbE Ethernet, NVMe хранилищем и тройным выходом дисплея
 - [магазинМехатроника](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Армсом Sige7 рецензия
 - [ск](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Армсом Sige7
 - [Технически не уверен](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 против Raspberry Pi 5: Великая битва за одиночную плату – кто правит верховно?

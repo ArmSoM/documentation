@@ -29,7 +29,7 @@ Conoce el ArmSoM-CM5 en 5 minutos.
 
 ## CM5 Descripción general {#overview}
 
-El ArmSoM-CM5 es un módulo informático impulsado por la plataforma AIOT de alto rendimiento Rockchip RK3576 de segunda generación 8nm. Integra un Cortex-A72 @ 2.2GHz de cuatro núcleos y un Cortex-A53 @ 1.8GHz de cuatro núcleos, junto con un coprocesador NEON dedicado, una NPU 6 TOPS y admite hasta 16GB de gran memoria. Admite codificación y decodificación de video 4K, presenta un amplio conjunto de interfaces y admite varios sistemas operativos.
+El ArmSoM-CM5 es un módulo informático impulsado por la plataforma AIoT de alto rendimiento Rockchip RK3576 de segunda generación 8nm. Integra un Cortex-A72 @ 2.2GHz de cuatro núcleos y un Cortex-A53 @ 1.8GHz de cuatro núcleos, junto con un coprocesador NEON dedicado, una NPU 6 TOPS y admite hasta 16GB de gran memoria. Admite codificación y decodificación de video 4K, presenta un amplio conjunto de interfaces y admite varios sistemas operativos.
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -53,7 +53,7 @@ Hay un problema con el Pin 21 en ArmSoM-CM5 v1.2 que no funciona correctamente, 
 
 ### Especificaciones clave {#key-specifications}
 
-- **SOC:** Rockchip RK3576
+- **SoC:** Rockchip RK3576
 - **CPU:** Integra Cortex-A72 @ 2.2GHz de cuatro núcleos, Cortex-A53 @ 1.8GHz de cuatro núcleos y un coprocesador NEON dedicado.
 - **GPU:** GPU ARM Mali G52 MC3.
 - **NPU:** Potencia informática de hasta 6 TOPS (INT8), compatible con cálculo de precisión mixta INT4/INT8/INT16.
@@ -123,7 +123,7 @@ Las corrientes de la prueba de esfuerzo de CPU corresponden a esas condiciones d
 :::tip
 - Diseñado como conector placa a placa.
 - Debido a las limitaciones de PIN del chip RK3576, solo admite 1 HDMI y 1 DSI, mientras que Raspberry Pi CM4 admite hasta 2 HDMI y 2 DSI.
-- AmrSoM-CM5 tiene un PCIe y un USB3 adicionales en comparación con el Raspberry Pi CM4.
+- ArmSoM-CM5 tiene un PCIe y un USB3 adicionales en comparación con el Raspberry Pi CM4.
 
 Puedes utilizar la placa base Raspberry Pi CM4.
 
@@ -171,8 +171,8 @@ A continuación se muestra una tabla comparativa entre ArmSoM CM5 y Raspberry Pi
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -184,7 +184,7 @@ A continuación se muestra una tabla comparativa entre ArmSoM CM5 y Raspberry Pi
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>Admite precisión mixta INT4, INT8, INT16, FP16, BF16 y TF32</li><li>Admite marcos de aprendizaje profundo: TensorFlow, Caffe, Tflite, Pytorch, Onnx, NNAndroid NN, etc.</li></th>
+            <th><li>6 TOPS@INT8</li><li>Admite precisión mixta INT4, INT8, INT16, FP16, BF16 y TF32</li><li>Admite marcos de aprendizaje profundo: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN, etc.</li></th>
         </tr>
          <tr>
             <th>VPU/códec</th>
@@ -227,7 +227,7 @@ A continuación se muestra una tabla comparativa entre ArmSoM CM5 y Raspberry Pi
         </tr>
         <tr>
             <th>Audio</th>
-            <th><li>SPDIF_Tx x1</li><li>Audio analógico izquierdo/derecho proporcionado por el códec ES8388 en CM5-IO</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>Audio analógico izquierdo/derecho proporcionado por el códec ES8388 en CM5-IO</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">Otros</th>
@@ -886,9 +886,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### Wi-Fi {#cm5-io-wifi}
 
-El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren dispositivos de red externos. Utiliza el [antena estándar 4 de generación](https://www.armsom.org/product-page/sige7-metal-shell).
+El kit CM5 incluye un módulo Wi-Fi integrado, por lo que no se requieren dispositivos de red externos. Utiliza el [antena estándar 4 de generación](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Conéctese a WiFi usando la imagen del servidor a través de la línea de comando**
+**Conéctese a Wi-Fi usando la imagen del servidor a través de la línea de comando**
 
 1. Primero, inicie sesión en el sistema Linux. Puedes hacer esto de una de tres maneras:
    - Si el kit CM5 está conectado a un cable de red, puede iniciar sesión de forma remota a través de SSH.
@@ -906,7 +906,7 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
    armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
    ```
 
-   ![WiFi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
+   ![Wi-Fi nmcli scan](/img/general-tutorial/wifi-nmcli-scan.png)
 
 3. Utilice el `nmcli` Comando para conectarse a la red WiFi escaneada:
 
@@ -945,7 +945,7 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Conéctese a WiFi usando la imagen del servidor a través de la interfaz gráfica**
+**Conéctese a Wi-Fi usando la imagen del servidor a través de la interfaz gráfica**
 
 1. Inicie sesión en el sistema Linux. Puedes hacer esto de una de tres maneras:
    - Si el kit CM5 está conectado a un cable de red, puede iniciar sesión de forma remota a través de SSH.
@@ -954,7 +954,7 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
 
 2. En la línea de comando, ingrese el `nmtui` Comando para abrir la interfaz de conexión WiFi.
 
-   ![WiFi nmtui](/img/general-tutorial/wifi-nmcli.png)
+   ![Wi-Fi nmtui](/img/general-tutorial/wifi-nmcli.png)
 
    ```bash
    armsom@armsom:~$ nmtui
@@ -962,11 +962,11 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
 
 3. Seleccione "Activar una conexión" y presione Entrar.
 
-   ![WiFi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
+   ![Wi-Fi nmtui connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Seleccione el punto de acceso WiFi al que desea conectarse e ingrese la contraseña. Una vez conectado, aparecerá un asterisco (*) junto a la red WiFi conectada.
+4. Seleccione el punto de acceso Wi-Fi al que desea conectarse e ingrese la contraseña. Una vez conectado, aparecerá un asterisco (*) junto a la red Wi-Fi conectada.
 
-   ![WiFi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
+   ![Wi-Fi nmtui success](/img/general-tutorial/wifi-nmcli-success.png)
 
 5. Utilice el `ip addr show wlan0` comando para ver la dirección IP de la conexión WiFi.
 
@@ -997,10 +997,10 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
 
 **Método de prueba para la imagen del escritorio.**
 
-1. Haga clic en el icono de configuración de red en el escritorio (asegúrese de que el cable de red esté desconectado cuando pruebe WiFi).
-2. Después de conectarse exitosamente a WiFi, puede abrir un navegador para verificar si puede acceder a Internet.
+1. Haga clic en el icono de configuración de red en el escritorio (asegúrese de que el cable de red esté desconectado cuando pruebe Wi-Fi).
+2. Después de conectarse exitosamente a Wi-Fi, puede abrir un navegador para verificar si puede acceder a Internet.
 
-   ![WiFi desktop set](/img/general-tutorial/wifi-desktop-set.png)
+   ![Wi-Fi desktop set](/img/general-tutorial/wifi-desktop-set.png)
 
 **Configuración de red**
 **Configuración de red**
@@ -1032,13 +1032,13 @@ El kit CM5 incluye un módulo WiFi integrado, por lo que no se requieren disposi
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>Punto de acceso WIFI</h2>
+            <h2>Punto de acceso Wi-Fi</h2>
         </div>
     </div>
 </a>
 </div>
 
-#### bluetooth {#cm5-io-bluetooth}
+#### Bluetooth {#cm5-io-bluetooth}
 
 ```bash
 # 1. Activate Bluetooth

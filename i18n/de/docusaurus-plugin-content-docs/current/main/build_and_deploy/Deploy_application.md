@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. Anwendung bereitstellen {#1-deploy-application}
-Wir müssen oft eine Anwendung erstellen und dafür sorgen, dass sie beim Booten automatisch startet. Dies kann durch die Einrichtung eines Systemd-Dienstes erreicht werden. Im Folgenden verwende ich die Erstellung eines einfachen hello.service als Beispiel, um Sie durch die Einrichtung Ihres eigenen Systemd-Dienstes auf einem ArmSoM-Board zu führen.
+Wir müssen oft eine Anwendung erstellen und dafür sorgen, dass sie beim Booten automatisch startet. Dies kann durch die Einrichtung eines Systemd-Dienstes erreicht werden. Im Folgenden verwende ich die Erstellung eines einfachen hello-armsom.service als Beispiel, um Sie durch die Einrichtung Ihres eigenen Systemd-Dienstes auf einem ArmSoM-Board zu führen.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">1.1 Skripte schreiben</a><a href="#doc-section-2">1.2 Profil erstellen</a><a href="#doc-section-3">1.3 aktiviere hello-armsom.service</a><a href="#doc-section-4">2.1 Die Zusammensetzungsstruktur des Deb-Pakets</a><a href="#doc-section-5">2.2 Deb-Paket erstellen</a><a href="#doc-section-6">2.3 Deb-Paket ändern</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-Die von diesem Skript implementierte Funktion besteht darin, die Meldung „Hallo, ArmSoM!“ auszudrucken. string dreimal pro Sekunde in die Datei/tmp/wello.log ein.
+Das Skript schreibt `hello,armsom!` einmal pro Sekunde in `/tmp/hello.log`, insgesamt dreimal.
 
 Fügen Sie dem Skript Ausführungsberechtigungen hinzu:
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 Profil erstellen {#12-create-profile}
-Erstellen Sie ein Hallo-Armee. Dienstkonfigurationsdatei im Verzeichnis/etc/systemd/system/:
+Erstellen Sie die Dienstdatei `/etc/systemd/system/hello-armsom.service`.
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-Das Feld „ExecutStart“ definiert das selbststartende Skript für „Hello Armsom“. Servicedienst as/opt/hello.sh. Wenn wir das Hallo aktivieren. Die Dienststartfunktion /opt/hello.sh wird nach dem Start ausgeführt
+`ExecStart` legt fest, dass systemd beim Start von `hello-armsom.service` das Skript `/opt/hello.sh` ausführt.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 aktiviere hello-armsom.service {#13-enable-hello-armsomservice}
-Geben Sie den Befehl 'sudo systemctl list unit files - type=service | grep hello' ein, um zu prüfen, ob hello.service zur Dienstliste hinzugefügt wurde.
+Prüfen Sie mit dem folgenden Befehl, ob systemd `hello-armsom.service` auflistet.
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-Sie sehen, dass Hello. service deaktiviert ist. Wenn nach Eingabe des obigen Befehls keine Ausgabe erscheint, liegt ein Problem mit dem erstellten Dienst vor, das sorgfältig untersucht werden muss.
+Im Beispiel hat `hello-armsom.service` den Status `disabled`. Falls der Dienst fehlt, prüfen Sie Dateinamen und Speicherort.
 Laden Sie systemd neu und aktivieren Sie die Dienste:
 ```
 # Reload systemd configuration
@@ -138,7 +138,7 @@ armsom-service/
 
 6 directories, 5 files
 ```
-DEBIAN/Kontrolle:
+Debian/Kontrolle:
 ```
 Package: armsom-service
 Version: 1.0.0-1

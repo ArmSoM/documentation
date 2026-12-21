@@ -61,7 +61,7 @@ eMMC 分区结构：
 └─/dev/mmcblk0boot1 # Bootloader 分区2 (4MB)
 ```
 
-### 17.2.2 MicroSD 卡存储
+### 17.2.2 microSD 卡存储
 Sige7 板载 MicroSD 卡槽,理论上支持的最大容量是2TB，与emmc一样都是mmc子系统驱动系统上生成的默认节点是`/dev/mmcblk1`。
 
 SD卡使用场景：

@@ -175,7 +175,7 @@ The filesystem on rk3576_rootfs.img is now 1556652 (4k) blocks long.
 ## 1.3 Firmware bereitstellen {#13-deploy-firmware}
 
 **Nachdem Sie die Firmware erhalten haben, müssen Sie sie testen und bereitstellen, um das Root-Dateisystem-Image zum Testen erneut auf die Entwicklungsplatine zu brennen** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

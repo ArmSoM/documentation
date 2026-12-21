@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 Документация платы разработки аудио и Интернета вещей"
 description: "ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, который оснащен 64-битным четырехъядерным процессором ARM Cortex-A35, USB, Ethernet, Bluetooth, беспроводной связью и механизмом обнаружения голоса. Благодаря богатым аудиоинтерфейсам (таким как MIC/PDM/SPDIF/I2S),RK3308 — идеальный продукт для IoT и голосовых приложений." 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -43,7 +43,7 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 - **Рабочая температура**: 0°C ~ 70°C
 - **Операционная система**: 
   - **Официальная поддержка Rockchip**: Debian11, Buildroot
-  - **Сторонняя поддержка**: istoreos (openwrt)
+  - **Сторонняя поддержка**: istoreos (OpenWrt)
 - **Вес**: 42g
 - **Размер**: 52.5mm × 65mm 
 
@@ -90,7 +90,7 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 |          SoC          |                      РокЧип RK3308B-S                      |
 |          CPU          |               Четырехъядерный процессор ARM Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
-|         Вспышка         |      8GB, eMMC необязательно. Поддержка расширения карты MicroSD      |
+|         Вспышка         |      8GB, eMMC необязательно. Поддержка расширения карты microSD      |
 |      сеть       | 1x 100Мбит/с Ethernet (PoE опционально), 802.11 a/b/g/n/ac и BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0, 1x USB Тип-C                   |
 |      Аудиовход      |        8x MIC (40PIN-заголовок), 1x PDM/I2S (40PIN-заголовок)         |
@@ -204,7 +204,7 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 
 | логотип  | Описание  | Скачать|
 |:--------: | :---------: | :--------:  | 
-|Опенврт | **Openwrt для P2pro:** <br/>Openwrt — это модульная и автоматизированная встроенная система Linux с мощными сетевыми компонентами и масштабируемостью. |[Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|Опенврт | **OpenWrt для P2pro:** <br/>OpenWrt — это модульная и автоматизированная встроенная система Linux с мощными сетевыми компонентами и масштабируемостью. |[Корневая папка Google Диска](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### Аппаратные ресурсы {#hardware-resources}
 

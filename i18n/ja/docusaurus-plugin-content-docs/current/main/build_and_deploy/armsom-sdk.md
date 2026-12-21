@@ -13,7 +13,7 @@ ArmSom-SDK は、Rockchip の一般的なLinux SDK プロジェクトに基づ�
 # 2。 SDK開発環境のセットアップ {#2-sdk-development-environment-setup}
 開発環境の説明は以下の通りです。
 ArmSom-SDK は、Ubuntu システムに基づいて開発およびテストされています。開発プロセスでは、Ubuntu 22.04 が主に使用されます。 Ubuntu 20.04 または Ubuntu 22.04 を使用することをお勧めします。
-PC システムのデフォルトは Windows 11 で、RockChip のフラッシュ ツールを使用する場合は Windows システムが必要です。
+PC システムのデフォルトは Windows 11 で、Rockchip のフラッシュ ツールを使用する場合は Windows システムが必要です。
 推奨ハードウェア構成: 64 ビット システム、80GB より大きいハードディスク容量。複数のビルドを実行する場合、より大きなハードディスク容量が必要になります。
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 SDK に依存するソフトウェア パッケージをインストールする</a><a href="#doc-section-2">2.2 リポジトリをインストールする</a><a href="#doc-section-3">2.3 Git 構成</a><a href="#doc-section-4">2.4 Python に切り替える 3</a><a href="#doc-section-5">4.1 リポジトリを使用して SDK 全体を更新する</a><a href="#doc-section-6">4.2 Git を使用して個々のソース コード リポジトリを更新する</a></nav>
@@ -194,7 +194,7 @@ Linux カーネル構成システムは 3 つの部分で構成されます。
 
 - 構成ファイル: ユーザーに構成オプションを提供します。たとえば、Kconfig ファイルは構成項目を定義します。コンパイル中に、arch/arm64/configs/armsom_linux_rk3588_defconfig ファイルを使用して、これらの構成項目に値が割り当てられます。
 
-- 構成ツール: 構成コマンド・インタープリターと構成ユーザー・インターフェースが含まれます (Linux は、キャラクター・インターフェース、Ncurses グラフィカル・インターフェース、および Xwindows グラフィカル・インターフェースに基づいたユーザー構成インターフェースを提供し、それぞれ make config、make menuconfig、および make xconfig に対応します)。
+- 構成ツール: 構成コマンド・インタープリターと構成ユーザー・インターフェースが含まれます (Linux は、キャラクター・インターフェース、Ncurses グラフィカル・インターフェース、および X Window System グラフィカル・インターフェースに基づいたユーザー構成インターフェースを提供し、それぞれ make config、make menuconfig、および make xconfig に対応します)。
 
 構成ファイルをカスタマイズするには、ボード上の device/rockchip/rk3588/ にある対応するファイル内の RK_KERNEL_DEFCONFIG の定義を変更できます。
 ```

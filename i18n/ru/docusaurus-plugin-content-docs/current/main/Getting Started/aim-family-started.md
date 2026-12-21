@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "Начало работы с серией AIM"
 sidebar_position: 18
 slug: /aim-family-started
@@ -169,7 +169,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 Посетите страницу ресурсов Baidu Cloud, чтобы получить образ системы: [Облачная ссылка Baidu](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms)
 
 :::tip
-1. Учетная запись/пароль по умолчанию для официального образа — Armsom/armsom, root/root.
+1. Учетная запись/пароль по умолчанию для официального образа — ArmSoM/armsom, root/root.
 2. Система Debian адаптирована и скомпилирована с использованием SDK, предоставленного RK, что делает ее более подходящей для пользователей, которым нужен интернет-провайдер, графический процессор, кодек и NPU. Его можно записать на eMMC с помощью RKDevTool или на SD-карту с помощью SDDiskTool.
 3. Ubuntu, Armbian и OpenWrt — это дополнительные опции, предоставляемые ArmSoM для энтузиастов открытого исходного кода.
 
@@ -195,7 +195,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 
 1. Загрузите balenaEtcher с сайта [официальный сайт балены](https://etcher.balena.io/)и выберите подходящую хост-систему. Версия Linux имеет формат AppImage.
 
-2. Вставьте карту MicroSD в устройство чтения карт MicroSD.
+2. Вставьте карту microSD в устройство чтения карт microSD.
 
 3. Откройте окно Etcher, сначала выберите «Прошить из файла», найдите место, куда вы загрузили изображение, и дважды щелкните его, чтобы выбрать.
 
@@ -204,7 +204,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 <div className="armsom-image-caption">balenaEtcher-flash-из-файла</div>
 
 
-4. Затем нажмите «Выбрать цель» и выберите карту MicroSD, которую хотите записать.
+4. Затем нажмите «Выбрать цель» и выберите карту microSD, которую хотите записать.
 5. Нажмите «Прошить» и дождитесь завершения процесса записи. Это займет некоторое время.
 6. Как только запись завершится успешно, она будет выглядеть так, как показано на рисунке ниже:
 
@@ -245,7 +245,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 
 Нажмите «Установить драйвер», чтобы начать установку драйвера. Если вы не уверены, была ли установлена ​​предыдущая версия драйвера, сначала нажмите «Удалить драйвер», чтобы удалить старую версию, затем нажмите «Установить драйвер».
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Установка Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">помощник по установке драйверов</div>
 
@@ -258,7 +258,7 @@ RKDevTool — это специальный инструмент для запи
 
 Программное обеспечение в основном состоит из трех разделов: «Загрузка образа» (запись образа по адресу), «Обновление прошивки» и «Дополнительные функции».
 
-##### 2.1.4. Запись образа в режиме MASKROM/Loader {#214-burning-image-in-maskromloader-mode}
+##### 2.1.4. Запись образа в режиме Maskrom/Loader {#214-burning-image-in-maskromloader-mode}
 
 Этот режим подходит для продуктов, которые еще не были записаны вместе с системой или где записанная система повреждена и не может работать. **(подходит для всех ситуаций).**
 
@@ -274,7 +274,7 @@ RKDevTool — это специальный инструмент для запи
 6. If unsuccessful, repeat steps 2-5.
 ```
 
-**Вход в режим MASKROM**
+**Вход в режим Maskrom**
 ```
 1. Prepare a Type-C cable for burning the image.
 2. Disconnect all cables that might power the product, such as the power cable, USB cable, etc.
@@ -297,9 +297,9 @@ RKDevTool — это специальный инструмент для запи
 
 
 1. Выберите опцию «Загрузить изображение».
-2. Убедитесь, что плата перешла в режим MASKROM/Loader.
+2. Убедитесь, что плата перешла в режим Maskrom/Loader.
 3. Щелкните пустые ячейки, чтобы выбрать файлы MiniLoaderAll и Image для использования. Соответствующие файлы MiniLoaderAll и Image хранятся в Baidu Cloud.
-4. В опции «Хранилище» выберите целевой носитель «EMMC
+4. В опции «Хранилище» выберите целевой носитель «eMMC
 
 ### 3. Горящая система Debian {#3-burning-debian-system}
 
@@ -355,7 +355,7 @@ RKDevTool — это специальный инструмент для запи
 <div className="armsom-image-caption">инструмент восстановления-flash</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Утилита прошивки Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">маскарум-flash-инструмент</div>
 

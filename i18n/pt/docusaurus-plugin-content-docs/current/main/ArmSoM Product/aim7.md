@@ -53,14 +53,14 @@ Com o poderoso ecossistema e a variedade de módulos de extensão, o ArmSoM pode
 
 ### Parâmetros principais  {#key-parameters}
 
-- SOC: Rockchip RK3588
+- SoC: Rockchip RK3588
 - CPU: RK3588 Cortex-A76 quad-core @ 2.4GHz + Cortex-A55 quad-core @ 1.8GHz, processo 8nm  
 - GPU: ARM Mali-G610 MP4
 - NPU: Potência de computação de até 6 TOPS (INT8), suporta computação mista INT4/INT8/INT16
 - VPU/codec:  
   - Decodificação de hardware: 8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8  
   - Codificação de hardware: 8K@30fps H.265 / H.264
-- RAM: 8GB/16GB/32GB (máx. 32GB) 64bit LPDDR4x
+- RAM: 8GB/16GB/32GB (máx. 32GB) 64bit LPDDR4X
 - Flash: 32GB/64GB/128GB eMMC
 - Tipo de interface: conector SO-DIMM de 260pin, compatível com Jetson TX2 NX
 - **Tensão de entrada do módulo**: 4.0V recomendados; não ultrapassar 5.5V. Corrente de pico de entrada: 3A.
@@ -200,7 +200,7 @@ AIM7 apresenta um formato SO-DIMM de 260 pinos projetado para compatibilidade co
 | CPU  |<div className='armsom-color'>ARM®Cortex®-A76 quad-core + ARM®Cortex®-A55 quad-core</div> | Processador ARM® Cortex®-A57 MPCore quad-core  | 
 | GPU        |  ARM Mali-G610 MP4  |GPU Maxwell de 128 núcleos  |
 | NPU | 6TOPs（INT8） | - |
-| Memória           |8GB/32GB 64 bits LPDDR4x, 2112MHz   | 4GB 64 bits LPDDR4, 1600MHz                                   | 
+| Memória           |8GB/32GB 64 bits LPDDR4X, 2112MHz   | 4GB 64 bits LPDDR4, 1600MHz                                   |
 | Armazenamento          |  Cartão microSD, 32GB eMMC 5.1 armazenamento flash | Cartão microSD, 16GB eMMC 5.1 armazenamento flash                    |
 | Codificação de vídeo   | <div className='armsom-color'>8K@30fps H.265 / H.264</div>| 250 MP/seg, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Decodificação de vídeo   | <div className='armsom-color'>8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -709,7 +709,7 @@ Tabela 15. GPIO descrições dos pinos
     <summary>
         interface I2C
     </summary>
-Tabela 16. descrições dos pinos i2s
+Tabela 16. descrições dos pinos I2S
 
 |Fixar| 	Nome do alfinete|	Descrição do sinal|	Direção|	Tipo de pino
 |---|------------|-------------------|--------------|--------------|
@@ -1228,7 +1228,7 @@ Visite a página de introdução dos recursos do Google Drive para obter a image
 
 ##### Gravar a imagem no microSD com um leitor de cartões {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Usando o Etcher para gravar a imagem do sistema operacional no MicroSD**
+**Usando o Etcher para gravar a imagem do sistema operacional no microSD**
 
 Este método é adequado para gravar o sistema em um cartão SD e está disponível nos sistemas operacionais Windows, macOS e Linux x64.
 
@@ -1241,10 +1241,10 @@ Este método é adequado para gravar o sistema em um cartão SD e está disponí
 
 :::
 
-**Usando o Etcher para gravar a imagem do sistema operacional no MicroSD**
+**Usando o Etcher para gravar a imagem do sistema operacional no microSD**
 
 1. Baixe balenaEtcher do [site balena](https://etcher.balena.io/), selecionando a versão do seu sistema operacional host. A versão Linux está no formato AppImage.
-2. Insira o cartão MicroSD no leitor MicroSD.
+2. Insira o cartão microSD no leitor microSD.
 3. Abra a janela do Etcher, selecione “Flash do arquivo” e localize a imagem baixada. Clique duas vezes para selecioná-lo.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -1252,7 +1252,7 @@ Este método é adequado para gravar o sistema em um cartão SD e está disponí
 <div className="armsom-image-caption">balenaEtcher-flash-do-arquivo</div>
 
 
-4. Clique em “Selecionar destino” para escolher o cartão MicroSD no qual deseja gravar.
+4. Clique em “Selecionar destino” para escolher o cartão microSD no qual deseja gravar.
 5. Clique em “Flash” e aguarde a conclusão do processo; isso pode levar algum tempo.
 6. Após a gravação bem-sucedida, você verá uma mensagem de confirmação.
 
@@ -1268,7 +1268,7 @@ Este método é adequado para gravar o sistema em um cartão SD e está disponí
 
 :::
 
-**Usando Win32DiskImager para gravar a imagem do sistema operacional em MicroSD**
+**Usando Win32DiskImager para gravar a imagem do sistema operacional em microSD**
 
 1. [Baixar](https://win32diskimager.org/) a ferramenta Win32DiskImager.
 2. Abra Win32DiskImager.
@@ -1296,7 +1296,7 @@ Descompacte o pacote de software Driver Assistant e clique duas vezes em DriverI
 
 Clique em “Instalar driver” para iniciar a instalação. Se você não tiver certeza se uma versão antiga do driver já está instalada, primeiro clique em “Desinstalar driver” para removê-lo e, em seguida, clique em “Instalar driver”.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Instalação do Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">assistente de driver de instalação</div>
 
@@ -1309,7 +1309,7 @@ Após descompactar o pacote, ele pode ser utilizado sem instalação; clique dua
 
 O software possui três seções principais: download da imagem (para gravar a imagem de acordo com o endereço), atualização do firmware e funções avançadas.
 
-###### Modo MASKROM/Loader para gravação de imagem {#aim-io-maskromloader-mode-for-image-burning}
+###### Modo Maskrom/Loader para gravação de imagem {#aim-io-maskromloader-mode-for-image-burning}
 
 Este modo é adequado para produtos cujo sistema não foi queimado ou onde o sistema queimado está corrompido e não pode ser executado **(Aplicável a todas as situações)**.
 
@@ -1349,12 +1349,12 @@ Comece a queimar o sistema.
 1. Selecione a opção “Baixar imagem”.
 2. Confirme se a placa entrou no modo Maskrom.
 3. Clique na célula em branco para selecionar os arquivos MiniLoaderAll e Image a serem usados; o MiniLoaderAll e a imagem correspondentes são armazenados no Google Drive.
-4. Na opção “Armazenamento”, selecione a mídia de destino EMMC e selecione “Forçar gravação por endereço” e clique em “Executar”.
+4. Na opção “Armazenamento”, selecione a mídia de destino eMMC e selecione “Forçar gravação por endereço” e clique em “Executar”.
 5. Aguarde a conclusão da gravação, após o que o dispositivo será reiniciado automaticamente, conforme mostrado no lado direito da imagem com “Baixar imagem OK”.
 
 #### Sistema de gravação Debian {#aim-io-burning-debian-system}
 
-##### Usando um leitor de cartão para gravar em MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Usando um leitor de cartão para gravar em microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### Instalando SDDiskTool {#aim-io-installing-sddisktool}
 
@@ -1407,7 +1407,7 @@ Abrimos a ferramenta de gravação RKDevTool e configuramos o produto para entra
 <div className="armsom-image-caption">ferramenta de flash de recuperação</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Ferramenta de gravação Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">ferramenta de flash de máscara</div>
 
@@ -2239,7 +2239,7 @@ OEM e ODM, entre em contato com: sales@armsom.org
 ## O que os outros dizem sobre o AIM7? {#what-do-others-say-about-the-aim7}
 
 - [seufoss](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: Um futuro dispositivo Rockchip promissor para desenvolvimento de IA
-- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): O Módulo ArmSom AI 7
+- [taoofmac](https://taoofmac.com/space/blog/2025/03/12/2000): O Módulo ArmSoM AI 7
 - [Tecnicamente inseguro](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 & AIMIO (RK3588): Benchmarks e DeepSeek em ação
 - [comparar](https://sbc.compare/5-armsom-aim7-8gb): AIM7 Comparação de benchmark em sbc.compare
 

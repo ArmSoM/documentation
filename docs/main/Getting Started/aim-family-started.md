@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM Family Getting Started"
 sidebar_position: 18
 slug: /aim-family-started
@@ -185,7 +185,7 @@ This method is suitable for burning the system to an SD card and is available on
 
 1. Download balenaEtcher from the [balena official website](https://etcher.balena.io/), and select the appropriate host system. The Linux version is in AppImage format.
 
-2. Insert the MicroSD card into the MicroSD card reader.
+2. Insert the microSD card into the microSD card reader.
 
 3. Open the Etcher window, first select "Flash from file," find the location where you downloaded the image, and double-click to select it.
 
@@ -194,7 +194,7 @@ This method is suitable for burning the system to an SD card and is available on
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. Then click "Select target" and choose the MicroSD card you want to burn.
+4. Then click "Select target" and choose the microSD card you want to burn.
 5. Click "Flash" and wait for the burning process to complete. This will take some time.
 6. Once the burning is successful, it will show as pictured below:
 
@@ -234,9 +234,9 @@ Unzip the DriverAssistant software package and double-click DriverInstall.exe to
 
 Click "Install Driver" to start installing the driver. If you are unsure whether a previous version of the driver was installed, first click "Uninstall Driver" to remove the old version, then click "Install Driver."
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Install Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">Install Driver Assistant</div>
 
 
 ###### 2.2.3. Installing RKDevTool
@@ -247,7 +247,7 @@ After unzipping the package, you can use it without installation. Double-click R
 
 The software mainly has three sections: Download Image (burn image by address), Upgrade Firmware, and Advanced Functions.
 
-##### 2.1.4. Burning Image in MASKROM/Loader Mode
+##### 2.1.4. Burning Image in Maskrom/Loader Mode
 
 This mode is suitable for products that have not yet been burned with a system or where the burned system is damaged and cannot run **(suitable for all situations).**
 
@@ -263,7 +263,7 @@ Open the RKDevTool burning tool and set the product to burn mode.
 6. If unsuccessful, repeat steps 2-5.
 ```
 
-**Entering MASKROM Mode**
+**Entering Maskrom Mode**
 ```
 1. Prepare a Type-C cable for burning the image.
 2. Disconnect all cables that might power the product, such as the power cable, USB cable, etc.
@@ -286,9 +286,9 @@ Start burning the system:
 
 
 1. Select the "Download Image" option.
-2. Confirm that the board has entered MASKROM/Loader mode.
+2. Confirm that the board has entered Maskrom/Loader mode.
 3. Click the blank cells to select the MiniLoaderAll and Image files to use. The corresponding MiniLoaderAll and Image files are stored on Baidu Cloud.
-4. In the "Storage" option, select the target medium "EMMC
+4. In the "Storage" option, select the target medium "eMMC
 
 ### 3. Burning Debian System
 
@@ -342,9 +342,9 @@ We will use the RKDevTool to burn the image and put the product into burning mod
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom flash tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom flash tool</div>
 
 
 The burning progress will be shown on the right. Once completed, the tool will notify you:

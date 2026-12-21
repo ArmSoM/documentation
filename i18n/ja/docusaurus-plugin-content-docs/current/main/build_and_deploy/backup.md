@@ -175,7 +175,7 @@ The filesystem on rk3576_rootfs.img is now 1556652 (4k) blocks long.
 ## 1.3 ファームウェアの展開 {#13-deploy-firmware}
 
 **ファームウェアを入手したら、それをテストし、ファームウェアを展開して、テストのためにルート ファイル システム イメージを開発ボードに再書き込みする必要があります。** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

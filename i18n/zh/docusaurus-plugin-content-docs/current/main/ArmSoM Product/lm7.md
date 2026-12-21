@@ -46,7 +46,7 @@ ArmSoM-LM7采用Rockchip RK3588新一代旗舰级八核64位处理器，主频�
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3588
+- **SoC**：瑞芯微 RK3588
 - **CPU**：RK3588 四核Cortex-A76@ 2.4GHz+四核Cortex-A55@ 1.8GHz，8纳米制程
 - **GPU**：ARM Mali-G610 MP4
 - **NPU**：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算
@@ -223,7 +223,7 @@ ArmSoM-LM7拥有极小尺寸，约为信用卡的一半大小。
             <th rowspan="3">音频接口</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 lanes I2S0/I2S1：支持 TX 和 RX，音频分辨率 16-32 位，采样率达 192KHz</li><li>2 lanes I2S2/I2S3：支持 TX 和 RX，音频分辨率 16-32 位，采样率达 192KHz </li></th>
+            <th colspan="2"><li>8 lanes I2S0/I2S1：支持 TX 和 RX，音频分辨率 16-32 位，采样率达 192kHz</li><li>2 lanes I2S2/I2S3：支持 TX 和 RX，音频分辨率 16-32 位，采样率达 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -233,7 +233,7 @@ ArmSoM-LM7拥有极小尺寸，约为信用卡的一半大小。
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>最高 8 channels，音频分辨率 16~24 位，采样率达 192KHz</li><li>支持 PDM 主接收模式</li></th>
+            <th colspan="2"><li>最高 8 channels，音频分辨率 16~24 位，采样率达 192kHz</li><li>支持 PDM 主接收模式</li></th>
         </tr>
         <tr>
             <th>网络接口</th>

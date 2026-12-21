@@ -52,7 +52,7 @@ Durch die Nutzung eines robusten Ökosystems und einer Vielzahl von Erweiterungs
 - **VPU/Codec**:
   - **Hardware-Dekodierung**: Unterstützt H.264, H.265, VP9, AV1 und AVS2 bis 8K@30fps oder 4K@120fps sowie hochwertige JPEG-Dekodierung bis 4K@60fps.
   - **Hardware-Kodierung**: Unterstützt H.264 und H.265, JPEG bis 4K@60fps.
-- **RAM**: 8/16GB 32-Bit LPDDR4x. RK3576 unterstützt maximal 16GB.
+- **RAM**: 8/16GB 32-Bit LPDDR4X. RK3576 unterstützt maximal 16GB.
 - **Blitz**: 32/64/128GB eMMC.
 - **WIFI/BT**: Integriertes IEEE 802.11a/b/g/n/ac/ax WIFI6 und BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **Betriebsspannung**: Großer Eingangsspannungsbereich von 5V bis 23V (Spannungsfehler ±5 %).
@@ -124,8 +124,8 @@ Es gibt zwei identische Typ-C-Anschlüsse am Sige5, aber nur der Typ-C-Anschluss
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
        <tr>
              <th>CPU</th>
@@ -137,7 +137,7 @@ Es gibt zwei identische Typ-C-Anschlüsse am Sige5, aber nur der Typ-C-Anschluss
          </tr>
          <tr>
              <th>NPU</th>
-             <th><li>6 TOPS@INT8</li><li>Unterstützt INT4-, INT8-, INT16-, FP16-, BF16- und TF32-Hybridoperationen</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, Caffe, Tflite, Pytorch, Onnx NNAndroid NN usw. </li></th>
+             <th><li>6 TOPS@INT8</li><li>Unterstützt INT4-, INT8-, INT16-, FP16-, BF16- und TF32-Hybridoperationen</li><li>Unterstützt Deep-Learning-Frameworks: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN usw. </li></th>
          </tr>
          <tr>
             <th>VPU/Codec</th>
@@ -235,14 +235,14 @@ Es gibt zwei identische Typ-C-Anschlüsse am Sige5, aber nur der Typ-C-Anschluss
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz und Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz und Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM Mali-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU-Kern)  | 6TOPS@INT8(2 NPU-Kern) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-Bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-Bit LPDDR4x |  2/4GB 32-Bit LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-Bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 2/4GB 32-Bit LPDDR4X |  2/4GB 32-Bit LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF-Karte | Molex-Steckplatz, Spezifikationsversion 2.x/3.x/4.x (SDSC/SDHC/SDXC)| Ja| Ja |   Ja|
 | Ausgabe | 1x HDMI 2.1, unterstützt 8K@60fps <br/> 1x MIPI DSI bis 4K@60fps <br/> 1x DP 1.4 bis 8K@30fps | 1x HDMI 2.1, unterstützt 4K@120fps <br/> 1x MIPI DSI, bis 2K@60fps <br/>  1x DP1.4, bis 4K@120fps | 1x MIPI DSI bis 2K@60fps <br/> 1x HDMI OUT2.0, unterstützt 4K@60fps |  1x HDMI OUT2.0b, unterstützt 4K@60fps|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 und AVS2 usw. bis 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Encoder | 8K@30fps H.265 / H.264| H.264 und H.265 bis 4K@60fps| 1080P60 H.264/H.265 | H.264 und H.265 bis to1080@60fps|
 | WLAN | AP6275P Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDB | SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDB |   SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDBs | SYN43752 Wi-Fi 6 Modul <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO mit RSDBs|
-| PCIE | PCIe 3.0 4-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 2.1 1-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 3.0 2-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt |  - |
+| PCIe | PCIe 3.0 4-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 2.1 1-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt | PCIe 3.0 2-Spuren <br/> M.2 Taste M 2280 NVMe SSD unterstützt |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit-Ethernet| Gigabit-Ethernet und 2.5G-Ethernet| Gigabit-Ethernet und 2.5G-Ethernet|
 | USB Gastgeber | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Stromanschluss & 1x USB Typ-C 3.0（DP1.4/OTG） | 1x USB-C Stromanschluss & 1x USB Typ-C 3.0（DP1.4/OTG）| 1x USB-C Stromanschluss & 1x USB3.0 OTG |  1x USB-C Stromanschluss & 1x USB2.0 OTG|
@@ -315,22 +315,22 @@ Geprüft anhand des V1.3-Schaltplans. Die Zahlen im Diagramm sind physische Pins
 | Pin | MIPI-CSI | Beschreibung |
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Stromerde und Signalerde |
-|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
-|5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
-|11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
+|5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
+|11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19    | MIPI_CSI1_RX_XVS        |    |
-|20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, CLock-Ausgang für Sensor |
+|20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, Clock-Ausgang für Sensor |
 |21    | MIPI_CSI1_RX_XHS        |    |
-|22    | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, CLock-Ausgang für Sensor |
+|22    | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, Clock-Ausgang für Sensor |
 |23    | MIPI_DPHY_CSI1_PDN_H(GPIO3_D0) |    1.8V, GPIO |
 |24    | I2C5_SCL_M3_MIPI_CSI1 |   1.8V, I2C Uhr, hochgezogen auf 1.8V mit 2.2K auf Sige5 |
 |25    | I2C5_SDA_M3_MIPI_CSI1 |  1.8V, I2C Uhr, hochgezogen auf 1.8V mit 2.2K auf Sige5 |
@@ -349,22 +349,22 @@ Geprüft anhand des V1.3-Schaltplans. Die Zahlen im Diagramm sind physische Pins
 |Pin |   MIPI-CSI |   Beschreibung   |
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Stromerde und Signalerde |
-|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 iuput P |
-|5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
-|11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 input P |
+|5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
+|11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19         | MIPI_CSI1_RX_XVS        |    |
-|20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, CLock-Ausgang für Sensor |
+|20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, Clock-Ausgang für Sensor |
 |21         | MIPI_CSI1_RX_XHS        |    |
-|22         | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, CLock-Ausgang für Sensor |
+|22         | MIPI_DPHY_CSI1_CAM_CLKOUT |   1.8V, Clock-Ausgang für Sensor |
 |23         | MIPI_DPHY_CSI1_PDN_H(GPIO3_D0) |    1.8V, GPIO |
 |24         | I2C5_SCL_M3_MIPI_CSI1 |   1.8V, I2C Uhr, hochgezogen auf 1.8V mit 2.2K auf Sige5 |
 |25         | I2C5_SDA_M3_MIPI_CSI1 |  1.8V, I2C Uhr, hochgezogen auf 1.8V mit 2.2K auf Sige5 |
@@ -609,14 +609,14 @@ Das Sige-Benutzerhandbuch hilft Benutzern, die grundlegende Verwendung von Sige-
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -865,7 +865,7 @@ Die Produkte der ArmSoM-Sige-Serie verfügen über ein integriertes WLAN-Modul, 
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Herstellen einer Verbindung zu WIFI über die GUI auf dem Server-Image**
+**Herstellen einer Verbindung zu Wi-Fi über die GUI auf dem Server-Image**
 
 1. Melden Sie sich mit einer der folgenden Methoden beim Linux-System an:
    - Wenn das Entwicklungsboard an ein Netzwerkkabel angeschlossen ist, können Sie sich remote über SSH anmelden.

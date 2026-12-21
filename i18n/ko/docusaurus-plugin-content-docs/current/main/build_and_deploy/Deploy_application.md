@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. 애플리케이션 배포 {#1-deploy-application}
-애플리케이션을 생성하고 부팅 시 자동으로 시작되도록 해야 하는 경우가 종종 있습니다. 이는 Systemd 서비스를 설정하여 달성할 수 있습니다. 아래에서는 간단한 hello.service 생성을 예로 들어 ArmSoM 보드에서 자신만의 Systemd 서비스를 설정하는 과정을 안내하겠습니다.
+애플리케이션을 생성하고 부팅 시 자동으로 시작되도록 해야 하는 경우가 종종 있습니다. 이는 Systemd 서비스를 설정하여 달성할 수 있습니다. 아래에서는 간단한 hello-armsom.service 생성을 예로 들어 ArmSoM 보드에서 자신만의 Systemd 서비스를 설정하는 과정을 안내하겠습니다.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">1.1 스크립트 작성</a><a href="#doc-section-2">1.2 프로필 만들기</a><a href="#doc-section-3">1.3 hello-armsom.service 활성화</a><a href="#doc-section-4">2.1 deb 패키지의 구성 구조</a><a href="#doc-section-5">2.2 deb 패키지 빌드</a><a href="#doc-section-6">2.3 deb 패키지 수정</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-이 스크립트로 구현된 함수는 "Hello, ArmSoM!"을 인쇄하는 것입니다. /tmp/wello.log 파일에 1초에 3번씩 문자열을 추가합니다.
+스크립트는 `/tmp/hello.log` 파일에 `hello,armsom!` 문자열을 1초에 한 번씩 총 세 번 추가합니다.
 
 스크립트에 실행 권한을 추가합니다.
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 프로필 만들기 {#12-create-profile}
-안녕하세요 armsom을 만듭니다. /etc/systemd/system/디렉토리의 서비스 구성 파일:
+서비스 파일 `/etc/systemd/system/hello-armsom.service` 을 생성합니다.
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-ExecutStart 필드는 hello armsom에 대한 자체 시작 스크립트를 정의합니다. 서비스 서비스는/opt/hello.sh입니다. hello를 활성화하면. 서비스 시작 기능, /opt/hello.sh는 시작 후 실행됩니다.
+`ExecStart` 설정에 따라 systemd는 `hello-armsom.service` 시작 시 `/opt/hello.sh` 스크립트를 실행합니다.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 hello-armsom.service 활성화 {#13-enable-hello-armsomservice}
-'sudo systemctl list unit files - type=service | grep hello'를 사용하여 hello.service가 서비스 목록에 추가되었는지 확인합니다.
+다음 명령으로 systemd 목록에 `hello-armsom.service` 서비스가 있는지 확인합니다.
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-보시면 아시겠지만 안녕하세요. 서비스가 비활성화된 상태입니다. 위 명령어를 입력한 후에도 화면이 나오지 않는다면, 생성한 서비스에 문제가 있는 것이므로 면밀히 조사해야 합니다.
+예제에서 `hello-armsom.service` 상태는 `disabled` 입니다. 서비스가 표시되지 않으면 파일 이름과 경로를 확인하세요.
 systemd를 다시 로드하고 서비스를 활성화합니다.
 ```
 # Reload systemd configuration
@@ -106,7 +106,7 @@ Deb 패키지는 Linux 시스템의 설치 패키지입니다. 가끔 온라인�
 Deb 패키지는 일반적으로 두 부분으로 나뉩니다.
 
 1. 설치 내용은 Linux의 루트 디렉터리와 유사하며, 이는 소프트웨어가 Linux 시스템의 파일 디렉터리에 설치되어야 함을 나타냅니다.
-2. 제어 정보(DEBIAN 디렉터리에 위치), 일반적으로 DEBIAN 디렉터리에는 다음과 같은 여러 파일이 있습니다.
+2. 제어 정보(Debian 디렉터리에 위치), 일반적으로 Debian 디렉터리에는 다음과 같은 여러 파일이 있습니다.
 - 변경 로그: 파일은 deb 패키지의 작성자, 버전 및 마지막 업데이트 날짜와 같은 정보를 기록합니다.
 - 제어: 파일은 패키지 이름, 버전 번호, 아키텍처, 관리자 및 설명과 같은 정보를 기록합니다.
 - 저작권: 파일에는 일부 저작권 정보가 기록되어 있습니다.

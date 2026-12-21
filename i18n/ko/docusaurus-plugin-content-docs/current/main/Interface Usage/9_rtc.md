@@ -123,7 +123,7 @@ root@armsom-sige5:/home/armsom# hwclock -r
 
 이는 RTC 시간이 2025-01-04 15:49:01이고 시간대 정보가 있음을 나타냅니다(UTC+8의 경우 +08:00).
 
-#### 9.3.3 Vew 시스템 시간 {#933-view-system-time}
+#### 9.3.3 시스템 시간 확인 {#933-view-system-time}
 
 현재 시스템 시간을 보려면 `date` 명령:
 

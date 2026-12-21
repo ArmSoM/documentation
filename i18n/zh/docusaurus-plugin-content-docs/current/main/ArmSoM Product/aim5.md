@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5｜RK3576 核心板文档"
 description: ArmSoM-AIM5
-keywords: [armsom, armsom-aim5, RK3576核心板, rockchip]
+keywords: [ArmSoM, armsom-aim5, RK3576核心板, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -22,7 +22,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 ## 简介
-ArmSoM-AIM5 采用Rockchip RK3576第二代8nm高性能AIOT平台处理器,集成了 4 个 Cortex-A72 和 4 个 Cortex-A53 及独立
+ArmSoM-AIM5 采用Rockchip RK3576第二代8nm高性能AIoT平台处理器,集成了 4 个 Cortex-A72 和 4 个 Cortex-A53 及独立
 的 NEON 协处理器；内置了多种功能强大的嵌入式硬件引擎，为高端应用提供了优异的性能，支持 4K@120fps 的H.265、VP9、AVS2 和 AV1 解码器，支持 4k@60fps 的 H.264 解码器；还支持 4K@60fps 的 H.264 和 H.265编码器，内置 3D GPU，能够完全兼容 OpenGL ES1.1/2.0/3.2、OpenCL 2.0 和 Vulkan 1.1
 
 适用于 ARM PC、边缘计算、个人移动互联网设备及其它多媒体产品。
@@ -33,7 +33,7 @@ ArmSoM-AIM5 采用Rockchip RK3576第二代8nm高性能AIOT平台处理器,集成
 
 ### 关键参数
 
-- SOC：瑞芯微 RK3576
+- SoC：瑞芯微 RK3576
 - CPU：集成了四核Cortex-A72@ 2.2GHz和四核Cortex-A53@ 1.8GHz以及单独的NEON协处理器。
 - GPU：ARM Mali G52 MC3 GPU。
 - NPU：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算。
@@ -157,7 +157,7 @@ AIM5所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 | CPU   |<div className='armsom-color'> 四核Cortex-A72+四核Cortex-A53</div> | 四核 ARM® Cortex®A57 MPCore 处理器    | 
 | GPU    | ARM Mali G52 MC3 GPU                 |128核Maxwell架构GPU   | 
 | NPU | 6TOPs（INT8） | - |
-| 内存容量   |8/16GB 32bit LPDDR4x, 2112Mhz  | 4GB 64位 LPDDR4, 1600MHz   | 
+| 内存容量   |8/16GB 32bit LPDDR4X, 2112MHz  | 4GB 64位 LPDDR4, 1600MHz   |
 | 存储支持  |  microSD卡、32/64/128GB eMMC 5.1 闪存   | microSD卡、16GB eMMC 5.1闪存  |
 | 视频编码  |  <div className='armsom-color'>支持H.264和H.265，JPEG最高4K@60fps</div>  | 250 MP/sec，1x 4K@30 (HEVC)，2x 1080p@60 (HEVC)，4x 1080p@30 (HEVC)  |
 | 视频解码  |  <div className='armsom-color'>8K@30fps或4K@120fps：H.264、H.265、VP9、AV1和AVS2，JPEG解码器最高4K@60fps</div> | 500 MP/s，1x 4K@60 (HEVC)，2x 4K@30 (HEVC)，4x 1080p@60 (HEVC)，8x 1080p@30 (HEVC)   |
@@ -557,7 +557,7 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以根据自己需求选择相应的镜像下载
 
 :::info
-系统镜像包括了linux内核，基本的程序等，是运行ArmSoM系列产品必须项， 所以我们需要在运行产品前为产品安装镜像
+系统镜像包括了Linux内核，基本的程序等，是运行ArmSoM系列产品必须项， 所以我们需要在运行产品前为产品安装镜像
 :::
 
 #### 获取系统镜像 {#aim-io-获取系统镜像}
@@ -566,16 +566,16 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 :::tip
 1. 官方镜像的默认账号/密码为armsom/armsom，root/root。
-2. Armbian，Openwrt是ArmSoM为开源爱好者提供的更多选择。
+2. Armbian，OpenWrt是ArmSoM为开源爱好者提供的更多选择。
 :::
 
-#### 烧录Armbian，Openwrt系统 {#aim-io-烧录armbianopenwrt系统}
+#### 烧录Armbian，OpenWrt系统 {#aim-io-烧录armbianopenwrt系统}
 
 ##### 读卡器烧录到microSD {#aim-io-读卡器烧录到microsd}
 
 **通过 Etcher 刷入操作系统镜像到 microSD**
 
-该方法适用于烧录系统到SD卡， Windows、MacOS、Linux x64 操作系统都可用。
+该方法适用于烧录系统到SD卡， Windows、macOS、Linux x64 操作系统都可用。
 
 :::tip 准备
     1. 一个 microSD 卡
@@ -588,7 +588,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 1. 从 [balena 官网](https://etcher.balena.io/) 下载 balenaEtcher ，选择指定主机系统下载，该处Linux的程序格式是 AppImage。
 
-2. 将要烧录的 MicroSD卡插入 MicroSD读卡器
+2. 将要烧录的 microSD卡插入 microSD读卡器
 
 3. 打开 etcher 窗口，首先选择 Flash from file，找到您镜像下载位置，双击选择。
 
@@ -597,7 +597,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. 然后点击 Select target，选择自己要烧录的 MicroSD卡。
+4. 然后点击 Select target，选择自己要烧录的 microSD卡。
 5. 点击 Flash, 烧录等待成功，这里需要一段时间。
 6. 烧录成功，会显示如图所示
 
@@ -622,7 +622,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 ###### 工具获取和安装 {#aim-io-工具获取和安装}
 
-烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(DriverAssitant)
+烧录镜像到eMMC需要使用到 RKDevTool 烧录工具和 RK驱动助手(Driver Assistant)
 
 点击进入链接:[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)
 
@@ -631,15 +631,15 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">baidu-flash-tool</div>
 
 
-###### 安装DriverAssitant {#aim-io-安装driverassitant}
+###### 安装 Driver Assistant {#aim-io-安装driverassitant}
 
-解压DriverAssitant软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
+解压 Driver Assistant 软件压缩包，双击 DriverInstall.exe 进入驱动安装界面。
 
 点击 **驱动安装** 即可开始安装驱动。如果不确定以前是否安装过旧版驱动，先点击驱动卸载移除旧版本驱动程序，再点击驱动安装。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![安装驱动助手](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">安装驱动助手</div>
 
 
 ###### 安装RKDevTool {#aim-io-安装rkdevtool}
@@ -650,7 +650,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 
 软件主要有三大部分，分别是下载镜像（可根据地址烧录镜像）、升级固件和高级功能
 
-###### MASKROM/Loader模式烧录镜像 {#aim-io-maskromloader模式烧录镜像}
+###### Maskrom/Loader模式烧录镜像 {#aim-io-maskromloader模式烧录镜像}
 
 该模式适合产品未烧录系统或烧录的系统损坏无法运行 **（适应一切状况）**
 
@@ -673,7 +673,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">aimio-recovery</div>
 
 
-按住 AIM5 上的 Maskrom 按键进入maskrom模式
+按住 AIM5 上的 Maskrom 按键进入Maskrom模式
 
 ![aimio-maskrom](/img/aim/aimio-maskrom.png)
 
@@ -691,7 +691,7 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 1. 选择Download Image项
 2. 确认板子已经进入Maskrom模式
 3. 点击空白单元格选择待使用的 MiniLoaderAll 和 Image 文件，对应的 MiniLoaderAll 和 Image 存放在百度网盘。
-4. 在 Storage 选项中选择目标介质EMMC，并选择 强制按地址写 后点击 执行
+4. 在 Storage 选项中选择目标介质eMMC，并选择 强制按地址写 后点击 执行
 5. 等待写入完成，随后设备将自动重启，如上图右侧 Download image OK
 
 #### 烧录Debian系统 {#aim-io-烧录debian系统}
@@ -747,9 +747,9 @@ ArmSoM 系列产品的系统镜像包含了多种根文件系统，我们可以�
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 烧录工具](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom 烧录工具</div>
 
 
 刷写进度显示在右边，完成后它会提示你：
@@ -963,7 +963,7 @@ armsom@armsom:~$ bluetoothctl
 | 分辨率  | 8Kp60 | 4Kp120 |
 
 1. 使用 HDMI 线连接 ArmSoM-AIM 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -978,7 +978,7 @@ armsom@armsom:~$ bluetoothctl
 | 分辨率  | 4Kp60 | 4Kp60 |
 
 1. 使用 DP 线连接 ArmSoM-AIM 和 Dp 显示器
-2. 启动 linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 Dp 显示器有图像输出说明 HDMI 接口使用正常
 
 #### 6. USB {#aim-io-6-usb}
 

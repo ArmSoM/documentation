@@ -60,7 +60,7 @@ eMMC パーティションのレイアウト:
 └─/dev/mmcblk0boot1 # Bootloader partition 2 (4MB)
 ```
 
-### 17.2.2 MicroSD カードストレージ {#1722-microsd-card-storage}
+### 17.2.2 microSD カードストレージ {#1722-microsd-card-storage}
 Sige7 は、オンボード MicroSD カード スロットを備えています。理論的には、最大 2TB のカードをサポートします。 eMMC と同様、MMC サブシステムによって駆動され、次のように表示されます。 `/dev/mmcblk1`.
 
 SD カードの使用例:

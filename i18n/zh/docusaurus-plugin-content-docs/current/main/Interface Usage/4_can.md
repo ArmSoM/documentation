@@ -106,9 +106,9 @@ make savedefconfig
 };
 ```
 
-- compatible = “rockchip,can-1.0” ，rockchip,can-1.0用来匹配can控制器驱动。
+- compatible = “Rockchip,can-1.0” ，Rockchip,can-1.0用来匹配can控制器驱动。
 
-- compatible = “rockchip,can-2.0” ，rockchip,can-2.0用来匹配canfd控制器驱动。
+- compatible = “Rockchip,can-2.0” ，Rockchip,can-2.0用来匹配canfd控制器驱动。
 
 - assigned-clock-rates用来配置can的始终频率，如果CAN的比特率低于等于3M建议修改CAN时钟到100M，信号更稳定。高于3M比特率的，时钟设置200M就可以。
 
@@ -118,7 +118,7 @@ make savedefconfig
 
 CAN接口在默认情况是关闭状态的，需要使能才能使用
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 CAN 设备树插件，确保 CAN 总线可以在启动时正确加载。
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 CAN 设备树插件，确保 CAN 总线可以在启动时正确加载。
 
 如果你希望检查或启用 CAN 相关设备树插件，可以按照以下步骤操作：
 

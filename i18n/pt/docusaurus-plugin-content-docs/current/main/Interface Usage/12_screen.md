@@ -13,7 +13,7 @@ sidebar_position: 12
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## 12.1 Tela Mipi {#121-mipi-screen}
+## 12.1 Tela MIPI {#121-mipi-screen}
 
 Produtos ArmSoM com MIPI-DSI suportam adaptação ao [ArmSoM Tela 10 HD] módulo
 
@@ -63,7 +63,7 @@ armsom@armsom:~$ sudo reboot
 
 -Verifique se ArmSoM Display 10 HD está habilitado**
 
-Depois de ativar o plug-in da árvore de dispositivos armsom-sige7-display-10hd, reinicie a placa para visualizar a tela mipi DSI exibindo a tela do sistema/registros do terminal
+Depois de ativar o plug-in da árvore de dispositivos armsom-sige7-display-10hd, reinicie a placa para visualizar a tela MIPI DSI exibindo a tela do sistema/registros do terminal
 
 :::tip
 
@@ -137,7 +137,7 @@ Normalmente, o manual de instruções de um dispositivo de exibição especifica
 
 ## 12.4 Métodos de depuração de tela {#124-screen-debugging-methods}
 
-### 12.4.1 Tela Mipi {#1241-mipi-screen}
+### 12.4.1 Tela MIPI {#1241-mipi-screen}
 
 Ao depurar telas MIPI, geralmente é necessário prestar atenção especial à sequência de inicialização da tela (` panel in sequence `) e sequência de inicialização de desligamento (` panel exit sequence `).
 
@@ -157,7 +157,7 @@ Por exemplo, para a tela ArmSoM Display 10 HD, consulte a documentação relevan
 
 #### 12.4.1.1.  Análise da etapa de depuração {#12411--debugging-step-analysis}
 
-O processo de iluminação da tela mipi usa ArmSoM-Sige5 como exemplo, github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+O processo de iluminação da tela MIPI usa ArmSoM-Sige5 como exemplo, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Etapa 1: Primeiro, ligue a luz de fundo da tela**
 

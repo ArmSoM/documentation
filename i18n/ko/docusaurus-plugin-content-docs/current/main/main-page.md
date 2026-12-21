@@ -186,17 +186,17 @@ Sige1 및 Sige3는 보급형 및 일반 임베디드 개발을 다룹니다. Sig
 |        | Sige7s |Sige7  | Sige6 |  Sige5 | Sige3 |Sige1 |
 | --------- | --- | --- |--- | --- |  --- | --- |
 | SoC 프로세스 | 8nm | 8nm | 12nm | 8nm | 22nm | 28nm |  
-| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz 및 Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz 및 Cortex-A55 x4 @1.8GHz | 올위너 A733 <br/> Cortex-A76 x2 @ 2.0GHz 및 Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz 및 Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 최대 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 최대 2.0GHz | 
+| CPU | Rockchip RK3588S <br/> Cortex-A76 x4 @ 2.4GHz 및 Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz 및 Cortex-A55 x4 @1.8GHz | 올위너 A733 <br/> Cortex-A76 x2 @ 2.0GHz 및 Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz 및 Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 최대 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 최대 2.0GHz |
 | GPU | ARM 말리-G610 MP4 |  ARM 말리-G610 MP4  | 상상 BXM-4-64 MC1 |ARM 말리 G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM 말리-450 GPU |
 | NPU | 6 TOPS@INT8(3 NPU 코어) | 6TOPS@INT8(3 NPU 코어)  | 3 TOPS |6TOPS@INT8(2 NPU 코어) | 1TOP@INT8 | - |
-| RAM |  2GB/4GB/8GB/16GB/32GB 64비트 LPDDR4x | 4GB/8GB/16GB/32GB 64비트 LPDDR4x | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32비트 LPDDR4x | 2/4GB 32비트 LPDDR4x |  2/4GB 32비트 LPDDR4x|
+| RAM |  2GB/4GB/8GB/16GB/32GB 64비트 LPDDR4X | 4GB/8GB/16GB/32GB 64비트 LPDDR4X | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32비트 LPDDR4X | 2/4GB 32비트 LPDDR4X |  2/4GB 32비트 LPDDR4X|
 | eMMC| 32GB/64GB/128GB eMMC | 64GB/128GB eMMC | 32GB/64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF 카드 | Molex 슬롯, 사양 버전 2.x/3.x/4.x(SDSC/SDHC/SDXC) |  응| 응| 예| 예 |   예|
 | 출력 | 1x HDMI 2.1, 8K@60fps 지원 <br/> 1x MIPI DSI 최대 1280×800 <br/> 1x DP 1.4 최대 4K@60fps |  1x HDMI 2.1, 8K@60fps 지원 <br/> 1x MIPI DSI 최대 4K@60fps <br/> 1x DP 1.4 최대 8K@30fps | 1x HDMI 2.0, 4K@60fps 지원 <br/> 1x MIPI DSI, 최대 4K@60fps <br/> | 1x HDMI 2.1, 4K@120fps 지원 <br/> 1x MIPI DSI, 최대 2K@60fps <br/>  1x DP1.4, 최대 4K@120fps | 1x MIPI DSI 최대 2K@60fps <br/> 1x HDMI OUT2.0, 4K@60fps 지원 |  1x HDMI OUT2.0b, 4K@60fps 지원|
 | 디코더 | 8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8| 8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8| H.265/VP9/AVS2 4K@60fps <br/> H.264 4K@30fps | H.264, H.265, VP9, AV1 및 AVS2 최대 8K@30fps 또는 4K@120fps | 4Kp60 H.265/H.264/VP9 | H.265, H.264, AVS2 4K@60fps |
 | 인코더 | 8K@30fps H.265 / H.264 |  8K@30fps H.265 / H.264| 4K@30fps H264/H265  |H.264 및 H.265 ~ 4K@60fps| 1080P60 H.264/H.265 | H.264 및 H.265 위로 to1080@60fps|
 | Wi-Fi | AIC8800 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax | AP6275P Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO |  AIC8800 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax |SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO |   SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO | SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO|
-| PCIE | - | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  -  |
+| PCIe | - | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  -  |
 | 이더넷 |  1x 기가비트 이더넷 | 2x 2.5G 이더넷 |  1x 기가비트 이더넷 |  2x 기가비트 이더넷| 기가비트 이더넷 및 2.5G 이더넷| 기가비트 이더넷 및 2.5G 이더넷|
 | USB 호스트 |  2x USB 3.0 & 2x USB 2.0 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 3x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C |  1x USB-C 전원 잭 | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C(전원/OTG) | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C 전원 잭 및 1x USB3.0 OTG |  1x USB-C 전원 잭 및 1x USB2.0 OTG|
@@ -317,8 +317,8 @@ CM5-IO, AIM-IO 및 LM7 기반 W3는 해당 개발 및 인터페이스 평가 플
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM 메이커 키트]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM 카메라 모듈 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIM 메이커 키트]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM 활성 냉각 키트](/sige-active-cooling-kit) |
 |[ArmSoM-Sige6](/armsom-sige6)  [올위너 A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 메이커 키트]| ---- | [ArmSoM 카메라 모듈 2](/armsom-camera-module2) |
-|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige DIY 케이스 1](/sige-diy-case1)  |
-|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC 모듈](/armsom-emmc-module) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588S]| ---- |  [Sige DIY 케이스 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588S]| ---- | ---- | [64GB eMMC 모듈](/armsom-emmc-module) |
 ## 문서 센터   {#documentation-center}
 
 이 문서를 사용하는 동안 문제가 발생하면 다음을 통해 문의해 주세요. [포럼](http://forum.armsom.org/) 또는 [Discord](https://discord.gg/THfTEatpfK), 신속하게 답변해 드리겠습니다.  

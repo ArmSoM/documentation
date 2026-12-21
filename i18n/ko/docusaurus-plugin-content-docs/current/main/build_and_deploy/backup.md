@@ -175,7 +175,7 @@ The filesystem on rk3576_rootfs.img is now 1556652 (4k) blocks long.
 ## 1.3 펌웨어 배포 {#13-deploy-firmware}
 
 **펌웨어를 얻은 후에는 이를 테스트하고 펌웨어를 배포하여 테스트를 위해 루트 파일 시스템 이미지를 개발 보드에 다시 구워야 합니다.** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

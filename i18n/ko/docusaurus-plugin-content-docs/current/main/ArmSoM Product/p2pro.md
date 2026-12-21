@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM P2 Pro | RK3308 오디오 및 IoT 개발 보드 문서"
 description: "ArmSoM-P2pro는 64비트 쿼드 코어 ARM Cortex-A35 프로세서, USB, 이더넷, 블루투스, 무선 연결 및 음성 감지 엔진이 탑재된 Rockchip RK3308B-S로 구동됩니다. 풍부한 오디오 인터페이스(예: MIC/PDM/SPDIF/I2S),RK3308는 IoT 및 음성 애플리케이션에 이상적인 제품입니다." 
-keywords: [armsom, armsom-p2pro, rockchip, open source router，open source hardware]
+keywords: [ArmSoM, armsom-p2pro, Rockchip, open source router，open source hardware]
 sidebar_label: "P2pro"
 sidebar_position: 12
 slug: /armsom-p2pro
@@ -38,12 +38,12 @@ ArmSoM-P2pro는 64비트 쿼드 코어 ARM Cortex-A35 프로세서, USB, 이더�
 - **CPU**: 쿼드코어 ARM Cortex-A35@ 1.2GHz, 28nm
 - **RAM**: 512MB DDR3
 - **플래시**: 8GB eMMC, 선택사항
-- **WiFi 및 블루투스**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
+- **Wi-Fi 및 블루투스**: 802.11 a/b/g/n/ac & BT5.0 (AP6256)
 - **작동 전압**: 넓은 범위의 입력 전압, 5V (전압 허용 오차 ±5%)  
 - **작동 온도**: 0°C ~ 70°C
 - **운영 체제**: 
   - **Rockchip에서 공식적으로 지원함**: Debian11, Buildroot
-  - **제3자 지원**: istoreos (openwrt)
+  - **제3자 지원**: istoreos (OpenWrt)
 - **무게**: 42g
 - **크기**: 52.5mm × 65mm 
 
@@ -90,7 +90,7 @@ P2pro의 PoE 모듈과 eMMC 모듈은 옵션 액세서리입니다.
 |          SoC          |                      록칩 RK3308B-S                      |
 |          CPU          |               쿼드코어 ARM Cortex-A35@1.3GHz                |
 |          RAM          |                      256MB/512MB, DDR3                       |
-|         플래시         |      8GB, eMMC 선택 사항입니다. MicroSD 카드 확장 지원      |
+|         플래시         |      8GB, eMMC 선택 사항입니다. microSD 카드 확장 지원      |
 |      네트워킹       | 1x 100Mbit/s 이더넷(PoE 옵션),802.11 a/b/g/n/ac 및 BT5.0 (AP6256) |
 |          USB          |                   1x USB 2.0,1x USB C형                   |
 |      오디오 입력      |        8x MIC(40PIN 헤더),1x PDM/I2S(40PIN 헤더)         |
@@ -204,7 +204,7 @@ ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미�
 
 | 로고  | 설명  | 다운로드|
 |:--------: | :---------: | :--------:  | 
-|오픈워트 | **P2pro용 Openwrt:** <br/>Openwrt는 강력한 네트워크 구성 요소와 확장성을 갖춘 고도로 모듈화되고 자동화된 임베디드 Linux 시스템입니다. |[Google 드라이브 루트 폴더](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
+|오픈워트 | **P2pro용 OpenWrt:** <br/>OpenWrt는 강력한 네트워크 구성 요소와 확장성을 갖춘 고도로 모듈화되고 자동화된 임베디드 Linux 시스템입니다. |[Google 드라이브 루트 폴더](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)  |
 
 ### 하드웨어 리소스 {#hardware-resources}
 

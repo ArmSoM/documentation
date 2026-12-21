@@ -13,7 +13,7 @@ ArmSom-SDK é uma versão personalizada baseada no projeto SDK Linux geral de Ro
 # 2. Configuração do ambiente de desenvolvimento SDK {#2-sdk-development-environment-setup}
 A descrição do ambiente de desenvolvimento é a seguinte:
 ArmSom-SDK é desenvolvido e testado com base no sistema Ubuntu. Durante o processo de desenvolvimento, Ubuntu 22.04 é usado principalmente. É recomendado que os usuários usem Ubuntu 20.04 ou Ubuntu 22.04.
-O padrão do sistema do PC é Windows 11 e, ao usar as ferramentas de flash do RockChip, o sistema Windows é necessário.
+O padrão do sistema do PC é Windows 11 e, ao usar as ferramentas de flash do Rockchip, o sistema Windows é necessário.
 Configuração de hardware recomendada: sistema de 64 bits, espaço em disco rígido maior que 80GB. Se você executar várias compilações, será necessário maior espaço no disco rígido.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 Instalar pacotes de software dependentes do SDK</a><a href="#doc-section-2">2.2 Instalar repositório</a><a href="#doc-section-3">2.3 Configuração Git</a><a href="#doc-section-4">2.4 Mudar para Python 3</a><a href="#doc-section-5">4.1 Atualizar todo o SDK usando repositório</a><a href="#doc-section-6">4.2 Atualizar repositórios de código-fonte individuais usando Git</a></nav>
@@ -59,7 +59,7 @@ git config --global user.email "your mail"
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 2.4 Mudar para Python 3 {#24-switch-to-python-3}
-Se o número da versão retornado for Python3, nenhuma mudança adicional de versão do Python será necessária. Se for a versão Python2 ou nenhum python for encontrado, você pode alternar usando o seguinte método:
+Se o número da versão retornado for Python3, nenhuma mudança adicional de versão do Python será necessária. Se for a versão Python2 ou nenhum Python for encontrado, você pode alternar usando o seguinte método:
 ```
 #Check which Python versions are installed in the current system
 ls /usr/bin/python*
@@ -194,7 +194,7 @@ O sistema de configuração do kernel Linux consiste em três partes:
 
 - Arquivos de configuração: fornecem aos usuários opções de configuração. Por exemplo, os arquivos Kconfig definem itens de configuração. Durante a compilação, o arquivo arch/arm64/configs/armsom_linux_rk3588_defconfig é usado para atribuir valores a esses itens de configuração.
 
-- Ferramentas de configuração: Inclui o interpretador de comandos de configuração e a interface de usuário de configuração (Linux fornece interfaces de configuração de usuário baseadas em interface de caracteres, interface gráfica Ncurses e interface gráfica Xwindows, correspondentes a make config, make menuconfig e make xconfig respectivamente).
+- Ferramentas de configuração: Inclui o interpretador de comandos de configuração e a interface de usuário de configuração (Linux fornece interfaces de configuração de usuário baseadas em interface de caracteres, interface gráfica Ncurses e interface gráfica X Window System, correspondentes a make config, make menuconfig e make xconfig respectivamente).
 
 Para personalizar o arquivo de configuração, você pode modificar a definição de RK_KERNEL_DEFCONFIG no arquivo correspondente em device/rockchip/rk3588/ na placa.
 ```

@@ -40,7 +40,7 @@ El módulo ofrece una variedad de interfaces de expansión y bus, admite memoria
 
 
 :::tip
- Rockchip RK3588s
+ Rockchip RK3588S
 Al basarse en un ecosistema sólido y una variedad de accesorios de expansión, ArmSoM puede ayudar a los usuarios a pasar fácilmente de ideas a prototipos y producción en masa, lo que la convierte en una plataforma creativa ideal para creadores, soñadores y aficionados.
 
 :::
@@ -53,7 +53,7 @@ armsom-cm7s v1.1 Los pines CN2 2 y 4 no funcionan, se solucionarán en la próxi
 
 ### Parámetros clave {#key-parameters}
 
-* **SOC**：Rockchip RK3588S (proceso LP de 8nm)
+* **SoC**：Rockchip RK3588S (proceso LP de 8nm)
 * **CPU**：8-núcleo 64-bit（4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**：ARM Mali-G610 3D GPU, compatible con OpenGL ES3.2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**：6 TOPS potencia informática, admite operaciones mixtas INT4/INT8/INT16
@@ -164,8 +164,8 @@ Aquí hay un cuadro comparativo de las especificaciones del ArmSoM CM7s y el Ras
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588S</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>

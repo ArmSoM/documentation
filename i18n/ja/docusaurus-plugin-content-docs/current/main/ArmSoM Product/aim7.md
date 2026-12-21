@@ -53,14 +53,14 @@ AIM7は、ARM PC、エッジコンピューティング、クラウドサーバ�
 
 ### 主要なパラメータ  {#key-parameters}
 
-- SOC: Rockchip RK3588
+- SoC: Rockchip RK3588
 - CPU: RK3588 クアッドコア Cortex-A76 @ 2.4GHz + クアッドコア Cortex-A55 @ 1.8GHz、8nm プロセス  
 - GPU: ARM Mali-G610 MP4
 - NPU: 最大 6 TOPS (INT8) の計算能力、INT4/INT8/INT16 混合コンピューティングをサポート
 - VPU/コーデック:  
   - ハードウェアデコード: 8K@60fps H.265/VP9/AVS2、8K@30fps H.264 AVC/MVC、4K@60fps AV1、1080P@60fps MPEG-2/-1/VC-1/VP8  
   - ハードウェアエンコーディング: 8K@30fps H.265 / H.264
-- RAM: 8GB/16GB/32GB (最大32GB) 64ビット LPDDR4x
+- RAM: 8GB/16GB/32GB (最大32GB) 64ビット LPDDR4X
 - フラッシュ: 32GB/64GB/128GB eMMC
 - インターフェイスタイプ: 260ピン SO-DIMM コネクタ、Jetson TX2 NX と互換性あり
 - **モジュール入力電圧**: 推奨 4.0V、上限 5.5V（超過禁止）. ピーク入力電流: 3A.
@@ -200,7 +200,7 @@ AIM7 は、選択された NVIDIA Jetson キャリア ボードとの互換性�
 | CPU  |<div className='armsom-color'>クアッドコア ARM®Cortex®-A76 + クアッドコア ARM®Cortex®-A55</div> | クアッドコア ARM® Cortex®-A57 MPCore プロセッサ  | 
 | GPU        |  ARM マリ-G610 MP4  |128 コア Maxwell GPU  |
 | NPU | 6TOPs（INT8） | - |
-| 記憶           |8GB/32GB 64ビット LPDDR4x、2112MHz   | 4GB 64 ビット LPDDR4、1600MHz                                   | 
+| 記憶           |8GB/32GB 64ビット LPDDR4X、2112MHz   | 4GB 64 ビット LPDDR4、1600MHz                                   |
 | ストレージ          |  microSD カード、32GB eMMC 5.1 フラッシュ ストレージ | microSD カード、16GB eMMC 5.1 フラッシュ ストレージ                    |
 | ビデオエンコーディング   | <div className='armsom-color'>8K@30fps H.265 / H.264</div>| 250 MP/秒、1x 4K@30 (HEVC)、2x 1080p@60 (HEVC)、4x 1080p@30 (HEVC) | 
 | ビデオのデコード   | <div className='armsom-color'>8K@60fps H.265/VP9/AVS2、8K@30fps H.264 AVC/MVC、4K@60fps AV1、1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/秒、1x 4K@60 (HEVC)、2x 4K@30 (HEVC)、4x 1080p@60 (HEVC)、8x 1080p@30 (HEVC) |
@@ -709,7 +709,7 @@ AIM7 は、選択された NVIDIA Jetson キャリア ボードとの互換性�
     <summary>
         I2Cインターフェース
     </summary>
-テーブル16。 i2s ピンの説明
+テーブル16。 I2S ピンの説明
 
 |ピン| 	ピン名|	信号の説明|	方向|	ピンの種類
 |---|------------|-------------------|--------------|--------------|
@@ -1035,7 +1035,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian の AIM7 :** <br/>  Armbian は、さまざまなシングルボード コンピューター用の可変ユーザー空間構成で、動作するカーネルを備えたすぐに使用できるイメージを作成できるコンピューティング ビルド フレームワークです。サポートされている一部のボードに対してさまざまな事前ビルド イメージが提供されます。これらは通常、Debian または Ubuntu のフレーバーが付いています。 | [アルビアンイメージ](https://armbian.com/boards/armsom-aim7-io) |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **AIM7 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **AIM7 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3588 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [Ubuntu-ロックチップ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
 
 ### AIM7 ハードウェア リソース  {#aim7-hardware-resources}
 
@@ -1228,7 +1228,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 ##### カードリーダーを使って microSD に書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Etcher を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Etcher を使用してオペレーティング システム イメージを microSD に書き込む**
 
 この方法は、システムを SD カードに書き込むのに適しており、Windows、macOS、および Linux x64 オペレーティング システムで利用できます。
 
@@ -1241,10 +1241,10 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 :::
 
-**Etcher を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Etcher を使用してオペレーティング システム イメージを microSD に書き込む**
 
 1. balenaEtcher を次からダウンロードします。 [バレナのウェブサイト](https://etcher.balena.io/)、ホスト オペレーティング システムのバージョンを選択します。 Linux バージョンは AppImage 形式です。
-2. MicroSD カードを MicroSD リーダーに挿入します。
+2. microSD カードを microSD リーダーに挿入します。
 3. Etcher ウィンドウを開き、「ファイルからフラッシュ」を選択し、ダウンロードしたイメージを見つけます。ダブルクリックして選択します。
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -1252,7 +1252,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 <div className="armsom-image-caption">balenaEtcher ファイルからのフラッシュ</div>
 
 
-4. 「ターゲットの選択」をクリックして、書き込み先のMicroSDカードを選択します。
+4. 「ターゲットの選択」をクリックして、書き込み先のmicroSDカードを選択します。
 5. 「フラッシュ」をクリックし、プロセスが完了するまで待ちます。これには時間がかかる場合があります。
 6. 書き込みが成功すると、確認メッセージが表示されます。
 
@@ -1268,7 +1268,7 @@ Google ドライブのリソース紹介ページにアクセスして、シス�
 
 :::
 
-**Win32DiskImager を使用してオペレーティング システム イメージを MicroSD に書き込む**
+**Win32DiskImager を使用してオペレーティング システム イメージを microSD に書き込む**
 
 1. [ダウンロード](https://win32diskimager.org/) Win32DiskImager ツール。
 2. Win32DiskImager を開きます。
@@ -1296,7 +1296,7 @@ Driver Assistant ソフトウェア パッケージを解凍し、DriverInstall.
 
 「ドライバーのインストール」をクリックしてインストールを開始します。古いバージョンのドライバが既にインストールされているかどうかが不明な場合は、まず「ドライバのアンインストール」をクリックして削除し、次に「ドライバのインストール」をクリックします。
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant のインストール](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">インストールドライバーアシスタント</div>
 
@@ -1349,12 +1349,12 @@ Please refer to the product-related instructions for operations; the methods to 
 1. 「画像をダウンロード」オプションを選択します。
 2. ボードがマスククロムモードに入ったことを確認します。
 3. 空白のセルをクリックして、使用する MiniLoaderAll および画像ファイルを選択します。対応する MiniLoaderAll と画像は Google ドライブに保存されます。
-4. 「ストレージ」オプションでターゲットメディアEMMCを選択し、「アドレスによる強制書き込み」を選択して「実行」をクリックします。
+4. 「ストレージ」オプションでターゲットメディアeMMCを選択し、「アドレスによる強制書き込み」を選択して「実行」をクリックします。
 5. 書き込みが完了するまで待ちます。その後、画像の右側に「Download image OK」と表示されているように、デバイスが自動的に再起動します。
 
 #### バーニングDebian システム {#aim-io-burning-debian-system}
 
-##### カードリーダーを使用してMicroSDに書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### カードリーダーを使用してmicroSDに書き込む {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### SDDiskTool のインストール {#aim-io-installing-sddisktool}
 
@@ -1407,7 +1407,7 @@ RKDevTool 書き込みツールを開き、製品が書き込みモードにな�
 <div className="armsom-image-caption">リカバリフラッシュツール</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 書き込みツール](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">マスクルーム-フラッシュツール</div>
 
@@ -2239,7 +2239,7 @@ OEM&ODM、お問い合わせください: sales@armsom.org
 ## AIM7 について他の人は何と言っていますか? {#what-do-others-say-about-the-aim7}
 
 - [その化石](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: 将来有望な AI 開発用デバイス Rockchip
-- [タオフマック](https://taoofmac.com/space/blog/2025/03/12/2000): ArmSom AI モジュール 7
+- [タオフマック](https://taoofmac.com/space/blog/2025/03/12/2000): ArmSoM AI モジュール 7
 - [技術的に不明](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 & AIMIO (RK3588): ベンチマークと DeepSeek の動作
 - [SBC比較](https://sbc.compare/5-armsom-aim7-8gb): AIM7 sbc.compare でのベンチマーク比較
 

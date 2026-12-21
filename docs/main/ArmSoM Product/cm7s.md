@@ -37,7 +37,7 @@ The module offers a variety of bus and expansion interfaces, supports eMMC flash
 <div className="armsom-image-caption">ArmSoM-CM7s</div>
 
 
-:::tip Rockchip RK3588s
+:::tip Rockchip RK3588S
 Relying on a strong ecosystem and a variety of expansion accessories, ArmSoM can help users easily go from ideas to prototypes to mass production, making it an ideal creative platform for makers, dreamers, and hobbyists.
 :::
 
@@ -47,7 +47,7 @@ armsom-cm7s v1.1 CN2 pins 2 and 4 aren't working, will be fixed in the next v1.2
 
 ### Key parameters
 
-* **SOC**：Rockchip RK3588S (8nm LP process)
+* **SoC**：Rockchip RK3588S (8nm LP process)
 * **CPU**：8-core 64-bit（4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**：ARM Mali-G610 3D GPU，supports OpenGL ES3.2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**：6 TOPS computing power, supports mixed INT4/INT8/INT16 operations
@@ -120,7 +120,7 @@ Here's a comparison chart of the specs for the ArmSoM CM7s and the Raspberry Pi 
 | Specification                | ArmSoM CM7s                             | Raspberry Pi CM5               |
 |------------------------------|-----------------------------------------|--------------------------------|
 | **Processor**                | **RK3588S SoC**                         | Broadcom BCM2712               |
-| **CPU Architecture**         | **Quad-core ARM Cortex-A76 & Quad-coreCortex-A55** | Quad-core ARM Cortex-A76   |
+| **CPU Architecture**         | **Quad-core ARM Cortex-A76 & Quad-core Cortex-A55** | Quad-core ARM Cortex-A76   |
 | **GPU**                      | **ARM Mali-G610 MP4**                   | VideoCore VII                  |
 | **NPU**                      | **6 TOPS computing power**              | No built-in NPU                |
 | **Memory**                   | **Supports up to 32GB LPDDR4X**          | 2GB, 4GB, 8GB, 16GB LPDDR4      |
@@ -155,8 +155,8 @@ Here's a comparison chart of the specs for the ArmSoM CM7s and the Raspberry Pi 
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588S</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>

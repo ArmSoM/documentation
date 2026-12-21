@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3 | Документация вычислительного модуля RK3568B2"
 image: /img/armsom-social-card.png
 description: "ArmSoM-AIM3"
-keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -32,8 +32,8 @@ ArmSoM-AIM3 — это однокристальная система общег�
   - 1080p60 Кодировка H.264
 
 ### Ключевые характеристики {#key-specifications}
-- **SOC**: Rockchip RK3568
-- **Память**: 2/4/8GB LPDDR4x
+- **SoC**: Rockchip RK3568
+- **Память**: 2/4/8GB LPDDR4X
 - **Хранение**: 8/16/32/64GB eMMC
 - **Входное напряжение модуля**: Рекомендуется 4.0V; не превышать 5.5V. Пиковый входной ток: 3A.
 - **Рабочая температура**: 0℃ ~ 60℃

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Allwinner A733 단일 보드 컴퓨터 설명서"
 description: "ArmSoM-Sige6은 듀얼 코어 Arm Cortex-A76 및 헥사 코어 Arm Cortex-A55를 갖춘 고성능 아키텍처를 특징으로 하는 Allwinner A733 옥타 코어 프로세서로 구동됩니다. 최고 주파수 2.0GHz의 12nm 프로세스를 기반으로 구축된 이 제품은 3 TOPS NPU와 Imagination BXM-4-64 MC1 GPU를 통합하여 강력한 AI 및 멀티미디어 처리 기능을 제공합니다."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -112,7 +112,7 @@ Sige6 하드웨어 사양
 </tr>
 <tr >
 <th>플래시</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI 플래시: 64Mb, 128Mb, 256Mb (선택 사항)<li>MicroSD 카드 확장 지원</li><li>M.2 M-KEY 소켓: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI 플래시: 64Mb, 128Mb, 256Mb (선택 사항)<li>microSD 카드 확장 지원</li><li>M.2 M-KEY 소켓: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -672,7 +672,7 @@ ADB 디버깅, 플래싱, 직렬 포트 및 SD 카드 생성을 위한 도구를
 | PhoenixUSBpro | 창문들 |  대량 생산 업그레이드 도구, USB 1:8 프로그래밍 지원 |
 
 #### 2.2 소각방법 {#22-burning-method}
-플래시하는 방법에는 두 가지가 있습니다. USB 케이블을 사용하여 eMMC로 플래시하거나 카드 리더기를 사용하여 MicroSD로 플래시하는 것입니다. 둘 중 하나를 선택할 수 있습니다.
+플래시하는 방법에는 두 가지가 있습니다. USB 케이블을 사용하여 eMMC로 플래시하거나 카드 리더기를 사용하여 microSD로 플래시하는 것입니다. 둘 중 하나를 선택할 수 있습니다.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 USB로 eMMC에 이미지 쓰기 {#221-burning-to-emmc-via-usb-cable}
@@ -815,16 +815,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-모든 ArmSoM-Sige 시리즈 제품은 온보드 WIFI 모듈이며 외부 네트워크 포트가 필요하지 않으며[표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell)
+모든 ArmSoM-Sige 시리즈 제품은 온보드 Wi-Fi 모듈이며 외부 네트워크 포트가 필요하지 않으며[표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**서버 버전 미러는 명령을 통해 WiFi에 연결됩니다.**
+**서버 버전 미러는 명령을 통해 Wi-Fi에 연결됩니다.**
 
 1. 먼저 Linux 시스템에 로그인하세요. 이를 수행하는 세 가지 방법이 있습니다
  - ArmSoM-SigeX가 네트워크 케이블에 연결되어 있으면 SSH를 통해 Linux 시스템에 원격으로 로그인할 수 있습니다.
  - ArmSoM-SigeX가 디버깅 시리얼 포트에 연결되어 있다면 시리얼 터미널 포트를 이용하여 Linux 시스템에 로그인할 수 있습니다.
  - ArmSoM-SigeX를 HDMI 모니터에 연결하면 HDMI 디스플레이 터미널 시스템을 통해 Linux에 로그인할 수 있습니다.
 
-2. nmcli dev wifi 명령을 사용하여 근처 WIFI 핫스팟을 검색하십시오.
+2. nmcli dev Wi-Fi 명령을 사용하여 근처 Wi-Fi 핫스팟을 검색하십시오.
 
 ```bash
 # 1. Open the WIFI
@@ -840,7 +840,7 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-스캔</div>
 
 
-3. nmcli 명령을 사용하여 스캔한 WIFI에 연결합니다.
+3. nmcli 명령을 사용하여 스캔한 Wi-Fi에 연결합니다.
 
 - wifi_name 연결하려는 Wi-Fi 핫스팟 이름을 변경하세요.
 - wifi_passwd 연결하려는 Wi-Fi 핫스팟의 비밀번호를 변경하세요.
@@ -850,7 +850,7 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. ip addr show wlan0 명령을 사용하여 WiFi IP 주소를 볼 수 있습니다.
+4. ip addr show wlan0 명령을 사용하여 Wi-Fi IP 주소를 볼 수 있습니다.
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -864,7 +864,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. ping 명령은 WiFi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
+5. ping 명령은 Wi-Fi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -885,7 +885,7 @@ Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedes
 ```
 
 
-**서버 버전 미러는 그래픽으로 WiFi에 연결됩니다.**
+**서버 버전 미러는 그래픽으로 Wi-Fi에 연결됩니다.**
 
 1. Linux 시스템에 로그인하는 방법은 세 가지가 있습니다.
 - 개발 보드가 네트워크 케이블에 연결되어 있으면 SSH를 통해 Linux 시스템에 원격으로 로그인할 수 있습니다.
@@ -910,14 +910,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-연결</div>
 
 
-4. 연결하려는 WiFi 핫스팟을 선택하고 비밀번호를 입력하세요. WIFI 연결이 성공하면 연결된 WIFI 이름 앞에 "*"가 나타납니다.
+4. 연결하려는 Wi-Fi 핫스팟을 선택하고 비밀번호를 입력하세요. Wi-Fi 연결이 성공하면 연결된 Wi-Fi 이름 앞에 "*"가 나타납니다.
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-성공</div>
 
 
-5. ip addr show wlan0 명령을 사용하여 WiFi IP 주소를 볼 수 있습니다.
+5. ip addr show wlan0 명령을 사용하여 Wi-Fi IP 주소를 볼 수 있습니다.
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -931,7 +931,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. ping 명령은 WiFi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
+6. ping 명령은 Wi-Fi 네트워크의 연결을 테스트할 수 있으며 Ctrl+C 단축키를 눌러 ping 명령을 중단할 수 있습니다.
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -948,8 +948,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **데스크톱 이미지 이미지 테스트 방법**
 
-1. 네트워크 구성 아이콘을 클릭하세요 [네트워크 선택] 바탕 화면 오른쪽 상단에 있습니다. WIFI를 테스트할 때 네트워크 케이블에 연결하지 마십시오.
-2. WiFi에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인할 수 있습니다.
+1. 네트워크 구성 아이콘을 클릭하세요 [네트워크 선택] 바탕 화면 오른쪽 상단에 있습니다. Wi-Fi를 테스트할 때 네트워크 케이블에 연결하지 마십시오.
+2. Wi-Fi에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인할 수 있습니다.
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 

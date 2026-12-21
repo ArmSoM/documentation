@@ -132,7 +132,7 @@ kernel\arch\arm64\boot\dts\rockchip\rk3588-armsom-aim7.dts
 
 ## 14.3 RTL8125B芯片
 - 在ArmSoM系列产品中，ArmSoM-Sige7和ArmSoM-W3使用的是RTL8125B网卡控制器芯片
-- RTL8125B是一款PCIE转RJ45的网卡控制器芯片，在底层调试时只需配置PCIE即可
+- RTL8125B是一款PCIe转RJ45的网卡控制器芯片，在底层调试时只需配置PCIe即可
   
 ### 14.3.1 DTS 节点配置
 

@@ -41,7 +41,7 @@ import HomeTasks from "@site/src/components/HomeTasks";
 
 <div class="armsom-choice-grid">
   <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige7")}><span class="armsom-choice-card__icon">✦</span><small>ALTO DESEMPENHO</small><h3>Sige7 · RK3588</h3><p>Edge AI, multimídia 8K, NAS e Linux de alto desempenho.</p><strong>6 TOPS · duplo 2.5GbE →</strong></a>
-  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>IA EQUILIBRADA</small><h3>Sige5 · RK3576</h3><p>Uma plataforma prática para IA, redes e protótipos rápidos.</p><strong>6 TOPS · WiFi 6 →</strong></a>
+  <a class="armsom-choice-card" href={useBaseUrl("/armsom-sige5")}><span class="armsom-choice-card__icon">◈</span><small>IA EQUILIBRADA</small><h3>Sige5 · RK3576</h3><p>Uma plataforma prática para IA, redes e protótipos rápidos.</p><strong>6 TOPS · Wi-Fi 6 →</strong></a>
   <a class="armsom-choice-card" href={useBaseUrl("/armsom-cm5")}><span class="armsom-choice-card__icon">▣</span><small>HARDWARE PERSONALIZADO</small><h3>CM5 · RK3576</h3><p>Módulo de computação e placa portadora para produtos fabricados em série.</p><strong>SoM · projeto da placa portadora →</strong></a>
   <a class="armsom-choice-card" href={useBaseUrl("/armsom-forge1")}><span class="armsom-choice-card__icon">⌁</span><small>CONTROLE INDUSTRIAL</small><h3>Forge1 · RK3506J</h3><p>IHM industrial, gateways e sistemas de controle de longa duração.</p><strong>Nível industrial →</strong></a>
 </div>
@@ -186,17 +186,17 @@ Sige1 e Sige3 cobrem o desenvolvimento integrado básico e geral. Sige5 combina 
 |        | Sige7s |Sige7  | Sige6 |  Sige5 | Sige3 |Sige1 |
 | --------- | --- | --- |--- | --- |  --- | --- |
 | Processo SoC | 8nm | 8nm | 12nm | 8nm | 22nm | 28nm |  
-| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz e Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz e Cortex-A55 x4 @1.8GHz | Allwinner A733 <br/> Cortex-A76 x2 @ 2.0GHz e Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz e Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 até 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 até 2.0GHz | 
+| CPU | Rockchip RK3588S <br/> Cortex-A76 x4 @ 2.4GHz e Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz e Cortex-A55 x4 @1.8GHz | Allwinner A733 <br/> Cortex-A76 x2 @ 2.0GHz e Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz e Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 até 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 até 2.0GHz |
 | GPU | ARM Mali-G610 MP4 |  ARM Mali-G610 MP4  | Imaginação BXM-4-64 MC1 |GPU ARM Mali G52 MC3 | Armar Mali‑G52‑2EE | GPU ARM Mali-450 |
 | NPU | 6 TOPS@INT8(3 Núcleo NPU) | 6TOPS@INT8(3 Núcleo NPU)  | 3 TOPS |6TOPS@INT8(2 Núcleo NPU) | 1TOP@INT8 | - |
-| RAM |  2GB/4GB/8GB/16GB/32GB 64 bits LPDDR4x | 4GB/8GB/16GB/32GB 64 bits LPDDR4x | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32 bits LPDDR4x | 2/4GB 32 bits LPDDR4x |  2/4GB 32 bits LPDDR4x|
+| RAM |  2GB/4GB/8GB/16GB/32GB 64 bits LPDDR4X | 4GB/8GB/16GB/32GB 64 bits LPDDR4X | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32 bits LPDDR4X | 2/4GB 32 bits LPDDR4X |  2/4GB 32 bits LPDDR4X|
 | eMMC| 32GB/64GB/128GB eMMC | 64GB/128GB eMMC | 32GB/64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | Cartão TF | Slot Molex, versão de especificação 2.x/3.x/4.x(SDSC/SDHC/SDXC) |  sim| sim| Sim| Sim |   Sim|
 | Saída | 1x HDMI 2.1, suporta 8K@60fps <br/> 1x MIPI DSI até 1280×800 <br/> 1x DP 1.4 até 4K@60fps |  1x HDMI 2.1, suporta 8K@60fps <br/> 1x MIPI DSI até 4K@60fps <br/> 1x DP 1.4 até 8K@30fps | 1x HDMI 2.0, suporta 4K@60fps <br/> 1x MIPI DSI, até 4K@60fps <br/> | 1x HDMI 2.1, suporta 4K@120fps <br/> 1x MIPI DSI, até 2K@60fps <br/>  1x DP1.4, até 4K@120fps | 1x MIPI DSI até 2K@60fps <br/> 1x HDMI OUT2.0, suporta 4K@60fps |  1x HDMI OUT2.0b, suporta 4K@60fps|
 | Decodificador | 8K@60fpsH.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8| 8K@60fpsH.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fpsAV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8| H.265/VP9/AVS2 4K@60fps <br/> H.264 4K@30fps | H.264, H.265, VP9, AV1 e AVS2 até 8K@30fps ou 4K@120fps | 4Kp60 H.265/H.264/VP9 | H.265, H.264, AVS2 4K@60fps |
 | Codificador | 8K@30fps H.265 / H.264 |  8K@30fps H.265 / H.264| 4K@30fps H264/H265  |H.264 e H.265 até 4K@60fps| 1080P60 H.264/H.265 | H.264 e H.265 até to1080@60fps|
 | Wi-Fi | Módulo AIC8800 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax | Módulo Wi-Fi 6 AP6275P <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB |  Módulo AIC8800 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax |Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB |   Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs | Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs|
-| PCIE | - | PCIe 3.0 4-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 2.1 1-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível |  -  |
+| PCIe | - | PCIe 3.0 4-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 2.1 1-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível |  -  |
 | Ethernet |  1x Gigabit Ethernet | 2x 2.5G Ethernet |  1x Gigabit Ethernet |  2x Gigabit Ethernet| Ethernet Gigabit e Ethernet 2.5G| Ethernet Gigabit e Ethernet 2.5G|
 | USB Anfitrião |  2x USB 3.0 & 2x USB 2.0 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 3x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C |  1x USB-C Conector de alimentação | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG） | 1x USB-C (Alimentação/OTG) | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG）| 1x USB-C Conector de alimentação e 1x USB3.0 OTG |  1x USB-C Conector de alimentação e 1x USB2.0 OTG|
@@ -317,8 +317,8 @@ Verifique as placas suportadas, as atribuições dos pinos, os cabos, a alimenta
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Kit AIM Maker]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Módulo de câmera 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Kit AIM Maker]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM Kit de resfriamento ativo](/sige-active-cooling-kit) |
 |[ArmSoM-Sige6](/armsom-sige6)  [Allwinner A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 Kit do fabricante]| ---- | [ArmSoM Módulo de câmera 2](/armsom-camera-module2) |
-|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Estojo DIY Sige 1](/sige-diy-case1)  |
-|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC Módulo](/armsom-emmc-module) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588S]| ---- |  [Estojo DIY Sige 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588S]| ---- | ---- | [64GB eMMC Módulo](/armsom-emmc-module) |
 ## Centro de Documentação   {#documentation-center}
 
 Se você encontrar algum problema ao usar esta documentação, entre em contato conosco através do [fórum](http://forum.armsom.org/) ou [Discord](https://discord.gg/THfTEatpfK), e responderemos prontamente.  

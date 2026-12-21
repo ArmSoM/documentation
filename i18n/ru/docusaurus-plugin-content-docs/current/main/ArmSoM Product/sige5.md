@@ -27,7 +27,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## Обзор {#overview}
 
-ArmSoM-Sige5 использует высокопроизводительную платформу AIOT второго поколения 8нм Rockchip RK3576 с NPU вычислительной мощности 6 TOPS и поддержкой до 16GB большой памяти. Он поддерживает кодирование и декодирование видео 4K, предлагает богатые интерфейсы, включая два порта Gigabit Ethernet, Wi-Fi 6 и BT5, а также различные видеовыходы. Совместимый с несколькими операционными системами, он подходит для ПК на базе ARM, периферийных вычислительных устройств, персональных мобильных интернет-устройств и других цифровых мультимедийных приложений.
+ArmSoM-Sige5 использует высокопроизводительную платформу AIoT второго поколения 8нм Rockchip RK3576 с NPU вычислительной мощности 6 TOPS и поддержкой до 16GB большой памяти. Он поддерживает кодирование и декодирование видео 4K, предлагает богатые интерфейсы, включая два порта Gigabit Ethernet, Wi-Fi 6 и BT5, а также различные видеовыходы. Совместимый с несколькими операционными системами, он подходит для ПК на базе ARM, периферийных вычислительных устройств, персональных мобильных интернет-устройств и других цифровых мультимедийных приложений.
 
 ![ArmSoM-sige5](/img/sige/sige5.png)
 
@@ -52,7 +52,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
 - **ВПУ/кодек**:
   - **Аппаратное декодирование**: Поддерживает H.264, H.265, VP9, AV1 и AVS2 до 8K@30fps или 4K@120fps, а также высококачественное декодирование JPEG до 4K@60fps..
   - **Аппаратное кодирование**: Поддерживает H.264 и H.265, JPEG до 4K@60fps..
-- **RAM**: 8/16GB 32-бит LPDDR4x. RK3576 поддерживает максимум 16GB.
+- **RAM**: 8/16GB 32-бит LPDDR4X. RK3576 поддерживает максимум 16GB.
 - **Вспышка**: 32/64/128GB eMMC.
 - **WIFI/BT**: Встроенный IEEE 802.11a/b/g/n/ac/ax WIFI6 и BT5.3 [син43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **Рабочее напряжение**: Широкий диапазон входного напряжения от 5V до 23V (погрешность напряжения ±5%).
@@ -124,7 +124,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>РокЧип RK3576</li></th>
         </tr>
        <tr>
@@ -137,7 +137,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
          </tr>
          <tr>
              <th>NPU</th>
-             <th><li>6 TOPS@INT8</li><li>Поддерживает гибридные операции INT4, INT8, INT16, FP16, BF16 и TF32.</li><li>Поддерживает фреймворки глубокого обучения: TensorFlow, Caffe, Tflite, Pytorch, Onnx NNAndroid NN и т. д. </li></th>
+             <th><li>6 TOPS@INT8</li><li>Поддерживает гибридные операции INT4, INT8, INT16, FP16, BF16 и TF32.</li><li>Поддерживает фреймворки глубокого обучения: TensorFlow, Caffe, TFLite, PyTorch, ONNX, Android NN и т. д. </li></th>
          </tr>
          <tr>
             <th>ВПУ/кодек</th>
@@ -153,7 +153,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
         </tr>
         <tr >
             <th>Вспышка</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>Поддержка расширения карты MicroSD</li><li>M.2 Разъем M-KEY: PCIe2.1 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>Поддержка расширения карты microSD</li><li>M.2 Разъем M-KEY: PCIe2.1 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -235,14 +235,14 @@ ArmSoM-Sige5 использует высокопроизводительную �
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | АРМ Мали-G610 MP4  | Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
 | NPU | 6TOPS@INT8(3 ядро NPU)  | 6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-бит LPDDR4X | 4/8/16GB 32-бит LPDDR4X | 2/4GB 32-бит LPDDR4X |  2/4GB 32-бит LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Да| Да |   Да|
 | Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
 | Декодер |  8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 и AVS2 и т. д. до 8K@30fps or4K@120fps| 4КП60 Х.265/Х.264/ВП9  |  H.265, H.264, AVS2 4K@60fps|
 | Кодер | 8K@30fps H.265 / H.264| H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
 | Wi-Fi | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
-| PCIE | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
+| PCIe | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
 | USB Хозяин | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
@@ -316,17 +316,17 @@ ArmSoM-Sige5 использует высокопроизводительную �
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Заземление питания и сигнальное заземление |
 |2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iввод N |
-|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
+|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
 |5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 вход N |
-|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
+|6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
 |11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 ввод N |
 |12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iupput P |
 |14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iввод N |
-|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19    | MIPI_CSI1_RX_XVS        |    |
 |20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, выход часов для датчика |
 |21    | MIPI_CSI1_RX_XHS        |    |
@@ -350,17 +350,17 @@ ArmSoM-Sige5 использует высокопроизводительную �
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Заземление питания и сигнальное заземление |
 |2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX Lane3 iввод N |
-|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 iuput P |
+|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 input P |
 |5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX Lane2 вход N |
-|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock iuput N |
-|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock iuput P |
+|6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX Clock input N |
+|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX Clock input P |
 |11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX Lane1 ввод N |
 |12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX Lane1 iupput P |
 |14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX Lane0 iввод N |
-|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock iuput N |
-|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock iuput P |
+|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX Clock input N |
+|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX Clock input P |
 |19         | MIPI_CSI1_RX_XVS        |    |
 |20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V, выход часов для датчика |
 |21         | MIPI_CSI1_RX_XHS        |    |
@@ -609,14 +609,14 @@ ArmSoM предоставляет следующие официальные об
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -808,7 +808,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 Продукты серии ArmSoM-Sige оснащены встроенным модулем Wi-Fi, поэтому нет необходимости во внешних сетевых устройствах. Они используют [стандартная антенна 4-го поколения](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Подключение к WIFI через командную строку в образе сервера**
+**Подключение к Wi-Fi через командную строку в образе сервера**
 
 1. Сначала войдите в систему Linux одним из следующих способов:
    - Если ArmSoM-SigeX подключен к сетевому кабелю, вы можете войти в систему удаленно через SSH.
@@ -865,7 +865,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Подключение к WIFI через графический интерфейс на образе сервера**
+**Подключение к Wi-Fi через графический интерфейс на образе сервера**
 
 1. Войдите в систему Linux одним из следующих способов:
    - Если плата разработки подключена к сетевому кабелю, вы можете войти в систему удаленно через SSH.
@@ -884,7 +884,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Выберите точку доступа WIFI, к которой хотите подключиться, и введите пароль. После успешного подключения рядом с именем подключенного WIFI появится звездочка «*»:
+4. Выберите точку доступа Wi-Fi, к которой хотите подключиться, и введите пароль. После успешного подключения рядом с именем подключенного Wi-Fi появится звездочка «*»:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -917,8 +917,8 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 **Метод тестирования изображения рабочего стола**
 
-1. Нажмите значок конфигурации сети на рабочем столе (не подключайте сетевой кабель во время тестирования WIFI).
-2. После подключения к WIFI откройте браузер и проверьте, есть ли у вас доступ к Интернету:
+1. Нажмите значок конфигурации сети на рабочем столе (не подключайте сетевой кабель во время тестирования Wi-Fi).
+2. После подключения к Wi-Fi откройте браузер и проверьте, есть ли у вас доступ к Интернету:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 

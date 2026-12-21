@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3 | RK3568B2 컴퓨팅 모듈 문서"
 image: /img/armsom-social-card.png
 description: "ArmSoM-AIM3"
-keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -32,8 +32,8 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
   - 1080p60 H.264 인코딩
 
 ### 주요 사양 {#key-specifications}
-- **SOC**: Rockchip RK3568
-- **메모리**: 2/4/8GB LPDDR4x
+- **SoC**: Rockchip RK3568
+- **메모리**: 2/4/8GB LPDDR4X
 - **저장**: 8/16/32/64GB eMMC
 - **모듈 입력 전압**: 4.0V 권장, 5.5V 초과 금지. 피크 입력 전류: 3A.
 - **작동 온도**: 0℃ ~ 60℃

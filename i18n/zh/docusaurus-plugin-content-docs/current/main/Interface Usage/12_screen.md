@@ -13,7 +13,7 @@ sidebar_position: 12
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## 12.1 mipi 屏幕
+## 12.1 MIPI 屏幕
 
 ArmSoM 产品带MIPI-DSI的都支持适配了 [ArmSoM  Display 10 HD](/armsom-display-10-hd)模组
 
@@ -32,7 +32,7 @@ MIPI-DSI 接口不支持热插拔操作，请勿在系统通电状态下连接�
 
 MIPI-CSI 接口在默认情况是关闭状态的，需要使能才能使用
 
-在 ubuntu/debain 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。
+在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。
 
 如果你希望检查或启用 MIPI-DSI 相关设备树插件，可以按照以下步骤操作：
 
@@ -61,7 +61,7 @@ armsom@armsom:~$ sudo reboot
 
 - **验证 ArmSoM  Display 10 HD 是否启用**
 
-使能 armsom-sige7-display-10hd 设备树插件之后重新启动板卡,即可看到mipi dsi屏幕显示系统画面/显示终端日志
+使能 armsom-sige7-display-10hd 设备树插件之后重新启动板卡,即可看到MIPI dsi屏幕显示系统画面/显示终端日志
 
 :::tip
 - Q1: 如果直接拔掉电源进行重启，是否可能导致文件未修改或 overlay 系统启动失败？
@@ -79,7 +79,7 @@ HDMI在默认情况下是打开的
 | 分辨率  | 8Kp60 | 4Kp120 |4Kp60|4Kp60|8Kp60 |4Kp120 |
 
 1. 使用 HDMI 线连接 ArmSoM产品 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -116,7 +116,7 @@ DP 显示支持取决于板型、载板接线和镜像配置。
 以上为对应显示链路的规格上限，不代表所有屏幕/镜像均可使用这些模式。LM7、CM5 是核心板，必须由载板引出相应 DP 信号。Type-C 连接器本身不代表支持 DP。
 
 1. 使用 typec 线连接 ArmSoM产品 和 typec 显示器
-2. 启动 linux 系统后如果 typec 显示器有图像输出说明 typec 接口使用正常
+2. 启动 Linux 系统后如果 typec 显示器有图像输出说明 typec 接口使用正常
 
 :::tip
 注意，ArmSoM产品typec对外输出功能为 5V/2A, 超过此范围的typec显示器建议使用外供电。如果显示设备的 DP 接口需要外供电源，你需要找到合适的电源适配器。
@@ -127,7 +127,7 @@ DP 显示支持取决于板型、载板接线和镜像配置。
 
 ## 12.4 屏幕调试方法
 
-### 12.4.1 mipi 屏幕
+### 12.4.1 MIPI 屏幕
 
 MIPI 屏幕调试时，一般需要特别关注屏幕的上电初始化序列（`panel-init-sequence`）和下电初始化序列（`panel-exit-sequence`）。
 
@@ -147,7 +147,7 @@ MIPI 屏幕调试时，一般需要特别关注屏幕的上电初始化序列（
 
 #### 12.4.1.1. 调试步骤分析
 
-mipi屏幕的点亮流程以ArmSoM-Sige5 为例，github: [armsom-sige5-display-10hd.dts](https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts)
+MIPI屏幕的点亮流程以ArmSoM-Sige5 为例，GitHub: [armsom-sige5-display-10hd.dts](https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts)
 
 1. 步骤一：先点亮屏幕背光
 

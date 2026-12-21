@@ -60,7 +60,7 @@ eMMC Diseño de partición:
 └─/dev/mmcblk0boot1 # Bootloader partition 2 (4MB)
 ```
 
-### 17.2.2 Almacenamiento en tarjeta MicroSD {#1722-microsd-card-storage}
+### 17.2.2 Almacenamiento en tarjeta microSD {#1722-microsd-card-storage}
 El Sige7 cuenta con una ranura para tarjeta MicroSD integrada. En teoría, admite tarjetas de hasta 2TB. Como eMMC, está controlado por el subsistema MMC y aparece como `/dev/mmcblk1`.
 
 Casos de uso para tarjetas SD:

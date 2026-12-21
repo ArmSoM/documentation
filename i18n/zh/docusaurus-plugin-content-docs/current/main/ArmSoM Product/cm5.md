@@ -25,7 +25,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## CM5 简介 {#简介}
 
-ArmSoM-CM5 是一款计算机模块，采用Rockchip RK3576第二代8nm高性能AIOT平台，集成了四核Cortex-A72@ 2.2GHz和四核Cortex-A53@ 1.8GHz以及单独的NEON协处理器，6 TOPS算力NPU，最大可配16GB大内存。支持4K视频编解码，拥有丰富的接口，支持多种操作系统。
+ArmSoM-CM5 是一款计算机模块，采用Rockchip RK3576第二代8nm高性能AIoT平台，集成了四核Cortex-A72@ 2.2GHz和四核Cortex-A53@ 1.8GHz以及单独的NEON协处理器，6 TOPS算力NPU，最大可配16GB大内存。支持4K视频编解码，拥有丰富的接口，支持多种操作系统。
 
 ![ArmSoM-CM5](/img/cm/cm5.png)
 
@@ -45,7 +45,7 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3576
+- **SoC**：瑞芯微 RK3576
 - **CPU**：集成了四核Cortex-A72@ 2.2GHz和四核Cortex-A53@ 1.8GHz以及单独的NEON协处理器。
 - **GPU**：ARM Mali G52 MC3 GPU。
 - **NPU**：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算。
@@ -114,7 +114,7 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
 :::tip
 - 设计为板对板连接器
 - 由于 RK3576 芯片 PIN 限制，仅支持 1 HDMI 和 1 DSI，Raspberry Pi CM4 多支持 2 HDMI、2 DSI
-- AmrSoM-CM5 比 Raspberry Pi CM4 多一组PCIE，USB3
+- ArmSoM-CM5 比 Raspberry Pi CM4 多一组PCIe，USB3
 
 您可以使用 Raspberry Pi CM4 底板。
 :::
@@ -159,8 +159,8 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3576</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3576</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -172,7 +172,7 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8</li><li>支持 INT4,INT8, INT16, FP16, BF16 and TF32 混合运算</li><li>支持深度学习框架：TensorFlow、Caffe、Tflite、Pytorch、Onnx NNAndroid NN等。</li></th>
+            <th><li>6 TOPS@INT8</li><li>支持 INT4,INT8, INT16, FP16, BF16 and TF32 混合运算</li><li>支持深度学习框架：TensorFlow、Caffe、TFLite、PyTorch、ONNX、Android NN等。</li></th>
         </tr>
          <tr>
             <th>VPU/编解码</th>
@@ -215,7 +215,7 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
         </tr>
         <tr>
             <th>音频</th>
-            <th><li>SPDIF_Tx x1</li><li>模拟左右声道由 CM5-IO 上的 ES8388 音频 Codec 提供</li><li>i2s x1</li></th>
+            <th><li>SPDIF_Tx x1</li><li>模拟左右声道由 CM5-IO 上的 ES8388 音频 Codec 提供</li><li>I2S x1</li></th>
         </tr>
          <tr>
             <th rowspan="3">Others</th>
@@ -357,7 +357,7 @@ CM5-IO Board 使用12V DC供电。
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2    | GND | 地 | 
 |3    | 风扇受控回路 | 接 Q45 集电极，由 Q45/Q46 控制；不是直接引出的逻辑 PWM 信号 |
 </details>
@@ -845,17 +845,17 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#cm5-io-wifi}
 
-CM5 Kit是onboard WIFI模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
+CM5 Kit是onboard Wi-Fi模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**服务器版镜像通过命令连接 WIFI**
+**服务器版镜像通过命令连接 Wi-Fi**
 
-1. 先登录 linux 系统，有下面三种方式
- - 如果CM5 Kit 连接了网线，可以通过 ssh 远程登录 linux 系统
- - 如果CM5 Kit 连接好了调试串口，可以使用串口终端登录 linux 系统
- - 如果连接了CM5 Kit 到HDMI显示器，可以通过HDMI显示的终端登录到linux
+1. 先登录 Linux 系统，有下面三种方式
+ - 如果CM5 Kit 连接了网线，可以通过 ssh 远程登录 Linux 系统
+ - 如果CM5 Kit 连接好了调试串口，可以使用串口终端登录 Linux 系统
+ - 如果连接了CM5 Kit 到HDMI显示器，可以通过HDMI显示的终端登录到Linux
 系统
 
-2. 使用 nmcli dev wifi 命令扫描周围的 WIFI 热点
+2. 使用 nmcli dev Wi-Fi 命令扫描周围的 Wi-Fi 热点
 
 ```
 # 1. Open the WIFI
@@ -871,17 +871,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. 使用 nmcli 命令连接扫描到的 WIFI
+3. 使用 nmcli 命令连接扫描到的 Wi-Fi
 
- - wifi_name 换成需要连接的 WIFI 热点的名字
- - wifi_passwd 换成需要连接的 WIFI 热点的密码
+ - wifi_name 换成需要连接的 Wi-Fi 热点的名字
+ - wifi_passwd 换成需要连接的 Wi-Fi 热点的密码
 
 ```
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f"。
 ```
 
-4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+4. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -893,7 +893,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+5. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```
 armsom@armsom:~$ ping www.baidu.com
@@ -908,14 +908,14 @@ PING www.a.shifen.com (183.2.172.185): 56 data bytes
 round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 ```
 
-**服务器版镜像通过图形化方式连接 WIFI**
+**服务器版镜像通过图形化方式连接 Wi-Fi**
 
-1. 登录 linux 系统，有下面三种方式
-- 如果开发板连接了网线，可以通过 ssh 远程登录 linux 系统
-- 如果开发板连接好了调试串口，可以使用串口终端登录 linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
-- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到linux系统
+1. 登录 Linux 系统，有下面三种方式
+- 如果开发板连接了网线，可以通过 ssh 远程登录 Linux 系统
+- 如果开发板连接好了调试串口，可以使用串口终端登录 Linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
+- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到Linux系统
 
-2. 在命令行中输入 nmtui 命令打开 wifi 连接的界面
+2. 在命令行中输入 nmtui 命令打开 Wi-Fi 连接的界面
 
 ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
@@ -933,14 +933,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 选择想要连接的 WIFI 热点，输入密码。WIFI 连接成功后会在已连接的 WIFI 名称前显示一个“*”
+4. 选择想要连接的 Wi-Fi 热点，输入密码。Wi-Fi 连接成功后会在已连接的 Wi-Fi 名称前显示一个“*”
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+5. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -952,7 +952,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+6. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ ping www.baidu.com
@@ -969,8 +969,8 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 **桌面版镜像的测试方法**
 
-1. 点击桌面上的网络配置图标（测试 WIFI 时请不要连接网线）
-2. 连接好 WIFI 后，可以打开浏览器查看是否能上网
+1. 点击桌面上的网络配置图标（测试 Wi-Fi 时请不要连接网线）
+2. 连接好 Wi-Fi 后，可以打开浏览器查看是否能上网
 
 ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -1006,7 +1006,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI 热点</h2>
+            <h2>Wi-Fi 热点</h2>
         </div>
     </div>
 </a>
@@ -1030,10 +1030,10 @@ armsom@armsom:~$ bluetoothctl
 
 #### HDMI {#cm5-io-hdmi}
 
-CM5 Kit 最高支持hdmi 4Kp120
+CM5 Kit 最高支持HDMI 4Kp120
 
 1. 使用 HDMI 线连接 CM5 Kit 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -1612,7 +1612,7 @@ CM5 Kit 分辨率最高分辨率可达 2560×1600@60Hz
 
 2. 打开 10.1 寸 MIPI LCD 屏幕配置的方法
 
-- linux 镜像默认是没有打开 mipi lcd 屏幕的配置的，如果需要使用 mipi lcd 屏幕，需要手动打开才行。
+- Linux 镜像默认是没有打开 MIPI lcd 屏幕的配置的，如果需要使用 MIPI lcd 屏幕，需要手动打开才行。
 
 - 使用nano 打开/boot/armbianEnv.txt文件：
 

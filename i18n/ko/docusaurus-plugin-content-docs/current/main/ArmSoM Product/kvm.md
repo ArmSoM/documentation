@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM KVM | 원격 KVM 개발 플랫폼 문서"
 description: "ArmSoM-KVM KVM over IP 산업용 제어 게이트웨이 설계(Rockchip RK3568 포함). ArmSoM-KVM은 산업용 장비의 원격 모니터링 및 제어를 위해 설계된 IP KVM 장치입니다. 생산 라인 기계의 산업용 제어 컴퓨터의 비디오, 마우스 및 키보드를 네트워크를 통해 원격 콘솔에 연결하여 기계의 원격 관리를 실현할 수 있습니다. 장치는 로컬 콘솔에 연결하기 위한 포트도 제공합니다. 머신의 로컬 관리를 지원합니다."
-keywords: [armsom, armsom-kvm, PIKVM, rockchip, RK3568]
+keywords: [ArmSoM, armsom-kvm, PIKVM, Rockchip, RK3568]
 sidebar_label: "KVM"
 sidebar_position: 11
 slug: /armsom-kvm
@@ -76,7 +76,7 @@ ArmSoM-KVM은 두 개의 RS-232 및 두 개의 RS-485 직렬 통신 인터페이
 
 |모델|ArmSoM-KVM|
 | :--------: | :----------:|
-|SOC	|Rockchip RK3568 쿼드코어 ARM Cortex-A55 CPU 2GHz |
+|SoC	|Rockchip RK3568 쿼드코어 ARM Cortex-A55 CPU 2GHz |
 |CPU	|Mali-G52 1-Core-2EE OpenGL ES3.2 Vu1kn 1.1 OpenCL 2.0 |
 |RAM	|2G DDR4|
 |플래시|16G eMMC 플래시|

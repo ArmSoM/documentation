@@ -27,7 +27,7 @@ Sige5 を 5 分で理解しましょう。
 
 ## 概要 {#overview}
 
-ArmSoM-Sige5 は、6 TOPS の演算能力 NPU を備え、最大 16GB の大容量メモリをサポートする、第 2 世代 8nm 高性能 AIOT プラットフォーム Rockchip RK3576 を採用しています。 4K ビデオのエンコードとデコードをサポートし、デュアル ギガビット イーサネット ポート、WiFi 6 & BT5、およびさまざまなビデオ出力を含む豊富なインターフェイスを提供します。複数のオペレーティング システムと互換性があり、ARM ベースの PC、エッジ コンピューティング デバイス、パーソナル モバイル インターネット デバイス、およびその他のデジタル マルチメディア アプリケーションに適しています。
+ArmSoM-Sige5 は、6 TOPS の演算能力 NPU を備え、最大 16GB の大容量メモリをサポートする、第 2 世代 8nm 高性能 AIoT プラットフォーム Rockchip RK3576 を採用しています。 4K ビデオのエンコードとデコードをサポートし、デュアル ギガビット イーサネット ポート、Wi-Fi 6 & BT5、およびさまざまなビデオ出力を含む豊富なインターフェイスを提供します。複数のオペレーティング システムと互換性があり、ARM ベースの PC、エッジ コンピューティング デバイス、パーソナル モバイル インターネット デバイス、およびその他のデジタル マルチメディア アプリケーションに適しています。
 
 ![ArmSoM-sige5](/img/sige/sige5.png)
 
@@ -52,7 +52,7 @@ ArmSoM は、堅牢なエコシステムとさまざまな拡張アクセサリ�
 - **VPU/コーデック**:
   - **ハードウェアデコード**: H.264、H.265、VP9、AV1、AVS2 8K@30fps または 4K@120fps まで、および4K@60fps. までの高品質 JPEG デコードをサポート
   - **ハードウェアエンコーディング**: H.264およびH.265、4K@60fps.までのJPEGをサポートします
-- **RAM**: 8/16GB 32 ビット LPDDR4x。 RK3576 は最大 16GB をサポートします。
+- **RAM**: 8/16GB 32 ビット LPDDR4X。 RK3576 は最大 16GB をサポートします。
 - **フラッシュ**: 32/64/128GB eMMC.
 - **WIFI/BT**: オンボード IEEE 802.11a/b/g/n/ac/ax WIFI6 および BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **動作電圧**: 5V ～ 23V (電圧誤差 ±5%) の広い入力電圧範囲。
@@ -124,7 +124,7 @@ Sige5 には同一の Type-C ポートが 2 つありますが、電源入力用
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>ロックチップ RK3576</li></th>
         </tr>
        <tr>
@@ -137,7 +137,7 @@ Sige5 には同一の Type-C ポートが 2 つありますが、電源入力用
          </tr>
          <tr>
              <th>NPU</th>
-             <th><li>6 TOPS@INT8</li><li>INT4、INT8、INT16、FP16、BF16、TF32 ハイブリッド操作をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、Caffe、Tflite、Pytorch、Onnx NNAndroid NN など。 </li></th>
+             <th><li>6 TOPS@INT8</li><li>INT4、INT8、INT16、FP16、BF16、TF32 ハイブリッド操作をサポート</li><li>深層学習フレームワークをサポート: TensorFlow、Caffe、TFLite、PyTorch、ONNX, Android NN など。 </li></th>
          </tr>
          <tr>
             <th>VPU/コーデック</th>
@@ -153,7 +153,7 @@ Sige5 には同一の Type-C ポートが 2 つありますが、電源入力用
         </tr>
         <tr >
             <th>フラッシュ</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>MicroSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット：PCIe2.1 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>microSDカードの拡張をサポート</li><li>M.2 M-KEY ソケット：PCIe2.1 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -235,14 +235,14 @@ Sige5 には同一の Type-C ポートが 2 つありますが、電源入力用
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz および Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz および Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM マリ-G610 MP4  | ARM マリ G52 MC3 GPU | アームマリ‑G52‑2EE | ARM マリ-450 GPU |
 | NPU | 6TOPS@INT8(3 NPUコア)  | 6TOPS@INT8(2 NPUコア) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4x | 4/8/16GB 32ビット LPDDR4x | 2/4GB 32ビット LPDDR4x |  2/4GB 32ビット LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64ビット LPDDR4X | 4/8/16GB 32ビット LPDDR4X | 2/4GB 32ビット LPDDR4X |  2/4GB 32ビット LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TFカード | Molex スロット、仕様バージョン 2.x/3.x/4.x(SDSC/SDHC/SDXC)| はい| はい |   はい|
 | 出力 | 1x HDMI 2.1、8K@60fps をサポート <br/> 1x MIPI DSI 最大 4K@60fps <br/> 1x DP 1.4 〜 8K@30fps | 1x HDMI 2.1、4K@120fps をサポート <br/> 1x MIPI DSI、最大 2K@60fps <br/>  1x DP1.4、最大4K@120fps | 1x MIPI DSI 最大 2K@60fps <br/> 1x HDMI OUT2.0、4K@60fps をサポート |  1x HDMI OUT2.0b、4K@60fps をサポート|
 | デコーダ |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264、H.265、VP9、AV1、AVS2など8K@30fpsor4K@120fpsまで| 4KP60 H.265/H.264/VP9  |  H.265、H.264、AVS2 4K@60fps|
 | エンコーダ | 8K@30fps H.265 / H.264| H.264 および H.265 から 4K@60fps| 1080P60 H.264/H.265 | H.264 および H.265 to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) |   SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き)|
-| PCIE | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
+| PCIe | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  - |
 | イーサネット | 2x 2.5G イーサネット |   2x ギガビット イーサネット| ギガビット イーサネット & 2.5G イーサネット| ギガビット イーサネット & 2.5G イーサネット|
 | USB ホスト | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C 電源ジャック & 1x USB3.0 OTG |  1x USB-C 電源ジャック & 1x USB2.0 OTG|
@@ -316,17 +316,17 @@ V1.3 の回路図と照らし合わせて確認。図中の番号は物理的な
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   電源グランドと信号グランド |
 |2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX レーン 3 の出力 N |
-|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
+|3     | MIPI_DPHY_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
 |5     | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX レーン 2 の出力 N |
 |6     | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX レーン 2 の出力 P |
 |8     | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX クロック入力 N |
-|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX クロック iuput P |
+|9     | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX クロック input P |
 |11    |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX レーン 1 の入力 N |
 |12    | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX レーン 1 の出力 P |
-|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX レーン 0 の iuput N |
-|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX レーン 0 の iuput P |
+|14    | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX レーン 0 の input N |
+|15    | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX レーン 0 の input P |
 |17    | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX クロック入力 N |
-|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX クロック iuput P |
+|18    | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX クロック input P |
 |19    | MIPI_CSI1_RX_XVS        |    |
 |20    | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V、センサーのクロック出力 |
 |21    | MIPI_CSI1_RX_XHS        |    |
@@ -350,17 +350,17 @@ V1.3 の回路図と照らし合わせて確認。図中の番号は物理的な
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   電源グランドと信号グランド |
 |2     | MIPI_DPHY_CSI1_RX_D3N   |     MIPI RX レーン 3 の出力 N |
-|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 iuput P |
+|3     | MIPI_DPHY_CSI1_RX_D3P                  |   MIPI RX Lane3 input P |
 |5          | MIPI_DPHY_CSI1_RX_D2N |   MIPI RX レーン 2 の出力 N |
 |6          | MIPI_DPHY_CSI1_RX_D2P|   MIPI RX レーン 2 の出力 P |
 |8          | MIPI_DPHY_CSI2_RX_CLKN|   MIPI RX クロック入力 N |
-|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX クロック iuput P |
+|9         | MIPI_DPHY_CSI2_RX_CLKP |   MIPI RX クロック input P |
 |11         |  MIPI_DPHY_CSI1_RX_D1N |   MIPI RX レーン 1 の入力 N |
 |12         | MIPI_DPHY_CSI1_RX_D1P |   MIPI RX レーン 1 の出力 P |
-|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX レーン 0 の iuput N |
-|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX レーン 0 の iuput P |
+|14         | MIPI_DPHY_CSI1_RX_D0N|    MIPI RX レーン 0 の input N |
+|15         | MIPI_DPHY_CSI1_RX_D0P |    MIPI RX レーン 0 の input P |
 |17         | MIPI_DPHY_CSI1_RX_CLKN|   MIPI RX クロック入力 N |
-|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX クロック iuput P |
+|18         | MIPI_DPHY_CSI1_RX_CLKP|  MIPI RX クロック input P |
 |19         | MIPI_CSI1_RX_XVS        |    |
 |20         | MIPI_DPHY_CSI2_CAM_CLKOUT_CON |    1.8V、センサーのクロック出力 |
 |21         | MIPI_CSI1_RX_XHS        |    |
@@ -609,14 +609,14 @@ Sige ユーザー マニュアルは、ユーザーが Sige 製品の基本的�
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -806,9 +806,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
+ArmSoM-Sige シリーズ製品にはオンボード Wi-Fi モジュールが付属しているため、外部ネットワーク デバイスは必要ありません。彼らは、 [標準4世代アンテナ](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**サーバーイメージのコマンドライン経由でWIFIに接続する**
+**サーバーイメージのコマンドライン経由でWi-Fiに接続する**
 
 1. まず、次のいずれかの方法を使用して、Linux システムにログインします。
    - ArmSoM-SigeX がネットワーク ケーブルに接続されている場合、SSH 経由でリモート ログインできます。
@@ -865,7 +865,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**サーバーイメージ上のGUI経由でWIFIに接続する**
+**サーバーイメージ上のGUI経由でWi-Fiに接続する**
 
 1. 次のいずれかの方法を使用して、Linux システムにログインします。
    - 開発ボードがネットワーク ケーブルに接続されている場合は、SSH 経由でリモート ログインできます。
@@ -884,7 +884,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 接続するWIFIホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された WIFI 名の横にアスタリスク「*」が表示されます。
+4. 接続するWi-Fiホットスポットを選択し、パスワードを入力します。接続が成功すると、接続された Wi-Fi 名の横にアスタリスク「*」が表示されます。
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -917,8 +917,8 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
 
 **デスクトップイメージのテスト方法**
 
-1. デスクトップのネットワーク構成アイコンをクリックします (WIFI のテスト中はネットワーク ケーブルを接続しないように注意してください)。
-2. WIFI に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
+1. デスクトップのネットワーク構成アイコンをクリックします (Wi-Fi のテスト中はネットワーク ケーブルを接続しないように注意してください)。
+2. Wi-Fi に接続した後、ブラウザを開いてインターネットにアクセスできるかどうかを確認します。
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -951,7 +951,7 @@ ArmSoM-Sige シリーズ製品にはオンボード WIFI モジュールが付�
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFIホットスポット</h2>
+            <h2>Wi-Fiホットスポット</h2>
         </div>
     </div>
 </a>
@@ -1171,7 +1171,7 @@ echo 0 | sudo tee pwm1
 
 Sige 製品は、市場のほとんどのセンサーと互換性のある 40-PIN GPIO ヘッダーを提供します。   
 
-##### 配線 - armbian の説明書 {#sige-manual-wiring-armbian-instructions}
+##### 配線 - Armbian の説明書 {#sige-manual-wiring-armbian-instructions}
 
 からwiringOPコードをダウンロードします [配線アームビアン](https://github.com/ArmSoM/wiring-armbian).
 
@@ -1728,7 +1728,7 @@ ArmSoM～Sige5は少なくとも2034の7月まで生産されます。
 
 ### バージョンの変更 {#version-change}
 
-- 9 月 25、2024 から、ArmSoM ～ Sige5 の注文には、更新された WiFi モジュール (RTL8852BS を置き換える SYN43752) を搭載したバージョン 1.2 が付属して出荷されます。
+- 9 月 25、2024 から、ArmSoM ～ Sige5 の注文には、更新された Wi-Fi モジュール (RTL8852BS を置き換える SYN43752) を搭載したバージョン 1.2 が付属して出荷されます。
 
 ## サンプルを購入する {#purchase-samples}
 

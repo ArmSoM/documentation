@@ -175,7 +175,7 @@ The filesystem on rk3576_rootfs.img is now 1556652 (4k) blocks long.
 ## 1.3 Развернуть прошивку {#13-deploy-firmware}
 
 **После получения прошивки необходимо протестировать ее и развернуть прошивку для перезаписи образа корневой файловой системы на макетную плату для тестирования.** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

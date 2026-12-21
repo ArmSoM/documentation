@@ -142,7 +142,7 @@ armsom@armsom:~$ dmesg | grep ov13850
 
 - Entsprechender Knoten: imx415 ---&gt; <font color="red" size="3">csi2_dphy0</font> ---> mipi2_csi2 ---> rkcif_mipi_lvds2--->rkcif_mipi_lvds2_sditf --->rkisp0_vir2
 
-- Linkbeziehung: Sensor ---&gt; CSI2 Dphy ----&gt;Mipi CSI Host ---&gt;Vicap
+- Linkbeziehung: Sensor ---&gt; CSI2 Dphy ----&gt;MIPI CSI Host ---&gt;Vicap
 
 - Solid-Link-Analyse: Kamerasensor ---&gt; dphy ---&gt; mipi_csi2 Modul analysiert das Mipi-Protokoll ---&gt; vicap <font color="red" size="3">(RKCIF-Knoten repräsentiert Vicap)</font>
 
@@ -406,7 +406,7 @@ gst-launch-1.0 v4l2src device=/dev/video31 ! \
 
 ## 11.7 Entwicklung von Kameraanwendungen {#117-camera-application-development}
 
-Kunden können kamerabezogene Anwendungen entsprechend ihren Anforderungen entwickeln. Nachfolgend finden Sie ein Beispiel einer mit QT entwickelten Dual-Kamera-Anwendung:
+Kunden können kamerabezogene Anwendungen entsprechend ihren Anforderungen entwickeln. Nachfolgend finden Sie ein Beispiel einer mit Qt entwickelten Dual-Kamera-Anwendung:
 
 ![rockchip-camera-two](/img/general-tutorial/interface-usage/camera-two.png)
 

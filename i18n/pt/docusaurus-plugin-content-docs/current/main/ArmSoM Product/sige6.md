@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM Sige6 | Documentação do computador de placa única Allwinner A733"
 description: "ArmSoM-Sige6 é alimentado pelo processador octa-core Allwinner A733, apresentando uma arquitetura de alto desempenho com Arm Cortex-A76 dual-core e Arm Cortex-A55 hexa-core. Construído em um processo 12nm com uma frequência de pico de 2.0GHz, ele integra um NPU 3 TOPS e uma GPU Imagination BXM-4-64 MC1, fornecendo poderosos recursos de IA e processamento multimídia."
-keywords: [armsom, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
+keywords: [ArmSoM, armsom-sige6, maker kit, allwinner, A733 Product Introduction]
 sidebar_label: "Sige6"
 sidebar_position: 2
 slug: /armsom-sige6
@@ -112,7 +112,7 @@ Sige6 Especificações de hardware
 </tr>
 <tr >
 <th>Flash</th>
-<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (opcional)<li>Suporta expansão de cartão MicroSD</li><li>M.2 Soquete M-KEY: PCIe 3.0 NVMe SSD</li></th>
+<th><li>32GB/64GB/128GB eMMC</li>SPI Flash: 64Mb, 128Mb, 256Mb (opcional)<li>Suporta expansão de cartão microSD</li><li>M.2 Soquete M-KEY: PCIe 3.0 NVMe SSD</li></th>
 </tr>
 <tr>
 <th>PCIe</th> 
@@ -506,7 +506,7 @@ armsom@armsom:~$ ./build.sh pack
 ```
 Caminho de geração de firmware: ~/T527_AIOT_V1.4.8/out/a733_linux_armsom_sige6_uart0.img
 #### Como compilar uma partição específica por conta própria {#how-to-compile-a-specific-partition-on-its-own}
-1.Compile U-boot
+1.Compile U-Boot
 ```bash
 armsom@armsom:~$ ./build.sh bootloader
 ```
@@ -672,7 +672,7 @@ Conecte a alimentação na porta identificada como "PWR IN" e certifique-se de u
 | PhoenixUSBpro | janelas |  Ferramenta de atualização de produção em massa, suporta programação USB um para oito |
 
 #### 2.2 Método de gravação {#22-burning-method}
-Existem duas maneiras de fazer flash: usando um cabo USB para fazer flash em eMMC ou usando um leitor de cartão para fazer flash em MicroSD. Você pode escolher qualquer um deles.
+Existem duas maneiras de fazer flash: usando um cabo USB para fazer flash em eMMC ou usando um leitor de cartão para fazer flash em microSD. Você pode escolher qualquer um deles.
 <span id="flash-emmc" className="armsom-section-anchor" />
 
 #### 2.2.1 Gravar a imagem na eMMC via USB {#221-burning-to-emmc-via-usb-cable}
@@ -815,16 +815,16 @@ rtt min/avg/max/mdev = 153.526/160.843/170.917/6.311 ms
 
 #### 3.3 WIFI {#33-wifi}
 
-Todos os produtos da série ArmSoM-Sige são módulos WIFI integrados, não requerem portas de rede externas e usam[antenas padrão da 4ª geração](https://www.armsom.org/product-page/sige7-metal-shell)
+Todos os produtos da série ArmSoM-Sige são módulos Wi-Fi integrados, não requerem portas de rede externas e usam[antenas padrão da 4ª geração](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**O espelho da versão do servidor se conecta ao WiFi via comando**
+**O espelho da versão do servidor se conecta ao Wi-Fi via comando**
 
 1. Primeiro, faça login no sistema Linux. Existem três maneiras de fazer isso
  - Se ArmSoM-SigeX estiver conectado a um cabo de rede, você poderá fazer login remotamente no sistema Linux via SSH
  - Se ArmSoM-SigeX estiver conectado à porta serial de depuração, você poderá fazer login no sistema Linux usando a porta do terminal serial
  - Se você conectar ArmSoM-SigeX a um monitor HDMI, poderá fazer login em Linux através do terminal de exibição HDMI Sistema
 
-2. Use o comando nmcli dev wifi para verificar pontos de acesso WIFI próximos
+2. Use o comando nmcli dev Wi-Fi para verificar pontos de acesso Wi-Fi próximos
 
 ```bash
 # 1. Open the WIFI
@@ -840,17 +840,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. Use o comando nmcli para conectar-se ao WIFI verificado
+3. Use o comando nmcli para conectar-se ao Wi-Fi verificado
 
-- wifi_name Altere o nome do ponto de acesso WiFi ao qual deseja se conectar
-- wifi_passwd Altere a senha do ponto de acesso WiFi ao qual deseja se conectar
+- wifi_name Altere o nome do ponto de acesso Wi-Fi ao qual deseja se conectar
+- wifi_passwd Altere a senha do ponto de acesso Wi-Fi ao qual deseja se conectar
 
 ```bash
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with '6f6c5ce0-7fd3-4ff7-a72f-94a2424600f3'.
 ```
 
-4. Você pode visualizar o endereço IP WiFi usando o comando ip addr show wlan0
+4. Você pode visualizar o endereço IP Wi-Fi usando o comando ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -864,7 +864,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. O comando ping pode testar a conectividade da rede WiFi, e você pode interromper o comando ping pressionando o atalho Ctrl+C
+5. O comando ping pode testar a conectividade da rede Wi-Fi, e você pode interromper o comando ping pressionando o atalho Ctrl+C
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
 PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of data.
@@ -878,14 +878,14 @@ PING www.wshifen.com (103.235.46.102) from 192.168.1.239 wlan0: 56(84) bytes of 
 rtt min/avg/max/mdev = 166.592/175.017/189.455/9.216 ms
 ```
 
-6.Depois de usar o WiFi, se quiser se desconectar, você pode executar o seguinte comando, onde wifi_name é o nome do WiFi ao qual você se conectou
+6.Depois de usar o Wi-Fi, se quiser se desconectar, você pode executar o seguinte comando, onde wifi_name é o nome do Wi-Fi ao qual você se conectou
 ```bash
 armsom@armsom:~$ nmcli con down "wifi_name"
 Connection 'wifi_name' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 ```
 
 
-**O espelho da versão do servidor se conecta ao WiFi graficamente**
+**O espelho da versão do servidor se conecta ao Wi-Fi graficamente**
 
 1. Existem três maneiras de fazer login no sistema Linux
 - Se a placa de desenvolvimento estiver conectada a um cabo de rede, você poderá fazer login remotamente no sistema Linux via SSH
@@ -910,14 +910,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">conexão wifi-nmcli</div>
 
 
-4. Selecione o ponto de acesso WiFi ao qual deseja se conectar e digite a senha. Após uma conexão WIFI bem-sucedida, um "*" aparecerá antes do nome do WIFI conectado.
+4. Selecione o ponto de acesso Wi-Fi ao qual deseja se conectar e digite a senha. Após uma conexão Wi-Fi bem-sucedida, um "*" aparecerá antes do nome do Wi-Fi conectado.
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-sucesso</div>
 
 
-5. Você pode visualizar o endereço IP WiFi usando o comando ip addr show wlan0
+5. Você pode visualizar o endereço IP Wi-Fi usando o comando ip addr show wlan0
 
 ```bash
 armsom@armsom:~$ ip addr show wlan0
@@ -931,7 +931,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. O comando ping pode testar a conectividade da rede WiFi, e você pode interromper o comando ping pressionando o atalho Ctrl+C
+6. O comando ping pode testar a conectividade da rede Wi-Fi, e você pode interromper o comando ping pressionando o atalho Ctrl+C
 
 ```bash
 armsom@armsom:~$ ping -I wlan0 www.baidu.com
@@ -948,8 +948,8 @@ rtt min/avg/max/mdev = 164.471/182.364/194.691/12.950 ms
 
 **Métodos de teste para imagens de desktop**
 
-1. Clique no ícone de configuração de rede [Selecione Rede] no canto superior direito da área de trabalho. Ao testar o WIFI, não conecte a um cabo de rede.
-2. Depois de se conectar ao WiFi, você pode abrir um navegador para verificar se consegue acessar a internet
+1. Clique no ícone de configuração de rede [Selecione Rede] no canto superior direito da área de trabalho. Ao testar o Wi-Fi, não conecte a um cabo de rede.
+2. Depois de se conectar ao Wi-Fi, você pode abrir um navegador para verificar se consegue acessar a internet
 
 ![wifi-desktop-sig6](/img/general-tutorial/wifi-desktop-sig6.jpg)
 

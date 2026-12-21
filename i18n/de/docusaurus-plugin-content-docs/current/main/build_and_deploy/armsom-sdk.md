@@ -13,7 +13,7 @@ ArmSom-SDK ist eine angepasste Version, die auf dem allgemeinen Linux SDK-Projek
 # 2. Einrichtung der SDK-Entwicklungsumgebung {#2-sdk-development-environment-setup}
 Die Beschreibung der Entwicklungsumgebung lautet wie folgt:
 ArmSom-SDK wurde auf Basis des Ubuntu-Systems entwickelt und getestet. Während des Entwicklungsprozesses wird hauptsächlich Ubuntu 22.04 verwendet. Es wird empfohlen, dass Benutzer Ubuntu 20.04 oder Ubuntu 22.04 verwenden.
-Das PC-System ist standardmäßig auf Windows 11 eingestellt, und wenn Sie die Flash-Tools von RockChip verwenden, ist das Windows-System erforderlich.
+Das PC-System ist standardmäßig auf Windows 11 eingestellt, und wenn Sie die Flash-Tools von Rockchip verwenden, ist das Windows-System erforderlich.
 Empfohlene Hardwarekonfiguration: 64-Bit-System, Festplattenspeicher größer als 80GB. Wenn Sie mehrere Builds durchführen, ist mehr Festplattenspeicher erforderlich.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">2.1 SDK-abhängige Softwarepakete installieren</a><a href="#doc-section-2">2.2 Repo installieren</a><a href="#doc-section-3">2.3 Git-Konfiguration</a><a href="#doc-section-4">2.4 Wechseln Sie zu Python 3</a><a href="#doc-section-5">4.1 Gesamtes SDK mit Repo aktualisieren</a><a href="#doc-section-6">4.2 Aktualisieren Sie einzelne Quellcode-Repositorys mit Git</a></nav>
@@ -194,7 +194,7 @@ Das Linux-Kernel-Konfigurationssystem besteht aus drei Teilen:
 
 - Konfigurationsdateien: Stellen Sie Benutzern Konfigurationsoptionen zur Verfügung. Beispielsweise definieren die Kconfig-Dateien Konfigurationselemente. Während der Kompilierung wird die Datei arch/arm64/configs/armsom_linux_rk3588_defconfig verwendet, um diesen Konfigurationselementen Werte zuzuweisen.
 
-- Konfigurationstools: Enthalten den Konfigurationsbefehlsinterpreter und die Konfigurationsbenutzeroberfläche (Linux bietet Benutzerkonfigurationsschnittstellen basierend auf der Zeichenschnittstelle, der grafischen Ncurses-Schnittstelle und der grafischen Xwindows-Schnittstelle, entsprechend make config, make menuconfig bzw. make xconfig).
+- Konfigurationstools: Enthalten den Konfigurationsbefehlsinterpreter und die Konfigurationsbenutzeroberfläche (Linux bietet Benutzerkonfigurationsschnittstellen basierend auf der Zeichenschnittstelle, der grafischen Ncurses-Schnittstelle und der grafischen X Window System-Schnittstelle, entsprechend make config, make menuconfig bzw. make xconfig).
 
 Um die Konfigurationsdatei anzupassen, können Sie die Definition von RK_KERNEL_DEFCONFIG in der entsprechenden Datei unter device/rockchip/rk3588/ auf der Platine ändern.
 ```

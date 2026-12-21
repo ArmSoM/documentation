@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "Primeiros passos com a série AIM"
 sidebar_position: 18
 slug: /aim-family-started
@@ -195,7 +195,7 @@ Este método é adequado para gravar o sistema em um cartão SD e está disponí
 
 1. Baixe balenaEtcher do [Site oficial da Balena](https://etcher.balena.io/)e selecione o sistema host apropriado. A versão Linux está no formato AppImage.
 
-2. Insira o cartão MicroSD no leitor de cartão MicroSD.
+2. Insira o cartão microSD no leitor de cartão microSD.
 
 3. Abra a janela do Etcher, primeiro selecione “Flash do arquivo”, encontre o local onde você baixou a imagem e clique duas vezes para selecioná-la.
 
@@ -204,7 +204,7 @@ Este método é adequado para gravar o sistema em um cartão SD e está disponí
 <div className="armsom-image-caption">balenaEtcher-flash-do-arquivo</div>
 
 
-4. Em seguida, clique em “Selecionar destino” e escolha o cartão MicroSD que deseja gravar.
+4. Em seguida, clique em “Selecionar destino” e escolha o cartão microSD que deseja gravar.
 5. Clique em “Flash” e aguarde a conclusão do processo de gravação. Isso levará algum tempo.
 6. Assim que a gravação for bem-sucedida, ela será exibida conforme mostrado abaixo:
 
@@ -245,7 +245,7 @@ Descompacte o pacote de software DriverAssistant e clique duas vezes em DriverIn
 
 Clique em “Instalar Driver” para iniciar a instalação do driver. Se você não tiver certeza se uma versão anterior do driver foi instalada, primeiro clique em “Desinstalar driver” para remover a versão antiga e, em seguida, clique em “Instalar driver”.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Instalação do Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">assistente de driver de instalação</div>
 
@@ -258,7 +258,7 @@ Depois de descompactar o pacote, você poderá usá-lo sem instalação. Clique 
 
 O software possui principalmente três seções: Baixar imagem (gravar imagem por endereço), Atualização de firmware e Funções avançadas.
 
-##### 2.1.4. Gravando imagem no modo MASKROM/Loader {#214-burning-image-in-maskromloader-mode}
+##### 2.1.4. Gravando imagem no modo Maskrom/Loader {#214-burning-image-in-maskromloader-mode}
 
 Este modo é adequado para produtos que ainda não foram queimados com um sistema ou onde o sistema queimado está danificado e não pode funcionar **(adequado para todas as situações).**
 
@@ -274,7 +274,7 @@ Abra a ferramenta de gravação RKDevTool e configure o produto para o modo de g
 6. If unsuccessful, repeat steps 2-5.
 ```
 
-**Entrando no modo MASKROM**
+**Entrando no modo Maskrom**
 ```
 1. Prepare a Type-C cable for burning the image.
 2. Disconnect all cables that might power the product, such as the power cable, USB cable, etc.
@@ -297,9 +297,9 @@ Comece a gravar o sistema:
 
 
 1. Selecione a opção “Baixar imagem”.
-2. Confirme se a placa entrou no modo MASKROM/Loader.
+2. Confirme se a placa entrou no modo Maskrom/Loader.
 3. Clique nas células em branco para selecionar os arquivos MiniLoaderAll e Image a serem usados. Os arquivos MiniLoaderAll e Image correspondentes são armazenados no Baidu Cloud.
-4. Na opção “Armazenamento”, selecione a mídia alvo “EMMC
+4. Na opção “Armazenamento”, selecione a mídia alvo “eMMC
 
 ### 3. Gravando Sistema Debian {#3-burning-debian-system}
 
@@ -355,7 +355,7 @@ Usaremos o RKDevTool para gravar a imagem e colocar o produto em modo de gravaç
 <div className="armsom-image-caption">ferramenta de flash de recuperação</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Ferramenta de gravação Maskrom](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">ferramenta de flash de máscara</div>
 

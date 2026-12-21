@@ -1,5 +1,5 @@
 --- 
-keywords: [armsom, armsom-aim, som, maker kit, Rockchip]
+keywords: [ArmSoM, armsom-aim, som, maker kit, Rockchip]
 sidebar_label: "AIM 시리즈 시작하기"
 sidebar_position: 18
 slug: /aim-family-started
@@ -195,7 +195,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 
 1. 다음에서 balenaEtcher를 다운로드하세요. [발레나 공식 홈페이지](https://etcher.balena.io/)을 클릭하고 적절한 호스트 시스템을 선택합니다. Linux 버전은 AppImage 형식입니다.
 
-2. MicroSD 카드를 MicroSD 카드 리더기에 삽입하세요.
+2. microSD 카드를 microSD 카드 리더기에 삽입하세요.
 
 3. Etcher 창을 열고 먼저 "파일에서 플래시"를 선택한 다음 이미지를 다운로드한 위치를 찾아 두 번 클릭하여 선택합니다.
 
@@ -204,7 +204,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 io-mode=4 ! videoconvert ! video/x-raw
 <div className="armsom-image-caption">balenaEtcher-플래시-파일</div>
 
 
-4. 그런 다음 "대상 선택"을 클릭하고 구우려는 MicroSD 카드를 선택하십시오.
+4. 그런 다음 "대상 선택"을 클릭하고 구우려는 microSD 카드를 선택하십시오.
 5. "플래시"를 클릭하고 굽기 과정이 완료될 때까지 기다립니다. 시간이 좀 걸립니다.
 6. 굽기에 성공하면 아래 그림과 같이 표시됩니다.
 
@@ -245,7 +245,7 @@ DriverAssistant 소프트웨어 패키지의 압축을 풀고 DriverInstall.exe�
 
 드라이버 설치를 시작하려면 "드라이버 설치"를 클릭하세요. 이전 버전의 드라이버가 설치되었는지 확실하지 않은 경우 먼저 "드라이버 제거"를 클릭하여 이전 버전을 제거한 다음 "드라이버 설치"를 클릭하십시오.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant 설치](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">설치 드라이버 보조자</div>
 
@@ -299,7 +299,7 @@ RKDevTool 굽기 도구를 열고 제품을 굽기 모드로 설정합니다.
 1. "이미지 다운로드" 옵션을 선택하세요.
 2. 보드가 MASKROM/로더 모드로 전환되었는지 확인합니다.
 3. 사용할 MiniLoaderAll 및 이미지 파일을 선택하려면 빈 셀을 클릭하세요. 해당 MiniLoaderAll 및 이미지 파일은 Baidu Cloud에 저장됩니다.
-4. "저장소" 옵션에서 대상 매체 "EMMC를 선택합니다.
+4. "저장소" 옵션에서 대상 매체 "eMMC를 선택합니다.
 
 ### 3. 버닝 Debian 시스템 {#3-burning-debian-system}
 
@@ -355,7 +355,7 @@ RKDevTool을 사용하여 이미지를 굽고 제품을 굽기 모드로 전환�
 <div className="armsom-image-caption">복구 플래시 도구</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 플래싱 도구](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">마스크룸 플래시 도구</div>
 

@@ -7,7 +7,7 @@ sidebar_position: 4
 ---
 
 # 1. Déploiement de la demande {#1-deploy-application}
-Nous avons souvent le besoin de créer une application et de la faire démarrer automatiquement au démarrage. Pour ce faire, il est possible de mettre en place un service Systemd. Ci-dessous, je vais utiliser la création d'un simple hello.service comme exemple pour vous guider dans la configuration de votre propre service Systemd sur une carte ArmSoM.
+Nous avons souvent le besoin de créer une application et de la faire démarrer automatiquement au démarrage. Pour ce faire, il est possible de mettre en place un service Systemd. Ci-dessous, je vais utiliser la création d'un simple hello-armsom.service comme exemple pour vous guider dans la configuration de votre propre service Systemd sur une carte ArmSoM.
 
 <nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#doc-section-1">Les scripts d'écriture 1.1</a><a href="#doc-section-2">1.2 créer un profil</a><a href="#doc-section-3">1.3 active hello-armsom.service</a><a href="#doc-section-4">2.1 La structure de composition du paquet de déb</a><a href="#doc-section-5">2.2 Construisez le paquet de déb</a><a href="#doc-section-6">2.3 Modifier le paquet deb</a></nav>
 
@@ -24,7 +24,7 @@ do
     sleep 1
 done
 ```
-La fonction implémentée par ce script est d'imprimer la chaîne "Hello, ArmSoM!" trois fois par seconde dans le fichier /tmp/wello.log.
+Le script ajoute `hello,armsom!` à `/tmp/hello.log` une fois par seconde, trois fois au total.
 
 Ajouter les permissions d'exécution au script :
 ```
@@ -34,7 +34,7 @@ chmod +x hello.sh
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 1.2 créer un profil {#12-create-profile}
-Créez un fichier de configuration de service hello armom. dans le répertoire /etc/systemd/system/directory:
+Créez le fichier de service `/etc/systemd/system/hello-armsom.service`.
 ```
 [Unit]
 Description=Hello Armsom Service
@@ -50,17 +50,17 @@ StandardOutput=journal
 [Install]
 WantedBy=multi-user.target
 ```
-Le champ ExecutStart définit le script de démarrage automatique pour le service hello armom. as/opt/hello.sh. Lorsque nous enclencheons la fonction de démarrage de service hello., /opt/hello.sh sera exécuté après le démarrage
+`ExecStart` indique à systemd d’exécuter `/opt/hello.sh` au démarrage de `hello-armsom.service`.
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 1.3 active hello-armsom.service {#13-enable-hello-armsomservice}
-Saisissez la commande 'sudo systemctl list unit files - type=service | grep hello' pour vérifier si hello.service a été ajouté à la liste de services
+Utilisez la commande suivante pour vérifier que systemd répertorie `hello-armsom.service`.
 ```
 armsom@armsom:~$ sudo systemctl list-unit-files --type=service | grep hello
 hello-armsom.service                         disabled        enabled
 ```
-Vous pouvez voir que le service Hello. est dans un état handicapé. S'il n'y a pas d'affichage après avoir entré la commande ci-dessus, le service que vous avez créé a un problème et doit être soigneusement étudié. Rechargez systemd et activez les services :
+Dans cet exemple, `hello-armsom.service` est à l’état `disabled`. Si le service est absent, vérifiez le nom et le chemin du fichier.
 ```
 # Reload systemd configuration
 sudo systemctl daemon-reload
@@ -104,7 +104,7 @@ Deb package est un paquet d'installation dans le système Linux. Parfois, les lo
 Les paquets de Deb sont généralement divisés en deux parties:
 
 1. Le contenu d'installation est similaire au répertoire racine de Linux, ce qui indique que le logiciel doit être installé dans le répertoire de fichiers du système Linux.
-2. Informations de contrôle (placées dans le répertoire DEBIAN), il y a généralement plusieurs fichiers dans le répertoire DEBIAN comme suit.
+2. Informations de contrôle (placées dans le répertoire Debian), il y a généralement plusieurs fichiers dans le répertoire Debian comme suit.
 - Changelog: Le fichier enregistre des informations telles que l'auteur, la version et la date de dernière mise à jour du paquet deb;
 - Contrôle : les dossiers enregistrent des informations telles que le nom du paquet, le numéro de version, l'architecture, le responsable et la description;
 - Droit d'auteur : le dossier enregistre certaines informations sur le droit d'auteur;
@@ -136,7 +136,7 @@ armsom-service/
 
 6 directories, 5 files
 ```
-DEBIAN/contrôle:
+Debian/contrôle:
 ```
 Package: armsom-service
 Version: 1.0.0-1

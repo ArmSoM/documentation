@@ -128,7 +128,7 @@ Sige7에는 동일한 Type-C 포트가 2개 있지만, Type-C(PD 전용) 포트�
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>록칩 RK3588</li></th>
         </tr>
         <tr>
@@ -141,7 +141,7 @@ Sige7에는 동일한 Type-C 포트가 2개 있지만, Type-C(PD 전용) 포트�
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 NPU 코어)</li><li>INT4/INT8/INT16 혼합 컴퓨팅 지원</li><li>TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN 등과 같은 프레임워크 지원</li></th>
+            <th><li>6 TOPS@INT8(3 NPU 코어)</li><li>INT4/INT8/INT16 혼합 컴퓨팅 지원</li><li>TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN 등과 같은 프레임워크 지원</li></th>
         </tr>
          <tr>
             <th>VPU/코덱</th>
@@ -157,7 +157,7 @@ Sige7에는 동일한 Type-C 포트가 2개 있지만, Type-C(PD 전용) 포트�
         </tr>
         <tr >
             <th>플래시</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>MicroSD 카드 확장 지원</li><li>M.2 M-KEY 소켓: PCIe3.0 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>microSD 카드 확장 지원</li><li>M.2 M-KEY 소켓: PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -226,14 +226,14 @@ Sige7에는 동일한 Type-C 포트가 2개 있지만, Type-C(PD 전용) 포트�
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz 및 Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz 및 Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM 말리-G610 MP4  | ARM 말리 G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM 말리-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU 코어)  | 6TOPS@INT8(2 NPU 코어) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64비트 LPDDR4x | 4/8/16GB 32비트 LPDDR4x | 2/4GB 32비트 LPDDR4x |  2/4GB 32비트 LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64비트 LPDDR4X | 4/8/16GB 32비트 LPDDR4X | 2/4GB 32비트 LPDDR4X |  2/4GB 32비트 LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF 카드 | Molex 슬롯, 사양 버전 2.x/3.x/4.x(SDSC/SDHC/SDXC)| 예| 예 |   예|
 | 출력 | 1x HDMI 2.1, 8K@60fps 지원 <br/> 1x MIPI DSI 최대 4K@60fps <br/> 1x DP 1.4 최대 8K@30fps | 1x HDMI 2.1, 4K@120fps 지원 <br/> 1x MIPI DSI, 최대 2K@60fps <br/>  1x DP1.4, 최대 4K@120fps | 1x MIPI DSI 최대 2K@60fps <br/> 1x HDMI OUT2.0, 4K@60fps 지원 |  1x HDMI OUT2.0b, 4K@60fps 지원|
 | 디코더 |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 및 AVS2 등 최대 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | 인코더 | 8K@30fps H.265 / H.264| H.264 및 H.265 ~ 4K@60fps| 1080P60 H.264/H.265 | H.264 및 H.265 위로 to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO | SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO |   SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO | SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO|
-| PCIE | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  - |
+| PCIe | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  - |
 | 이더넷 | 2x 2.5G 이더넷 |   2x 기가비트 이더넷| 기가비트 이더넷 및 2.5G 이더넷| 기가비트 이더넷 및 2.5G 이더넷|
 | USB 호스트 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C 전원 잭 및 1x USB3.0 OTG |  1x USB-C 전원 잭 및 1x USB2.0 OTG|
@@ -335,18 +335,18 @@ Sige7에는 동일한 Type-C 포트가 2개 있지만, Type-C(PD 전용) 포트�
 |핀 |   MIPI-CSI |   설명   |
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16 |  GND  |   전원 접지 및 신호 접지 |
-|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
-|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX 클럭 iuput N |
-|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX 시계 iuput P |
-|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX 클럭 iuput N |
-|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX 시계 iuput P |
+|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
+|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX 클럭 input N |
+|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX 시계 input P |
+|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX 클럭 input N |
+|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX 시계 input P |
 |19    | MIPI_VSYNC        |    |
 |20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, 센서의 시계 출력 / GPIO |
 |21    | MIPI_HSYNC        |    |
@@ -614,11 +614,11 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 :::tip
  버전 변경 내역
 V1.1 
-* VOL_IC: U27/U7/U6301변경 부품 핀;
-* USB：TypeC1에서 U15를 TypeC0으로 변경합니다. USB3의 CN31. 0 USB2로 변경하세요. 0;
-* 40PIN：추가 UART 보호; J 2&CN2&CN32를 WF0으로 변경합니다. 8;
-* CAM：DEL R6352, CSI _1 I2C3 변경 t o I2C4;
-* WIFI 모듈: AP6275S가 AP6275P로 변경됩니다.
+* VOL_IC: U27/U7/U6301 변경 부품 핀;
+* USB: U15 (TypeC1 → TypeC0), CN31 (USB 3.0 → USB 2.0)
+* 40PIN: UART 보호 추가. J2, CN2, CN32 → WF0.8
+* CAM：DEL R6352, CSI_1 I2C3 변경 to I2C4;
+* Wi-Fi 모듈: AP6275S가 AP6275P로 변경됩니다.
 
 :::
 
@@ -644,14 +644,14 @@ Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmS
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -839,9 +839,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그들은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
+ArmSoM-Sige 시리즈 제품에는 Wi-Fi 모듈이 내장되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그들은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**서버 이미지의 명령줄을 통해 WIFI에 연결**
+**서버 이미지의 명령줄을 통해 Wi-Fi에 연결**
 
 1. 먼저 다음 방법 중 하나를 사용하여 Linux 시스템에 로그인하세요.
    - ArmSoM-SigeX가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -898,7 +898,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**서버 이미지의 GUI를 통해 WIFI에 연결**
+**서버 이미지의 GUI를 통해 Wi-Fi에 연결**
 
 1. 다음 방법 중 하나를 사용하여 Linux 시스템에 로그인하세요.
    - 개발 보드가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -917,7 +917,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 연결하려는 WIFI 핫스팟을 선택하고 비밀번호를 입력하세요. 성공적으로 연결되면 연결된 WIFI 이름 옆에 별표 "*"가 나타납니다.
+4. 연결하려는 Wi-Fi 핫스팟을 선택하고 비밀번호를 입력하세요. 성공적으로 연결되면 연결된 Wi-Fi 이름 옆에 별표 "*"가 나타납니다.
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -950,8 +950,8 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
 **데스크톱 이미지 테스트 방법**
 
-1. 바탕화면의 네트워크 구성 아이콘을 클릭하세요. (WIFI 테스트 중에는 네트워크 케이블을 연결하지 마세요.)
-2. WIFI에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인하세요.
+1. 바탕화면의 네트워크 구성 아이콘을 클릭하세요. (Wi-Fi 테스트 중에는 네트워크 케이블을 연결하지 마세요.)
+2. Wi-Fi에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인하세요.
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -1761,9 +1761,9 @@ OEM&ODM, 연락주세요: sales@armsom.org
 - [팔](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR은 임베디드 Arm SoC 기반 시스템의 임베디드 Linux/BSD 생태계 요구 사항을 충족하도록 맞춤화되었습니다.
 - [cnx-소프트웨어](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 – 듀얼 2.5GbE, M.2 NVMe 스토리지, HDMI 2.1 등을 갖춘 얇은 Rockchip RK3588 SBC
 - [노트북 수표](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7, 8K 비디오 출력을 갖춘 새로운 Pico-ITX 크기의 싱글 보드 컴퓨터로 데뷔
-- [약탈하는](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 라우터 보드를 $165에 구매 가능(RK3588 프로세서, 듀얼 2.5 Gb 이더넷, WiFi 6 및 BT 5.2)
+- [약탈하는](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 라우터 보드를 $165에 구매 가능(RK3588 프로세서, 듀얼 2.5 Gb 이더넷, Wi-Fi 6 및 BT 5.2)
 - [그포스](https://itsfoss.com/arosom-sige7-review/): 이 SBC는 Raspberry Pi 5를 부끄럽게 만듭니다.
-- [전자 연구실](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSom Sige7 리뷰- 듀얼 2.5GbE 이더넷, NVMe 스토리지 및 트리플 디스플레이 출력을 갖춘 A Rockchip RK3588 SBC
+- [전자 연구실](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSoM Sige7 리뷰- 듀얼 2.5GbE 이더넷, NVMe 스토리지 및 트리플 디스플레이 출력을 갖춘 A Rockchip RK3588 SBC
 - [매거진메하트로니카](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): 암솜 Sige7 recenzija
 - [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): 암솜 Sige7
 - [기술적으로 확실하지 않음](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 대 Raspberry Pi 5: 궁극적인 싱글 보드 전투 – 누가 최고를 통치합니까?

@@ -1,7 +1,7 @@
 ---
 title: "ArmSoM AIM5 | RK3576 Compute Module Documentation"
-description: ArmSoM-AIM5 adopts Rockchip RK3576 second-generation 8nm high-performance AIOT platform processor
-keywords: [armsom, armsom-aim5, RK3576  Development Boards, RK3576 Core borad, rockchip]
+description: ArmSoM-AIM5 adopts Rockchip RK3576 second-generation 8nm high-performance AIoT platform processor
+keywords: [ArmSoM, armsom-aim5, RK3576  Development Boards, RK3576 Core board, Rockchip]
 sidebar_label: "AIM5"
 sidebar_position: 3
 slug: /armsom-aim5
@@ -34,7 +34,7 @@ It is applicable to ARM PC, edge computing, personal mobile Internet devices and
 
 ### Key Parameters
 
-- SOC: Rockchip RK3576
+- SoC: Rockchip RK3576
 - CPU: Integrated with quad core Cortex-A72 @ 2.2GHz and quad core Cortex-A53 @ 1.8GHz, as well as a separate NEON coprocessor.
 - GPU: ARM Mali G52 MC3 GPU.
 - NPU: With a computing power of up to 6TOPs (INT8), it supports mixed operations of INT4/INT8/INT16.
@@ -129,7 +129,7 @@ All pins of AIM5 are compatible with NVIDIA Jetson TX2 & NVIDIA Jetson Nano, wit
             <th>Network</th>
             <th>
               <li>1 GMAC, with RGMII / RMII interface</li>
-              <li>upports 10/100/1000Mbps data transfer rate</li>
+              <li>Supports 10/100/1000Mbps data transfer rate</li>
             </th>
         </tr>
         <tr>
@@ -161,7 +161,7 @@ All pins of AIM5 are compatible with NVIDIA Jetson TX2 & NVIDIA Jetson Nano, wit
 | CPU  |<div className='armsom-color'>Quad-core ARM®Cortex®-A72 + Quad-core ARM®Cortex®-A53</div> | Quad-core ARM® Cortex®-A57 MPCore processor  | 
 | GPU        |  ARM Mali G52 MC3 GPU  |128-core Maxwell GPU  |
 | NPU | 6TOPs（INT8） | - |
-| Memory           |8/16GB 32bit LPDDR4x, 2112Mhz   | 4GB 64-bit LPDDR4, 1600MHz                                   | 
+| Memory           |8/16GB 32bit LPDDR4X, 2112MHz   | 4GB 64-bit LPDDR4, 1600MHz                                   |
 | Storage          |  microSD card, 32/64/128GB eMMC 5.1 flash storage | microSD card, 16GB eMMC 5.1 flash storage                    |
 | Video Encoding   | <div className='armsom-color'>Supports H.264 and H.265, with JPEG being the highest 4K@60fps</div>| 250 MP/sec, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | Video Decoding   | <div className='armsom-color'>8K@30fps or 4K@120fps H.264, H.265, VP9, AV1 and AVS2, maximum 4K JPEG</div> | 500 MP/s, 1x 4K@60 (HEVC), 2x 4K@30 (HEVC), 4x 1080p@60 (HEVC), 8x 1080p@30 (HEVC) |
@@ -583,7 +583,7 @@ Visit the Google Drive resource introduction page to obtain the system image: [G
 
 ##### Write the image to microSD using a card reader {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Using Etcher to Write the Operating System Image to MicroSD**
+**Using Etcher to Write the Operating System Image to microSD**
 
 This method is suitable for writing the system to an SD card and is available on Windows, macOS, and Linux x64 operating systems.
 
@@ -594,10 +594,10 @@ This method is suitable for writing the system to an SD card and is available on
 4. Insert the SD card into the SD reader and connect it to your computer’s USB port
 :::
 
-**Using Etcher to Write the Operating System Image to MicroSD**
+**Using Etcher to Write the Operating System Image to microSD**
 
 1. Download balenaEtcher from the [balena website](https://etcher.balena.io/), selecting the version for your host operating system. The Linux version is in AppImage format.
-2. Insert the MicroSD card into the MicroSD reader.
+2. Insert the microSD card into the microSD reader.
 3. Open the Etcher window, select "Flash from file," and locate your downloaded image. Double-click to select it.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -605,7 +605,7 @@ This method is suitable for writing the system to an SD card and is available on
 <div className="armsom-image-caption">balenaEtcher-flash-from-file</div>
 
 
-4. Click "Select target" to choose the MicroSD card you want to burn to.
+4. Click "Select target" to choose the microSD card you want to burn to.
 5. Click "Flash" and wait for the process to complete; this may take some time.
 6. Upon successful burning, you will see a confirmation message.
 
@@ -619,7 +619,7 @@ This method is suitable for writing the system to an SD card and is available on
 2. If the image writing fails, please try again.
 :::
 
-**Using Win32DiskImager to Write the Operating System Image to MicroSD**
+**Using Win32DiskImager to Write the Operating System Image to microSD**
 
 1. [Download](https://win32diskimager.org/) the Win32DiskImager tool.
 2. Open Win32DiskImager.
@@ -647,9 +647,9 @@ Unzip the Driver Assistant software package and double-click DriverInstall.exe t
 
 Click "Driver Install" to start the installation. If you're unsure whether an old version of the driver is already installed, first click "Driver Uninstall" to remove it, then click "Driver Install."
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Install Driver Assistant](/img/general-tutorial/install-driver-assitant.png)
 
-<div className="armsom-image-caption">install-driver-assitant</div>
+<div className="armsom-image-caption">Install Driver Assistant</div>
 
 
 ###### Installing RKDevTool {#aim-io-installing-rkdevtool}
@@ -660,7 +660,7 @@ After unzipping the package, it can be used without installation; double-click R
 
 The software has three main sections: download the image (to burn the image according to the address), upgrade the firmware, and advanced functions.
 
-###### MASKROM/Loader Mode for Image Burning {#aim-io-maskromloader-mode-for-image-burning}
+###### Maskrom/Loader Mode for Image Burning {#aim-io-maskromloader-mode-for-image-burning}
 
 This mode is suitable for products that have not had a system burned or where the burned system is corrupted and cannot run **(Applicable to all situations)**.
 
@@ -683,7 +683,7 @@ Shorting pins 10 and 11 to enter loader mode.
 <div className="armsom-image-caption">aimio-recovery</div>
 
 
-Hold down the maskrom button on the AIM5 to enter maskrom mode.
+Hold down the Maskrom button on the AIM5 to enter Maskrom mode.
 
 ![aimio-maskrom](/img/aim/aimio-maskrom.png)
 
@@ -700,12 +700,12 @@ Start burning the system.
 1. Select the "Download Image" option.
 2. Confirm that the board has entered Maskrom mode.
 3. Click the blank cell to select the MiniLoaderAll and Image files to use; the corresponding MiniLoaderAll and Image are stored on Google Drive.
-4. In the "Storage" option, select the target medium EMMC, and select "Force Write by Address," then click "Execute."
+4. In the "Storage" option, select the target medium eMMC, and select "Force Write by Address," then click "Execute."
 5. Wait for the writing to complete, after which the device will automatically reboot, as shown in the right side of the image with "Download image OK."
 
 #### Burning Debian System {#aim-io-burning-debian-system}
 
-##### Using a Card Reader to Burn to MicroSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### Using a Card Reader to Burn to microSD {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### Installing SDDiskTool {#aim-io-installing-sddisktool}
 
@@ -756,9 +756,9 @@ We open the RKDevTool burning tool and set the product to enter burning mode.
 <div className="armsom-image-caption">recovery-flash-tool</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom flash tool](/img/general-tutorial/maskroot-flash-update.jpg)
 
-<div className="armsom-image-caption">maskroom-flash-tool</div>
+<div className="armsom-image-caption">Maskrom flash tool</div>
 
 
 The flashing progress will be displayed on the right, and upon completion, it will prompt you:

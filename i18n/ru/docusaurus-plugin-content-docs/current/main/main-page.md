@@ -186,17 +186,17 @@ Sige1 и Sige3 охватывают начальный уровень и общ�
 |        | Sige7s |Sige7  | Sige6 |  Sige5 | Sige3 |Sige1 |
 | --------- | --- | --- |--- | --- |  --- | --- |
 | Процесс SoC | 8нм | 8нм | 12нм | 8нм | 22нм | 28нм |  
-| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz и Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz | Оллвиннер А733 <br/> Cortex-A76 x2 @ 2.0GHz и Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 до 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 до 2.0GHz | 
+| CPU | Rockchip RK3588S <br/> Cortex-A76 x4 @ 2.4GHz и Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz и Cortex-A55 x4 @1.8GHz | Оллвиннер А733 <br/> Cortex-A76 x2 @ 2.0GHz и Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz и Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 до 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 до 2.0GHz |
 | GPU | АРМ Мали-G610 MP4 |  АРМ Мали-G610 MP4  | Воображение BXM-4-64 MC1 |Графический процессор ARM Mali G52 MC3 | Рука Mali‑G52‑2EE | Графический процессор ARM Mali-450 |
 | NPU | 6 TOPS@INT8(3 ядро NPU) | 6TOPS@INT8(3 ядро NPU)  | 3 TOPS |6TOPS@INT8(2 ядро NPU) | 1TOP@INT8 | - |
-| RAM |  2GB/4GB/8GB/16GB/32GB 64-бит LPDDR4x | 4GB/8GB/16GB/32GB 64-бит LPDDR4x | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32-бит LPDDR4x | 2/4GB 32-бит LPDDR4x |  2/4GB 32-бит LPDDR4x|
+| RAM |  2GB/4GB/8GB/16GB/32GB 64-бит LPDDR4X | 4GB/8GB/16GB/32GB 64-бит LPDDR4X | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32-бит LPDDR4X | 2/4GB 32-бит LPDDR4X |  2/4GB 32-бит LPDDR4X|
 | eMMC| 32GB/64GB/128GB eMMC | 64GB/128GB eMMC | 32GB/64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF-карта | Слот Molex, спецификация 2.x/3.x/4.x(SDSC/SDHC/SDXC) |  да| да| Да| Да |   Да|
 | Выход | 1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 1280×800 <br/> 1x DP 1.4 до 4K@60fps |  1x HDMI 2.1, поддерживает 8K@60fps <br/> 1x MIPI DSI до 4K@60fps <br/> 1x DP 1.4 до 8K@30fps | 1x HDMI 2.0，поддерживает 4K@60fps <br/> 1x MIPI DSI, до 4K@60fps <br/> | 1x HDMI 2.1, поддерживает 4K@120fps <br/> 1x MIPI DSI, до 2K@60fps <br/>  1x DP1.4, до 4K@120fps | 1x MIPI DSI до 2K@60fps <br/> 1x HDMI OUT2.0, поддерживает 4K@60fps |  1x HDMI OUT2.0b, поддерживает 4K@60fps|
 | Декодер | 8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8| 8K@60fps Х.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8| Х.265/VP9/AVS2 4K@60fps <br/> H.264 4K@30fps | H.264, H.265, VP9, AV1 и AVS2 до 8K@30fps или 4K@120fps | 4Кр60 Х.265/Х.264/ВП9 | H.265, H.264, AVS2 4K@60fps |
 | Кодер | 8K@30fps H.265 / H.264 |  8K@30fps H.265 / H.264| 4K@30fps H264/H265  |H.264 и H.265 до 4K@60fps| 1080P60 H.264/H.265 | H.264 и H.265 вверх to1080@60fps|
 | Wi-Fi | Модуль AIC8800 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax | AP6275P Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |  Модуль AIC8800 Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax |SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB |   SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB | SYN43752 Модуль Wi-Fi 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO с RSDB|
-| PCIE | - | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  -  |
+| PCIe | - | PCIe 3.0 4-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 2.1 1-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD | PCIe 3.0 2-полосы <br/> M.2 Ключ M 2280 NVMe Поддерживается SSD |  -  |
 | Ethernet |  1x Гигабитный Ethernet | 2x 2.5G Ethernet |  1x Гигабитный Ethernet |  2x Гигабитный Ethernet| Гигабитный Ethernet и 2.5G Ethernet| Гигабитный Ethernet и 2.5G Ethernet|
 | USB Хозяин |  2x USB 3.0 & 2x USB 2.0 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 3x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C |  1x USB-C Разъем питания | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C (Питание/OTG) | 1x USB-C Разъем питания и 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C Разъем питания и 1x USB3.0 OTG |  1x USB-C Разъем питания и 1x USB2.0 OTG|
@@ -317,8 +317,8 @@ CM5-IO, AIM-IO и W3 на базе LM7 предоставляют соответ
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Комплект AIM Maker]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM Модуль камеры 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [Комплект AIM Maker]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM Комплект активного охлаждения](/sige-active-cooling-kit) |
 |[ArmSoM-Sige6](/armsom-sige6)  [Оллвиннер А733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 Набор для изготовления]| ---- | [ArmSoM Модуль камеры 2](/armsom-camera-module2) |
-|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Чехол Sige Diy 1](/sige-diy-case1)  |
-|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC Модуль](/armsom-emmc-module) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588S]| ---- |  [Чехол Sige Diy 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588S]| ---- | ---- | [64GB eMMC Модуль](/armsom-emmc-module) |
 ## Центр документации   {#documentation-center}
 
 Если у вас возникнут какие-либо проблемы при использовании этой документации, свяжитесь с нами через [форум](http://forum.armsom.org/) или [Discord](https://discord.gg/THfTEatpfK), и мы оперативно ответим.  

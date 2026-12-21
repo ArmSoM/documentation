@@ -186,17 +186,17 @@ Sige1 と Sige3 は、エントリーレベルおよび一般的な組み込み�
 |        | Sige7s |Sige7  | Sige6 |  Sige5 | Sige3 |Sige1 |
 | --------- | --- | --- |--- | --- |  --- | --- |
 | SoCプロセス | 8nm | 8nm | 12nm | 8nm | 22nm | 28nm |  
-| CPU | Rockchip RK3588s <br/> Cortex-A76 x4 @ 2.4GHz および Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz および Cortex-A55 x4 @1.8GHz | オールウィナー A733 <br/> Cortex-A76 x2 @ 2.0GHz および Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz および Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 最大 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 最大 2.0GHz | 
+| CPU | Rockchip RK3588S <br/> Cortex-A76 x4 @ 2.4GHz および Cortex-A55 x4 @ 1.8GHz |  Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz および Cortex-A55 x4 @1.8GHz | オールウィナー A733 <br/> Cortex-A76 x2 @ 2.0GHz および Cortex-A55 x6 @ 1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz および Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 最大 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 最大 2.0GHz |
 | GPU | ARM マリ-G610 MP4 |  ARM マリ-G610 MP4  | イマジネーション BXM-4-64 MC1 |ARM マリ G52 MC3 GPU | アームマリ‑G52‑2EE | ARM マリ-450 GPU |
 | NPU | 6 TOPS@INT8(3 NPUコア) | 6TOPS@INT8(3 NPUコア)  | 3 TOPS |6TOPS@INT8(2 NPUコア) | 1TOP@INT8 | - |
-| RAM |  2GB/4GB/8GB/16GB/32GB 64ビット LPDDR4x | 4GB/8GB/16GB/32GB 64ビット LPDDR4x | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32ビット LPDDR4x | 2/4GB 32ビット LPDDR4x |  2/4GB 32ビット LPDDR4x|
+| RAM |  2GB/4GB/8GB/16GB/32GB 64ビット LPDDR4X | 4GB/8GB/16GB/32GB 64ビット LPDDR4X | 2GB/4GB/6GB/8GB/12GB/16GB LPDDR5 | 4/8/16GB 32ビット LPDDR4X | 2/4GB 32ビット LPDDR4X |  2/4GB 32ビット LPDDR4X|
 | eMMC| 32GB/64GB/128GB eMMC | 64GB/128GB eMMC | 32GB/64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TFカード | Molex スロット、仕様バージョン 2.x/3.x/4.x(SDSC/SDHC/SDXC) |  はい| はい| はい| はい |   はい|
 | 出力 | 1x HDMI 2.1、8K@60fps をサポート <br/> 1x MIPI DSI 最大 1280×800 <br/> 1x DP 1.4 〜 4K@60fps |  1x HDMI 2.1、8K@60fps をサポート <br/> 1x MIPI DSI 最大 4K@60fps <br/> 1x DP 1.4 〜 8K@30fps | 1x HDMI 2.0、4K@60fps をサポート <br/> 1x MIPI DSI、最大 4K@60fps <br/> | 1x HDMI 2.1、4K@120fps をサポート <br/> 1x MIPI DSI、最大 2K@60fps <br/>  1x DP1.4、最大4K@120fps | 1x MIPI DSI 最大 2K@60fps <br/> 1x HDMI OUT2.0、4K@60fps をサポート |  1x HDMI OUT2.0b、4K@60fps をサポート|
 | デコーダ | 8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1、1080P@60fps MPEG-2/-1/VC-1/VP8| 8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8| H.265/VP9/AVS24K@60fps <br/> H.264 4K@30fps | H.264、H.265、VP9、AV1、AVS2 8K@30fps または 4K@120fps | 4Kp60 H.265/H.264/VP9 | H.265、H.264、AVS2 4K@60fps |
 | エンコーダ | 8K@30fps H.265 / H.264 |  8K@30fps H.265 / H.264| 4K@30fps H264/H265  |H.264 および H.265 から 4K@60fps| 1080P60 H.264/H.265 | H.264 および H.265 to1080@60fps|
 | Wi-Fi | AIC8800 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax | AP6275P Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) |  AIC8800 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax |SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) |   SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き) | SYN43752 Wi-Fi 6 モジュール <br/> 802.11a/b/g/n/ac/ax、2T2R MIMO (RSDB 付き)|
-| PCIE | - | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  -  |
+| PCIe | - | PCIe 3.0 4 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 2.1 1 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 | PCIe 3.0 2 レーン <br/> M.2 キー M 2280 NVMe SSD 対応 |  -  |
 | イーサネット |  1x ギガビット イーサネット | 2x 2.5G イーサネット |  1x ギガビット イーサネット |  2x ギガビット イーサネット| ギガビット イーサネット & 2.5G イーサネット| ギガビット イーサネット & 2.5G イーサネット|
 | USB ホスト |  2x USB 3.0 & 2x USB 2.0 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 3x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C |  1x USB-C 電源ジャック | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C (電源/OTG) | 1x USB-C 電源ジャック & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C 電源ジャック & 1x USB3.0 OTG |  1x USB-C 電源ジャック & 1x USB2.0 OTG|
@@ -317,8 +317,8 @@ CM5-IO、AIM-IO、およびLM7 ベースの W3 は、対応する開発および
 |[ArmSoM-Sige3](/armsom-sige3)  [Rockchip RK3568B2]|[ArmSoM-AIM5](/armsom-aim5)  [Rockchip RK3576] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIMメーカーキット]|[ArmSoM-P2pro](/armsom-p2pro)  [Rockchip RK3308] | [ArmSoM カメラモジュール 1](/armsom-camera-module1) |
 |[ArmSoM-Sige5](/armsom-sige5)  [Rockchip RK3576]|[ArmSoM-AIM7](/armsom-aim7)  [Rockchip RK3588] <br/> [ArmSoM-AIM-IO](/armsom-aim7#aim-io)  [AIMメーカーキット]| [ArmSoM-KVM](/armsom-kvm)  [Rockchip RK3568B2] | [ArmSoM アクティブ冷却キット](/sige-active-cooling-kit) |
 |[ArmSoM-Sige6](/armsom-sige6)  [オールウィナー A733]|[ArmSoM-LM7](/armsom-lm7)  [Rockchip RK3588]<br/> [ArmSoM-W3](/armsom-w3)  [LM7 メーカーキット]| ---- | [ArmSoM カメラモジュール 2](/armsom-camera-module2) |
-|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588s]| ---- |  [Sige DIY ケース 1](/sige-diy-case1)  |
-|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588s]| ---- | ---- | [64GB eMMC モジュール](/armsom-emmc-module) |
+|[ArmSoM-Sige7](/armsom-sige7)  [Rockchip RK3588]|[ArmSoM-CM7s](/armsom-cm7s)  [Rockchip RK3588S]| ---- |  [Sige DIY ケース 1](/sige-diy-case1)  |
+|[ArmSoM-Sige7s](/armsom-sige7s)  [Rockchip RK3588S]| ---- | ---- | [64GB eMMC モジュール](/armsom-emmc-module) |
 ## ドキュメントセンター   {#documentation-center}
 
 このドキュメントの使用中に問題が発生した場合は、次のメールアドレスまでご連絡ください。 [フォーラム](http://forum.armsom.org/) または [Discord](https://discord.gg/THfTEatpfK)、迅速に対応させていただきます。  

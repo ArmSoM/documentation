@@ -98,6 +98,6 @@ Wenn das Modul nicht erkannt wird, schalten Sie es aus, überprüfen Sie zunäch
 
 ArmSoM offizieller Taobao-Shop: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
 
-Auswählen **EMMC模块（64GB）** auf der Produktseite. Überprüfen Sie bei einem Board-Kit dessen Inhalt, bevor Sie das Modul separat bestellen.
+Auswählen **eMMC模块（64GB）** auf der Produktseite. Überprüfen Sie bei einem Board-Kit dessen Inhalt, bevor Sie das Modul separat bestellen.
 
 OEM/ODM- und Massenanfragen: [sales@armsom.org](mailto:sales@armsom.org)

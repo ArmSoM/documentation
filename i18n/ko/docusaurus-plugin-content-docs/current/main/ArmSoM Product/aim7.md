@@ -53,14 +53,14 @@ AIM7 ARM PC, 엣지 컴퓨팅, 클라우드 서버, 인공지능, 클라우드 �
 
 ### 주요 매개변수  {#key-parameters}
 
-- SOC: Rockchip RK3588
+- SoC: Rockchip RK3588
 - CPU: RK3588 쿼드 코어 Cortex-A76 @ 2.4GHz + 쿼드 코어 Cortex-A55 @ 1.8GHz, 8nm 프로세스  
 - GPU: ARM Mali-G610 MP4
 - NPU: 최대 6 TOPS(INT8)의 컴퓨팅 성능, INT4/INT8/INT16 혼합 컴퓨팅 지원
 - VPU/코덱:  
   - 하드웨어 디코딩: 8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8  
   - 하드웨어 인코딩: 8K@30fps H.265 / H.264
-- RAM: 8GB/16GB/32GB (최대 32GB) 64비트 LPDDR4x
+- RAM: 8GB/16GB/32GB (최대 32GB) 64비트 LPDDR4X
 - 플래시: 32GB/64GB/128GB eMMC
 - 인터페이스 유형: 260핀 SO-DIMM 커넥터, Jetson TX2 NX와 호환 가능
 - **모듈 입력 전압**: 4.0V 권장, 5.5V 초과 금지. 피크 입력 전류: 3A.
@@ -200,7 +200,7 @@ AIM7는 선택된 NVIDIA Jetson 캐리어 보드와 호환되도록 설계된 26
 | CPU  |<div className='armsom-color'>쿼드코어 ARM®Cortex®-A76 + 쿼드코어 ARM®Cortex®-A55</div> | 쿼드 코어 ARM® Cortex®-A57 MPCore 프로세서  | 
 | GPU        |  ARM 말리-G610 MP4  |128 코어 Maxwell GPU  |
 | NPU | 6TOPs（INT8） | - |
-| 메모리           |8GB/32GB 64비트 LPDDR4x, 2112MHz   | 4GB 64비트 LPDDR4, 1600MHz                                   | 
+| 메모리           |8GB/32GB 64비트 LPDDR4X, 2112MHz   | 4GB 64비트 LPDDR4, 1600MHz                                   |
 | 저장          |  microSD 카드, 32GB eMMC 5.1 플래시 저장 장치 | microSD 카드, 16GB eMMC 5.1 플래시 저장 장치                    |
 | 비디오 인코딩   | <div className='armsom-color'>8K@30fps H.265 / H.264</div>| 250 MP/초, 1x 4K@30 (HEVC), 2x 1080p@60 (HEVC), 4x 1080p@30 (HEVC) | 
 | 비디오 디코딩   | <div className='armsom-color'>8K@60fps H.265/VP9/AVS2, 8K@30fps H.264 AVC/MVC, 4K@60fps AV1, 1080P@60fps MPEG-2/-1/VC-1/VP8</div> | 500 MP/초, 1x 4K@60(HEVC), 2x 4K@30(HEVC), 4x 1080p@60(HEVC), 8x 1080p@30(HEVC) |
@@ -709,7 +709,7 @@ AIM7는 선택된 NVIDIA Jetson 캐리어 보드와 호환되도록 설계된 26
     <summary>
         I2C 인터페이스
     </summary>
-테이블 16. i2s 핀 설명
+테이블 16. I2S 핀 설명
 
 |핀| 	핀 이름|	신호 설명|	방향|	핀 유형
 |---|------------|-------------------|--------------|--------------|
@@ -1228,7 +1228,7 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 
 ##### 카드 리더기로 microSD에 이미지 쓰기 {#aim-io-using-a-card-reader-to-burn-to-microsd}
 
-**Etcher를 사용하여 운영 체제 이미지를 MicroSD에 쓰기**
+**Etcher를 사용하여 운영 체제 이미지를 microSD에 쓰기**
 
 이 방법은 시스템을 SD 카드에 쓰는 데 적합하며 Windows, macOS 및 Linux x64 운영 체제에서 사용할 수 있습니다.
 
@@ -1241,10 +1241,10 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 
 :::
 
-**Etcher를 사용하여 운영 체제 이미지를 MicroSD에 쓰기**
+**Etcher를 사용하여 운영 체제 이미지를 microSD에 쓰기**
 
 1. 다음에서 balenaEtcher를 다운로드하세요. [발레나 웹사이트](https://etcher.balena.io/), 호스트 운영 체제 버전을 선택합니다. Linux 버전은 AppImage 형식입니다.
-2. MicroSD 카드를 MicroSD 리더기에 삽입하세요.
+2. microSD 카드를 microSD 리더기에 삽입하세요.
 3. Etcher 창을 열고 "파일에서 플래시"를 선택한 다음 다운로드한 이미지를 찾으세요. 두 번 클릭하여 선택하세요.
 
 ![balenaEtcher-flash-from-file](/img/tools/balenaEtcher-flash-from-file.png)
@@ -1252,7 +1252,7 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 <div className="armsom-image-caption">balenaEtcher-플래시-파일</div>
 
 
-4. "대상 선택"을 클릭하여 구우려는 MicroSD 카드를 선택하세요.
+4. "대상 선택"을 클릭하여 구우려는 microSD 카드를 선택하세요.
 5. "플래시"를 클릭하고 프로세스가 완료될 때까지 기다립니다. 시간이 좀 걸릴 수 있습니다.
 6. 굽기에 성공하면 확인 메시지가 표시됩니다.
 
@@ -1268,7 +1268,7 @@ ArmSoM 시리즈의 시스템 이미지에는 다양한 루트 파일 시스템�
 
 :::
 
-**Win32DiskImager를 사용하여 운영 체제 이미지를 MicroSD에 쓰기**
+**Win32DiskImager를 사용하여 운영 체제 이미지를 microSD에 쓰기**
 
 1. [다운로드](https://win32diskimager.org/) Win32DiskImager 도구.
 2. Win32DiskImager를 엽니다.
@@ -1296,7 +1296,7 @@ Driver Assistant 소프트웨어 패키지의 압축을 풀고 DriverInstall.exe
 
 "드라이버 설치"를 클릭하여 설치를 시작합니다. 이전 버전의 드라이버가 이미 설치되어 있는지 확실하지 않은 경우 먼저 "드라이버 제거"를 클릭하여 제거한 다음 "드라이버 설치"를 클릭하십시오.
 
-![install-driver-assitant](/img/general-tutorial/install-driver-assitant.png)
+![Driver Assistant 설치](/img/general-tutorial/install-driver-assitant.png)
 
 <div className="armsom-image-caption">설치 드라이버 보조자</div>
 
@@ -1349,12 +1349,12 @@ aim7의 마스크롬 버튼을 길게 누르면 마스크롬 모드로 들어갑
 1. "이미지 다운로드" 옵션을 선택하세요.
 2. 보드가 Maskrom 모드로 진입했는지 확인하세요.
 3. 사용할 MiniLoaderAll 및 이미지 파일을 선택하려면 빈 셀을 클릭하세요. 해당 MiniLoaderAll 및 이미지는 Google 드라이브에 저장됩니다.
-4. "저장소" 옵션에서 대상 미디어 EMMC를 선택하고 "주소별 강제 쓰기"를 선택한 후 "실행"을 클릭하세요.
+4. "저장소" 옵션에서 대상 미디어 eMMC를 선택하고 "주소별 강제 쓰기"를 선택한 후 "실행"을 클릭하세요.
 5. 쓰기가 완료될 때까지 기다리면 오른쪽 이미지와 같이 "이미지 다운로드 OK"가 표시된 것처럼 장치가 자동으로 재부팅됩니다.
 
 #### 버닝 Debian 시스템 {#aim-io-burning-debian-system}
 
-##### 카드 리더를 사용하여 MicroSD에 굽기 {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
+##### 카드 리더를 사용하여 microSD에 굽기 {#aim-io-using-a-card-reader-to-burn-to-microsd-1}
 
 ###### SDDiskTool 설치 {#aim-io-installing-sddisktool}
 
@@ -1407,7 +1407,7 @@ RKDevTool 굽기 도구를 열고 제품이 굽기 모드로 들어가도록 설
 <div className="armsom-image-caption">복구 플래시 도구</div>
 
 
-![maskroom-flash-tool](/img/general-tutorial/maskroot-flash-update.jpg)
+![Maskrom 플래싱 도구](/img/general-tutorial/maskroot-flash-update.jpg)
 
 <div className="armsom-image-caption">마스크룸 플래시 도구</div>
 
@@ -2239,7 +2239,7 @@ OEM&ODM, 연락주세요: sales@armsom.org
 ## 다른 사람들은 AIM7에 대해 어떻게 말합니까? {#what-do-others-say-about-the-aim7}
 
 - [그포스](https://itsfoss.com/armsom-aim7-review/): ArmSoM AIM7: AI 개발을 위한 유망한 Rockchip 장치
-- [타오프맥](https://taoofmac.com/space/blog/2025/03/12/2000): ArmSom AI 모듈 7
+- [타오프맥](https://taoofmac.com/space/blog/2025/03/12/2000): ArmSoM AI 모듈 7
 - [기술적으로 확실하지 않음](https://www.youtube.com/watch?v=J9VmcyJ_t4g&list=PLtGrcSFVfrfRr9KafWQoh2wvKzP9F2bYs): ArmSoM AIM7 및 AIMIO(RK3588): 벤치마크 및 DeepSeek 실행
 - [sbc 비교](https://sbc.compare/5-armsom-aim7-8gb): AIM7 sbc.compare 벤치마크 비교
 

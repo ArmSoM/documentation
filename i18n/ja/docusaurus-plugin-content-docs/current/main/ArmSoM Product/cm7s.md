@@ -40,7 +40,7 @@ ArmSoM-CM7s と ArmSoM-CM7s-IO を 5 分で理解しましょう
 
 
 :::tip
- Rockchip RK3588s
+ Rockchip RK3588S
 ArmSoM は、強力なエコシステムとさまざまな拡張アクセサリを利用して、ユーザーがアイデアからプロトタイプ、量産に簡単に移行できるように支援し、メーカー、夢想家、愛好家にとって理想的なクリエイティブ プラットフォームとなっています。
 
 :::
@@ -53,7 +53,7 @@ armom-cm7s v1.1 CN2 ピン 2 と 4 が機能しません。次の v1.2 バージ
 
 ### 主要パラメータ {#key-parameters}
 
-* **SOC**：Rockchip RK3588S (8nm LP process)
+* **SoC**：Rockchip RK3588S (8nm LP process)
 * **CPU**：8-core 64-bit（4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**：ARM Mali-G610 3D GPU、OpenGL ES3をサポート。2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**：6 TOPS の計算能力、INT4/INT8/INT16 の混合演算をサポート
@@ -164,7 +164,7 @@ CM7s は、カスタム キャリア設計用のボードツーボード コネ�
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>ロックチップ RK3588S</li></th>
         </tr>
         <tr>

@@ -63,7 +63,7 @@ armsom@armsom:~$ sudo reboot
 
 - ArmSoM ディスプレイ 10 HD が有効になっているかどうかを確認します**
 
-armom-sige7-display-10hd デバイス ツリー プラグインを有効にした後、ボードを再起動して、システム画面/ターミナル ログを表示する mipi DSI 画面を表示します。
+armom-sige7-display-10hd デバイス ツリー プラグインを有効にした後、ボードを再起動して、システム画面/ターミナル ログを表示する MIPI DSI 画面を表示します。
 
 :::tip
 
@@ -157,7 +157,7 @@ MIPI 画面をデバッグするときは、通常、画面の電源投入時の
 
 #### 12.4.1.1。  デバッグステップ分析 {#12411--debugging-step-analysis}
 
-mipi 画面の照明プロセスは、例として ArmSoM-Sige5 を使用します。github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+MIPI 画面の照明プロセスは、例として ArmSoM-Sige5 を使用します。GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **ステップ 1: まず、画面のバックライトをオンにします**
 

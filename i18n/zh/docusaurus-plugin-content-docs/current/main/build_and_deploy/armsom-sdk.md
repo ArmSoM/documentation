@@ -13,7 +13,7 @@ armsom-sdk是基于瑞芯微通用Linux SDK工程的定制版本,为RK3588/RK357
 # 2. SDK开发环境搭建
 开发环境说明如下：
 armsom-sdk是基于Ubuntu系统开发测试的，在开发过程中，主要是用Ubuntu22.04版本， 推荐用户使用Ubuntu20.04或Ubuntu22.04。
-PC系统默认使用Win11，在使用RockChip的烧录工具时需要使用到Windows系统。
+PC系统默认使用Win11，在使用Rockchip的烧录工具时需要使用到Windows系统。
 硬件配置推荐：64位系统，硬盘空间⼤于80G。如果您进⾏多个构建，将需要更⼤的硬盘空间。
 
 <nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#doc-section-1">2.1 安装SDK依赖的软件包</a><a href="#doc-section-2">2.2 安装repo</a><a href="#doc-section-3">2.3 Git配置</a><a href="#doc-section-4">2.4 切换Python 3</a><a href="#doc-section-5">4.1 使用repo更新整个SDK</a><a href="#doc-section-6">4.2 使用Git更新单独的源码仓库</a></nav>
@@ -61,7 +61,7 @@ git config --global user.email "your mail"
 ## 2.4 切换Python 3
 `#查看当前Python版本
 python -V`
-若返回的版本号为Python3版本，则无需再切换Python版本。若为Python2版本或未发现python，则可以用以下方式切换：
+若返回的版本号为Python3版本，则无需再切换Python版本。若为Python2版本或未发现Python，则可以用以下方式切换：
 ```
 #查看当前系统安装的Python版本有哪些
 ls /usr/bin/python*
@@ -94,7 +94,7 @@ ubuntu24.04仓库开启了git-lfs 管理大文件，执行`git lfs pull`才能�
 :::
 
 # 4. SDK更新
-我们会对armsom-sdk不断更新，将修改的内容实时同步到Github，欢迎广大开发爱好者共同来管理维护开源代码， 需要在本地同步更新内容，则可以借助repo或git来实现
+我们会对armsom-sdk不断更新，将修改的内容实时同步到GitHub，欢迎广大开发爱好者共同来管理维护开源代码， 需要在本地同步更新内容，则可以借助repo或git来实现
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
@@ -159,7 +159,7 @@ git pull
 在初次编译固件时需要运行一键构建固件，但是在在进行固件开发时，建议使用分区构建，使用SDK单个模块构建的功能。
 
 ## 6.1 选择SDK配置文件
-首先，还是要选择SDK的配置文件,如果已经自动编译过则这一步可以跳过，这里以sige7板卡的debian系统xfce桌面镜像为例  
+首先，还是要选择SDK的配置文件,如果已经自动编译过则这一步可以跳过，这里以sige7板卡的Debian系统xfce桌面镜像为例
 选择SDK配置文件  
 `./build.sh armsom-sige7_rk3588_debian_xfce_linux6.1_defconfig`
 
@@ -199,7 +199,7 @@ Linux内核的配置系统由三个部分组成，分别是：
 
 - 配置文件：给用户提供配置选择的功能，如Kconfig文件定义了配置项， 在编译时，使用 arch/arm64/configs/armsom_linux_rk3588_defconfig 文件对配置项进行赋值；
 
-- 配置工具：包括配置命令解释器和配置用户界面（linux提供基于字符界面、基于Ncurses 图形界面以及 基于 Xwindows 图形界面的用户配置界面，各自对应于make config、make menuconfig 和 make xconfig）。
+- 配置工具：包括配置命令解释器和配置用户界面（Linux提供基于字符界面、基于Ncurses 图形界面以及 基于 X Window System 图形界面的用户配置界面，各自对应于make config、make menuconfig 和 make xconfig）。
 
 自定义配置文件可以修改在板卡对应的device/rockchip/rk3588/对应文件中修改RK_KERNEL_DEFCONFIG的定义。
 ```

@@ -175,7 +175,7 @@ The filesystem on rk3576_rootfs.img is now 1556652 (4k) blocks long.
 ## 1.3 Déployer le firmware {#13-deploy-firmware}
 
 **Après avoir obtenu le firmware, il est nécessaire de le tester et de déployer le firmware pour rebrûler l'image du système de fichiers racine sur le panneau de développement pour tester** 
-![rkdevtool](/img/rkdevtool.png)
+![RKDevTool](/img/rkdevtool.png)
 
 <div className="armsom-image-caption">rkdevtool</div>
 

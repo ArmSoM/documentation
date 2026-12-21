@@ -128,12 +128,12 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588</li></th>
         </tr>
         <tr>
             <th>CPU</th>
-            <th><li>RK3588 Quad-Core Cortex-A76@ 2.4GHz+Quad-CoreCortex-A55@ 1.8GHz，8nm processo</li></th>
+            <th><li>RK3588 Quad-Core Cortex-A76@ 2.4GHz+Quad-Core Cortex-A55@ 1.8GHz，8nm processo</li></th>
         </tr>
         <tr>
             <th>GPU</th>
@@ -141,7 +141,7 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 Núcleo NPU)</li><li>Suporta computação mista INT4/INT8/INT16</li><li>Suporta estruturas como TensorFlow, MXNet, PyTorch, Caffe, Tflite, Onnx NN, Android NN, etc.</li></th>
+            <th><li>6 TOPS@INT8(3 Núcleo NPU)</li><li>Suporta computação mista INT4/INT8/INT16</li><li>Suporta estruturas como TensorFlow, MXNet, PyTorch, Caffe, TFLite, ONNX NN, Android NN, etc.</li></th>
         </tr>
          <tr>
             <th>VPU/codec</th>
@@ -157,7 +157,7 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>32GB/64GB/128GB eMMC</li><li>Suporta expansão de cartão MicroSD</li><li>M.2 Soquete M-KEY:PCIe3.0 NVMe SSD</li></th>
+            <th><li>32GB/64GB/128GB eMMC</li><li>Suporta expansão de cartão microSD</li><li>M.2 Soquete M-KEY:PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -226,14 +226,14 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz e Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz e Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM Mali-G610 MP4  | GPU ARM Mali G52 MC3 | Armar Mali‑G52‑2EE | GPU ARM Mali-450 |
 | NPU | 6TOPS@INT8(3 Núcleo NPU)  | 6TOPS@INT8(2 Núcleo NPU) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64 bits LPDDR4x | 4/8/16GB 32 bits LPDDR4x | 2/4GB 32 bits LPDDR4x |  2/4GB 32 bits LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64 bits LPDDR4X | 4/8/16GB 32 bits LPDDR4X | 2/4GB 32 bits LPDDR4X |  2/4GB 32 bits LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | Cartão TF | Slot Molex, versão de especificação 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Sim| Sim |   Sim|
 | Saída | 1x HDMI 2.1, suporta 8K@60fps <br/> 1x MIPI DSI até 4K@60fps <br/> 1x DP 1.4 até 8K@30fps | 1x HDMI 2.1, suporta 4K@120fps <br/> 1x MIPI DSI, até 2K@60fps <br/>  1x DP1.4, até 4K@120fps | 1x MIPI DSI até 2K@60fps <br/> 1x HDMI OUT2.0, suporta 4K@60fps |  1x HDMI OUT2.0b, suporta 4K@60fps|
 | Decodificador |  8K@60fpsH.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fpsAV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 e AVS2 etc. até 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Codificador | 8K@30fps H.265 / H.264| H.264 e H.265 até 4K@60fps| 1080P60 H.264/H.265 | H.264 e H.265 até to1080@60fps|
 | Wi-Fi | Módulo Wi-Fi 6 AP6275P <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB | Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDB |   Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs | Módulo Wi-Fi SYN43752 6 <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO com RSDBs|
-| PCIE | PCIe 3.0 4-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 2.1 1-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível |  - |
+| PCIe | PCIe 3.0 4-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 2.1 1-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível | PCIe 3.0 2-pistas <br/> M.2 Chave M 2280 NVMe SSD compatível |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Ethernet Gigabit e Ethernet 2.5G| Ethernet Gigabit e Ethernet 2.5G|
 | USB Anfitrião | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG） | 1x USB-C Conector de alimentação e 1x USB Tipo-C 3.0（DP1.4/OTG）| 1x USB-C Conector de alimentação e 1x USB3.0 OTG |  1x USB-C Conector de alimentação e 1x USB2.0 OTG|
@@ -335,22 +335,22 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
 |Fixar |   MIPI-CSI |   Descrição   |
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16 |  GND  |   Aterramento de energia e aterramento de sinal |
-|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
-|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_CSI1_RX_CLK1N|   MIPI Relógio RX iuput N |
-|9     | MIPI_CSI1_RX_CLK1P |   MIPI Relógio RX iuput P |
-|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_CSI1_RX_CLK0N|   MIPI Relógio RX iuput N |
-|18    | MIPI_CSI1_RX_CLK0P|  MIPI Relógio RX iuput P |
+|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
+|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_CSI1_RX_CLK1N|   MIPI Relógio RX input N |
+|9     | MIPI_CSI1_RX_CLK1P |   MIPI Relógio RX input P |
+|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_CSI1_RX_CLK0N|   MIPI Relógio RX input N |
+|18    | MIPI_CSI1_RX_CLK0P|  MIPI Relógio RX input P |
 |19    | MIPI_VSYNC        |    |
-|20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, saída CLock para Sensor / GPIO |
+|20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, saída Clock para Sensor / GPIO |
 |21    | MIPI_HSYNC        |    |
-|22    | MIPI_CAM0_CLKOUT |   1.8V, saída CLock para Sensor |
+|22    | MIPI_CAM0_CLKOUT |   1.8V, saída Clock para Sensor |
 |23    | MIPI_CSI1_PDN0_H(GPIO1_B0) |    1.8V, GPIO |
 |24    | I2C3_SCL_M0_MIPI |   1.8V, I2C Relógio, puxado para 1.8V com 2.2K em Sige7 |
 |25    | I2C3_SDA_M0_MIPI |  1.8V, I2C Relógio, puxado para 1.8V com 2.2K em Sige7 |
@@ -614,11 +614,11 @@ Endereço do disco de rede:
 :::tip
  Histórico de alterações de versão
 V1.1 
-* VOL_IC: Pino da peça de troca U27/U7/U6301;
-* USB：U15 de TypeC1 muda para TypeC0; CN31 de um USB3. 0 mude para USB2. 0;
-* 40PIN：adicionar UARTProteção; J 2&CN2&CN32 mudam para WF0. 8;
-* CAM：DEL R6352, CSI _1 I2C3 mude para I2C4；
-* Módulo WIFI: AP6275S muda para AP6275P;
+* VOL_IC: Pino da peça de troca U27/U7/U6301 ;
+* USB：U15 de TypeC1 muda para TypeC0; CN31 de um USB3.0 mude para USB2.0;
+* 40PIN：adicionar UART Proteção; J2, CN2, CN32 mudam para WF0.8;
+* CAM：DEL R6352, CSI_1 I2C3 mude para I2C4；
+* Módulo Wi-Fi: AP6275S muda para AP6275P;
 
 :::
 
@@ -644,14 +644,14 @@ O manual do usuário Sige ajuda os usuários a entender o uso básico dos produt
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -839,9 +839,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto não há necessidade de dispositivos de rede externos. Eles usam um [antena padrão de 4 geração](https://www.armsom.org/product-page/sige7-metal-shell).
+Os produtos da série ArmSoM-Sige vêm com um módulo Wi-Fi integrado, portanto não há necessidade de dispositivos de rede externos. Eles usam um [antena padrão de 4 geração](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**Conectando-se ao WIFI via linha de comando na imagem do servidor**
+**Conectando-se ao Wi-Fi via linha de comando na imagem do servidor**
 
 1. Primeiro, faça login no sistema Linux usando um dos seguintes métodos:
    - Se o ArmSoM-SigeX estiver conectado a um cabo de rede, você poderá fazer login remotamente via SSH.
@@ -898,7 +898,7 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**Conectando-se ao WIFI via GUI na imagem do servidor**
+**Conectando-se ao Wi-Fi via GUI na imagem do servidor**
 
 1. Faça login no sistema Linux usando um dos seguintes métodos:
    - Se a placa de desenvolvimento estiver conectada a um cabo de rede, você poderá fazer login remotamente via SSH.
@@ -917,7 +917,7 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. Escolha o ponto de acesso WIFI ao qual deseja se conectar e digite a senha. Após uma conexão bem-sucedida, um asterisco “*” aparecerá ao lado do nome do WIFI conectado:
+4. Escolha o ponto de acesso Wi-Fi ao qual deseja se conectar e digite a senha. Após uma conexão bem-sucedida, um asterisco “*” aparecerá ao lado do nome do Wi-Fi conectado:
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -950,8 +950,8 @@ Os produtos da série ArmSoM-Sige vêm com um módulo WIFI integrado, portanto n
 
 **Método de teste para imagem de desktop**
 
-1. Clique no ícone de configuração de rede na área de trabalho (certifique-se de não conectar um cabo de rede ao testar o WIFI).
-2. Depois de se conectar ao WIFI, abra um navegador para verificar se você consegue acessar a internet:
+1. Clique no ícone de configuração de rede na área de trabalho (certifique-se de não conectar um cabo de rede ao testar o Wi-Fi).
+2. Depois de se conectar ao Wi-Fi, abra um navegador para verificar se você consegue acessar a internet:
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -1761,11 +1761,11 @@ OEM e ODM, entre em contato com: sales@armsom.org
 - [braço](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir): SystemReady IR é adaptado para atender às necessidades do ecossistema Linux/BSD incorporado em sistemas baseados em Arm SoCs incorporados.
 - [software cnx](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1): ArmSoM-Sige7 – Um SBC Rockchip RK3588 fino com 2.5GbE duplo, M.2 NVMe armazenamento, HDMI 2.1 e muito mais
 - [verificação de caderno](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html): ArmSoM-Sige7 estreia como novo computador de placa única tamanho Pico-ITX com saídas de vídeo 8K
-- [liliputando](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 placa roteadora agora disponível por $ 165 (processador RK3588, Ethernet dupla 2.5 Gb, WiFi 6 e BT 5.2)
+- [liliputando](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2): ArmSoM-Sige7 placa roteadora agora disponível por $ 165 (processador RK3588, Ethernet dupla 2.5 Gb, Wi-Fi 6 e BT 5.2)
 - [seufoss](https://itsfoss.com/arosom-sige7-review/): Este SBC envergonha Raspberry Pi 5
-- [laboratório de eletrônica](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSom Sige7 Revisão - A Rockchip RK3588 SBC com Ethernet dupla 2.5GbE, armazenamento NVMe e saída de vídeo tripla
-- [revistamehatronika](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): Armsom Sige7 comentários
-- [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): Armsom Sige7
+- [laboratório de eletrônica](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output): ArmSoM Sige7 Revisão - A Rockchip RK3588 SBC com Ethernet dupla 2.5GbE, armazenamento NVMe e saída de vídeo tripla
+- [revistamehatronika](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija): ArmSoM Sige7 comentários
+- [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije): ArmSoM Sige7
 - [Tecnicamente inseguro](https://www.youtube.com/watch?v=Cw91DFgMFQQ): ArmSoM Sige7 vs Raspberry Pi 5: A batalha final de tabuleiro único – Quem reina supremo?
 - [habr](https://habr.com/ru/companies/selectel/articles/774782/): Uma única placa que suporta 32 GB de RAM. Que tipo de dispositivo é esse?
 - [Platima Tinkers](https://www.youtube.com/watch?v=dwth8_nQvG4): ArmSoM Forge1 e Sige7 - O melhor ARM SBC que já testei!

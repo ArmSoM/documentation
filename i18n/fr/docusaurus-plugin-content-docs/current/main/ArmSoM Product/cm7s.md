@@ -40,7 +40,7 @@ Le module offre une variété d'interfaces de bus et d'extension, prend en charg
 
 
 :::tip
- Rockchip RK3588s S'appuyant sur un écosystème fort et une variété d'accessoires d'expansion, ArmSoM peut aider les utilisateurs à passer facilement des idées aux prototypes à la production de masse, en faisant une plateforme créative idéale pour les fabricants, les rêveurs et les amateurs. 
+ Rockchip RK3588S S'appuyant sur un écosystème fort et une variété d'accessoires d'expansion, ArmSoM peut aider les utilisateurs à passer facilement des idées aux prototypes à la production de masse, en faisant une plateforme créative idéale pour les fabricants, les rêveurs et les amateurs.
 :::
 
 :::tip
@@ -49,7 +49,7 @@ Le module offre une variété d'interfaces de bus et d'extension, prend en charg
 
 ### Paramètres clés {#key-parameters}
 
-* **SOC**:Rockchip RK3588S (processus 8nm LP)
+* **SoC**:Rockchip RK3588S (processus 8nm LP)
 * **CPU**:8-core 64-bit(4×Cortex-A76@2.4GHz + 4×Cortex-A55@1.8GHz）
 * **GPU**:ARM Mali-G610 3D GPU,supporte OpenGL ES3.2 / OpenCL 2.2 / Vulkan 1.2
 * **NPU**: 6 TOPS puissance de calcul, supporte les opérations INT4/INT8/INT16 mixtes
@@ -157,8 +157,8 @@ Voici un tableau comparatif des spécifications pour le ArmSoM CM7s et le Raspbe
     </thead>
     <tbody align="left">
     <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588S</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588S</li></th>
         </tr>
         <tr>
             <th>CPU</th>

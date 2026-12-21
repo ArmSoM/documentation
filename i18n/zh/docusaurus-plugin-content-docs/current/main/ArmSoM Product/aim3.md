@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3｜RK3568B2 核心板文档"
 image: /img/armsom-social-card.png
 description: ArmSoM-AIM3
-keywords: [armsom, armsom-aim3, RK3568核心板, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568核心板, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -23,14 +23,14 @@ ArmSoM-AIM3是一款定位中高端的通用型S0C，是一款高性能低功耗
 
 ### 关键参数
 
-- SOC：瑞芯微 RK3568
+- SoC：瑞芯微 RK3568
 - CPU：四核Cortex-A55 @ 2GHz
 - GPU：ARM Mali G52
 - NPU：NPU 支持 INT8/INT16/FP16/BFP16，计算能力高达 1TOPs@INT8
 - VPU/编解码：
   - 硬解码：H.265/VP9 (HEVC) 硬件解码（最高 4Kp60）
   - 硬编码：H.264 硬件解码（最高 1080p60）
-- RAM：2/4/8 GB 32bit LPDDR4x
+- RAM：2/4/8 GB 32bit LPDDR4X
 - Flash：8/16/32/64 GB eMMC
 - **核心板输入电压**：建议 4.0V，最高不得超过 5.5V；**峰值输入电流**：3A
 - 工作温度：0℃ ~ 60℃

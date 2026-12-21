@@ -1,6 +1,6 @@
 ---
 title: "ArmSoM Sige3 | RK3568B2 단일 보드 컴퓨터 설명서"
-description: "ArmSoM-Sige3에는 개인용 모바일 인터넷 장치 및 AloT 장치용으로 설계된 고성능, 저전력 쿼드 코어 애플리케이션 프로세서인 Rockchip RK3568B2가 탑재되어 있습니다. Sige3는 최대 4K@60 HDMI, MIPI DSI, MIPI CSI, USB 포트, 기가비트 이더넷, 2.5G 네트워크 포트, PCIe 3.0를 지원합니다. 40-PIN GPIO 확장 헤더 및 RTC."
+description: "ArmSoM-Sige3에는 개인용 모바일 인터넷 장치 및 AIoT 장치용으로 설계된 고성능, 저전력 쿼드 코어 애플리케이션 프로세서인 Rockchip RK3568B2가 탑재되어 있습니다. Sige3는 최대 4K@60 HDMI, MIPI DSI, MIPI CSI, USB 포트, 기가비트 이더넷, 2.5G 네트워크 포트, PCIe 3.0를 지원합니다. 40-PIN GPIO 확장 헤더 및 RTC."
 keywords: [armsom-sige3, RK3568B2 Development Boards, rk3568 SBC]
 sidebar_label: "Sige3"
 sidebar_position: 2
@@ -29,7 +29,7 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 ## 개요 {#overview}
 
-ArmSoM-Sige3에는 개인용 모바일 인터넷 장치 및 AloT 장치용으로 설계된 고성능, 저전력 쿼드 코어 애플리케이션 프로세서인 Rockchip RK3568B2가 탑재되어 있습니다. Sige3는 최대 4K@60 HDMI, MIPI DSI, MIPI CSI, USB 포트, 기가비트 이더넷, 2.5G 네트워크 포트, PCIe 3.0를 지원합니다. 40-PIN GPIO 확장 헤더 및 RTC.
+ArmSoM-Sige3에는 개인용 모바일 인터넷 장치 및 AIoT 장치용으로 설계된 고성능, 저전력 쿼드 코어 애플리케이션 프로세서인 Rockchip RK3568B2가 탑재되어 있습니다. Sige3는 최대 4K@60 HDMI, MIPI DSI, MIPI CSI, USB 포트, 기가비트 이더넷, 2.5G 네트워크 포트, PCIe 3.0를 지원합니다. 40-PIN GPIO 확장 헤더 및 RTC.
 
 ![ArmSoM-Sige3](/img/sige/sige3-bananer.jpg)
 
@@ -38,13 +38,13 @@ ArmSoM-Sige3에는 개인용 모바일 인터넷 장치 및 AloT 장치용으로
 
 ### 주요 사양 {#key-specifications}
 
-- **SOC**: Rockchip RK3568B2
+- **SoC**: Rockchip RK3568B2
 - **CPU**: 쿼드코어 Cortex-A55 @ 2GHz
 - **GPU**: ARM 말리 G52
 - **VPU/코덱**:
   - **하드웨어 디코딩**: H.265/VP9(HEVC) 하드웨어 디코딩(최대 4Kp60)
   - **하드웨어 인코딩**: H.264 하드웨어 인코딩 (최대 1080p60)
-- **RAM**: 2/4/8 GB 32비트 LPDDR4x
+- **RAM**: 2/4/8 GB 32비트 LPDDR4X
 - **플래시**: 8/16/32/64 GB eMMC
 - **WIFI/BT**: 온보드 IEEE 802.11a/b/g/n/ac/ax WIFI6 및 BT5.3 [syn43752](https://www.synaptics.com/products/wireless/syn43752-wi-fi-bluetooth-combo)
 - **작동 전압**: 4.5V ~ 18V의 넓은 입력 전압 범위(전압 허용 오차 ±5%)
@@ -114,7 +114,7 @@ Sige3에는 동일해 보이는 두 개의 Type-C 인터페이스가 있지만 �
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
+            <th>SoC</th>
             <th><li>록칩 RK3568B2</li></th>
         </tr>
         <tr>
@@ -131,11 +131,11 @@ Sige3에는 동일해 보이는 두 개의 Type-C 인터페이스가 있지만 �
         </tr>
         <tr>
             <th>RAM</th>
-            <th><li>2/4/8 GB 32비트 LPDDR4x</li></th>
+            <th><li>2/4/8 GB 32비트 LPDDR4X</li></th>
         </tr>
         <tr>
             <th>플래시</th>
-            <th><li>8/16/32/64 GB eMMC</li><li>MicroSD 카드 확장 지원</li></th>
+            <th><li>8/16/32/64 GB eMMC</li><li>microSD 카드 확장 지원</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -200,14 +200,14 @@ Sige3에는 동일해 보이는 두 개의 Type-C 인터페이스가 있지만 �
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz 및 Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz 및 Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 @2GHz | Rockchip RK3528 <br/> Cortex-A53 x4 @2GHz | 
 | GPU | ARM 말리-G610 MP4  | ARM 말리 G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM 말리-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU 코어)  | 6TOPS@INT8(2 NPU 코어) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64비트 LPDDR4x | 4/8/16GB 32비트 LPDDR4x | 2/4GB 32비트 LPDDR4x |  2/4GB 32비트 LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64비트 LPDDR4X | 4/8/16GB 32비트 LPDDR4X | 2/4GB 32비트 LPDDR4X |  2/4GB 32비트 LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF 카드 | Molex 슬롯, 사양 버전 2.x/3.x/4.x(SDSC/SDHC/SDXC)| 예| 예 |   예|
 | 출력 | 1x HDMI 2.1, 8K@60fps 지원 <br/> 1x MIPI DSI 최대 4K@60fps <br/> 1x DP 1.4 최대 8K@30fps | 1x HDMI 2.1, 4K@120fps 지원 <br/> 1x MIPI DSI, 최대 2K@60fps <br/>  1x DP1.4, 최대 4K@120fps | 1x MIPI DSI 최대 2K@60fps <br/> 1x HDMI OUT2.0, 4K@60fps 지원 |  1x HDMI OUT2.0b, 4K@60fps 지원|
 | 디코더 |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 및 AVS2 등 최대 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | 인코더 | 8K@30fps H.265 / H.264| H.264 및 H.265 ~ 4K@60fps| 1080P60 H.264/H.265 | H.264 및 H.265 위로 to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO | SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO |   SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO | SYN43752 Wi-Fi 6 모듈 <br/> 802.11a/b/g/n/ac/ax, 2RSDB를 사용한 T2R MIMO|
-| PCIE | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  - |
+| PCIe | PCIe 3.0 4-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 2.1 1-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 | PCIe 3.0 2-차선 <br/> M.2 키 M 2280 NVMe SSD 지원 |  - |
 | 이더넷 | 2x 2.5G 이더넷 |   2x 기가비트 이더넷| 기가비트 이더넷 및 2.5G 이더넷| 기가비트 이더넷 및 2.5G 이더넷|
 | USB 호스트 | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG) | 1x USB-C 전원 잭 및 1x USB Type-C 3.0(DP1.4/OTG)| 1x USB-C 전원 잭 및 1x USB3.0 OTG |  1x USB-C 전원 잭 및 1x USB2.0 OTG|
@@ -469,14 +469,14 @@ Sige 사용자 매뉴얼은 사용자가 Sige 제품의 기본 사용법과 ArmS
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | BCM2712 Cortex-A76x4 @2.4GHz |
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU |VideoCore VII GPU @ 800 MHz| 
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 1/2/4/8 GB LPDDR4X-4267 SDRAM |
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC | - | 
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | Dual 4kp60 HDMI display output|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4kp60 HEVC decoder|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| - |
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | Dual-band 802.11ac Wi-Fi 5|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - | 
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | - |
 | Ethernet | 2x 2.5G Ethernet | 2x Gigabit Ethernet| Gigabit Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 2× USB 3.0 (capable of simultaneous full throughput) <br/> 2× USB 2.0 |
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack | 
@@ -664,9 +664,9 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그들은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
+ArmSoM-Sige 시리즈 제품에는 Wi-Fi 모듈이 내장되어 있으므로 외부 네트워크 장치가 필요하지 않습니다. 그들은 [표준 4세대 안테나](https://www.armsom.org/product-page/sige7-metal-shell).
 
-**서버 이미지의 명령줄을 통해 WIFI에 연결**
+**서버 이미지의 명령줄을 통해 Wi-Fi에 연결**
 
 1. 먼저 다음 방법 중 하나를 사용하여 Linux 시스템에 로그인하세요.
    - ArmSoM-SigeX가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -723,7 +723,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
    round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
    ```
 
-**서버 이미지의 GUI를 통해 WIFI에 연결**
+**서버 이미지의 GUI를 통해 Wi-Fi에 연결**
 
 1. 다음 방법 중 하나를 사용하여 Linux 시스템에 로그인하세요.
    - 개발 보드가 네트워크 케이블에 연결되어 있으면 SSH를 통해 원격으로 로그인할 수 있습니다.
@@ -742,7 +742,7 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
    ![wifi-nmcli-connect](/img/general-tutorial/wifi-nmcli-connect.png)
 
-4. 연결하려는 WIFI 핫스팟을 선택하고 비밀번호를 입력하세요. 성공적으로 연결되면 연결된 WIFI 이름 옆에 별표 "*"가 나타납니다.
+4. 연결하려는 Wi-Fi 핫스팟을 선택하고 비밀번호를 입력하세요. 성공적으로 연결되면 연결된 Wi-Fi 이름 옆에 별표 "*"가 나타납니다.
 
    ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
@@ -775,8 +775,8 @@ ArmSoM-Sige 시리즈 제품에는 WIFI 모듈이 내장되어 있으므로 외�
 
 **데스크톱 이미지 테스트 방법**
 
-1. 바탕화면의 네트워크 구성 아이콘을 클릭하세요. (WIFI 테스트 중에는 네트워크 케이블을 연결하지 마세요.)
-2. WIFI에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인하세요.
+1. 바탕화면의 네트워크 구성 아이콘을 클릭하세요. (Wi-Fi 테스트 중에는 네트워크 케이블을 연결하지 마세요.)
+2. Wi-Fi에 연결한 후 브라우저를 열어 인터넷에 접속할 수 있는지 확인하세요.
 
    ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 

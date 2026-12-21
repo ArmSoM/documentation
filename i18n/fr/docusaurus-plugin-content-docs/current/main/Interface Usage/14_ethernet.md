@@ -137,7 +137,7 @@ noyau\arch\arm64\boot\dts\rockchip\rk3588-armsom-aim7.dts
 ## Chip 14.3 RTL8125B {#143-rtl8125b-chip}
 
 - Dans la série ArmSoM, les ArmSoM-Sige7 et ArmSoM-W3 utilisent la puce de contrôleur réseau RTL8125B.
-- RTL8125B est une puce de contrôleur réseau PCIE à RJ45. Lors du débogage de bas niveau, seul le PCIE doit être configuré.
+- RTL8125B est une puce de contrôleur réseau PCIe à RJ45. Lors du débogage de bas niveau, seul le PCIe doit être configuré.
 
 ### Configuration du nœud DTS 14.3.1 {#1431-dts-node-configuration}
 

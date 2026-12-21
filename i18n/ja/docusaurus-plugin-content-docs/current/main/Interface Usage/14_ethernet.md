@@ -137,7 +137,7 @@ gmac0: ethernet@fe1b0000 {
 ## 14.3 RTL8125B チップ {#143-rtl8125b-chip}
 
 - ArmSoM シリーズでは、ArmSoM ～ Sige7 および ArmSoM-W3 は RTL8125B ネットワーク コントローラー チップを使用します。
-- RTL8125B は、PCIE-to-RJ45 ネットワーク コントローラー チップです。低レベルのデバッグ中は、PCIE のみを構成する必要があります。
+- RTL8125B は、PCIE-to-RJ45 ネットワーク コントローラー チップです。低レベルのデバッグ中は、PCIe のみを構成する必要があります。
 
 ### 14.3.1 DTS ノード構成 {#1431-dts-node-configuration}
 

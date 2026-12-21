@@ -57,7 +57,7 @@ Con el poderoso ecosistema y la variedad de módulos de extensión, ArmSoM puede
 
 ### Parámetros clave  {#key-parameters}
 
-- **SOC**: Rockchip RK3588
+- **SoC**: Rockchip RK3588
 - **CPU**: RK3588 Cortex-A76 de cuatro núcleos @ 2.4GHz + Cortex-A55 de cuatro núcleos @ 1.8GHz, proceso 8nm  
 - **GPU**: BRAZO Mali-G610 MP4
 - **NPU**: Potencia de cálculo de hasta 6 TOPS (INT8), admite computación mixta INT4/INT8/INT16
@@ -243,7 +243,7 @@ La información de la interfaz en esta página se comparó con el esquema intern
             <th rowspan="3">Interfaz de audio</th>
             <th>I2S</th>
             <th>≤4</th>
-            <th colspan="2"><li>8 carriles I2S0/I2S1: admite TX y RX, resolución de audio 16-32 bits, frecuencia de muestreo de hasta 192KHz</li><li>2 carriles I2S2/I2S3: admite TX y RX, resolución de audio 16-32 bits, frecuencia de muestreo de hasta 192KHz </li></th>
+            <th colspan="2"><li>8 carriles I2S0/I2S1: admite TX y RX, resolución de audio 16-32 bits, frecuencia de muestreo de hasta 192kHz</li><li>2 carriles I2S2/I2S3: admite TX y RX, resolución de audio 16-32 bits, frecuencia de muestreo de hasta 192kHz </li></th>
         </tr>
         <tr>
             <th>SPDIF</th>
@@ -253,7 +253,7 @@ La información de la interfaz en esta página se comparó con el esquema intern
         <tr>
             <th>PDM</th>
             <th>≤2</th>
-            <th colspan="2"><li>Hasta 8 canales, resolución de audio 16-24 bits, frecuencia de muestreo de hasta 192KHz</li><li>Admite modo de recepción maestra PDM</li></th>
+            <th colspan="2"><li>Hasta 8 canales, resolución de audio 16-24 bits, frecuencia de muestreo de hasta 192kHz</li><li>Admite modo de recepción maestra PDM</li></th>
         </tr>
         <tr>
             <th>Puerto de red</th>

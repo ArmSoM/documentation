@@ -13,7 +13,7 @@ sidebar_position: 12
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
-## 12.1 Pantalla Mipi {#121-mipi-screen}
+## 12.1 Pantalla MIPI {#121-mipi-screen}
 
 Los productos ArmSoM con MIPI-DSI admiten la adaptación al [ArmSoM Pantalla 10 HD] módulo
 
@@ -63,7 +63,7 @@ armsom@armsom:~$ sudo reboot
 
 -Verifique si ArmSoM Pantalla 10 HD está habilitado**
 
-Después de habilitar el complemento del árbol de dispositivos armsom-sige7-display-10hd, reinicie la placa para ver la pantalla mipi DSI que muestra los registros de pantalla/terminal del sistema.
+Después de habilitar el complemento del árbol de dispositivos armsom-sige7-display-10hd, reinicie la placa para ver la pantalla MIPI DSI que muestra los registros de pantalla/terminal del sistema.
 
 :::tip
 
@@ -137,7 +137,7 @@ Por lo general, el manual de instrucciones de un dispositivo de visualización e
 
 ## 12.4 Métodos de depuración de pantalla {#124-screen-debugging-methods}
 
-### 12.4.1 Pantalla Mipi {#1241-mipi-screen}
+### 12.4.1 Pantalla MIPI {#1241-mipi-screen}
 
 Al depurar pantallas MIPI, generalmente es necesario prestar especial atención a la secuencia de inicialización de encendido de la pantalla (` panel in sequence `) y secuencia de inicialización de apagado (` panel exit sequence `).
 
@@ -157,7 +157,7 @@ Por ejemplo, para la pantalla ArmSoM Display 10 HD, consulte la documentación c
 
 #### 12.4.1.1.  Análisis de pasos de depuración {#12411--debugging-step-analysis}
 
-El proceso de iluminación de la pantalla mipi toma ArmSoM-Sige5 como ejemplo, github: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
+El proceso de iluminación de la pantalla MIPI toma ArmSoM-Sige5 como ejemplo, GitHub: [armsom-sige5-display-10hd.dts]( https://github.com/ArmSoM/rockchip-kernel/blob/rk-6.1-rkr4.1/arch/arm64/boot/dts/rockchip/overlay/armsom-sige5-display-10hd.dts )
 
 **Paso 1: Primero, enciende la luz de fondo de la pantalla**
 

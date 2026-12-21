@@ -2,7 +2,7 @@
 title: "ArmSoM AIM3 | RK3568B2 コンピューティング モジュールのドキュメント"
 image: /img/armsom-social-card.png
 description: "ArmSoM-AIM3"
-keywords: [armsom, armsom-aim3, RK3568  Development Boards, RK3568 Core borad, rockchip]
+keywords: [ArmSoM, armsom-aim3, RK3568  Development Boards, RK3568 Core board, Rockchip]
 sidebar_label: "AIM3"
 sidebar_position: 3
 slug: /armsom-aim3
@@ -32,8 +32,8 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
   - 1080p60 H.264 エンコード
 
 ### 主な仕様 {#key-specifications}
-- **SOC**: Rockchip RK3568
-- **記憶**: 2/4/8GB LPDDR4x
+- **SoC**: Rockchip RK3568
+- **記憶**: 2/4/8GB LPDDR4X
 - **ストレージ**: 8/16/32/64GB eMMC
 - **モジュール入力電圧**: 推奨 4.0V、上限 5.5V（超過禁止）. ピーク入力電流: 3A.
 - **動作温度**: 0℃ ~ 60℃
@@ -219,14 +219,14 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 | OS | 説明 | ダウンロード |
 |:---:|:---|:---:|
 | ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 AIM3:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![android](/img/sige/android.png) | **Android 12 AIM3:**  強化されたプライバシー制御と AI を活用した機能 | 近日公開予定 |
+| ![Android](/img/sige/android.png) | **Android 12 AIM3:**  強化されたプライバシー制御と AI を活用した機能 | 近日公開予定 |
 
 [システムイメージの書き込み](./getting-start/flash-img)
 
 ### コミュニティ画像 {#community-images}
 | OS | 説明 | ダウンロード |
 |:---:|:---|:---:|
-| ![armbian](/img/armbian-logo.png) | **Armbian AIM3:**  SBC 用にカスタマイズ可能な Linux ビルド | [Armbian 画像](https://armbian.com/boards?vendor=armsom) |
+| ![Armbian](/img/armbian-logo.png) | **Armbian AIM3:**  SBC 用にカスタマイズ可能な Linux ビルド | [Armbian 画像](https://armbian.com/boards?vendor=armsom) |
 
 ### ハードウェア資料 {#hardware-resources}
 

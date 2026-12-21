@@ -42,7 +42,7 @@ ArmSoM-Sige7采用Rockchip RK3588新一代旗舰级八核64位处理器，主频
 
 ### 关键参数
 
-- **SOC**：瑞芯微 RK3588
+- **SoC**：瑞芯微 RK3588
 - **CPU**：RK3588 四核Cortex-A76@ 2.4GHz+四核Cortex-A55@ 1.8GHz，8纳米制程
 - **GPU**：ARM Mali-G610 MP4
 - **NPU**：算力高达6TOPs（INT8），支持INT4/INT8/INT16混合运算
@@ -114,8 +114,8 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
     </thead>
     <tbody align="left">
         <tr>
-            <th>SOC</th>
-            <th><li>RockChip RK3588</li></th>
+            <th>SoC</th>
+            <th><li>Rockchip RK3588</li></th>
         </tr>
         <tr>
             <th>CPU</th>
@@ -127,7 +127,7 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
         </tr>
         <tr>
             <th>NPU</th>
-            <th><li>6 TOPS@INT8(3 NPU core)</li><li>支持 INT4/INT8/INT16 混合运算</li><li>支持深度学习框架：TensorFlow/MXNet/PyTorch/Caffe/Tflite/Onnx NN/Android NN 等</li></th>
+            <th><li>6 TOPS@INT8(3 NPU core)</li><li>支持 INT4/INT8/INT16 混合运算</li><li>支持深度学习框架：TensorFlow/MXNet/PyTorch/Caffe/TFLite/ONNX NN/Android NN 等</li></th>
         </tr>
          <tr>
             <th>VPU/编解码</th>
@@ -143,7 +143,7 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
         </tr>
         <tr >
             <th>Flash</th>
-            <th><li>16GB/32GB/64GB/128GB eMMC</li><li>支持MicroSD卡扩展</li><li>M.2 M-KEY Socket：PCIe3.0 NVMe SSD</li></th>
+            <th><li>16GB/32GB/64GB/128GB eMMC</li><li>支持microSD卡扩展</li><li>M.2 M-KEY Socket：PCIe3.0 NVMe SSD</li></th>
         </tr>
         <tr>
             <th>PCIe</th>
@@ -183,7 +183,7 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
         </tr>
         <tr>
             <th>按键</th>
-            <th><li>1x PWRON键，支持休眠唤醒</li><li>1x Reset键，支持重启</li><li>1x Maskrom键，支持进入maskrom烧录模式</li></th>
+            <th><li>1x PWRON键，支持休眠唤醒</li><li>1x Reset键，支持重启</li><li>1x Maskrom键，支持进入Maskrom烧录模式</li></th>
         </tr>
         <tr>
             <th>系统</th>
@@ -212,14 +212,14 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 | CPU | Rockchip RK3588 <br/> Cortex-A76 x4 @2.4GHz and Cortex-A55 x4 @1.8GHz |  Rockchip RK3576 <br/> Cortex-A72 x4 @2.2GHz and Cortex-A53 x4 @1.8GHz  | Rockchip RK3568B2 <br/> Cortex-A55 x4 up to 2.0GHz | Rockchip RK3528 <br/> Cortex-A53 x4 up to 2.0GHz | 
 | GPU | ARM Mali-G610 MP4  | ARM Mali G52 MC3 GPU | Arm Mali‑G52‑2EE | ARM Mali-450 GPU |
 | NPU | 6TOPS@INT8(3 NPU core)  | 6TOPS@INT8(2 NPU core) | 1TOP@INT8 | - |
-| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4x | 4/8/16GB 32-bit LPDDR4x | 2/4GB 32-bit LPDDR4x |  2/4GB 32-bit LPDDR4x|
+| RAM | 4GB/8GB/16GB/32GB 64-bit LPDDR4X | 4/8/16GB 32-bit LPDDR4X | 2/4GB 32-bit LPDDR4X |  2/4GB 32-bit LPDDR4X|
 | eMMC| 64GB/128GB eMMC | 32/128GB eMMC| 32GB eMMC | 8 eMMC |
 | TF Card | Molex Slot, Spec Version 2.x/3.x/4.x(SDSC/SDHC/SDXC)| Yes| Yes |   Yes|
 | Output | 1x HDMI 2.1, supports 8K@60fps <br/> 1x MIPI DSI up to 4K@60fps <br/> 1x DP 1.4 up to 8K@30fps | 1x HDMI 2.1, supports 4K@120fps <br/> 1x MIPI DSI, up to 2K@60fps <br/>  1x DP1.4, up to 4K@120fps | 1x MIPI DSI up to 2K@60fps <br/> 1x HDMI OUT2.0, supports 4K@60fps |  1x HDMI OUT2.0b, supports 4K@60fps|
 | Decoder |  8K@60fps H.265/VP9/AVS2 <br/> 8K@30fps H.264 AVC/MVC <br/> 4K@60fps AV1 <br/> 1080P@60fps MPEG-2/-1/VC-1/VP8|  H.264, H.265, VP9, AV1 and AVS2 etc. up to 8K@30fps or4K@120fps| 4KP60 H.265/H.264/VP9  |  H.265, H.264, AVS2 4K@60fps|
 | Encoder | 8K@30fps H.265 / H.264| H.264 and H.265 up to 4K@60fps| 1080P60 H.264/H.265 | H.264 and H.265 up to1080@60fps|
 | Wi-Fi | AP6275P Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDB |   SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs | SYN43752 Wi-Fi 6 Module <br/> 802.11a/b/g/n/ac/ax, 2T2R MIMO with RSDBs|
-| PCIE | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
+| PCIe | PCIe 3.0 4-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 2.1 1-lanes <br/> M.2 Key M 2280 NVMe SSD Supported | PCIe 3.0 2-lanes <br/> M.2 Key M 2280 NVMe SSD Supported |  - |
 | Ethernet | 2x 2.5G Ethernet |   2x Gigabit Ethernet| Gigabit Ethernet & 2.5G Ethernet| Gigabit Ethernet & 2.5G Ethernet|
 | USB Host | 1x USB 3.0 & 1x USB 2.0 | 1x USB 3.0 & 1x USB 2.0| 1x USB 3.0 & 1x USB 2.0  | 2x USB 2.0|
 | USB-C | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG） | 1x USB-C Power jack & 1x USB Type-C 3.0（DP1.4/OTG）| 1x USB-C Power jack & 1x USB3.0 OTG |  1x USB-C Power jack & 1x USB2.0 OTG|
@@ -318,29 +318,29 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 |Pin |   MIPI-CSI |   描述   |
 |:--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,24,25,26,27,32,33        |  GND       |   Power Ground &  Signal Ground |
-|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 iuput N |
-|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 iuput P |
-|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 iuput N |
-|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 iuput P |
-|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX Clock iuput N |
-|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX Clock iuput P |
-|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 iuput N |
-|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 iuput P |
-|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 iuput N |
-|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 iuput P |
-|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX Clock iuput N |
-|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX Clock iuput P |
+|2     | MIPI_CSI1_RX_D3N   |     MIPI RX Lane3 input N |
+|3     | MIPI_CSI1_RX_D3P   |   MIPI RX Lane3 input P |
+|5     | MIPI_CSI1_RX_D2N |   MIPI RX Lane2 input N |
+|6     | MIPI_CSI1_RX_D2P|   MIPI RX Lane2 input P |
+|8     | MIPI_CSI1_RX_CLK1N|   MIPI RX Clock input N |
+|9     | MIPI_CSI1_RX_CLK1P |   MIPI RX Clock input P |
+|11    | MIPI_CSI1_RX_D1N |   MIPI RX Lane1 input N |
+|12    | MIPI_CSI1_RX_D1P |   MIPI RX Lane1 input P |
+|14    | MIPI_CSI1_RX_D0N|    MIPI RX Lane0 input N |
+|15    | MIPI_CSI1_RX_D0P |    MIPI RX Lane0 input P |
+|17    | MIPI_CSI1_RX_CLK0N|   MIPI RX Clock input N |
+|18    | MIPI_CSI1_RX_CLK0P|  MIPI RX Clock input P |
 |19    | MIPI_VSYNC        |    |
-|20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, CLock ouput for Sensor / GPIO |
+|20    | MIPI_CAM3_CLKOUT / GPIO1_B7 |    1.8V, Clock output for Sensor / GPIO |
 |21    | MIPI_HSYNC        |    |
-|22    | MIPI_CAM0_CLKOUT |   1.8V, CLock ouput for Sensor |
+|22    | MIPI_CAM0_CLKOUT |   1.8V, Clock output for Sensor |
 |23    | MIPI_CSI1_PDN0_H(GPIO1_B0) |    1.8V, GPIO |
 |24    | I2C3_SCL_M0_MIPI |   1.8V, I2C Clock, pulled up to 1.8V with 2.2K on Sige7 |
 |25    | I2C3_SDA_M0_MIPI |  1.8V, I2C Clock, pulled up to 1.8V with 2.2K on Sige7 |
 |26    | MIPI_CSI0_PDN1_H(GPIO1_A7)|  1.8V, GPIO |
 |27    | CM2_RST_L(GPIO4_A0)|   3.3V, GPIO |
-|28,29 | VCC_RX|   3.3V Power ouput |
-|30,31 | VCC_5V0|   5V Power ouput |
+|28,29 | VCC_RX|   3.3V Power output |
+|30,31 | VCC_5V0|   5V Power output |
 
 </details>
 
@@ -353,18 +353,18 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 |Pin |   MIPI-DSI  |   描述     |
  :--------: | :---------------------: | :--------: | 
 |1,4,7,10,13,16,27,33,34      | GND                |   Power and Signal Ground | 
-|2                            | MIPI_DPHY1_TX_D0N  |  MIPI1 TX Lane0 ouput N | 
-|3                            | MIPI_DPHY1_TX_D0P      |   MIPI1 TX Lane0 ouput P |
-|5                            | MIPI_DPHY1_TX_D1N        |    MIPI1 TX Lane1 ouput N |
-|6                            | MIPI_DPHY1_TX_D1P         |   MIPI1 TX Lane1 ouput P | 
-|8                            | MIPI_DPHY1_TX_CLKN   |   MIPI1 TX Clock ouput N | 
-|9                            | MIPI_DPHY1_TX_CLKP           |    MIPI1 TX Clock ouput P |
-|11                           | MIPI_DPHY1_TX_D2N                |   MIPI1 TX Lane2 ouput N |
-|12                           | MIPI_DPHY1_TX_D2P                |   MIPI1 TX Lane2 ouput P |
-|14                           | MIPI_DPHY1_TX_D3N |   MIPI1 TX Lane3 ouput N | 
-|15                           | MIPI_DPHY1_TX_D3P |   MIPI1 TX Lane3 ouput P | 
+|2                            | MIPI_DPHY1_TX_D0N  |  MIPI1 TX Lane0 output N |
+|3                            | MIPI_DPHY1_TX_D0P      |   MIPI1 TX Lane0 output P |
+|5                            | MIPI_DPHY1_TX_D1N        |    MIPI1 TX Lane1 output N |
+|6                            | MIPI_DPHY1_TX_D1P         |   MIPI1 TX Lane1 output P |
+|8                            | MIPI_DPHY1_TX_CLKN   |   MIPI1 TX Clock output N |
+|9                            | MIPI_DPHY1_TX_CLKP           |    MIPI1 TX Clock output P |
+|11                           | MIPI_DPHY1_TX_D2N                |   MIPI1 TX Lane2 output N |
+|12                           | MIPI_DPHY1_TX_D2P                |   MIPI1 TX Lane2 output P |
+|14                           | MIPI_DPHY1_TX_D3N |   MIPI1 TX Lane3 output N |
+|15                           | MIPI_DPHY1_TX_D3P |   MIPI1 TX Lane3 output P |
 |17                           | LCD_PWM (PWM2_M2/GPIO4_C2) |   1.8V, GPIO/PWM |
-|18,19                        | VCC3V3_LCD |   3.3V Power ouput | 
+|18,19                        | VCC3V3_LCD |   3.3V Power output |
 |20                           | LCD_RESET (GPIO2_C1) |   1.8V, GPIO |
 |21                           | /NC |   No Connection | 
 |22                           | LCD_BL_EN (GPIO3_A1) |   3.3V, GPIO |
@@ -372,8 +372,8 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 |24                           | I2C6_SDA_M0 |  1.8V, I2C Data, pulled up to 1.8V with 2.2K on Sige7 |
 |25                           | TP_INT (GPIO0_D3) |    1.8V, GPIO |
 |26                           | TP_RST (GPIO0_C6)|   1.8V, GPIO |
-|28,29                        | VCC5V0_LCD |  5V Power ouput |
-|31,32                        | VCC_1V8 |  1.8V Power ouput |
+|28,29                        | VCC5V0_LCD |  5V Power output |
+|31,32                        | VCC_1V8 |  1.8V Power output |
 
 </details>
 
@@ -385,7 +385,7 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 
 |Pin |Assignment |   Description |
  :--------: | :---------: | :--------: | 
-|1    | VCC_5V0 | 5V Power ouput |
+|1    | VCC_5V0 | 5V Power output |
 |2    | GND | 地 |
 |3 | FAN switched return | 受 PWM 控制的低侧开关回路，不是独立逻辑 PWM 输出 |
 </details>
@@ -422,7 +422,7 @@ Sige7上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 
 ### arm-systemready
 
-github : [SystemReady](https://github.com/ArmSoM/SystemReady) 
+GitHub : [SystemReady](https://github.com/ArmSoM/SystemReady)
 
 ### SDK源码
 
@@ -595,11 +595,11 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 
 :::tip 版本更改记录
 V1.1 
-* VOL_IC: U27/U7/U6301change part pin;
-* USB：U15 fr o m TypeC1 change t o TypeC0; CN31 fr o m USB3. 0 change t o USB2. 0;
-* 40PIN：add UART Pr ot ect; J 2&CN2&CN32 change t o WF0. 8;
-* CAM：DEL R6352, CSI _1 I2C3 change t o I2C4；
-* WIFI Module: AP6275S change to AP6275P;
+* VOL_IC: Changed pin assignments on U27, U7 and U6301.
+* USB: Changed U15 from TypeC1 to TypeC0 and CN31 from USB 3.0 to USB 2.0.
+* 40PIN: Added UART protection and changed J2, CN2 and CN32 to WF0.8.
+* CAM: Removed R6352 and changed CSI_1 from I2C3 to I2C4.
+* Wi-Fi Module: AP6275S change to AP6275P;
 :::
 
 <!-- SIGE_MANUAL_START -->
@@ -790,17 +790,17 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 #### WIFI {#sige-manual-wifi}
 
-ArmSoM-Sige 系列产品都是onboard WIFI模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
+ArmSoM-Sige 系列产品都是onboard Wi-Fi模块，不需要外接网口设备，使用[标准4代天线](https://www.armsom.org/product-page/sige7-metal-shell)
 
-**服务器版镜像通过命令连接 WIFI**
+**服务器版镜像通过命令连接 Wi-Fi**
 
-1. 先登录 linux 系统，有下面三种方式
- - 如果ArmSoM-SigeX 连接了网线，可以通过 ssh 远程登录 linux 系统
- - 如果ArmSoM-SigeX 连接好了调试串口，可以使用串口终端登录 linux 系统
- - 如果连接了ArmSoM-SigeX 到HDMI显示器，可以通过HDMI显示的终端登录到linux
+1. 先登录 Linux 系统，有下面三种方式
+ - 如果ArmSoM-SigeX 连接了网线，可以通过 ssh 远程登录 Linux 系统
+ - 如果ArmSoM-SigeX 连接好了调试串口，可以使用串口终端登录 Linux 系统
+ - 如果连接了ArmSoM-SigeX 到HDMI显示器，可以通过HDMI显示的终端登录到Linux
 系统
 
-2. 使用 nmcli dev wifi 命令扫描周围的 WIFI 热点
+2. 使用 nmcli dev Wi-Fi 命令扫描周围的 Wi-Fi 热点
 
 ```
 # 1. Open the WIFI
@@ -816,17 +816,17 @@ armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_password"
 <div className="armsom-image-caption">wifi-nmcli-scan</div>
 
 
-3. 使用 nmcli 命令连接扫描到的 WIFI
+3. 使用 nmcli 命令连接扫描到的 Wi-Fi
 
- - wifi_name 换成需要连接的 WIFI 热点的名字
- - wifi_passwd 换成需要连接的 WIFI 热点的密码
+ - wifi_name 换成需要连接的 Wi-Fi 热点的名字
+ - wifi_passwd 换成需要连接的 Wi-Fi 热点的密码
 
 ```
 armsom@armsom:~$ nmcli dev wifi connect "wifi_name" password "wifi_passwd"
 Device 'wlan0' successfully activated with "wlan0b6d10bba-e1d5-4b6d-a17f-7d5ab44bbb6f"。
 ```
 
-4. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+4. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -838,7 +838,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-5. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+5. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```
 armsom@armsom:~$ ping www.baidu.com
@@ -853,14 +853,14 @@ PING www.a.shifen.com (183.2.172.185): 56 data bytes
 round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 ```
 
-**服务器版镜像通过图形化方式连接 WIFI**
+**服务器版镜像通过图形化方式连接 Wi-Fi**
 
-1. 登录 linux 系统，有下面三种方式
-- 如果开发板连接了网线，可以通过 ssh 远程登录 linux 系统
-- 如果开发板连接好了调试串口，可以使用串口终端登录 linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
-- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到linux系统
+1. 登录 Linux 系统，有下面三种方式
+- 如果开发板连接了网线，可以通过 ssh 远程登录 Linux 系统
+- 如果开发板连接好了调试串口，可以使用串口终端登录 Linux 系统（串口软件请使用 MobaXterm，使用 minicom 无法显示图形界面）
+- 如果连接了开发板到HDMI显示器，可以通过HDMI显示的终端登录到Linux系统
 
-2. 在命令行中输入 nmtui 命令打开 wifi 连接的界面
+2. 在命令行中输入 nmtui 命令打开 Wi-Fi 连接的界面
 
 ![wifi-nmcli](/img/general-tutorial/wifi-nmcli.png)
 
@@ -878,14 +878,14 @@ armsom@armsom:~$ nmtui
 <div className="armsom-image-caption">wifi-nmcli-connect</div>
 
 
-4. 选择想要连接的 WIFI 热点，输入密码。WIFI 连接成功后会在已连接的 WIFI 名称前显示一个“*”
+4. 选择想要连接的 Wi-Fi 热点，输入密码。Wi-Fi 连接成功后会在已连接的 Wi-Fi 名称前显示一个“*”
 
 ![wifi-nmcli-success](/img/general-tutorial/wifi-nmcli-success.png)
 
 <div className="armsom-image-caption">wifi-nmcli-success</div>
 
 
-5. 通过 ip addr show wlan0 命令可以查看 wifi 的 IP 地址
+5. 通过 ip addr show wlan0 命令可以查看 Wi-Fi 的 IP 地址
 
 ```
 armsom@armsom:~$ ip addr show wlan0
@@ -897,7 +897,7 @@ armsom@armsom:~$ ip addr show wlan0
        valid_lft forever preferred_lft forever
 ```
 
-6. 使用 ping 命令可以测试 wifi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
+6. 使用 ping 命令可以测试 Wi-Fi 网络的连通性，ping 命令可以通过 Ctrl+C 快捷键来中断运行
 
 ```bash
 armsom@armsom:~$ ping www.baidu.com
@@ -914,8 +914,8 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
 
 **桌面版镜像的测试方法**
 
-1. 点击桌面上的网络配置图标（测试 WIFI 时请不要连接网线）
-2. 连接好 WIFI 后，可以打开浏览器查看是否能上网
+1. 点击桌面上的网络配置图标（测试 Wi-Fi 时请不要连接网线）
+2. 连接好 Wi-Fi 后，可以打开浏览器查看是否能上网
 
 ![wifi-desktop-set](/img/general-tutorial/wifi-desktop-set.png)
 
@@ -951,7 +951,7 @@ round-trip min/avg/max/stddev = 8.370/8.618/8.917/0.203 ms
             <i>📘</i>
         </div>
         <div class="content">
-            <h2>WIFI 热点</h2>
+            <h2>Wi-Fi 热点</h2>
         </div>
     </div>
 </a>
@@ -980,7 +980,7 @@ armsom@armsom:~$ pair yourDeviceMAC
 | 分辨率  | 8Kp60 | 4Kp120 |4Kp60|4Kp60|
 
 1. 使用 HDMI 线连接 ArmSoM-Sige 和 HDMI 显示器
-2. 启动 linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
+2. 启动 Linux 系统后如果 HDMI 显示器有图像输出说明 HDMI 接口使用正常
 
 :::tip
 注意，很多笔记本电脑虽然带有 HDMI 接口，但是笔记本的 HDMI 接口一般只有输出功能，并没有 HDMI in 的功能，也就是说并不能将其他设备的 HDMI 输出显示到笔记本的屏幕上。
@@ -1174,7 +1174,7 @@ Sige 提供了一个40pin针脚的GPIO座子，兼容于市面上大部分传感
 
 下载 wiringOP 的代码 [wiring-armbian](https://github.com/ArmSoM/wiring-armbian)
 
-- 测试 gpio readall 命令的输出如下
+- 测试 GPIO readall 命令的输出如下
 
 :::note
 以下为旧版 WiringOP 的 Sige7 示例输出，不能作为当前板卡的接线依据。其中 13/15 脚的旧映射不适用于当前 V1.1 原理图：13=GPIO3_C0（112），15=GPIO3_B7（111）。请以本产品引脚定义为准，并核对安装的 WiringOP 板型映射。其他 Sige 型号不要套用此示例编号。
@@ -1552,7 +1552,7 @@ ArmSoM-Sige7/5/3 分辨率最高分辨率可达 4K@60Hz
 
 2. 打开 10.1 寸 MIPI LCD 屏幕配置的方法
 
-- linux 镜像默认是没有打开 mipi lcd 屏幕的配置的，如果需要使用 mipi lcd 屏幕，需要手动打开才行。
+- Linux 镜像默认是没有打开 MIPI lcd 屏幕的配置的，如果需要使用 MIPI lcd 屏幕，需要手动打开才行。
 
 - 使用nano 打开/boot/armbianEnv.txt文件：
 
@@ -1581,7 +1581,7 @@ overlays=armsom-sige3-display-10hd // Sige3
 
 #### 定频 {#sige-manual-定频}
 ##### CPU 定频 {#sige-manual-cpu-定频}
-ArmSoM-Sige7 的cpu是4个A55+4个A76，分为3组单独管理，节点分别是：
+ArmSoM-Sige7 的CPU是4个A55+4个A76，分为3组单独管理，节点分别是：
 
 ```
 /sys/devices/system/cpu/cpufreq/policy0:（对应4个A55：CPU0-3）
@@ -1723,9 +1723,9 @@ OEM&ODM,  请联系: sales@armsom.org
 - [arm](https://www.arm.com/zh-TW/architecture/system-architectures/systemready-certification-program/ir)：SystemReady IR 是为满足基于嵌入式 Arm SoC 的系统上的嵌入式 Linux/BSD 生态系统的需求而定制的。
 - [cnx-software](https://www.cnx-software.com/2024/01/30/banana-pi-bpi-m7-thin-rockchip-rk3588-sbc-dual-2-5gbe-m-2-nvme-storage-hdmi-2-1)：ArmSoM-Sige7 — 一款纤薄的瑞芯微 RK3588 单板计算机，具有双 2.5GbE、M.2 NVMe 存储、HDMI 2.1 等更多功能。
 - [notebookcheck](https://www.notebookcheck.net/Banana-Pi-BPI-M7-debuts-as-new-Pico-ITX-sized-single-board-computer-with-8K-video-outputs.768533.0.html)：ArmSoM-Sige7 作为一款新的 Pico-ITX 尺寸单板计算机首次亮相，具有 8K 视频输出。
-- [liliputing](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2)：ArmSoM-Sige7 路由器主板现已上市，售价 165 美元（瑞芯微 RK3588 处理器、双 2.5Gb 以太网、WiFi 6 和蓝牙 5.2）。
+- [liliputing](https://liliputing.com/banana-pi-bpi-m7-router-board-now-available-for-165-rk3588-processor-dual-2-5-gb-ethernet-wifi-6-and-bt-5-2)：ArmSoM-Sige7 路由器主板现已上市，售价 165 美元（瑞芯微 RK3588 处理器、双 2.5Gb 以太网、Wi-Fi 6 和蓝牙 5.2）。
 - [itsfoss](https://itsfoss.com/arosom-sige7-review/)：这款单板计算机让树莓派 5 相形见绌。
-- [electronics-lab](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output)：ArmSom Sige7 评测——一款具有双 2.5GbE 以太网、NVMe 存储和三显输出的瑞芯微 RK3588 单板计算机。
+- [electronics-lab](https://www.electronics-lab.com/armsom-sige7-review-a-rockchip-rk3588-sbc-with-dual-2-5gbe-ethernet-nvme-storage-and-triple-display-output)：ArmSoM Sige7 评测——一款具有双 2.5GbE 以太网、NVMe 存储和三显输出的瑞芯微 RK3588 单板计算机。
 - [magazinmehatronika](https://magazinmehatronika.com/banana-pi-bpi-m7-a-k-a-armsom-sige7-recenzija)：ArmSoM Sige7 评测。
 - [sk](https://www.sk.rs/arhiva/clanak/33374/armsom-sige7-lici-na-bananu-ali-nije)：ArmSoM Sige7 评测。
 - [Technically Unsure](https://www.youtube.com/watch?v=Cw91DFgMFQQ)：ArmSoM Sige7 与树莓派 5：终极单板之战——谁是王者？
