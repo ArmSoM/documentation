@@ -1,13 +1,14 @@
 ---
+title: "android-sdk 使用手册"
 description: "从 GitHub Releases 获取 ArmSoM RK3576 Android 14 SDK，完成分卷解压、开发板配置和固件编译。"
 keywords: [ArmSoM, Rockchip, RK3576, Android 14, Android SDK, CM5IO, Sige5]
 image: /img/armsom-social-card.png
-sidebar_label: "2. android-sdk使用"
+sidebar_label: "android-sdk 使用手册"
 slug: /advanced-manual/sdk-build
 sidebar_position: 2
 ---
 
-# 2. android-sdk使用
+# android-sdk 使用手册
 
 ArmSoM为其所有产品提供Linux和Android的SDK。这些SDK通常托管在github上。本指南以ArmSoM-CM5-IO为例，演示如何获取和编译SDK固件，参考 [SDK 仓库 README](https://github.com/ArmSoM/rk3576-andriod-sdk/blob/main/README.md) 。SDK 通过 GitHub Releases 以分卷压缩包形式发布，以下命令均在 Linux 开发主机上执行。
 

@@ -1,14 +1,24 @@
 ---
-description: "Официальная техническая документация ArmSoM для выпуска ArmSom-SDK. Найдите спецификации продукта, этапы настройки, руководство по использованию и ссылки на встроенные разработки."
-keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSom-SDK Release"]
+title: "Руководство пользователя armsom-sdk"
+description: "В этом руководстве описано, как с помощью универсального ArmSoM Linux SDK собрать системные образы для отладочных плат серий RK3528, RK3572, RK3576 и RK3588/RK3588S."
+keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM SDK", RK3528, RK3572, RK3576, RK3588, RK3588S, RK3506J, Forge1, CM1]
 image: /img/armsom-social-card.png
-sidebar_label: "1. использование Armsom-SDK"
+sidebar_label: "Руководство пользователя armsom-sdk"
 slug: /build-system-image/armsom-sdk
 sidebar_position: 1
 ---
 
-# 1. Релиз АрмСом-SDK {#1-armsom-sdk-release}
-ArmSom-SDK — это адаптированная версия, основанная на общем проекте Linux SDK Rockchip, обеспечивающая полную встроенную поддержку Linux BSP для основных плат разработки элементов управления RK3588/RK3576.
+# Руководство пользователя armsom-sdk
+
+В этом руководстве описано, как с помощью универсального ArmSoM Linux SDK собрать системные образы для отладочных плат серий **RK3528, RK3572, RK3576 и RK3588/RK3588S**.
+
+:::info Forge1 / CM1 (RK3506)
+
+В плате Forge1 используется RK3506J. Для Forge1 и CM1 установите зависимости, загрузите исходный код и соберите образ по [руководству к SDK для RK3506](https://github.com/ArmSoM/rk3506-rkr4.2-sdk#readme). Остальные разделы этой страницы можно пропустить.
+
+Для сборки образа microSD выполните `./build.sh lunch` и введите номер, указанный в меню рядом с `armsom_forge1_sd_defconfig` для Forge1 или `armsom_cm1_sd_defconfig` для CM1.
+
+:::
 
 # 2. Настройка среды разработки SDK {#2-sdk-development-environment-setup}
 Описание среды разработки следующее:

@@ -5,8 +5,8 @@ image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
 directory:
-  armsom-sdk: {label: "Linux-Image erstellen", summary: "Board konfigurieren und das Image mit dem ArmSoM SDK erstellen."}
-  android-sdk: {label: "Android-Image erstellen", summary: "Android-14-Firmware für RK3576 kompilieren."}
+  armsom-sdk: {label: "Benutzerhandbuch für armsom-sdk", summary: "Board konfigurieren und das Image mit dem ArmSoM SDK erstellen."}
+  android-sdk: {label: "Benutzerhandbuch für android-sdk", summary: "Android-14-Firmware für RK3576 kompilieren."}
   backup: {label: "System sichern", summary: "Das Debian-System als wiederherstellbares Image speichern."}
   Deploy_application: {label: "App bereitstellen", summary: "Autostart einrichten oder ein deb-Paket erstellen."}
 ---

@@ -5,8 +5,8 @@ image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
 directory:
-  armsom-sdk: {label: "Сборка образа Linux", summary: "Настройте плату и соберите образ с помощью ArmSoM SDK."}
-  android-sdk: {label: "Сборка образа Android", summary: "Соберите прошивку Android 14 для RK3576."}
+  armsom-sdk: {label: "Руководство пользователя armsom-sdk", summary: "Настройте плату и соберите образ с помощью ArmSoM SDK."}
+  android-sdk: {label: "Руководство пользователя android-sdk", summary: "Соберите прошивку Android 14 для RK3576."}
   backup: {label: "Резервная копия", summary: "Сохраните Debian в виде образа для восстановления."}
   Deploy_application: {label: "Развёртывание приложений", summary: "Настройте автозапуск или соберите пакет deb."}
 ---

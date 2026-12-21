@@ -5,8 +5,8 @@ image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
 directory:
-  armsom-sdk: {label: "Compiler Linux", summary: "Configurez la carte et compilez l’image avec le SDK ArmSoM."}
-  android-sdk: {label: "Compiler Android", summary: "Compilez Android 14 pour le RK3576."}
+  armsom-sdk: {label: "Manuel d’utilisation de armsom-sdk", summary: "Configurez la carte et compilez l’image avec le SDK ArmSoM."}
+  android-sdk: {label: "Manuel d’utilisation de android-sdk", summary: "Compilez Android 14 pour le RK3576."}
   backup: {label: "Sauvegarder le système", summary: "Enregistrez Debian dans une image de restauration."}
   Deploy_application: {label: "Déployer une application", summary: "Configurez le lancement automatique ou créez un paquet deb."}
 ---

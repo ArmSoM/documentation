@@ -42,7 +42,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 **ArmSoM OS** 是 ArmSoM 团队基于 Debian，为旗下开发板和核心板定制与维护的操作系统。系统集成板级驱动、多媒体组件，以及 [armsom-overlay](./Getting%20Started/14.overlay.md)、[ArmSoM 相机](./Advanced%20Manual/2.armsom-camera.md)等，简化外设配置与应用开发。
 
-根据产品提供的镜像，可选择 GNOME、XFCE 桌面或 Server 版本，通过 APT 安装软件，满足学习、嵌入式开发、多媒体应用和服务部署需求。开发者还可使用开源的 [armsom-sdk](https://github.com/ArmSoM/manifests) 定制内核、设备树与文件系统。
+根据产品提供的镜像，可选择 GNOME、XFCE 桌面或 Server 版本，通过 APT 安装软件，满足学习、嵌入式开发、多媒体应用和服务部署需求。开发者还可使用开源的 [ArmSoM SDK](./build_and_deploy/armsom-sdk.md) 定制内核、设备树与文件系统。
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5 上的 ArmSoM OS GNOME 桌面" width="1920" height="1080" loading="lazy" />

@@ -42,7 +42,7 @@ Prüfen Sie zunächst das Board-Modell. In vier Schritten installieren Sie das S
 
 **ArmSoM OS** ist ein Debian-basiertes Betriebssystem, das vom ArmSoM-Team für seine Einplatinencomputer und System-on-Modules angepasst und gewartet wird. Es integriert platinenspezifische Treiber, Multimedia-Komponenten und Tools wie [armsom-overlay](./Getting%20Started/14.overlay.md) und [ArmSoM Kamera](./Advanced%20Manual/2.armsom-camera.md) zur Vereinfachung der Peripheriekonfiguration und Anwendungsentwicklung.
 
-Wählen Sie abhängig von den verfügbaren Images Ihres Produkts einen GNOME- oder XFCE-Desktop oder eine Server-Edition und installieren Sie Software mit APT für Lernen, eingebettete Entwicklung, Multimedia-Anwendungen und Dienstbereitstellung. Entwickler können mit Open Source auch den Kernel, den Gerätebaum und das Root-Dateisystem anpassen [armsom-sdk](https://github.com/ArmSoM/manifests).
+Wählen Sie abhängig von den verfügbaren Images Ihres Produkts einen GNOME- oder XFCE-Desktop oder eine Server-Edition und installieren Sie Software mit APT für Lernen, eingebettete Entwicklung, Multimedia-Anwendungen und Dienstbereitstellung. Entwickler können mit Open Source auch den Kernel, den Gerätebaum und das Root-Dateisystem anpassen [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="GNOME-Desktop von ArmSoM OS auf dem SiGE5" width="1920" height="1080" loading="lazy" />

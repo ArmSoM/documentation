@@ -42,7 +42,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 **ArmSoM OS** Debian 기반 운영 체제는 ArmSoM 팀이 단일 보드 컴퓨터 및 시스템 온 모듈을 위해 맞춤화하고 유지 관리합니다. 이는 보드별 드라이버, 멀티미디어 구성 요소 및 다음과 같은 도구를 통합합니다. [armsom-overlay](./Getting%20Started/14.overlay.md) 그리고 [ArmSoM 카메라](./Advanced%20Manual/2.armsom-camera.md) 주변 장치 구성 및 애플리케이션 개발을 단순화합니다.
 
-제품의 사용 가능한 이미지에 따라 GNOME, XFCE 데스크탑 또는 서버 에디션을 선택하고 학습, 임베디드 개발, 멀티미디어 애플리케이션 및 서비스 배포를 위해 APT가 포함된 소프트웨어를 설치하세요. 개발자는 오픈 소스를 사용하여 커널, 장치 트리 및 루트 파일 시스템을 사용자 정의할 수도 있습니다. [armsom-sdk](https://github.com/ArmSoM/manifests).
+제품의 사용 가능한 이미지에 따라 GNOME, XFCE 데스크탑 또는 서버 에디션을 선택하고 학습, 임베디드 개발, 멀티미디어 애플리케이션 및 서비스 배포를 위해 APT가 포함된 소프트웨어를 설치하세요. 개발자는 오픈 소스를 사용하여 커널, 장치 트리 및 루트 파일 시스템을 사용자 정의할 수도 있습니다. [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5의 ArmSoM OS GNOME 데스크톱" width="1920" height="1080" loading="lazy" />

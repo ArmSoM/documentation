@@ -5,8 +5,8 @@ image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
 directory:
-  armsom-sdk: {label: "Linux イメージの作成", summary: "ArmSoM SDK でボードを設定してビルドします。"}
-  android-sdk: {label: "Android イメージの作成", summary: "RK3576 用の Android 14 をビルドします。"}
+  armsom-sdk: {label: "armsom-sdk ユーザーマニュアル", summary: "ArmSoM SDK でボードを設定してビルドします。"}
+  android-sdk: {label: "android-sdk ユーザーマニュアル", summary: "RK3576 用の Android 14 をビルドします。"}
   backup: {label: "システムのバックアップ", summary: "ボードの Debian を復元用イメージとして保存します。"}
   Deploy_application: {label: "アプリの導入", summary: "自動起動の設定または deb パッケージの作成を行います。"}
 ---

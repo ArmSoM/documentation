@@ -1,14 +1,24 @@
 ---
-description: "ArmSoM 官方技术文档：ArmSom-SDK Release。提供产品规格、配置步骤、使用说明和嵌入式开发参考。"
-keywords: [ArmSoM, Rockchip, 嵌入式Linux, 开发板, "ArmSom-SDK Release"]
+title: "armsom-sdk 使用手册"
+description: "本指南介绍如何使用 ArmSoM 通用 Linux SDK 为 RK3528、RK3572、RK3576 和 RK3588/RK3588S 系列开发板编译系统镜像。"
+keywords: [ArmSoM, Rockchip, 嵌入式Linux, 开发板, "ArmSoM SDK", RK3528, RK3572, RK3576, RK3588, RK3588S, RK3506J, Forge1, CM1]
 image: /img/armsom-social-card.png
-sidebar_label: "1. armsom-sdk使用"
+sidebar_label: "armsom-sdk 使用手册"
 slug: /build-system-image/armsom-sdk
 sidebar_position: 1
 ---
 
-# 1. ArmSom-SDK Release
-armsom-sdk是基于瑞芯微通用Linux SDK工程的定制版本,为RK3588/RK3576主控开发板提供完整的嵌入式Linux BSP支持。
+# armsom-sdk 使用手册
+
+本指南介绍如何使用 ArmSoM 通用 Linux SDK 为 **RK3528、RK3572、RK3576 和 RK3588/RK3588S** 系列开发板编译系统镜像。
+
+:::info Forge1 / CM1 (RK3506)
+
+Forge1 搭载 RK3506J。Forge1 和 CM1 请按照 [RK3506 SDK 编译指南](https://github.com/ArmSoM/rk3506-rkr4.2-sdk#readme) 安装依赖、下载源码并编译，跳过下文的通用 SDK 步骤。
+
+编译 microSD 卡镜像时，运行 `./build.sh lunch`，按配置名选择当前菜单中的编号。Forge1 选 `armsom_forge1_sd_defconfig`，CM1 选 `armsom_cm1_sd_defconfig`。
+
+:::
 
 # 2. SDK开发环境搭建
 开发环境说明如下：

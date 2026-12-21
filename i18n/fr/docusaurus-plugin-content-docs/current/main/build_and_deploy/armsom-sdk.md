@@ -1,14 +1,24 @@
 ---
-description: "Documentation technique officielle de ArmSoM pour ArmSom-SDK Release. Retrouvez les spécifications du produit, les étapes de configuration, les instructions d’utilisation et les références pour le développement embarqué."
-keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSom-SDK Release"]
+title: "Manuel d’utilisation de armsom-sdk"
+description: "Ce guide explique comment utiliser le SDK Linux générique d’ArmSoM pour compiler des images système pour les cartes de développement des séries RK3528, RK3572, RK3576 et RK3588/RK3588S."
+keywords: [ArmSoM, Rockchip, embedded Linux, development board, "ArmSoM SDK", RK3528, RK3572, RK3576, RK3588, RK3588S, RK3506J, Forge1, CM1]
 image: /img/armsom-social-card.png
-sidebar_label: "Utilisation de 1. armom-sdk"
+sidebar_label: "Manuel d’utilisation de armsom-sdk"
 slug: /build-system-image/armsom-sdk
 sidebar_position: 1
 ---
 
-# 1. Libération de ArmSom-SDK {#1-armsom-sdk-release}
-ArmSom-SDK est une version personnalisée basée sur le projet général Linux SDK de Rockchip, fournissant une prise en charge complète de Linux BSP intégrée pour les cartes de développement de commandes principales RK3588/RK3576.
+# Manuel d’utilisation de armsom-sdk
+
+Ce guide explique comment utiliser le SDK Linux générique d’ArmSoM pour compiler des images système pour les cartes de développement des séries **RK3528, RK3572, RK3576 et RK3588/RK3588S**.
+
+:::info Forge1 / CM1 (RK3506)
+
+La Forge1 est équipée du RK3506J. Pour la Forge1 et la CM1, suivez le [guide du SDK RK3506](https://github.com/ArmSoM/rk3506-rkr4.2-sdk#readme) pour installer les dépendances, télécharger les sources et compiler le système. Vous pouvez ignorer la suite de cette page.
+
+Pour créer une image microSD, lancez `./build.sh lunch` et saisissez le numéro affiché à côté de `armsom_forge1_sd_defconfig` pour la Forge1 ou de `armsom_cm1_sd_defconfig` pour la CM1.
+
+:::
 
 # 2. Développement SDK Environnement Configuration {#2-sdk-development-environment-setup}
 Description de l'environnement de développement est la suivante: ArmSom-SDK est développé et testé sur la base du système Ubuntu. Pendant le processus de développement, Ubuntu 22.04 est principalement utilisé. Il est recommandé aux utilisateurs d'utiliser Ubuntu 20.04 ou Ubuntu 22.04. Le système PC par défaut pour Windows 11, et lorsque vous utilisez les outils flashing de RockChip, le système Windows est nécessaire. Configuration matérielle recommandée : système 64-bit, espace disque dur plus grand que 80GB. Si vous effectuez plusieurs constructions, un espace disque dur plus grand sera nécessaire.

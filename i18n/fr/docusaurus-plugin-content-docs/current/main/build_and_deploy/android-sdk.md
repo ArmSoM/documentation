@@ -1,13 +1,14 @@
 ---
+title: "Manuel d’utilisation de android-sdk"
 description: "Obtenez le SDK ArmSoM RK3576 Android 14 SDK de GitHub Releases, extrait les archives fractionnées, configure le tableau et construit un firmware."
 keywords: [ArmSoM, Rockchip, RK3576, Android 14, Android SDK, CM5IO, Sige5]
 image: /img/armsom-social-card.png
-sidebar_label: "Utilisation de 2. android-sdk"
+sidebar_label: "Manuel d’utilisation de android-sdk"
 slug: /advanced-manual/sdk-build
 sidebar_position: 2
 ---
 
-# Utilisation de 2. android-sdk {#2-android-sdk-usage}
+# Manuel d’utilisation de android-sdk {#2-android-sdk-usage}
 
 ArmSoM fournit des SDK pour Linux et Android pour tous ses produits. Ces SDK sont habituellement hébergés sur GitHub. Ce guide prend ArmSoM-CM5-IO comme exemple pour montrer comment obtenir et compiler le firmware SDK. Voir [SDK dépôt README](https://github.com/ArmSoM/rk3576-andriod-sdk/blob/main/README.md)- Oui. Le SDK est libéré sous forme de paquets compressés par division via GitHub Releases, et toutes les commandes suivantes sont exécutées sur un serveur de développement Linux.
 

@@ -5,8 +5,8 @@ image: /img/armsom-social-card.png
 slug: /build-system-image
 toc_max_heading_level: 2
 directory:
-  armsom-sdk: {label: "构建 Linux 镜像", summary: "使用 ArmSoM SDK 配置开发板并编译镜像。"}
-  android-sdk: {label: "构建 Android 镜像", summary: "为 RK3576 编译 Android 14 固件。"}
+  armsom-sdk: {label: "armsom-sdk 使用手册", summary: "使用 ArmSoM SDK 配置开发板并编译镜像。"}
+  android-sdk: {label: "android-sdk 使用手册", summary: "为 RK3576 编译 Android 14 固件。"}
   backup: {label: "备份系统", summary: "将板端 Debian 系统保存为可恢复的镜像。"}
   Deploy_application: {label: "部署应用", summary: "配置开机自启，或制作 deb 软件包。"}
 ---

@@ -1,13 +1,14 @@
 ---
+title: "android-sdk 사용 설명서"
 description: "GitHub 릴리스에서 ArmSoM RK3576 Android 14 SDK를 다운로드하고, 분할 아카이브를 추출하고, 보드를 구성하고, 펌웨어를 빌드하세요."
 keywords: [ArmSoM, Rockchip, RK3576, Android 14, Android SDK, CM5IO, Sige5]
 image: /img/armsom-social-card.png
-sidebar_label: "2. 안드로이드 SDK 사용법"
+sidebar_label: "android-sdk 사용 설명서"
 slug: /advanced-manual/sdk-build
 sidebar_position: 2
 ---
 
-# 2. 안드로이드 SDK 사용법 {#2-android-sdk-usage}
+# android-sdk 사용 설명서 {#2-android-sdk-usage}
 
 ArmSoM는 자사의 모든 제품에 대해 Linux 및 Android용 SDK를 제공합니다. 이러한 SDK는 일반적으로 GitHub에서 호스팅됩니다. 이 가이드에서는 ArmSoM-CM5-IO를 예로 들어 SDK 펌웨어를 구하고 컴파일하는 방법을 보여줍니다. 다음을 참조하세요. [SDK 저장소 읽어보기](https://github.com/ArmSoM/rk3576-andriod-sdk/blob/main/README.md). SDK는 GitHub 릴리스를 통해 분할 압축 패키지로 릴리스되며 다음 명령은 모두 Linux 개발 호스트에서 실행됩니다.
 
