@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="p2pro-产品简介" className="armsom-section-anchor" />
@@ -153,21 +154,9 @@ P2pro的POE模块和eMMC模块为选配
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 开发资料
-### SDK源码
+### SDK 源码 {#sdk源码}
 
-<div class="cards">
-    <a href="https://github.com/ArmSoM/armsom-p2pro-bsp" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>P2pro源码</h2>
-                <p>适用于 ARM 开发板的 Linux</p>
-            </div>
-        </div>
-    </a>
-</div>
+<SdkSourceCards model="p2pro" />
 
 ### 官方镜像
 

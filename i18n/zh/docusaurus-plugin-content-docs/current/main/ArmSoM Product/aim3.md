@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="aim3" />
 
@@ -153,56 +154,9 @@ AIM3所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 
 ## 开发资料
 
-### SDK源码
+### SDK 源码 {#sdk源码}
 
-<div class="cards">
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux build framework</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 kernel</h2>
-            <p>Improved Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-<a href="/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>AI models to Rockchip chips</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim3" />
 
 ### 官方镜像
 

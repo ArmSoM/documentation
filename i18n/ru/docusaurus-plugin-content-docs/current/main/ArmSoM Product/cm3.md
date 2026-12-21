@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
 
@@ -39,6 +40,16 @@ ArmSoM-CM3 — это компьютерный модуль. Он оснащен
 
 <div className="armsom-image-caption">ArmSoM-CM3-спереди &amp; сзади</div>
 
+
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Ресурсы {#resources}
+
+### Исходный код SDK {#sdk-source-code}
+
+<SdkSourceCards model="cm3" />
+
+[Загрузки](/getting-start/cloud-disk)
 
 <span id="product-manual" className="armsom-section-anchor" />
 

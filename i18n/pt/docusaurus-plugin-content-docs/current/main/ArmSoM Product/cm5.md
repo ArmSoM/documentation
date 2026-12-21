@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
@@ -423,65 +424,7 @@ Fixar 28 ações `PWM2_CH6_M2 / SAI3_MCLK_M2` com controle de ventilador; estas 
 
 ### Código-fonte do SDK {#sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Construindo um Sistema Linux</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux estrutura de construção</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>CM5 núcleo</h2>
-            <p>Melhorado Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM5uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-
-<a href="/pt/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Modelos de IA para Rockchip chips</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm5" />
 
 ### Imagem Oficial {#official-image}
 
@@ -561,78 +504,7 @@ Endereço do disco de rede:
 
 #### Código-fonte do SDK {#cm5-io-sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Construindo um Sistema Linux</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux estrutura de construção</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rk3576-andriod-sdk" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Android14 SDK</h2>
-            <p>Melhorado Rockchip Android</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>CM5 núcleo</h2>
-            <p>Melhorado Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM5uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-
-<a href="/pt/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Modelos de IA para Rockchip chips</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm5-io" />
 
 #### Imagens Oficiais {#cm5-io-official-images}
 

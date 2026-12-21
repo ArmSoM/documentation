@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -379,79 +380,9 @@ Les autres interfaces UART, SPI et I2C doivent être sélectionnées en fonction
 
 ## Ressources {#resources}
 
-### Code source {#source-code}
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>- Oui. </h2>
-            <p>Construction d'un système Linux</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Cadre de construction Armbian Linux</p>
-        </div>
-    </div>
-</a>
+### Code source du SDK {#source-code}
 
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>Amande W3</h2>
-            <p>Amélioration de Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>W3 uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-lm7.dtsi" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>LM7 linux principal ligne</h2>
-            <p>torvalds linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="/fr/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Modèles AI pour puces Rockchip</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="lm7" />
 
 ### Images officielles   {#official-images}
 

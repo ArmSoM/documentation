@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -161,57 +162,9 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 
 ## 開発リソース {#development-resources}
 
-### SDKソース {#sdk-sources}
+### SDK ソースコード {#sdk-sources}
 
-<div class="cards">
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian</h2>
-            <p>Armbian Linux ビルド環境</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 Linux</h2>
-            <p>Rockchip 向け Linux カーネル</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 U-Boot</h2>
-            <p>ブートローダーのソースコード</p>
-        </div>
-    </div>
-</a>
-
-<a href="./advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Rockchip 上で AI モデルを実行</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim3" />
 
 ### 公式画像 {#official-images}
 ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。

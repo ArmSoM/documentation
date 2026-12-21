@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -159,57 +160,9 @@ L’alimentation doit fournir le courant de crête de 3A du module, avec une mar
 
 ## Ressources pour le développement {#development-resources}
 
-### Sources SDK {#sdk-sources}
+### Code source du SDK {#sdk-sources}
 
-<div class="cards">
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian</h2>
-            <p>Outils de compilation d’Armbian Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 Linux</h2>
-            <p>Noyau Linux pour Rockchip</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 U-Boot</h2>
-            <p>Code source du chargeur de démarrage</p>
-        </div>
-    </div>
-</a>
-
-<a href="./advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Déployer des modèles d’IA sur Rockchip</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim3" />
 
 ### Images officielles {#official-images}
 ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé.

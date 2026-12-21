@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-aim7" className="armsom-section-anchor" />
@@ -952,67 +953,9 @@ Geprüft anhand des AIM-IO V1.1-Schaltplans. Die Zahlen im Diagramm sind physisc
 
 ## Ressourcen {#resources}
 
-### Quellcode {#source-code}
+### SDK-Quellcode {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Aufbau eines Linux-Systems</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux Build-Framework</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>AIM7 Kernel</h2>
-            <p>Verbesserte Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>AIM7 uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-<a href="/de/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>KI-Modelle für Rockchip Chips</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim7" />
 
 ### Offizielle Bilder   {#official-images}
 

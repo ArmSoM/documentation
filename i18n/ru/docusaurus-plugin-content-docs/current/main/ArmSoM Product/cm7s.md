@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
@@ -459,65 +460,7 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
 
 ### Исходный код SDK {#sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>АрмСом-бсп </h2>
-            <p>Создание системы Linux</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux каркас сборки</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>ядро CM7s</h2>
-            <p>Улучшено Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM7s убут</h2>
-            <p>ArmSoM/u-загрузка</p>
-        </div>
-    </div>
-</a>
-
-<a href="/ru/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Модели искусственного интеллекта на Rockchip чипах</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm7s" />
 
 ### Ссылка на облачный диск {#cloud-drive-link}
 Ссылки на Google Диск, включая информацию о программном обеспечении и оборудовании:

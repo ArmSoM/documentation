@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
@@ -459,65 +460,7 @@ Geprüft anhand des Schaltplans CM7S-IO V1.0. Die Zahlen im Diagramm sind physis
 
 ### SDK-Quellcode {#sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Aufbau eines Linux-Systems</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux Build-Framework</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>CM7s Kernel</h2>
-            <p>Verbesserte Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM7s uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-
-<a href="/de/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>KI-Modelle für Rockchip Chips</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm7s" />
 
 ### Link zum Cloud-Laufwerk {#cloud-drive-link}
 Google Drive-Links, einschließlich Software- und Hardwareinformationen:

@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige1" className="armsom-section-anchor" />
@@ -345,45 +346,9 @@ Connecteur 0.8mm(CON2200)
 
 ## Ressources {#resources}
 
-### Code source {#source-code}
+### Code source du SDK {#source-code}
 
-<div class="cards">
-    <a href="https://github.com/armbian/build" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Armbian </h2>
-                <p>Cadre de construction Armbian Linux</p>
-            </div>
-        </div>
-    </a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>noyau Sige1</h2>
-            <p>Amélioration de Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige1 uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige1" />
 
 ### Image officielle {#official-image}
 

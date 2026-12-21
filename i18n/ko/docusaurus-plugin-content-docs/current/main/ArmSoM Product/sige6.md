@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige6" className="armsom-section-anchor" />
@@ -419,20 +420,9 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
 
 ## 자원 {#resources}
 
-### 소스 코드 {#source-code}
-<div class="cards">
-<a href="https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Allwinner-sdk </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-</div>
+### SDK 소스 코드 {#source-code}
+
+<SdkSourceCards model="sige6" />
 
 #### SDK를 구하는 방법: {#how-to-obtain-the-sdk}
 ```bash

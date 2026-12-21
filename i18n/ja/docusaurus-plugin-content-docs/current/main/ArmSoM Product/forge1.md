@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
@@ -207,20 +208,9 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
 
 ## 開発リソース   {#development-resources}
 
-### SDKソースコード   {#sdk-source-code}
-<div class="cards">  
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">  
-        <div class="card">  
-            <div class="icon">  
-                <i>📚</i>  
-            </div>  
-            <div class="content">  
-                <h2>ソースコード</h2>  
-                <p>Linux を実行している ARM 開発ボードの場合</p>  
-            </div>  
-        </div>  
-    </a>  
-</div>
+### SDK ソースコード {#sdk-source-code}
+
+<SdkSourceCards model="forge1" />
 
 <span id="flash-images" className="armsom-section-anchor" />
 

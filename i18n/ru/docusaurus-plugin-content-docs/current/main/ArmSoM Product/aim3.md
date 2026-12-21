@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -161,57 +162,9 @@ ArmSoM-AIM3 — это однокристальная система общег�
 
 ## Ресурсы для разработки {#development-resources}
 
-### Исходники SDK {#sdk-sources}
+### Исходный код SDK {#sdk-sources}
 
-<div class="cards">
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian</h2>
-            <p>Система сборки Armbian Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 Linux</h2>
-            <p>Ядро Linux для Rockchip</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 U-Boot</h2>
-            <p>Исходный код загрузчика</p>
-        </div>
-    </div>
-</a>
-
-<a href="./advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Запуск моделей ИИ на Rockchip</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim3" />
 
 ### Официальные изображения {#official-images}
 ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске.

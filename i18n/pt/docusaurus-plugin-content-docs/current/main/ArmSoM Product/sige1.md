@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige1" className="armsom-section-anchor" />
@@ -347,45 +348,9 @@ Verificado em relação ao esquema V1.0. Os números no diagrama são pinos fís
 
 ## Recursos {#resources}
 
-### Código Fonte {#source-code}
+### Código-fonte do SDK {#source-code}
 
-<div class="cards">
-    <a href="https://github.com/armbian/build" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Armbian </h2>
-                <p>Armbian Linux estrutura de construção</p>
-            </div>
-        </div>
-    </a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>Sige1 núcleo</h2>
-            <p>Melhorado Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige1uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige1" />
 
 ### Imagem Oficial {#official-image}
 

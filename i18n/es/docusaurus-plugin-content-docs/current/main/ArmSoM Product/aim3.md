@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -161,57 +162,9 @@ Todos los pines GPIO mantienen la compatibilidad con las placas de desarrollo NV
 
 ## Recursos de desarrollo {#development-resources}
 
-### Fuentes del SDK {#sdk-sources}
+### Código fuente del SDK {#sdk-sources}
 
-<div class="cards">
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian</h2>
-            <p>Entorno de compilación de Armbian Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 Linux</h2>
-            <p>Kernel de Linux para Rockchip</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>AIM3 U-Boot</h2>
-            <p>Código fuente del gestor de arranque</p>
-        </div>
-    </div>
-</a>
-
-<a href="./advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Ejecutar modelos de IA en Rockchip</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="aim3" />
 
 ### Imágenes oficiales {#official-images}
 ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida.

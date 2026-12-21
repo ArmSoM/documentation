@@ -14,6 +14,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-产品简介" className="armsom-section-anchor" />
@@ -193,20 +194,9 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
 
 ## 开发资料
 
-### SDK源码
-<div class="cards">
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>源码</h2>
-                <p>适用于 ARM 开发板的 Linux</p>
-            </div>
-        </div>
-    </a>
-</div>
+### SDK 源码 {#sdk源码}
+
+<SdkSourceCards model="forge1" />
 
 ### 官方镜像
 

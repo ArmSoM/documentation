@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="p2pro" title="Introdução ao P2pro" />
@@ -167,21 +168,9 @@ O módulo PoE e o módulo eMMC do P2pro são acessórios opcionais.
 
 ## Recursos {#resources}
 
-### Código Fonte {#source-code}
+### Código-fonte do SDK {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/armsom-p2pro-bsp" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Código Fonte</h2>
-            <p>Armbian Linux estrutura de construção</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="p2pro" />
 
 ### Imagem Oficial {#official-image}
 

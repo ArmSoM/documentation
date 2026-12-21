@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
@@ -207,20 +208,9 @@ Avec un ensemble complet d'interfaces périphériques – dont RS485 , USB2 , RM
 
 ## Ressources pour le développement   {#development-resources}
 
-### Code source SDK   {#sdk-source-code}
-<div class="cards">  
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">  
-        <div class="card">  
-            <div class="icon">  
-                <i>📚</i>  
-            </div>  
-            <div class="content">  
-                <h2>Code source</h2>  
-                <p>Pour les cartes de développement ARM fonctionnant sous Linux</p>  
-            </div>  
-        </div>  
-    </a>  
-</div>
+### Code source du SDK {#sdk-source-code}
+
+<SdkSourceCards model="forge1" />
 
 <span id="flash-images" className="armsom-section-anchor" />
 

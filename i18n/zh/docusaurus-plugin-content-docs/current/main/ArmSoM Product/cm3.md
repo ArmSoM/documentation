@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="cm3" />
 
@@ -36,6 +37,14 @@ ArmSoM-CM3 是一款计算机模块，采用Rockchip RK3568四核ARM Cortex-A55 
 ![ArmSoM-CM3-front & back](/img/cm/armsom-cm3-front&back1.jpg)
 
 <div className="armsom-image-caption">ArmSoM-CM3-front &amp; back</div>
+
+## 开发资料
+
+### SDK 源码 {#sdk源码}
+
+<SdkSourceCards model="cm3" />
+
+[资料下载](/getting-start/cloud-disk)
 
 ## 使用手册
 

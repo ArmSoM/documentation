@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="sige5" />
@@ -428,56 +429,9 @@ Sige5上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 
 ## 开发资料
 
-### SDK源码
+### SDK 源码 {#sdk源码}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Building a Linux System</p>
-        </div>
-    </div>
-</a>
-    <a href="https://github.com/armbian/build" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Armbian 源码</h2>
-                <p>Armbian Linux build framework</p>
-            </div>
-        </div>
-    </a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>Armbian kernel</h2>
-            <p>Improved Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Armbian uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige5" />
 
 ### 官方镜像
 

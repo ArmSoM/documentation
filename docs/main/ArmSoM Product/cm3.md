@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="cm3" title="Product Introduction: ArmSoM-CM3" />
 
@@ -37,6 +38,16 @@ The ArmSoM-CM3 is a computer module. It is equipped with the Rockchip RK3568 qua
 
 <div className="armsom-image-caption">ArmSoM-CM3-front &amp; back</div>
 
+
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Resources
+
+### SDK Source Code {#sdk-source-code}
+
+<SdkSourceCards model="cm3" />
+
+[Downloads](/getting-start/cloud-disk)
 
 <span id="product-manual" className="armsom-section-anchor" />
 

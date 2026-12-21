@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige6" className="armsom-section-anchor" />
@@ -419,20 +420,9 @@ V1.0 の回路図と照らし合わせて確認。図中の番号は物理的な
 
 ## リソース {#resources}
 
-### ソースコード {#source-code}
-<div class="cards">
-<a href="https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Allwinner-SDK </h2>
-            <p>Linux システムの構築</p>
-        </div>
-    </div>
-</a>
-</div>
+### SDK ソースコード {#source-code}
+
+<SdkSourceCards model="sige6" />
 
 #### SDK の入手方法: {#how-to-obtain-the-sdk}
 ```bash

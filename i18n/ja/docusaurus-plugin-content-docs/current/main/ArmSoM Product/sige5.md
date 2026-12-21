@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige5" className="armsom-section-anchor" />
@@ -451,56 +452,9 @@ V1.3 の回路図と照らし合わせて確認。図中の番号は物理的な
 
 ## 開発資料 {#resourcess}
 
-### SDKソースコード {#sdk-source-code}
+### SDK ソースコード {#sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>アームソム-bsp </h2>
-            <p>Linux システムの構築</p>
-        </div>
-    </div>
-</a>
-    <a href="https://github.com/armbian/build" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Armbian </h2>
-                <p>Armbian Linux フレームワークを構築する</p>
-            </div>
-        </div>
-    </a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>カーネル</h2>
-            <p>改善されました Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2> ユーブート</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige5" />
 
  
 ### 公式画像 {#official-image}

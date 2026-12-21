@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige7" className="armsom-section-anchor" />
@@ -439,80 +440,9 @@ Connecteur 0.8mm(J2)
 
 - Je ne sais pas. [SystèmeReady](https://github.com/ArmSoM/SystemReady) 
 
-### Code source {#source-code}
+### Code source du SDK {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>- Oui. </h2>
-            <p>Construction d'un système Linux</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Cadre de construction Armbian Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>noyau Sige7</h2>
-            <p>Amélioration de Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige7 uboot</h2>
-            <p>ArmSoM/u-boot</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dts" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige7 linux principal ligne</h2>
-            <p>torvalds linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="/fr/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>Modèles AI pour puces Rockchip</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige7" />
 
 ### Image officielle {#official-image}
 

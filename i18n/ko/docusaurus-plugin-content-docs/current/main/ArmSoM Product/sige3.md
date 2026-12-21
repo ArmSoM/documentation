@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
@@ -313,56 +314,9 @@ Sige3에는 동일해 보이는 두 개의 Type-C 인터페이스가 있지만 �
 
 ## 자원 {#resources}
 
-### 소스 코드 {#source-code}
+### SDK 소스 코드 {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-    <a href="https://github.com/armbian/build" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Armbian </h2>
-                <p>Armbian Linux 빌드 프레임워크</p>
-            </div>
-        </div>
-    </a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>Sige3 커널</h2>
-            <p>개선됨 Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige3 uboot</h2>
-            <p>ArmSoM/u-부팅</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige3" />
 
 ### 공식 이미지 {#official-image}
 

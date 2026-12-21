@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="sige6" title="Product Introduction: Sige6" />
@@ -417,20 +418,9 @@ Directions are relative to the board/SoC: I = input, O = output, P = power. CSI 
 
 ## Resources
 
-### Source Code
-<div class="cards">
-<a href="https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Allwinner-sdk </h2>
-            <p>Building a Linux System</p>
-        </div>
-    </div>
-</a>
-</div>
+### SDK Source Code {#source-code}
+
+<SdkSourceCards model="sige6" />
 
 #### How to obtain the SDK:
 ```bash

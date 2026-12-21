@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="sige6" />
@@ -410,20 +411,9 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
 
 ## 开发资料
 
-### SDK源码
-<div class="cards">
-<a href="https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Allwinner-sdk </h2>
-            <p>Building a Linux System</p>
-        </div>
-    </div>
-</a>
-</div>
+### SDK 源码 {#sdk源码}
+
+<SdkSourceCards model="sige6" />
 
 #### 获取SDK方法：
 ```bash

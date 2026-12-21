@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige7s" className="armsom-section-anchor" />
@@ -319,80 +320,9 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
 
 ## 자원 {#resources}
 
-### 소스 코드 {#source-code}
+### SDK 소스 코드 {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux 빌드 프레임워크</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s 커널</h2>
-            <p>개선됨 Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s uboot</h2>
-            <p>ArmSoM/u-부팅</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel/blob/linux-6.1-stan-rkr6.1/arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dts" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>Sige7s 디바이스 트리</h2>
-            <p>ArmSoM Linux 6.1 · RK3588S</p>
-        </div>
-    </div>
-</a>
-
-<a href="/ko/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>AI 모델을 Rockchip 칩으로</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="sige7s" />
 
 ### 클라우드 드라이브 링크 {#cloud-drive-link}
 `Google Drive links in general`, 소프트웨어 자료 및 하드웨어 자료 포함

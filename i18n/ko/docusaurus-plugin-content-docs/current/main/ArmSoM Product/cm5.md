@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
@@ -423,65 +424,7 @@ cm5-io 보드는 12V DC 전원 공급 장치를 사용합니다.
 
 ### SDK 소스 코드 {#sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux 빌드 프레임워크</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>CM5 커널</h2>
-            <p>개선됨 Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM5 uboot</h2>
-            <p>ArmSoM/u-부팅</p>
-        </div>
-    </div>
-</a>
-
-<a href="/ko/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>AI 모델을 Rockchip 칩으로</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm5" />
 
 ### 공식 이미지 {#official-image}
 
@@ -561,78 +504,7 @@ ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유
 
 #### SDK 소스 코드 {#cm5-io-sdk-source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux 빌드 프레임워크</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rk3576-andriod-sdk" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Android14 SDK</h2>
-            <p>개선됨 Rockchip Android</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>CM5 커널</h2>
-            <p>개선됨 Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>CM5 uboot</h2>
-            <p>ArmSoM/u-부팅</p>
-        </div>
-    </div>
-</a>
-
-<a href="/ko/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>AI 모델을 Rockchip 칩으로</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="cm5-io" />
 
 #### 공식 이미지 {#cm5-io-official-images}
 

@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="製品紹介" />
 ArmSoM-KVM について 5 分で理解しましょう。
@@ -127,6 +128,12 @@ ArmSoMはikasinfoと緊密に連携し、お客様にトータルソリューシ
 <span id="doc-section-5" className="armsom-section-anchor" />
 
 <span id="product-resources" className="armsom-section-anchor" />
+
+## 開発資料 {#resources}
+
+### SDK ソースコード {#sdk-source-code}
+
+<SdkSourceCards model="kvm" />
 
 ## システムイメージ {#system-image}
 

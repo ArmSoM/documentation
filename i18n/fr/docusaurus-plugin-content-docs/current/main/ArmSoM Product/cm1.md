@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="armsom-cm1-and-cm1-io-development-kit" className="armsom-section-anchor" />
@@ -251,20 +252,9 @@ Nous avons toujours cru que les meilleurs produits proviennent de conversations 
 
 ## Ressources pour le développement {#development-resources}
 
-### Code source SDK {#sdk-source-code}
-<div class="cards">
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>Code source</h2>
-                <p>Linux pour les conseils de développement ARM</p>
-            </div>
-        </div>
-    </a>
-</div>
+### Code source du SDK {#sdk-source-code}
+
+<SdkSourceCards model="cm1" />
 
 <span id="flash-images" className="armsom-section-anchor" />
 

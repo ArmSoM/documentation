@@ -15,6 +15,7 @@ toc_max_heading_level: 4
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="cm1" />
@@ -244,20 +245,9 @@ CM1-IO 是 CM1 的配套载板，提供 USB、Wi-Fi、蓝牙、音频和双百�
 
 ## 开发资料
 
-### SDK源码
-<div class="cards">
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📚</i>
-            </div>
-            <div class="content">
-                <h2>源码</h2>
-                <p>适用于 ARM 开发板的 Linux</p>
-            </div>
-        </div>
-    </a>
-</div>
+### SDK 源码 {#sdk源码}
+
+<SdkSourceCards model="cm1" />
 
 ### 官方镜像
 

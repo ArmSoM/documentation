@@ -42,7 +42,6 @@ export default {
   cm3: {
     name: 'CM3', title: 'ArmSoM-CM3 产品简介',
     type: '计算模块', chip: 'RK3568',
-    resources: '/getting-start/cloud-disk',
   },
   cm5: {
     name: 'CM5', title: 'ArmSoM-CM5 产品简介',
@@ -67,7 +66,7 @@ export default {
   kvm: {
     name: 'ArmSoM-KVM', title: '产品简介',
     type: '工业控制网关', chip: 'KVM over IP',
-    hardware: '#硬件规格', resources: '#系统镜像',
+    hardware: '#硬件规格',
   },
   p2pro: {
     name: 'P2pro', type: '语音开发板', chip: 'RK3308B-S',

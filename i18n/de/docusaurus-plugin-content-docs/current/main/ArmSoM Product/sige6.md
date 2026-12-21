@@ -16,6 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="product-introduction-sige6" className="armsom-section-anchor" />
@@ -419,20 +420,9 @@ Die Richtungen beziehen sich auf die Platine/SoC: I = Eingang, O = Ausgang, P = 
 
 ## Ressourcen {#resources}
 
-### Quellcode {#source-code}
-<div class="cards">
-<a href="https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Allwinner-sdk </h2>
-            <p>Aufbau eines Linux-Systems</p>
-        </div>
-    </div>
-</a>
-</div>
+### SDK-Quellcode {#source-code}
+
+<SdkSourceCards model="sige6" />
 
 #### So erhalten Sie das SDK: {#how-to-obtain-the-sdk}
 ```bash

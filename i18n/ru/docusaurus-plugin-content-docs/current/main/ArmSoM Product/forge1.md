@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
@@ -207,20 +208,9 @@ Forge1​​ — это продукт промышленного уровня, 
 
 ## Ресурсы для разработки   {#development-resources}
 
-### Исходный код SDK   {#sdk-source-code}
-<div class="cards">  
-    <a href="https://github.com/ArmSoM/rk3506-rkr4.2-sdk" class="card-link">  
-        <div class="card">  
-            <div class="icon">  
-                <i>📚</i>  
-            </div>  
-            <div class="content">  
-                <h2>Исходный код</h2>  
-                <p>Для плат разработки ARM под управлением Linux</p>  
-            </div>  
-        </div>  
-    </a>  
-</div>
+### Исходный код SDK {#sdk-source-code}
+
+<SdkSourceCards model="forge1" />
 
 <span id="flash-images" className="armsom-section-anchor" />
 

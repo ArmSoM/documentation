@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="产品简介" className="armsom-section-anchor" />
 
@@ -112,6 +113,12 @@ ArmSoM 与![ikasinfo](https://www.ikasinfo.com/)紧密合作，为客户提供�
 
 
 
+
+## 开发资料
+
+### SDK 源码 {#sdk源码}
+
+<SdkSourceCards model="kvm" />
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 

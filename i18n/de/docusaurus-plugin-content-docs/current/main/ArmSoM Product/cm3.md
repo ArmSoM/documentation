@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
 
@@ -39,6 +40,16 @@ Das ArmSoM-CM3 ist ein Computermodul. Es ist mit der Rockchip RK3568 Quad-Core-A
 
 <div className="armsom-image-caption">ArmSoM-CM3-vorne &amp; hinten</div>
 
+
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Ressourcen {#resources}
+
+### SDK-Quellcode {#sdk-source-code}
+
+<SdkSourceCards model="cm3" />
+
+[Downloads](/getting-start/cloud-disk)
 
 <span id="product-manual" className="armsom-section-anchor" />
 

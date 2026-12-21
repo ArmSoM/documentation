@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="p2pro" title="Знакомство с P2pro" />
@@ -167,21 +168,9 @@ ArmSoM-P2pro оснащен процессором Rockchip RK3308B-S, кото�
 
 ## Ресурсы {#resources}
 
-### Исходный код {#source-code}
+### Исходный код SDK {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/armsom-p2pro-bsp" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Исходный код</h2>
-            <p>Armbian Linux каркас сборки</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="p2pro" />
 
 ### Официальное изображение {#official-image}
 

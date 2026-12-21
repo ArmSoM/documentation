@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
 
@@ -39,6 +40,16 @@ Le ArmSoM-CM3 est un module informatique. Il est équipé du processeur quad-cor
 
 <div className="armsom-image-caption">ArmSoM-CM3-front &amp; retour</div>
 
+
+<span id="product-resources" className="armsom-section-anchor" />
+
+## Ressources {#resources}
+
+### Code source du SDK {#sdk-source-code}
+
+<SdkSourceCards model="cm3" />
+
+[Téléchargements](/getting-start/cloud-disk)
 
 <span id="product-manual" className="armsom-section-anchor" />
 

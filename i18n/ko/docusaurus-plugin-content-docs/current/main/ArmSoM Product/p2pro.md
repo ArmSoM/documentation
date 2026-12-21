@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
 <ProductIntro model="p2pro" title="P2pro 제품 소개" />
@@ -167,21 +168,9 @@ P2pro의 PoE 모듈과 eMMC 모듈은 옵션 액세서리입니다.
 
 ## 자원 {#resources}
 
-### 소스 코드 {#source-code}
+### SDK 소스 코드 {#source-code}
 
-<div class="cards">
-<a href="https://github.com/ArmSoM/armsom-p2pro-bsp" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>소스 코드</h2>
-            <p>Armbian Linux 빌드 프레임워크</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="p2pro" />
 
 ### 공식 이미지 {#official-image}
 

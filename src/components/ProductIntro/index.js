@@ -28,8 +28,7 @@ export default function ProductIntro({model, title}) {
   const links = [
     [intro, zh ? product.intro ?? '#简介' : '#product-introduction', 'intro'],
     [hardware, zh ? product.hardware ?? '#硬件信息' : '#product-hardware', 'hardware'],
-    [resources, zh ? product.resources ?? '#开发资料' :
-      model === 'cm3' ? '/getting-start/cloud-disk' : '#product-resources', 'download'],
+    [resources, zh ? '#开发资料' : '#product-resources', 'download'],
     [flash, flashTarget, 'flash'],
     [manual, zh ? product.manual ?? '#使用手册' : '#product-manual', 'reference'],
   ];

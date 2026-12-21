@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
 
@@ -39,6 +40,16 @@ ArmSoM-CM3은 컴퓨터 모듈입니다. Rockchip RK3568 쿼드 코어 ARM Corte
 
 <div className="armsom-image-caption">ArmSoM-CM3-앞 &amp; 뒤</div>
 
+
+<span id="product-resources" className="armsom-section-anchor" />
+
+## 개발 자료 {#resources}
+
+### SDK 소스 코드 {#sdk-source-code}
+
+<SdkSourceCards model="cm3" />
+
+[다운로드](/getting-start/cloud-disk)
 
 <span id="product-manual" className="armsom-section-anchor" />
 

@@ -15,6 +15,7 @@ hide_title: true
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -378,79 +379,9 @@ ArmSoM-LM7의 크기는 신용카드 크기의 절반 정도인 매우 작은 �
 
 ## 자원 {#resources}
 
-### 소스 코드 {#source-code}
-<div class="cards">
-<a href="https://github.com/ArmSoM/manifests" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>ArmSom-bsp </h2>
-            <p>Linux 시스템 구축</p>
-        </div>
-    </div>
-</a>
-<a href="https://github.com/armbian/build" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📚</i>
-        </div>
-        <div class="content">
-            <h2>Armbian </h2>
-            <p>Armbian Linux 빌드 프레임워크</p>
-        </div>
-    </div>
-</a>
+### SDK 소스 코드 {#source-code}
 
-<a href="https://github.com/ArmSoM/rockchip-kernel" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📗</i>
-        </div>
-        <div class="content">
-            <h2>W3 커널</h2>
-            <p>개선됨 Rockchip Linux</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/ArmSoM/u-boot" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>W3 uboot</h2>
-            <p>ArmSoM/u-부팅</p>
-        </div>
-    </div>
-</a>
-
-<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3588-armsom-lm7.dtsi" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📘</i>
-        </div>
-        <div class="content">
-            <h2>LM7 메인라인 리눅스</h2>
-            <p>토발즈 리눅스</p>
-        </div>
-    </div>
-</a>
-
-<a href="/ko/advanced-manual/rknn-llm" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📕</i>
-        </div>
-        <div class="content">
-            <h2>RKNN-LLM</h2>
-            <p>AI 모델을 Rockchip 칩으로</p>
-        </div>
-    </div>
-</a>
-</div>
+<SdkSourceCards model="lm7" />
 
 ### 공식 이미지   {#official-images}
 
