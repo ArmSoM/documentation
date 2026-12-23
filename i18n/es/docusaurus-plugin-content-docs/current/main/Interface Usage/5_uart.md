@@ -48,16 +48,14 @@ El puerto serie de depuración está habilitado de forma predeterminada y está 
 
 :::
 
-En el sistema operativo Ubuntu/debian, el archivo/boot/uEnv/uEnv. El archivo txt se utiliza para configurar los parámetros de inicio del sistema y los complementos del árbol de dispositivos. Puede editar este archivo para habilitar o deshabilitar las superposiciones del árbol de dispositivos UART para garantizar que el bus UART esté cargado correctamente al inicio.
+En las imágenes de Debian 12 y Ubuntu 22.04 creadas con la versión más reciente del SDK de ArmSoM, elija uno de estos dos métodos.
 
-Para verificar o habilitar UART superposiciones del árbol de dispositivos, siga estos pasos:
+**Menú** — Ejecute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) en una terminal. Seleccione la opción de UART que corresponda a su placa y al cableado, guarde los cambios y reinicie la placa.
 
-- **Ver la configuración de superposición del árbol de dispositivos**
-
-Abrir archivo: abra /boot/uEnv/uEnv. txt a través de la terminal, por ejemplo:
+**Configuración manual** — Abra `/boot/uEnv/uEnv.txt` en un editor de texto y adapte el ejemplo siguiente a su placa.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Por ejemplo, para habilitar `uart3-m1`, agregar `rk3588-uart3-m1` a la sección de superposiciones como esta:

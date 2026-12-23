@@ -54,16 +54,14 @@ Las placas de la serie ArmSoM tienen periféricos SPI en el encabezado de pines 
 
 Las interfaces SPI están deshabilitadas de forma predeterminada y deben habilitarse para su uso.
 
-En el sistema operativo Ubuntu/debian, el archivo/boot/uEnv/uEnv. El archivo txt se utiliza para configurar los parámetros de inicio del sistema y los complementos del árbol de dispositivos. Puede habilitar o deshabilitar el complemento del árbol de dispositivos SPI editando este archivo para garantizar que el bus SPI se pueda cargar correctamente al inicio.
+En las imágenes de Debian 12 y Ubuntu 22.04 creadas con la versión más reciente del SDK de ArmSoM, elija uno de estos dos métodos.
 
-Para verificar o habilitar las superposiciones del árbol de dispositivos SPI, siga estos pasos:
+**Menú** — Ejecute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) en una terminal. Seleccione la opción de SPI que corresponda a su placa y al cableado, guarde los cambios y reinicie la placa.
 
-- **Verifique la configuración de superposición del árbol de dispositivos**
-
-Abrir archivo: abra /boot/uEnv/uEnv. txt a través de la terminal, por ejemplo:
+**Configuración manual** — Abra `/boot/uEnv/uEnv.txt` en un editor de texto y adapte el ejemplo siguiente a su placa.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Tomando la activación de spi0 y spi1 como ejemplo, abra rk3588-armsom-spi1-m1-cs0-spidev de la siguiente manera:

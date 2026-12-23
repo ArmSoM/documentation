@@ -273,7 +273,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 Actuellement, elles incluent uniquement les configurations pour l'en-tête, la caméra et l'écran 40-pin du tableau. Vous pouvez vous référer à d'autres arbres de périphériques dans arch/arm64/boot/dts/rockchip/overlay dans le SDK pour ajouter les fonctionnalités requises.
 
-La méthode pour configurer les superpositions de périphériques est de modifier le fichier de configuration de superposition de périphériques /boot/uEnv/uEnv.txt.
+Sur les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Sélectionnez les overlays souhaités parmi ceux que prend en charge votre carte, enregistrez les modifications et redémarrez la carte.
+
+Vous pouvez aussi modifier `/boot/uEnv/uEnv.txt` manuellement, comme dans l’exemple ci-dessous pour la SiGE7.
+
 ```
 #Modify the configuration file for your board
 sudo vi /boot/uEnv/uEnv.txt
@@ -304,7 +307,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-Pour activer un arbre de périphérique superposition, supprimer le symbole de commentaire de la ligne correspondante, c'est-à-dire, supprimer '#'. Pour désactiver un arbre de périphérique superposé, ajoutez un symbole de commentaire au début de la ligne correspondante, c'est-à-dire, ajoutez «#». Comme nous l'avons vu plus haut, les fonctionnalités 40-pin, caméra et écran pour sige7 sont désactivées par défaut et doivent être activées manuellement.
+
+Dans cet exemple, les overlays du connecteur à 40 broches, de la caméra et de l’écran sont en commentaire. Retirez le `#` en début de ligne `dtoverlay=` pour activer l’overlay ou remettez-le pour le désactiver. Enregistrez le fichier et redémarrez la carte.
 
 ## 7.5 Mise à jour du noyau {#75-updating-the-kernel}
 Après avoir modifié les pilotes du noyau ou l'arborescence des périphériques, vous pouvez installer les paquets deb compilés à partir du SDK. Après exécution `./build.sh kernel`, quatre paquets d'installation seront générés dans le répertoire courant.

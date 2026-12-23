@@ -48,16 +48,14 @@ A porta serial de depuração é habilitada por padrão, disponível nos pinos 8
 
 :::
 
-No sistema operacional Ubuntu/debian, o arquivo /boot/uEnv/uEnv. txt é usado para configurar parâmetros de inicialização do sistema e plug-ins da árvore de dispositivos. Você pode editar este arquivo para ativar ou desativar as sobreposições de árvore de dispositivos UART para garantir que o barramento UART seja carregado corretamente na inicialização.
+Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do SDK da ArmSoM, escolha um dos dois métodos a seguir.
 
-Para verificar ou ativar sobreposições de árvore de dispositivos UART, siga estas etapas:
+**Menu** — Execute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) em um terminal. Selecione a opção de UART que corresponde à sua placa e às conexões usadas, salve as alterações e reinicie a placa.
 
-- **Exibir configuração de sobreposição de árvore de dispositivos**
-
-Abrir arquivo: Abra o arquivo/boot/uEnv/uEnv. txt através do terminal, por exemplo:
+**Configuração manual** — Abra `/boot/uEnv/uEnv.txt` em um editor de texto e adapte o exemplo abaixo à sua placa.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Por exemplo, para habilitar `uart3-m1`, adicione `rk3588-uart3-m1` para a seção de sobreposições como esta:

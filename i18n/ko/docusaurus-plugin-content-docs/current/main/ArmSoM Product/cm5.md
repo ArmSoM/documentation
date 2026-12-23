@@ -1057,7 +1057,18 @@ Fri Nov 03 2023 10:36:01 UTC
 
 <span id="cm5-io-enable-camera-configuration" className="armsom-section-anchor" />
 
-**명령줄에서 카메라 활성화하기(모든 시스템 지원)**
+최신 ArmSoM SDK로 빌드한 Debian 12 및 Ubuntu 22.04 이미지에서는 다음 두 방법 중 하나를 선택하여 카메라를 활성화합니다.
+
+**방법 1: 그래픽 메뉴로 설정하기**
+
+터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
+
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
+- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+
+**방법 2: uEnv 파일 직접 편집하기**
 
 부팅 설정 파일에서 사용하는 포트와 모듈에 해당하는 줄 앞의 `#`을 지우고 같은 포트의 다른 카메라 항목은 주석 처리하세요.
 
@@ -1077,16 +1088,11 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-dc132-sc132gs-cs1-overlay.dtbo
 ```
 
-**그래픽 메뉴 · ArmSoM OS 전용**
-
-터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
-
-- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
-- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
-- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+:::info 참고
 
 어느 방법을 사용하든 설정을 저장한 후 `sudo reboot`를 실행합니다. 오버레이가 없으면 보드에 맞는 커널과 디바이스 트리 파일을 업데이트하세요.
+
+:::
 
 <span id="cm5-io-basic-commands" className="armsom-section-anchor" />
 

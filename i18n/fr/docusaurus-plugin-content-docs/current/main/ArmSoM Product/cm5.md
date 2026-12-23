@@ -1041,7 +1041,18 @@ Fri Nov 03 2023 10:36:01 UTC
 
 <span id="cm5-io-enable-camera-configuration" className="armsom-section-anchor" />
 
-**Activer la caméra en ligne de commande (tous les systèmes)**
+Sur les images Debian 12 et Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes pour activer la caméra.
+
+**Méthode 1 : Utiliser le menu graphique**
+
+Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
+
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
+- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+
+**Méthode 2 : Modifier uEnv manuellement**
 
 Dans le fichier de démarrage, retirez le `#` en début de ligne pour le port et le module utilisés. Mettez en commentaire les autres lignes de caméra de ce port.
 
@@ -1061,16 +1072,11 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-dc132-sc132gs-cs1-overlay.dtbo
 ```
 
-**Menu graphique · ArmSoM OS uniquement**
-
-Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
-
-- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
-- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
-- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+:::info Remarque
 
 Après avoir enregistré les modifications par l’une ou l’autre méthode, exécutez `sudo reboot`. Si l’overlay est absent, mettez à jour le noyau et les fichiers de l’arbre de périphériques de la carte.
+
+:::
 
 <span id="cm5-io-basic-commands" className="armsom-section-anchor" />
 

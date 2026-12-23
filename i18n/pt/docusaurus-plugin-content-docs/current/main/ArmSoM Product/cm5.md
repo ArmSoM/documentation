@@ -1057,7 +1057,18 @@ Fri Nov 03 2023 10:36:01 UTC
 
 <span id="cm5-io-enable-camera-configuration" className="armsom-section-anchor" />
 
-**Ativar a câmera pela linha de comando (todos os sistemas)**
+Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do SDK da ArmSoM, escolha um dos métodos abaixo para ativar a câmera.
+
+**Método 1: Usar o menu gráfico**
+
+Execute `sudo armsom-overlay` em um terminal. Use ↑/↓ e a barra de espaço para desmarcar o módulo anterior e selecionar o novo na mesma porta. Pressione Esc, selecione **OK** em **Review** e pressione Enter. Consulte o [guia de overlays](/advanced-manual/overlay#menu-config).
+
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
+- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+
+**Método 2: Editar o arquivo uEnv manualmente**
 
 No arquivo de inicialização, remova o `#` do início da linha da porta e do módulo em uso. Comente as demais linhas de câmera dessa porta.
 
@@ -1077,16 +1088,11 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-dc132-sc132gs-cs1-overlay.dtbo
 ```
 
-**Menu gráfico · apenas no ArmSoM OS**
-
-Execute `sudo armsom-overlay` em um terminal. Use ↑/↓ e a barra de espaço para desmarcar o módulo anterior e selecionar o novo na mesma porta. Pressione Esc, selecione **OK** em **Review** e pressione Enter. Consulte o [guia de overlays](/advanced-manual/overlay#menu-config).
-
-- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
-- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
-- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+:::info Observação
 
 Depois de salvar as alterações por qualquer um dos métodos, execute `sudo reboot`. Se o overlay não estiver disponível, atualize o kernel e os arquivos da árvore de dispositivos da placa.
+
+:::
 
 <span id="cm5-io-basic-commands" className="armsom-section-anchor" />
 

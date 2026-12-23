@@ -109,12 +109,11 @@ make savedefconfig
 
 Standardmäßig ist die CAN-Schnittstelle deaktiviert und muss zur Verwendung aktiviert werden.
 
-Im Betriebssystem Ubuntu/debian ist /boot/uEnv/uEnv. Die TXT-Datei wird zum Konfigurieren von Systemstartparametern und Gerätebaum-Plugins verwendet. Sie können die CAN-Gerätebaumüberlagerung aktivieren oder deaktivieren, indem Sie diese Datei bearbeiten, um sicherzustellen, dass der CAN-Bus beim Booten korrekt geladen wird.
+Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK erstellt wurden, wählen Sie eine der folgenden Methoden.
 
-**Zum Überprüfen oder Aktivieren der CAN-bezogenen Gerätebaum-Overlays**, befolgen Sie diese Schritte:
+**Menü** — Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) im Terminal aus. Wählen Sie den CAN-Eintrag, der zu Ihrem Board und Ihrer Verkabelung passt. Speichern Sie die Änderungen und starten Sie das Board neu.
 
-**Gerätebaum-Overlay-Konfiguration anzeigen**:
-Datei öffnen: Öffnen Sie /boot/uEnv/uEnv. txt-Datei über das Terminal.
+**Manuelle Konfiguration** — Öffnen Sie `/boot/uEnv/uEnv.txt` in einem Texteditor und passen Sie das folgende Beispiel an Ihr Board an.
 
 Um das zu aktivieren `rk3588-can1-m1`, fügen Sie die folgende Zeile hinzu (als Beispiel):
 

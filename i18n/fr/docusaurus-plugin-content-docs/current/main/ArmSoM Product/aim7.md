@@ -1661,7 +1661,13 @@ Laissez la batterie RTC connectée et déconnectez seulement la puissance princi
 
 <span id="aim-io-camera-ports-and-overlays" className="armsom-section-anchor" />
 
-**Activer la caméra en ligne de commande (tous les systèmes)**
+Sur les images Debian 12 et Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes pour activer la caméra.
+
+**Méthode 1 : Utiliser le menu graphique**
+
+Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
+
+**Méthode 2 : Modifier uEnv manuellement**
 
 Dans le fichier de démarrage, retirez le `#` en début de ligne pour le port et le module utilisés. Mettez en commentaire les autres lignes de caméra de ce port.
 
@@ -1691,11 +1697,11 @@ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 #dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**Menu graphique · ArmSoM OS uniquement**
-
-Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
+:::info Remarque
 
 Après avoir enregistré les modifications par l’une ou l’autre méthode, exécutez `sudo reboot`. Si l’overlay est absent, mettez à jour le noyau et les fichiers de l’arbre de périphériques de la carte.
+
+:::
 
 <span id="aim-io-check-sensor-ids" className="armsom-section-anchor" />
 

@@ -1231,7 +1231,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**コマンドラインでカメラを有効にする（全システム対応）**
+最新の ArmSoM SDK でビルドした Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法でカメラを有効にします。
+
+**方法1：グラフィカルメニューで設定する**
+
+端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
+
+**方法2：uEnv を手動で編集する**
 
 J10 の初期設定は `0x10` です。`0x1a` を使う場合は、1 つ目の `dtoverlay` 行の先頭に `#` を付け、2 つ目の行の先頭から `#` を削除してください。
 
@@ -1246,11 +1252,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**グラフィカルメニュー · ArmSoM OS のみ**
-
-端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
+:::info 補足
 
 どちらの方法でも、設定を保存したら `sudo reboot` を実行します。オーバーレイが見つからない場合は、ボードに対応するカーネルとデバイスツリーのファイルを更新してください。
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1387,9 +1393,13 @@ SiGE7S の J11 には [Waveshare 製 7 インチ MIPI DSI ディスプレイ（8
 
 ##### 2. ディスプレイを有効にする {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-ボードの電源を入れ、次のいずれかの方法を選びます。
+ディスプレイを接続してからボードの電源を入れます。最新の ArmSoM SDK でビルドした Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法でディスプレイを有効にします。
 
-**コマンドライン（全システム対応）**
+**方法1：グラフィカルメニューで設定する**
+
+[`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行します。**Display** で `display-800x480-7hd` を含む項目にスペースキーでチェックを入れます。Esc キーで **Review** を開き、**OK** を選択して Enter キーで保存します。
+
+**方法2：uEnv を手動で編集する**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1401,15 +1411,15 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**グラフィカルメニュー · ArmSoM OS のみ**
-
-[`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行します。**Display** で `display-800x480-7hd` を含む項目にスペースキーでチェックを入れます。Esc キーで **Review** を開き、**OK** を選択して Enter キーで保存します。
+:::info 補足
 
 保存後に再起動し、画面に映像が表示されることを確認します。
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 CPU/GPU/NPU/DDR {#315-cpugpunpuddr}
 

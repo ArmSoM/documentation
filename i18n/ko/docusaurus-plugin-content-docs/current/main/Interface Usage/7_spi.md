@@ -54,16 +54,14 @@ ArmSoM 시리즈 보드는 40 핀 헤더에 SPI 주변 장치가 있습니다. �
 
 SPI 인터페이스는 기본적으로 비활성화되어 있으며 사용하려면 활성화해야 합니다.
 
-Ubuntu/debian 운영 체제에서는/boot/uEnv/uEnv. txt 파일은 시스템 시작 매개변수와 장치 트리 플러그인을 구성하는 데 사용됩니다. SPI 버스가 시작 시 올바르게 로드될 수 있도록 이 파일을 편집하여 SPI 장치 트리 플러그인을 활성화하거나 비활성화할 수 있습니다.
+최신 ArmSoM SDK로 만든 Debian 12 및 Ubuntu 22.04 이미지에서는 다음 두 방법 중 하나를 선택하세요.
 
-SPI 장치 트리 오버레이를 확인하거나 활성화하려면 다음 단계를 따르세요.
+**메뉴에서 설정** — 터미널에서 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) 명령을 실행하세요. 보드 모델과 배선에 맞는 SPI 항목을 선택하고 변경 사항을 저장한 후 보드를 재부팅하세요.
 
-- **장치 트리 오버레이 구성 확인**
-
-파일 열기: /boot/uEnv/uEnv를 엽니다. txt 파일을 터미널을 통해 전송합니다. 예:
+**수동 설정** — 텍스트 편집기에서 `/boot/uEnv/uEnv.txt` 파일을 열고 아래 예시를 참고하여 보드에 맞게 수정하세요.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 spi0 및 spi1 활성화를 예로 들어 다음과 같이 rk3588-armsom-spi1-m1-cs0-spidev를 엽니다.

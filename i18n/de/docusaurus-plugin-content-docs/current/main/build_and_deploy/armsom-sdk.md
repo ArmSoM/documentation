@@ -286,7 +286,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 Derzeit enthalten sie nur Konfigurationen für den 40-Pin-Header, die Kamera und den Bildschirm des Boards. Sie können auf andere Gerätebäume in arch/arm64/boot/dts/rockchip/overlay im SDK verweisen, um erforderliche Funktionen hinzuzufügen.
 
-Zum Konfigurieren von Device-Tree-Overlays bearbeiten Sie die Overlay-Konfigurationsdatei /boot/uEnv/uEnv.txt..
+Auf Images für Debian 12 und Ubuntu 22.04 aus dem aktuellen ArmSoM SDK führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) aus. Wählen Sie die gewünschten Overlays für Ihr Board aus, speichern Sie die Änderungen und starten Sie das Board neu.
+
+Alternativ können Sie `/boot/uEnv/uEnv.txt` wie im folgenden Beispiel für das SiGE7 manuell bearbeiten.
+
 ```
 #Modify the configuration file for your board
 sudo vi /boot/uEnv/uEnv.txt
@@ -317,8 +320,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-Um eine Gerätebaumüberlagerung zu aktivieren, entfernen Sie das Kommentarsymbol aus der entsprechenden Zeile, d. h. löschen Sie „#“. Um eine Gerätebaumüberlagerung zu deaktivieren, fügen Sie am Anfang der entsprechenden Zeile ein Kommentarsymbol hinzu, z. B. „#“.
-Wie oben zu sehen ist, sind die 40-Pin-, Kamera- und Bildschirmfunktionen für sige7 standardmäßig deaktiviert und müssen manuell aktiviert werden.
+
+Im Beispiel sind die Overlays für die 40-polige Stiftleiste, die Kamera und das Display auskommentiert. Entfernen Sie das `#` am Anfang der jeweiligen `dtoverlay=`-Zeile, um das Overlay zu aktivieren. Fügen Sie es zum Deaktivieren wieder ein. Speichern Sie die Datei und starten Sie das Board neu.
 
 ## 7.5 Aktualisierung des Kernels {#75-updating-the-kernel}
 Nachdem Sie die Kernel-Treiber oder den Gerätebaum geändert haben, können Sie die aus dem SDK kompilierten Deb-Pakete installieren.

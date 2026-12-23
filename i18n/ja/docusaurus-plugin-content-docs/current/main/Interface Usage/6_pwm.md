@@ -50,16 +50,14 @@ ArmSoM シリーズのボードには、Sige7 を例として、すべての 40 
 
 PWM インターフェイスはデフォルトでは無効になっており、使用するには有効にする必要があります。
 
-Ubuntu/debit オペレーティング システムでは、/boot/uEnv/uEnv。 txt ファイルは、システム起動パラメータとデバイス ツリー プラグインを構成するために使用されます。このファイルを編集することで、PWM デバイス ツリー プラグインを有効または無効にできます。
+最新の ArmSoM SDK で作成した Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法で設定します。
 
-PWM 関連のオーバーレイを確認または有効にするには、次の手順に従います。
+**メニューで設定**　端末で [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行し、ボードと配線に合った PWM の項目を選択します。設定を保存してボードを再起動します。
 
-- **デバイスツリーオーバーレイ構成の表示**
-
-ファイルを開く:/boot/uEnv/uEnv を開きます。 txt ファイルをターミナル経由でダウンロードします。例:
+**手動で設定**　テキストエディターで `/boot/uEnv/uEnv.txt` を開き、以下の例を参考にボードに合わせて編集します。
 
 ```bash
-root@armsom:/home/armsom# sudo /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 pwm2-m1 と pwm5-m2 を有効化する場合を例に、次のように変更します。

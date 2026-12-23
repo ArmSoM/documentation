@@ -30,18 +30,16 @@ The MIPI-DSI interface does not support hot swapping operations. Do not connect 
 
 ### 12.1.2 Enable MIPI-DSI communication interface
 
-The MIPI-CSI interface is turned off by default and needs to be enabled to be used
+The MIPI-DSI interface is turned off by default and needs to be enabled to be used
 
-In the Ubuntu/debian operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-If you wish to check or enable MIPI-DSI related device tree plugins, you can follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the MIPI-DSI entry that matches your board and wiring, save the changes and reboot.
 
--* * View device tree plugin configuration**
-
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal, for example:
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Taking the activation of armsom sige5-display-10hd as an example, open armsom sige5-display-10hd as follows:

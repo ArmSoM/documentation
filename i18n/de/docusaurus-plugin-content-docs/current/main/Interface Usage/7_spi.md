@@ -54,16 +54,14 @@ Die Platinen der ArmSoM-Serie verfügen über SPI-Peripheriegeräte auf dem 40-P
 
 SPI-Schnittstellen sind standardmäßig deaktiviert und müssen zur Verwendung aktiviert werden.
 
-Im Betriebssystem Ubuntu/debian ist /boot/uEnv/uEnv. Die TXT-Datei wird zum Konfigurieren von Systemstartparametern und Gerätebaum-Plugins verwendet. Sie können das SPI-Gerätebaum-Plugin aktivieren oder deaktivieren, indem Sie diese Datei bearbeiten, um sicherzustellen, dass der SPI-Bus beim Start korrekt geladen werden kann.
+Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK erstellt wurden, wählen Sie eine der folgenden Methoden.
 
-Gehen Sie folgendermaßen vor, um die SPI-Gerätebaum-Overlays zu überprüfen oder zu aktivieren:
+**Menü** — Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) im Terminal aus. Wählen Sie den SPI-Eintrag, der zu Ihrem Board und Ihrer Verkabelung passt. Speichern Sie die Änderungen und starten Sie das Board neu.
 
-- **Überprüfen Sie die Konfiguration des Gerätebaum-Overlays**
-
-Datei öffnen: Öffnen Sie /boot/uEnv/uEnv. txt-Datei über das Terminal, zum Beispiel:
+**Manuelle Konfiguration** — Öffnen Sie `/boot/uEnv/uEnv.txt` in einem Texteditor und passen Sie das folgende Beispiel an Ihr Board an.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Öffnen Sie am Beispiel der Aktivierung von spi0 und spi1 rk3588-armsom-spi1-m1-cs0-spidev wie folgt:

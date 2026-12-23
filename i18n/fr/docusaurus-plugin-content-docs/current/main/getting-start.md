@@ -40,7 +40,7 @@ Vérifiez le modèle de votre carte, puis suivez ces quatre étapes pour install
 <details className="directory-os">
 <summary>Découvrir ArmSoM OS et son environnement de bureau</summary>
 
-**ArmSoM OS** est un système d'exploitation basé sur Debian personnalisé et entretenu par l'équipe ArmSoM pour ses ordinateurs mono-board et ses modules système-on-modules. Il intègre des pilotes spécifiques, des composants multimédias et des outils tels que [armsom-overlay](./Getting%20Started/14.overlay.md) et [Caméra ArmSoM](./Advanced%20Manual/2.armsom-camera.md) simplifier la configuration périphérique et le développement d'applications.
+**ArmSoM OS** est un système basé sur Debian qu’ArmSoM maintient pour ses ordinateurs monocartes et ses systèmes sur module. Il intègre les pilotes propres à chaque carte, des composants multimédias et [Caméra ArmSoM](./Advanced%20Manual/2.armsom-camera.md). Les images récentes de **Debian 12** et d’**Ubuntu 22.04** créées avec le SDK ArmSoM incluent [armsom-overlay](./Getting%20Started/14.overlay.md) pour configurer les périphériques depuis un terminal.
 
 Selon les images disponibles de votre produit, choisissez un bureau GNOME ou XFCE, ou une édition Server, et installez des logiciels avec APT pour l'apprentissage, le développement intégré, les applications multimédias et le déploiement de service. Les développeurs peuvent également personnaliser le noyau, l'arborescence des périphériques et le système de fichiers racine en utilisant l'open-source [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 

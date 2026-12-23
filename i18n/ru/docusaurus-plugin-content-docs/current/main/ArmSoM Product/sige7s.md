@@ -1231,7 +1231,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**Включение камеры из командной строки (все системы)**
+В образах Debian 12 и Ubuntu 22.04, собранных с помощью последней версии ArmSoM SDK, включите камеру одним из двух способов.
+
+**Способ 1. Настройка через графическое меню**
+
+Выполните `sudo armsom-overlay` в терминале. Перемещайтесь клавишами ↑/↓ и нажимайте пробел (Space), чтобы снять отметку со старого модуля и выбрать новый для того же разъёма. Нажмите Esc, в окне **Review** выберите **OK** и нажмите Enter. См. [руководство по настройке оверлеев](/advanced-manual/overlay#menu-config).
+
+**Способ 2. Ручное редактирование файла uEnv**
 
 По умолчанию для J10 выбран адрес `0x10`. Чтобы использовать `0x1a`, добавьте `#` в начале первой строки `dtoverlay` и удалите его в начале второй.
 
@@ -1246,11 +1252,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**Графическое меню · только ArmSoM OS**
-
-Выполните `sudo armsom-overlay` в терминале. Перемещайтесь клавишами ↑/↓ и нажимайте пробел (Space), чтобы снять отметку со старого модуля и выбрать новый для того же разъёма. Нажмите Esc, в окне **Review** выберите **OK** и нажмите Enter. См. [руководство по настройке оверлеев](/advanced-manual/overlay#menu-config).
+:::info Примечание
 
 После сохранения настроек любым из двух способов выполните `sudo reboot`. Если нужного оверлея нет, обновите ядро и файлы дерева устройств для своей платы.
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1387,9 +1393,13 @@ sudo armsom-camera reset --camera imx219
 
 ##### 2. Включение дисплея {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-Включите питание платы и выберите один из двух способов.
+Подключите дисплей и включите плату. В образах Debian 12 и Ubuntu 22.04, собранных с помощью последней версии ArmSoM SDK, включите дисплей одним из двух способов.
 
-**Командная строка (все системы)**
+**Способ 1. Настройка через графическое меню**
+
+Запустите [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). В разделе **Display** нажмите пробел, чтобы отметить пункт с `display-800x480-7hd`. Нажмите Esc, чтобы открыть **Review**, выберите **OK** и нажмите Enter для сохранения.
+
+**Способ 2. Ручное редактирование файла uEnv**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1401,15 +1411,15 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**Графическое меню · только ArmSoM OS**
-
-Запустите [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). В разделе **Display** нажмите пробел, чтобы отметить пункт с `display-800x480-7hd`. Нажмите Esc, чтобы открыть **Review**, выберите **OK** и нажмите Enter для сохранения.
+:::info Примечание
 
 После сохранения перезагрузите плату и убедитесь, что на дисплее появилось изображение.
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 ЦП/ГП/НПУ/DDR {#315-cpugpunpuddr}
 

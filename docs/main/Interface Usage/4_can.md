@@ -109,12 +109,11 @@ make savedefconfig
 
 By default, the CAN interface is disabled, and it needs to be enabled for use.
 
-In the Ubuntu/debian operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins. You can enable or disable the CAN device tree overlay by editing this file to ensure that the CAN bus is correctly loaded at boot time.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-**To check or enable the CAN-related device tree overlays**, follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the CAN entry that matches your board and wiring, save the changes and reboot.
 
-**View Device Tree Overlay Configuration**:
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal.
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 To enable the `rk3588-can1-m1`, add the following line (as an example):
 

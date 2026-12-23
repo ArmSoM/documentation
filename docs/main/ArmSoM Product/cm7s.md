@@ -946,7 +946,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 <span id="enable-camera-configuration" className="armsom-section-anchor" />
 
-**Enable the camera from the command line (all systems)**
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods to enable the camera.
+
+**Method 1: Use the graphical menu**
+
+Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+
+**Method 2: Edit uEnv manually**
 
 In the boot configuration file, remove the leading `#` from the line for your port and module. Comment out the other camera entries for that port.
 
@@ -965,11 +971,11 @@ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 #dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
 ```
 
-**Graphical menu · ArmSoM OS only**
-
-Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+:::info Note
 
 After saving with either method, run `sudo reboot`. If the overlay is missing, update the kernel and device tree files for your board.
+
+:::
 
 <span id="check-cameras-and-device-nodes" className="armsom-section-anchor" />
 

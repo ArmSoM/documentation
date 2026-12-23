@@ -40,7 +40,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <details className="directory-os">
 <summary>ArmSoM OS とデスクトップ環境について</summary>
 
-**ArmSoM OS** は、Debian ベースのオペレーティング システムであり、ArmSoM チームによってシングルボード コンピューターおよびシステム オン モジュール用にカスタマイズおよび保守されています。ボード固有のドライバー、マルチメディア コンポーネント、およびツールなどを統合します。 [armsom-overlay](./Getting%20Started/14.overlay.md) そして [ArmSoM カメラ](./Advanced%20Manual/2.armsom-camera.md) 周辺機器の構成とアプリケーション開発を簡素化します。
+**ArmSoM OS** は、ArmSoM が自社のシングルボードコンピューターとシステムオンモジュール向けに開発・保守している Debian ベースの OS です。ボード固有のドライバー、マルチメディア機能、[ArmSoM カメラ](./Advanced%20Manual/2.armsom-camera.md)を搭載しています。新しい ArmSoM SDK でビルドした **Debian 12** と **Ubuntu 22.04** のイメージには、端末から周辺機器を設定できる [armsom-overlay](./Getting%20Started/14.overlay.md) がプリインストールされています。
 
 製品で利用可能なイメージに応じて、GNOME または XFCE デスクトップ、またはサーバー エディションを選択し、学習、組み込み開発、マルチメディア アプリケーション、およびサービス展開用に APT を備えたソフトウェアをインストールします。開発者は、オープンソースを使用してカーネル、デバイス ツリー、ルート ファイルシステムをカスタマイズすることもできます。 [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 

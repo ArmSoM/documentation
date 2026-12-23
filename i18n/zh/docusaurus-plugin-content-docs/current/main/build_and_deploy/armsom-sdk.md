@@ -291,7 +291,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 目前只包含板卡上面的40pin、摄像头、屏幕的配置，可以参考SDK下arch/arm64/boot/dts/rockchip/overlay的其他设备树添加需要打开的功能。
 
-配置设备树插件的方法是修改设备树插件的配置文件/boot/uEnv/uEnv.txt。
+在新版 ArmSoM SDK 构建的 Debian 12 和 Ubuntu 22.04 镜像中，运行 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)，从当前板型支持的 Overlay 中勾选所需项，保存后重启。
+
+也可以手动编辑 `/boot/uEnv/uEnv.txt`。以下以 SiGE7 为例。
+
 ```
 #修改你的板子的配置文件
 sudo vi /boot/uEnv/uEnv.txt
@@ -322,8 +325,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-打开设备树插件的方法就是把相应的设备树插件的注释删除掉，即删除 ‘#’，关闭设备树插件的方法是把相应的设备树插件注释掉，即行首添加 ‘#’
-可以看到上面sige7的40pin、摄像头、屏幕功能默认是去掉的，需要手动打开
+
+示例中，40 针排针、摄像头和屏幕的 Overlay 均已注释。删除对应 `dtoverlay=` 行开头的 `#` 即可启用该项，加回 `#` 即可停用。保存文件后重启。
 
 ## 7.5 更新内核
 当对内核驱动或者设备树进行修改之后，可以通过在sdk上编译出来的deb包自行安装

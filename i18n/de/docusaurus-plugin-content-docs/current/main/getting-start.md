@@ -40,7 +40,7 @@ Prüfen Sie zunächst das Board-Modell. In vier Schritten installieren Sie das S
 <details className="directory-os">
 <summary>ArmSoM OS und die Desktop-Umgebung</summary>
 
-**ArmSoM OS** ist ein Debian-basiertes Betriebssystem, das vom ArmSoM-Team für seine Einplatinencomputer und System-on-Modules angepasst und gewartet wird. Es integriert platinenspezifische Treiber, Multimedia-Komponenten und Tools wie [armsom-overlay](./Getting%20Started/14.overlay.md) und [ArmSoM Kamera](./Advanced%20Manual/2.armsom-camera.md) zur Vereinfachung der Peripheriekonfiguration und Anwendungsentwicklung.
+**ArmSoM OS** basiert auf Debian und wird von ArmSoM für seine Einplatinencomputer und System-on-Modules gepflegt. Es enthält boardspezifische Treiber, Multimedia-Komponenten und [ArmSoM Kamera](./Advanced%20Manual/2.armsom-camera.md). In aktuellen Images für **Debian 12** und **Ubuntu 22.04** aus dem ArmSoM SDK ist [armsom-overlay](./Getting%20Started/14.overlay.md) zur Konfiguration von Peripheriegeräten im Terminal vorinstalliert.
 
 Wählen Sie abhängig von den verfügbaren Images Ihres Produkts einen GNOME- oder XFCE-Desktop oder eine Server-Edition und installieren Sie Software mit APT für Lernen, eingebettete Entwicklung, Multimedia-Anwendungen und Dienstbereitstellung. Entwickler können mit Open Source auch den Kernel, den Gerätebaum und das Root-Dateisystem anpassen [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 

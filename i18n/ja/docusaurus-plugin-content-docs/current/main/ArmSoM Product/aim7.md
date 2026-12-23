@@ -1678,7 +1678,13 @@ RTC バッテリーは接続したままにし、主電源のみを切断しま�
 
 <span id="aim-io-camera-ports-and-overlays" className="armsom-section-anchor" />
 
-**コマンドラインでカメラを有効にする（全システム対応）**
+最新の ArmSoM SDK でビルドした Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法でカメラを有効にします。
+
+**方法1：グラフィカルメニューで設定する**
+
+端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
+
+**方法2：uEnv を手動で編集する**
 
 起動設定ファイルで、使用するポートとモジュールに該当する行の先頭から `#` を削除し、同じポートのほかのカメラの行をコメントアウトします。
 
@@ -1708,11 +1714,11 @@ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 #dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**グラフィカルメニュー · ArmSoM OS のみ**
-
-端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
+:::info 補足
 
 どちらの方法でも、設定を保存したら `sudo reboot` を実行します。オーバーレイが見つからない場合は、ボードに対応するカーネルとデバイスツリーのファイルを更新してください。
+
+:::
 
 <span id="aim-io-check-sensor-ids" className="armsom-section-anchor" />
 

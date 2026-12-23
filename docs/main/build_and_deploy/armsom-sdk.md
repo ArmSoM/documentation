@@ -285,7 +285,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 Currently, they only include configurations for the board's 40-pin header, camera, and screen. You can refer to other device trees in arch/arm64/boot/dts/rockchip/overlay in the SDK to add required functionalities.
 
-The method to configure device tree overlays is to modify the device tree overlay configuration file /boot/uEnv/uEnv.txt.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Select the overlays your board supports, save your changes and reboot.
+
+Alternatively, edit `/boot/uEnv/uEnv.txt` manually as in the SiGE7 example below.
+
 ```
 #Modify the configuration file for your board
 sudo vi /boot/uEnv/uEnv.txt
@@ -316,8 +319,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-To enable a device tree overlay, remove the comment symbol from the corresponding line, i.e., delete '#'. To disable a device tree overlay, add a comment symbol to the beginning of the corresponding line, i.e., add '#'.
-As seen above, the 40-pin, camera, and screen functionalities for sige7 are disabled by default and need to be manually enabled.
+
+In this example, the 40-pin header, camera and display overlays are commented out. Remove the leading `#` from a `dtoverlay=` line to enable that overlay or add it back to disable it. Save the file and reboot.
 
 ## 7.5 Updating the Kernel
 After modifying the kernel drivers or device tree, you can install the deb packages compiled from the SDK.

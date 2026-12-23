@@ -286,7 +286,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 현재는 보드의 40핀 헤더, 카메라 및 화면에 대한 구성만 포함됩니다. SDK의 Arch/arm64/boot/dts/rockchip/overlay에 있는 다른 장치 트리를 참조하여 필요한 기능을 추가할 수 있습니다.
 
-장치 트리 오버레이는 오버레이 설정 파일 /boot/uEnv/uEnv.txt.을 수정하여 구성합니다.
+최신 ArmSoM SDK로 빌드한 Debian 12 및 Ubuntu 22.04 이미지에서 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)를 실행합니다. 보드에서 지원하는 오버레이 중 필요한 항목을 선택하고 변경 사항을 저장한 후 재부팅합니다.
+
+아래 SiGE7 예시처럼 `/boot/uEnv/uEnv.txt` 파일을 직접 편집할 수도 있습니다.
+
 ```
 #Modify the configuration file for your board
 sudo vi /boot/uEnv/uEnv.txt
@@ -317,8 +320,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-장치 트리 오버레이를 활성화하려면 해당 줄에서 주석 기호를 제거하십시오. 즉, '#'을 삭제하십시오. 장치 트리 오버레이를 비활성화하려면 해당 줄 시작 부분에 주석 기호를 추가합니다(예: '#' 추가).
-위에서 볼 수 있듯이 sige7의 40 핀, 카메라 및 화면 기능은 기본적으로 비활성화되어 있으며 수동으로 활성화해야 합니다.
+
+이 예시에서는 40핀 헤더, 카메라, 디스플레이 오버레이가 주석 처리되어 있습니다. 해당 `dtoverlay=` 줄 맨 앞의 `#`을 삭제하면 오버레이가 활성화되고 다시 추가하면 비활성화됩니다. 파일을 저장한 후 재부팅합니다.
 
 ## 7.5 커널 업데이트 중 {#75-updating-the-kernel}
 커널 드라이버나 장치 트리를 수정한 후 SDK에서 컴파일된 deb 패키지를 설치할 수 있습니다.

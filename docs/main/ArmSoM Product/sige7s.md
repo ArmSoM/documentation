@@ -1218,7 +1218,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**Enable the camera from the command line (all systems)**
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods to enable the camera.
+
+**Method 1: Use the graphical menu**
+
+Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+
+**Method 2: Edit uEnv manually**
 
 J10 uses `0x10` by default. To use `0x1a`, add `#` to the first `dtoverlay` line and remove it from the second.
 
@@ -1233,11 +1239,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**Graphical menu · ArmSoM OS only**
-
-Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+:::info Note
 
 After saving with either method, run `sudo reboot`. If the overlay is missing, update the kernel and device tree files for your board.
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1374,9 +1380,13 @@ J11 on the SiGE7S supports the [Waveshare 7-inch MIPI DSI display (800 × 480)](
 
 ##### 2. Enable the display {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-Power on the board and choose one of the following methods.
+Connect the display and power on the board. On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods to enable the display.
 
-**Command line (all systems)**
+**Method 1: Use the graphical menu**
+
+Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Under **Display**, press Space to select the entry containing `display-800x480-7hd`. Press Esc to open **Review**, select **OK** and press Enter to save.
+
+**Method 2: Edit uEnv manually**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1388,15 +1398,15 @@ In the `Display` section, remove the leading `#` from the line shown below. Save
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**Graphical menu · ArmSoM OS only**
-
-Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Under **Display**, press Space to select the entry containing `display-800x480-7hd`. Press Esc to open **Review**, select **OK** and press Enter to save.
+:::info Note
 
 Reboot after saving and check that the display shows an image.
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 CPU/GPU/NPU/DDR
 

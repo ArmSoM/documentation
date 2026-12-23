@@ -32,18 +32,16 @@ A interface MIPI-DSI não suporta operações de troca a quente. Não conecte ou
 
 ### 12.1.2 Habilitar interface de comunicação MIPI-DSI {#1212-enable-mipi-dsi-communication-interface}
 
-A interface MIPI-CSI está desativada por padrão e precisa ser habilitada para ser usada
+A interface MIPI-DSI está desativada por padrão e precisa ser habilitada para ser usada
 
-No sistema operacional Ubuntu/debian, o arquivo /boot/uEnv/uEnv. txt é usado para configurar parâmetros de inicialização do sistema e plug-ins da árvore de dispositivos.
+Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do SDK da ArmSoM, escolha um dos dois métodos a seguir.
 
-Se desejar verificar ou ativar os plug-ins da árvore de dispositivos relacionados ao MIPI-DSI, você pode seguir estas etapas:
+**Menu** — Execute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) em um terminal. Selecione a opção de MIPI-DSI que corresponde à sua placa e às conexões usadas, salve as alterações e reinicie a placa.
 
--* * Ver configuração do plugin da árvore de dispositivos **
-
-Abrir arquivo: Abra o arquivo/boot/uEnv/uEnv. txt através do terminal, por exemplo:
+**Configuração manual** — Abra `/boot/uEnv/uEnv.txt` em um editor de texto e adapte o exemplo abaixo à sua placa.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Tomando a ativação de armsom sige5-display-10hd como exemplo, abra armsom sige5-display-10hd da seguinte forma:

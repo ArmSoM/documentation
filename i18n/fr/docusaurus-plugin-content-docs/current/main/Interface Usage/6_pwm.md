@@ -50,16 +50,14 @@ La carte ArmSoM de la série a des broches PWM sur toutes les broches 40, en pre
 
 Les interfaces PWM sont désactivées par défaut et doivent être activées pour une utilisation.
 
-Dans le système d'exploitation Ubuntu/debit, le fichier txt/boot/uEnv/uEnv. est utilisé pour configurer les paramètres de démarrage du système et les plugins arborescence de périphériques. Vous pouvez activer ou désactiver le plugin arborescence de périphérique PWM en éditant ce fichier
+Pour les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes suivantes.
 
-Pour vérifier ou activer les superpositions liées à PWM, suivez les étapes suivantes :
+**Menu** — Exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) dans un terminal. Sélectionnez l’option PWM qui correspond à votre carte et à son câblage, enregistrez les modifications et redémarrez la carte.
 
-- **Configuration de superposition de l'arborescence des périphériques**
-
-Ouvrir le fichier : Ouvrez le fichier /boot/uEnv/uEnv. txt à travers le terminal, par exemple :
+**Configuration manuelle** — Ouvrez `/boot/uEnv/uEnv.txt` dans un éditeur de texte et adaptez l’exemple ci-dessous à votre carte.
 
 ```bash
-root@armsom:/home/armsom# sudo /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 En prenant l'exemple de l'activation de pwm2-m1 et pwm5-m2, modifier comme suit:

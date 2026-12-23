@@ -1654,7 +1654,13 @@ Leave the RTC battery connected and disconnect only the main power. Power on aga
 
 <span id="aim-io-camera-ports-and-overlays" className="armsom-section-anchor" />
 
-**Enable the camera from the command line (all systems)**
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods to enable the camera.
+
+**Method 1: Use the graphical menu**
+
+Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+
+**Method 2: Edit uEnv manually**
 
 In the boot configuration file, remove the leading `#` from the line for your port and module. Comment out the other camera entries for that port.
 
@@ -1684,11 +1690,11 @@ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 #dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**Graphical menu · ArmSoM OS only**
-
-Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
+:::info Note
 
 After saving with either method, run `sudo reboot`. If the overlay is missing, update the kernel and device tree files for your board.
+
+:::
 
 <span id="aim-io-check-sensor-ids" className="armsom-section-anchor" />
 

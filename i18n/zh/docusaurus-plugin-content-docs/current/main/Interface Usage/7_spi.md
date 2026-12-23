@@ -52,16 +52,14 @@ ArmSoM系列板子40pin上都有SPI外设，以下以 Sige7 为例子，[Sige7 4
 
 SPI接口在默认情况是关闭状态的，需要使能才能使用
 
-在 Ubuntu/Debian 操作系统中，/boot/uEnv/uEnv.txt 文件用于配置系统启动时的参数和设备树插件。你可以通过编辑该文件来启用或禁用 SPI 设备树插件，确保 SPI 总线可以在启动时正确加载。
+新版 ArmSoM SDK 构建的 Debian 12 和 Ubuntu 22.04 镜像均支持以下两种配置方式，任选一种即可。
 
-如果你希望检查或启用 SPI 相关设备树插件，可以按照以下步骤操作：
+**菜单配置**　在终端运行 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)，根据板型和接线勾选对应的 SPI 选项，保存后重启。
 
-- **查看设备树插件配置**
-
-打开文件： 通过终端打开 /boot/uEnv/uEnv.txt 文件，例如：
+**手动配置**　打开 `/boot/uEnv/uEnv.txt`，参考下方示例修改当前板型的配置。
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 这里以激活 spi0，spi1 为例，将 rk3588-armsom-spi1-m1-cs0-spidev 打开如下:

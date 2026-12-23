@@ -1189,7 +1189,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**命令行配置打开摄像头（所有系统都支持）**
+在新版 ArmSoM SDK 构建的 Debian 12 和 Ubuntu 22.04 镜像中，任选以下一种方式启用摄像头。
+
+**方法一：图形化配置**
+
+在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+
+**方法二：手动编辑 uEnv**
 
 J10 默认启用 `0x10`。改用 `0x1a` 时，在第一条 `dtoverlay` 前加 `#`，去掉第二条前的 `#`。
 
@@ -1204,11 +1210,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**图形化配置（仅 ArmSoM OS）**
-
-在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+:::info 说明
 
 任选一种方式保存后，执行 `sudo reboot` 重启。若找不到对应的 overlay，请更新本板的内核和设备树文件。
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1345,9 +1351,13 @@ SiGE7S 的 J11 接口支持[微雪 7 英寸 MIPI DSI 屏幕（800 × 480）](htt
 
 ##### 2. 启用屏幕 {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-接好线后开机，任选一种方式启用屏幕。
+接好线后开机。在新版 ArmSoM SDK 构建的 Debian 12 和 Ubuntu 22.04 镜像中，任选以下一种方式启用屏幕。
 
-**命令行配置（所有系统都支持）**
+**方法一：图形化配置**
+
+运行 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)，在 **Display** 分组中按空格勾选含 `display-800x480-7hd` 的选项。按 Esc 进入 **Review**，选择 **OK** 并回车保存。
+
+**方法二：手动编辑 uEnv**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1359,15 +1369,15 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**图形化配置（仅 ArmSoM OS）**
-
-运行 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config)，在 **Display** 分组中按空格勾选含 `display-800x480-7hd` 的选项。按 Esc 进入 **Review**，选择 **OK** 并回车保存。
+:::info 说明
 
 保存后重启，检查屏幕是否显示画面。
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 CPU/GPU/NPU/DDR
 

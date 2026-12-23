@@ -50,16 +50,14 @@ The ArmSoM series board has PWM pins on all 40 pins, taking Sige7 as an example:
 
 PWM interfaces are disabled by default and need to be enabled for use.
 
-In the Ubuntu/debit operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins. You can enable or disable the PWM device tree plugin by editing this file
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-To check or enable PWM-related overlays, follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the PWM entry that matches your board and wiring, save the changes and reboot.
 
-- **View Device Tree Overlay Configuration**
-
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal, for example:
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 ```bash
-root@armsom:/home/armsom# sudo /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Taking the activation of pwm2-m1 and pwm5-m2 as an example, modify as follows:

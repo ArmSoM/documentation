@@ -38,16 +38,14 @@ ArmSoM 제품에서는 MIPI-CSI 핀 1가 카메라 모듈의 1핀에 연결됩�
 
 ### 11.1.2 카메라 통신 인터페이스 활성화 {#1112-enabling-camera-communication-interface}
 
-Ubuntu/debian 운영 체제에서는/boot/uEnv/uEnv. txt 파일은 시스템 시작 매개변수와 장치 트리 플러그인을 구성하는 데 사용됩니다. 이 파일을 편집하여 MIPI-CSI 장치 트리 오버레이를 활성화하거나 비활성화할 수 있습니다.
+최신 ArmSoM SDK로 만든 Debian 12 및 Ubuntu 22.04 이미지에서는 다음 두 방법 중 하나를 선택하세요.
 
-MIPI-CSI 관련 장치 트리 오버레이를 확인하거나 활성화하려면 다음 단계를 따르세요.
+**메뉴에서 설정** — 터미널에서 [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) 명령을 실행하세요. 보드 모델과 배선에 맞는 MIPI-CSI 항목을 선택하고 변경 사항을 저장한 후 보드를 재부팅하세요.
 
-- **장치 트리 오버레이 구성 보기**
-
-파일 열기: /boot/uEnv/uEnv를 엽니다. txt 파일을 터미널을 통해 전송합니다. 예:
+**수동 설정** — 텍스트 편집기에서 `/boot/uEnv/uEnv.txt` 파일을 열고 아래 예시를 참고하여 보드에 맞게 수정하세요.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 armsom-sige5-camera-ov13850-cs0을 활성화하는 예는 다음과 같습니다. armsom-sige5-camera-ov13850-cs0을 열려면 다음을 사용하십시오.

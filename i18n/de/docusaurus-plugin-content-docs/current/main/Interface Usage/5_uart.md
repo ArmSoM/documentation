@@ -48,16 +48,14 @@ Der serielle Debug-Port ist standardmäßig aktiviert und an den Pins 8/10 des 4
 
 :::
 
-Im Betriebssystem Ubuntu/debian ist /boot/uEnv/uEnv. Die TXT-Datei wird zum Konfigurieren von Systemstartparametern und Gerätebaum-Plugins verwendet. Sie können diese Datei bearbeiten, um UART-Gerätebaum-Overlays zu aktivieren oder zu deaktivieren, um sicherzustellen, dass der UART-Bus beim Start ordnungsgemäß geladen wird.
+Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK erstellt wurden, wählen Sie eine der folgenden Methoden.
 
-Gehen Sie folgendermaßen vor, um UART-Gerätebaum-Overlays zu überprüfen oder zu aktivieren:
+**Menü** — Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) im Terminal aus. Wählen Sie den UART-Eintrag, der zu Ihrem Board und Ihrer Verkabelung passt. Speichern Sie die Änderungen und starten Sie das Board neu.
 
-- **Gerätebaum-Overlay-Konfiguration anzeigen**
-
-Datei öffnen: Öffnen Sie /boot/uEnv/uEnv. txt-Datei über das Terminal, zum Beispiel:
+**Manuelle Konfiguration** — Öffnen Sie `/boot/uEnv/uEnv.txt` in einem Texteditor und passen Sie das folgende Beispiel an Ihr Board an.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Zum Beispiel zum Aktivieren `uart3-m1`, hinzufügen `rk3588-uart3-m1` zum Overlays-Bereich wie folgt:

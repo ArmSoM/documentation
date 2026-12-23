@@ -30,18 +30,16 @@ Raccordez le câblage selon le diagramme suivant
 
 ### 12.1.2 Activer l'interface de communication MIPI-DSI {#1212-enable-mipi-dsi-communication-interface}
 
-L'interface MIPI-CSI est désactivée par défaut et doit être activée pour être utilisée
+L'interface MIPI-DSI est désactivée par défaut et doit être activée pour être utilisée
 
-Dans le système d'exploitation Ubuntu/debian, le fichier txt/boot/uEnv/uEnv. est utilisé pour configurer les paramètres de démarrage du système et les plugins arborescence de périphériques.
+Pour les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes suivantes.
 
-Si vous souhaitez vérifier ou activer les plugins de périphérique liés à MIPI-DSI, vous pouvez suivre ces étapes :
+**Menu** — Exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) dans un terminal. Sélectionnez l’option MIPI-DSI qui correspond à votre carte et à son câblage, enregistrez les modifications et redémarrez la carte.
 
--* * Configuration du plugin de l'arborescence de l'appareil**
-
-Ouvrir le fichier : Ouvrez le fichier /boot/uEnv/uEnv. txt à travers le terminal, par exemple :
+**Configuration manuelle** — Ouvrez `/boot/uEnv/uEnv.txt` dans un éditeur de texte et adaptez l’exemple ci-dessous à votre carte.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 En prenant l'activation d'un armsom sige5-display-10hd comme exemple, ouvrez l'armsom sige5-display-10hd comme suit:

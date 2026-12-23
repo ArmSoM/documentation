@@ -54,16 +54,14 @@ Les cartes ArmSoM de la série ont des périphériques SPI sur l'en-tête 40-pin
 
 Les interfaces SPI sont désactivées par défaut et doivent être activées pour une utilisation.
 
-Dans le système d'exploitation Ubuntu/debian, le fichier txt/boot/uEnv/uEnv. est utilisé pour configurer les paramètres de démarrage du système et les plugins arborescence de périphériques. Vous pouvez activer ou désactiver le plugin de l'arborescence de périphérique SPI en éditant ce fichier pour s'assurer que le bus SPI peut être chargé correctement au démarrage.
+Pour les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes suivantes.
 
-Pour vérifier ou activer les superpositions de l'arborescence SPI, suivez les étapes suivantes :
+**Menu** — Exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) dans un terminal. Sélectionnez l’option SPI qui correspond à votre carte et à son câblage, enregistrez les modifications et redémarrez la carte.
 
-- **Vérifier la configuration de recouvrement de l'arbre de périphérique**
-
-Ouvrir le fichier : Ouvrez le fichier /boot/uEnv/uEnv. txt à travers le terminal, par exemple :
+**Configuration manuelle** — Ouvrez `/boot/uEnv/uEnv.txt` dans un éditeur de texte et adaptez l’exemple ci-dessous à votre carte.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 En prenant l'activation de spi0 et spi1 comme exemple, ouvrir rk3588-armsom-spi1-m1-cs0-spidev comme suit:

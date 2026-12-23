@@ -1064,7 +1064,13 @@ Lassen Sie die RTC-Batterie angeschlossen und trennen Sie nur die Hauptstromvers
 
 <span id="aim-io-camera-ports-and-overlays" className="armsom-section-anchor" />
 
-**Kamera über die Befehlszeile aktivieren (alle Systeme)**
+Wenn Sie ein mit dem aktuellen ArmSoM SDK erstelltes Image für Debian 12 oder Ubuntu 22.04 verwenden, wählen Sie eine der beiden Methoden, um die Kamera zu aktivieren.
+
+**Methode 1: Grafisches Menü verwenden**
+
+Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
+
+**Methode 2: uEnv manuell bearbeiten**
 
 Entfernen Sie in der Bootkonfiguration das `#` vor dem Eintrag für Ihren Anschluss und Ihr Modul. Kommentieren Sie die übrigen Kameraeinträge für diesen Anschluss aus.
 
@@ -1094,11 +1100,11 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**Grafisches Menü · nur ArmSoM OS**
-
-Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
+:::info Hinweis
 
 Führen Sie nach dem Speichern bei beiden Methoden `sudo reboot` aus. Fehlt das Overlay, aktualisieren Sie den Kernel und die Device-Tree-Dateien für Ihre Platine.
+
+:::
 
 <span id="aim-io-check-sensor-ids" className="armsom-section-anchor" />
 

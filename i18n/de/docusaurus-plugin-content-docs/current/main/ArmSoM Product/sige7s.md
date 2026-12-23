@@ -1231,7 +1231,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**Kamera über die Befehlszeile aktivieren (alle Systeme)**
+Wenn Sie ein mit dem aktuellen ArmSoM SDK erstelltes Image für Debian 12 oder Ubuntu 22.04 verwenden, wählen Sie eine der beiden Methoden, um die Kamera zu aktivieren.
+
+**Methode 1: Grafisches Menü verwenden**
+
+Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
+
+**Methode 2: uEnv manuell bearbeiten**
 
 J10 verwendet standardmäßig `0x10`. Für `0x1a` setzen Sie ein `#` vor die erste `dtoverlay`-Zeile und entfernen es vor der zweiten.
 
@@ -1246,11 +1252,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**Grafisches Menü · nur ArmSoM OS**
-
-Führen Sie im Terminal `sudo armsom-overlay` aus. Navigieren Sie mit ↑/↓ und verwenden Sie die Leertaste (Space), um das bisherige Modul abzuwählen und das neue am selben Anschluss auszuwählen. Drücken Sie Esc, wählen Sie unter **Review** die Option **OK** und drücken Sie Enter. Siehe [Anleitung zur Overlay-Konfiguration](/advanced-manual/overlay#menu-config).
+:::info Hinweis
 
 Führen Sie nach dem Speichern bei beiden Methoden `sudo reboot` aus. Fehlt das Overlay, aktualisieren Sie den Kernel und die Device-Tree-Dateien für Ihre Platine.
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1387,9 +1393,13 @@ Der Anschluss J11 des SiGE7S unterstützt das [7-Zoll-MIPI-DSI-Display von Waves
 
 ##### 2. Display aktivieren {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-Schalten Sie die Platine ein und wählen Sie eine der beiden Methoden.
+Schließen Sie das Display an und schalten Sie das Board ein. Bei aktuellen Images aus dem ArmSoM SDK für Debian 12 und Ubuntu 22.04 können Sie das Display mit einer der beiden Methoden aktivieren.
 
-**Befehlszeile (alle Systeme)**
+**Methode 1: Grafisches Menü verwenden**
+
+Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) aus. Markieren Sie unter **Display** den Eintrag mit `display-800x480-7hd` mit der Leertaste. Öffnen Sie mit Esc die Ansicht **Review**, wählen Sie **OK** und drücken Sie zum Speichern die Eingabetaste.
+
+**Methode 2: uEnv manuell bearbeiten**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1401,15 +1411,15 @@ Entfernen Sie im Abschnitt `Display` das `#` am Anfang der unten gezeigten Zeile
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**Grafisches Menü · nur ArmSoM OS**
-
-Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) aus. Markieren Sie unter **Display** den Eintrag mit `display-800x480-7hd` mit der Leertaste. Öffnen Sie mit Esc die Ansicht **Review**, wählen Sie **OK** und drücken Sie zum Speichern die Eingabetaste.
+:::info Hinweis
 
 Starten Sie das System nach dem Speichern neu und prüfen Sie, ob das Display ein Bild zeigt.
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 CPU/GPU/NPU/DDR {#315-cpugpunpuddr}
 

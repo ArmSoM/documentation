@@ -46,16 +46,14 @@ By default, UART interfaces are disabled and need to be enabled for use.
 The debug serial port is enabled by default, available on pins 8/10 of the 40-pin header.
 :::
 
-In the Ubuntu/debian operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins. You can edit this file to enable or disable UART device tree overlays to ensure that the UART bus is properly loaded at startup.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-To check or enable UART device tree overlays, follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the UART entry that matches your board and wiring, save the changes and reboot.
 
-- **View Device Tree Overlay Configuration**
-
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal, for example:
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 For example, to enable `uart3-m1`, add `rk3588-uart3-m1` to the overlays section like this:

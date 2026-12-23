@@ -109,11 +109,11 @@ make savedefconfig
 
 Par défaut, l'interface CAN est désactivée et doit être activée pour une utilisation.
 
-Dans le système d'exploitation Ubuntu/debian, le fichier txt/boot/uEnv/uEnv. est utilisé pour configurer les paramètres de démarrage du système et les plugins arborescence de périphériques. Vous pouvez activer ou désactiver l'arborescence de périphérique CAN en éditant ce fichier pour s'assurer que le bus CAN est correctement chargé au moment du démarrage.
+Pour les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes suivantes.
 
-**Pour vérifier ou activer les superpositions de périphériques liées à CAN**, suivez ces étapes:
+**Menu** — Exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) dans un terminal. Sélectionnez l’option CAN qui correspond à votre carte et à son câblage, enregistrez les modifications et redémarrez la carte.
 
-**Configuration de superposition de l'arborescence des périphériques**: Ouvrir le fichier : Ouvrez le fichier /boot/uEnv/uEnv. txt à travers le terminal.
+**Configuration manuelle** — Ouvrez `/boot/uEnv/uEnv.txt` dans un éditeur de texte et adaptez l’exemple ci-dessous à votre carte.
 
 Pour permettre `rk3588-can1-m1`, ajouter la ligne suivante (à titre d ' exemple):
 

@@ -1231,7 +1231,13 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 ![armsom-sige7s-mipi-csi](/img/lm/armsom-sige7s-mipi-csi.png)
 
-**Ativar a câmera pela linha de comando (todos os sistemas)**
+Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do SDK da ArmSoM, escolha um dos métodos abaixo para ativar a câmera.
+
+**Método 1: Usar o menu gráfico**
+
+Execute `sudo armsom-overlay` em um terminal. Use ↑/↓ e a barra de espaço para desmarcar o módulo anterior e selecionar o novo na mesma porta. Pressione Esc, selecione **OK** em **Review** e pressione Enter. Consulte o [guia de overlays](/advanced-manual/overlay#menu-config).
+
+**Método 2: Editar o arquivo uEnv manualmente**
 
 J10 usa `0x10` por padrão. Para usar `0x1a`, adicione `#` no início da primeira linha `dtoverlay` e remova-o da segunda.
 
@@ -1246,11 +1252,11 @@ dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx21
 #dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
 ```
 
-**Menu gráfico · apenas no ArmSoM OS**
-
-Execute `sudo armsom-overlay` em um terminal. Use ↑/↓ e a barra de espaço para desmarcar o módulo anterior e selecionar o novo na mesma porta. Pressione Esc, selecione **OK** em **Review** e pressione Enter. Consulte o [guia de overlays](/advanced-manual/overlay#menu-config).
+:::info Observação
 
 Depois de salvar as alterações por qualquer um dos métodos, execute `sudo reboot`. Se o overlay não estiver disponível, atualize o kernel e os arquivos da árvore de dispositivos da placa.
+
+:::
 
 <span id="camera-list" className="armsom-section-anchor" />
 
@@ -1387,9 +1393,13 @@ O conector J11 da SiGE7S é compatível com a [tela MIPI DSI de 7 polegadas da W
 
 ##### 2. Ativar a tela {#2-by-default-the-system-turns-off-the-mipi-dsi-screen-to-turn-it-on-follow-these-steps-to-enable-the-lcd-display-overlay}
 
-Ligue a placa e escolha um dos métodos a seguir.
+Conecte a tela e ligue a placa. Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do SDK da ArmSoM, escolha um dos métodos abaixo para ativar a tela.
 
-**Linha de comando (todos os sistemas)**
+**Método 1: Usar o menu gráfico**
+
+Execute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Em **Display**, pressione a barra de espaço para marcar a opção que contém `display-800x480-7hd`. Pressione Esc para abrir **Review**, selecione **OK** e pressione Enter para salvar.
+
+**Método 2: Editar o arquivo uEnv manualmente**
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1401,15 +1411,15 @@ Na seção `Display`, remova o `#` do início da linha mostrada abaixo. Salve o 
 dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-display-800x480-7hd-overlay.dtbo
 ```
 
-**Menu gráfico · apenas no ArmSoM OS**
-
-Execute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Em **Display**, pressione a barra de espaço para marcar a opção que contém `display-800x480-7hd`. Pressione Esc para abrir **Review**, selecione **OK** e pressione Enter para salvar.
+:::info Observação
 
 Depois de salvar, reinicie a placa e verifique se a tela exibe uma imagem.
 
 ```bash
 sudo reboot
 ```
+
+:::
 
 #### 3.15 CPU/GPU/NPU/DDR {#315-cpugpunpuddr}
 

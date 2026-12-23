@@ -38,16 +38,14 @@ In ArmSoM products, the MIPI-CSI pin 1 connects to pin 1 of the camera module.
 
 ### 11.1.2 Enabling Camera Communication Interface
 
-In the Ubuntu/debian operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins. You can edit this file to enable or disable MIPI-CSI device tree overlays.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-To check or enable MIPI-CSI related device tree overlays, follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the MIPI-CSI entry that matches your board and wiring, save the changes and reboot.
 
-- **View Device Tree Overlay Configuration**
-
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal, for example:
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Here's an example of activating armsom-sige5-camera-ov13850-cs0. To open armsom-sige5-camera-ov13850-cs0, use the following:

@@ -286,7 +286,10 @@ rk3588-armsom-can1-m1.dtbo
 ```
 Atualmente, eles incluem apenas configurações para o cabeçalho de 40 pinos, câmera e tela da placa. Você pode consultar outras árvores de dispositivos em arch/arm64/boot/dts/rockchip/overlay no SDK para adicionar as funcionalidades necessárias.
 
-O método para configurar sobreposições de árvore de dispositivos é modificar o arquivo de configuração de sobreposição de árvore de dispositivos /boot/uEnv/uEnv.txt.
+Nas imagens do Debian 12 e do Ubuntu 22.04 criadas com a versão mais recente do SDK da ArmSoM, execute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config). Selecione os overlays desejados entre os compatíveis com a placa, salve as alterações e reinicie a placa.
+
+Você também pode editar `/boot/uEnv/uEnv.txt` manualmente, como no exemplo da SiGE7 a seguir.
+
 ```
 #Modify the configuration file for your board
 sudo vi /boot/uEnv/uEnv.txt
@@ -317,8 +320,8 @@ enable_uboot_overlays=1
 #overlay_end
 
 ```
-Para ativar uma sobreposição de árvore de dispositivos, remova o símbolo de comentário da linha correspondente, ou seja, exclua '#'. Para desativar uma sobreposição de árvore de dispositivos, adicione um símbolo de comentário ao início da linha correspondente, ou seja, adicione '#'.
-Como visto acima, as funcionalidades de 40-pin, câmera e tela do sige7 estão desabilitadas por padrão e precisam ser habilitadas manualmente.
+
+Neste exemplo, os overlays do conector de 40 pinos, da câmera e da tela estão comentados. Remova o `#` no início da linha `dtoverlay=` para ativar o overlay ou recoloque-o para desativar. Salve o arquivo e reinicie a placa.
 
 ## 7.5 Atualizando o Kernel {#75-updating-the-kernel}
 Depois de modificar os drivers do kernel ou a árvore de dispositivos, você pode instalar os pacotes deb compilados a partir do SDK.

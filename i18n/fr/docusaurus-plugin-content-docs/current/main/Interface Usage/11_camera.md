@@ -38,16 +38,14 @@ Dans les produits ArmSoM, la broche MIPI-CSI 1 se connecte à la broche 1 du mod
 
 ### Interface de communication caméra activée 11.1.2 {#1112-enabling-camera-communication-interface}
 
-Dans le système d'exploitation Ubuntu/debian, le fichier txt/boot/uEnv/uEnv. est utilisé pour configurer les paramètres de démarrage du système et les plugins arborescence de périphériques. Vous pouvez modifier ce fichier pour activer ou désactiver les superpositions de périphériques MIPI-CSI.
+Pour les images de Debian 12 et d’Ubuntu 22.04 créées avec la dernière version du SDK ArmSoM, choisissez l’une des deux méthodes suivantes.
 
-Pour vérifier ou activer les superpositions de périphériques liées à MIPI-CSI, suivez les étapes suivantes :
+**Menu** — Exécutez [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) dans un terminal. Sélectionnez l’option MIPI-CSI qui correspond à votre carte et à son câblage, enregistrez les modifications et redémarrez la carte.
 
-- **Configuration de superposition de l'arborescence des périphériques**
-
-Ouvrir le fichier : Ouvrez le fichier /boot/uEnv/uEnv. txt à travers le terminal, par exemple :
+**Configuration manuelle** — Ouvrez `/boot/uEnv/uEnv.txt` dans un éditeur de texte et adaptez l’exemple ci-dessous à votre carte.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Voici un exemple d'activation d'armom-sige5-camera-ov13850-cs0. Pour ouvrir les brasom-sige5-camera-ov13850-cs0, utilisez ce qui suit:

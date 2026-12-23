@@ -54,16 +54,14 @@ The ArmSoM series boards have SPI peripherals on the 40-pin header. The followin
 
 SPI interfaces are disabled by default and need to be enabled for use.
 
-In the Ubuntu/debian operating system, the/boot/uEnv/uEnv. txt file is used to configure system startup parameters and device tree plugins. You can enable or disable the SPI device tree plugin by editing this file to ensure that the SPI bus can be loaded correctly at startup.
+On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose one of the following methods.
 
-To check or enable the SPI device tree overlays, follow these steps:
+**Menu** — Run [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) in a terminal. Select the SPI entry that matches your board and wiring, save the changes and reboot.
 
-- **Check Device Tree Overlay Configuration**
-
-Open file: Open the/boot/uEnv/uEnv. txt file through the terminal, for example:
+**Manual configuration** — Open `/boot/uEnv/uEnv.txt` in a text editor and adapt the example below to your board.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Taking the activation of spi0 and spi1 as an example, open rk3588-armsom-spi1-m1-cs0-spidev as follows:

@@ -48,16 +48,14 @@ Rockchip UART (ユニバーサル非同期レシーバー/トランスミッタ�
 
 :::
 
-Ubuntu/debian オペレーティング システムでは、/boot/uEnv/uEnv。 txt ファイルは、システム起動パラメータとデバイス ツリー プラグインを構成するために使用されます。このファイルを編集して UART デバイス ツリー オーバーレイを有効または無効にし、起動時に UART バスが適切にロードされるようにすることができます。
+最新の ArmSoM SDK で作成した Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法で設定します。
 
-UART デバイス ツリー オーバーレイを確認または有効にするには、次の手順に従います。
+**メニューで設定**　端末で [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行し、ボードと配線に合った UART の項目を選択します。設定を保存してボードを再起動します。
 
-- **デバイスツリーオーバーレイ構成の表示**
-
-ファイルを開く:/boot/uEnv/uEnv を開きます。 txt ファイルをターミナル経由でダウンロードします。例:
+**手動で設定**　テキストエディターで `/boot/uEnv/uEnv.txt` を開き、以下の例を参考にボードに合わせて編集します。
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 たとえば、有効にするには `uart3-m1`、追加 `rk3588-uart3-m1` 次のようにオーバーレイセクションに追加します。

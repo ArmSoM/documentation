@@ -54,16 +54,14 @@ ArmSoM シリーズ ボードには、40 ピン ヘッダーに SPI ペリフェ
 
 SPI インターフェイスはデフォルトでは無効になっており、使用するには有効にする必要があります。
 
-Ubuntu/debian オペレーティング システムでは、/boot/uEnv/uEnv。 txt ファイルは、システム起動パラメータとデバイス ツリー プラグインを構成するために使用されます。このファイルを編集して、SPI デバイス ツリー プラグインを有効または無効にして、起動時に SPI バスが正しくロードされるようにすることができます。
+最新の ArmSoM SDK で作成した Debian 12 と Ubuntu 22.04 のイメージでは、次のいずれかの方法で設定します。
 
-SPI デバイス ツリー オーバーレイを確認または有効にするには、次の手順に従います。
+**メニューで設定**　端末で [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) を実行し、ボードと配線に合った SPI の項目を選択します。設定を保存してボードを再起動します。
 
-- **デバイス ツリー オーバーレイ構成を確認する**
-
-ファイルを開く:/boot/uEnv/uEnv を開きます。 txt ファイルをターミナル経由でダウンロードします。例:
+**手動で設定**　テキストエディターで `/boot/uEnv/uEnv.txt` を開き、以下の例を参考にボードに合わせて編集します。
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 例として spi0 と spi1 をアクティブ化すると、次のように rk3588-armsom-spi1-m1-cs0-spidev を開きます。

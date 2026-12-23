@@ -50,16 +50,14 @@ Die Platine der ArmSoM-Serie hat PWM-Pins auf allen 40-Pins, am Beispiel von Sig
 
 PWM-Schnittstellen sind standardmäßig deaktiviert und müssen zur Verwendung aktiviert werden.
 
-Im Betriebssystem Ubuntu/debit ist /boot/uEnv/uEnv. Die TXT-Datei wird zum Konfigurieren von Systemstartparametern und Gerätebaum-Plugins verwendet. Sie können das Gerätebaum-Plugin PWM aktivieren oder deaktivieren, indem Sie diese Datei bearbeiten
+Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK erstellt wurden, wählen Sie eine der folgenden Methoden.
 
-Gehen Sie folgendermaßen vor, um PWM-bezogene Overlays zu überprüfen oder zu aktivieren:
+**Menü** — Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) im Terminal aus. Wählen Sie den PWM-Eintrag, der zu Ihrem Board und Ihrer Verkabelung passt. Speichern Sie die Änderungen und starten Sie das Board neu.
 
-- **Gerätebaum-Overlay-Konfiguration anzeigen**
-
-Datei öffnen: Öffnen Sie /boot/uEnv/uEnv. txt-Datei über das Terminal, zum Beispiel:
+**Manuelle Konfiguration** — Öffnen Sie `/boot/uEnv/uEnv.txt` in einem Texteditor und passen Sie das folgende Beispiel an Ihr Board an.
 
 ```bash
-root@armsom:/home/armsom# sudo /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Nehmen Sie als Beispiel die Aktivierung von pwm2-m1 und pwm5-m2 und ändern Sie sie wie folgt:

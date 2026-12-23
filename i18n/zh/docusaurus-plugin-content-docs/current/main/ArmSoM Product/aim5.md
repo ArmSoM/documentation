@@ -1040,7 +1040,13 @@ armsom@armsom:~$ sudo poweroff
 
 <span id="aim-io-摄像头接口与-overlay" className="armsom-section-anchor" />
 
-**命令行配置打开摄像头（所有系统都支持）**
+在新版 ArmSoM SDK 构建的 Debian 12 和 Ubuntu 22.04 镜像中，任选以下一种方式启用摄像头。
+
+**方法一：图形化配置**
+
+在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+
+**方法二：手动编辑 uEnv**
 
 编辑启动配置文件，去掉所接模组对应行前的 `#`，注释同一接口的其他摄像头配置。
 
@@ -1070,11 +1076,11 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 #dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs3-overlay.dtbo
 ```
 
-**图形化配置（仅 ArmSoM OS）**
-
-在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
+:::info 说明
 
 任选一种方式保存后，执行 `sudo reboot` 重启。若找不到对应的 overlay，请更新本板的内核和设备树文件。
+
+:::
 
 <span id="aim-io-确认-sensor-id" className="armsom-section-anchor" />
 

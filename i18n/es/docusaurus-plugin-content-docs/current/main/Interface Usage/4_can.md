@@ -109,12 +109,11 @@ make savedefconfig
 
 De forma predeterminada, la interfaz CAN está deshabilitada y es necesario habilitarla para su uso.
 
-En el sistema operativo Ubuntu/debian, el archivo/boot/uEnv/uEnv. El archivo txt se utiliza para configurar los parámetros de inicio del sistema y los complementos del árbol de dispositivos. Puede habilitar o deshabilitar la superposición del árbol de dispositivos CAN editando este archivo para asegurarse de que el bus CAN esté cargado correctamente en el momento del arranque.
+En las imágenes de Debian 12 y Ubuntu 22.04 creadas con la versión más reciente del SDK de ArmSoM, elija uno de estos dos métodos.
 
-**Para verificar o habilitar las superposiciones del árbol de dispositivos relacionados con CAN**, sigue estos pasos:
+**Menú** — Ejecute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) en una terminal. Seleccione la opción de CAN que corresponda a su placa y al cableado, guarde los cambios y reinicie la placa.
 
-**Ver la configuración de superposición del árbol de dispositivos**:
-Abrir archivo: abra /boot/uEnv/uEnv. txt a través de la terminal.
+**Configuración manual** — Abra `/boot/uEnv/uEnv.txt` en un editor de texto y adapte el ejemplo siguiente a su placa.
 
 Para habilitar el `rk3588-can1-m1`, agregue la siguiente línea (como ejemplo):
 

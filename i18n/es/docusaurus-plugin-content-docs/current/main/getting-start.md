@@ -40,7 +40,7 @@ Comprueba el modelo de la placa. Sigue estos cuatro pasos para instalar el siste
 <details className="directory-os">
 <summary>Acerca de ArmSoM OS y su entorno de escritorio</summary>
 
-**ArmSoM OS** es un sistema operativo basado en Debian, personalizado y mantenido por el equipo de ArmSoM para sus computadoras de placa única y sistemas en módulos. Integra controladores específicos de la placa, componentes multimedia y herramientas como [armsom-overlay](./Getting%20Started/14.overlay.md) y [Cámara ArmSoM](./Advanced%20Manual/2.armsom-camera.md) para simplificar la configuración de periféricos y el desarrollo de aplicaciones.
+**ArmSoM OS** es un sistema basado en Debian que ArmSoM mantiene para sus ordenadores de placa única y sistemas en módulo. Incluye controladores específicos de cada placa, componentes multimedia y [Cámara ArmSoM](./Advanced%20Manual/2.armsom-camera.md). Las imágenes recientes de **Debian 12** y **Ubuntu 22.04** creadas con el SDK de ArmSoM incluyen [armsom-overlay](./Getting%20Started/14.overlay.md) para configurar periféricos desde el terminal.
 
 Dependiendo de las imágenes disponibles de su producto, elija un escritorio GNOME o XFCE, o una edición Server, e instale software con APT para aprendizaje, desarrollo integrado, aplicaciones multimedia e implementación de servicios. Los desarrolladores también pueden personalizar el kernel, el árbol de dispositivos y el sistema de archivos raíz utilizando el código abierto. [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
 

@@ -32,18 +32,16 @@ Die MIPI-DSI-Schnittstelle unterstützt keine Hot-Swapping-Vorgänge. Schließen
 
 ### 12.1.2 Aktivieren Sie die MIPI-DSI-Kommunikationsschnittstelle {#1212-enable-mipi-dsi-communication-interface}
 
-Die MIPI-CSI-Schnittstelle ist standardmäßig deaktiviert und muss zur Verwendung aktiviert werden
+Die MIPI-DSI-Schnittstelle ist standardmäßig deaktiviert und muss zur Verwendung aktiviert werden
 
-Im Betriebssystem Ubuntu/debian ist /boot/uEnv/uEnv. Die TXT-Datei wird zum Konfigurieren von Systemstartparametern und Gerätebaum-Plugins verwendet.
+Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK erstellt wurden, wählen Sie eine der folgenden Methoden.
 
-Wenn Sie MIPI-DSI-bezogene Gerätebaum-Plugins überprüfen oder aktivieren möchten, können Sie die folgenden Schritte ausführen:
+**Menü** — Führen Sie [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) im Terminal aus. Wählen Sie den MIPI-DSI-Eintrag, der zu Ihrem Board und Ihrer Verkabelung passt. Speichern Sie die Änderungen und starten Sie das Board neu.
 
--* * Gerätebaum-Plugin-Konfiguration anzeigen**
-
-Datei öffnen: Öffnen Sie /boot/uEnv/uEnv. txt-Datei über das Terminal, zum Beispiel:
+**Manuelle Konfiguration** — Öffnen Sie `/boot/uEnv/uEnv.txt` in einem Texteditor und passen Sie das folgende Beispiel an Ihr Board an.
 
 ```bash
-root@armsom:/home/armsom# sudo vi /boot/uEnv/uEnv.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Am Beispiel der Aktivierung von armsom sige5-display-10hd öffnen Sie armsom sige5-display-10hd wie folgt:

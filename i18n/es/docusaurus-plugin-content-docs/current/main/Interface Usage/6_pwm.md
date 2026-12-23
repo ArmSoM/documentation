@@ -50,16 +50,14 @@ La placa de la serie ArmSoM tiene pines PWM en todos los pines 40, tomando Sige7
 
 Las interfaces PWM están deshabilitadas de forma predeterminada y deben habilitarse para su uso.
 
-En el sistema operativo Ubuntu/debit, el archivo /boot/uEnv/uEnv. El archivo txt se utiliza para configurar los parámetros de inicio del sistema y los complementos del árbol de dispositivos. Puede habilitar o deshabilitar el complemento del árbol de dispositivos PWM editando este archivo
+En las imágenes de Debian 12 y Ubuntu 22.04 creadas con la versión más reciente del SDK de ArmSoM, elija uno de estos dos métodos.
 
-Para verificar o habilitar superposiciones relacionadas con PWM, siga estos pasos:
+**Menú** — Ejecute [`sudo armsom-overlay`](/advanced-manual/overlay#menu-config) en una terminal. Seleccione la opción de PWM que corresponda a su placa y al cableado, guarde los cambios y reinicie la placa.
 
-- **Ver la configuración de superposición del árbol de dispositivos**
-
-Abrir archivo: abra /boot/uEnv/uEnv. txt a través de la terminal, por ejemplo:
+**Configuración manual** — Abra `/boot/uEnv/uEnv.txt` en un editor de texto y adapte el ejemplo siguiente a su placa.
 
 ```bash
-root@armsom:/home/armsom# sudo /boot/uEnv/uEnvarmsom-sige7.txt
+sudo vi /boot/uEnv/uEnv.txt
 ```
 
 Tomando como ejemplo la activación de pwm2-m1 y pwm5-m2, modifíquelo de la siguiente manera:
