@@ -47,12 +47,10 @@ Os valores são aproximados para os modelos indicados. Se houver pouco espaço, 
 
 ## 3. Como escolher a fonte {#selection}
 
-- **USB-C de 5 V.** As especificações da [Sige6](/armsom-sige6) e da [Sige7S](/armsom-sige7s) indicam 5 V / 3 A. Se a placa aceitar uma tensão fixa de 5 V, o modelo de 4 A oferece uma margem adicional de 1 A para os periféricos. A placa consome apenas a corrente de que precisa.
-- **Conector cilíndrico de 12 V CC.** O contato central é positivo e o externo é negativo. Confira os diâmetros interno e externo do conector e a polaridade no manual da placa. Por exemplo, a [CM1-IO V1.1](/armsom-cm1) requer uma fonte de 12 V / 2 A e um conector de 5,5 mm de diâmetro externo compatível com o pino central de 2,0 mm da entrada. Confirme o encaixe antes de fazer o pedido.
-
-:::warning Verifique os requisitos de alimentação
-Algumas entradas USB-C exigem o protocolo USB Power Delivery (PD). Por exemplo, a [W3](/armsom-w3) requer 9 V, 12 V ou 15 V a 2 A via USB PD, ou 12 V / 2,5 A pela entrada CC. Nenhuma das três fontes desta página atende a esses requisitos.
-:::
+| Entrada | Fontes de alimentação | Produtos compatíveis |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige6](/armsom-sige6), [Sige7](/armsom-sige7), [Sige7S](/armsom-sige7s), [CM1](/armsom-cm1), [Forge1](/armsom-forge1), [P2pro](/armsom-p2pro) |
+| Conector cilíndrico CC | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface), [CM5-IO](/armsom-cm5#cm5-io), [CM7S-IO](/armsom-cm7s#cm7s-io-introduction), [AIM-IO](/armsom-aim7#aim-io), [W3](/armsom-w3), [Forge1](/armsom-forge1), [KVM](/armsom-kvm) |
 
 ## 4. Conexão {#connection}
 

@@ -47,12 +47,10 @@ ArmSoM 提供两款 **5 V Type-C 电源**和一款 **12 V DC 圆孔电源**，�
 
 ## 3. 电源选型 {#selection}
 
-- **5 V Type-C** 适用于支持固定 5 V 输入的板卡。[Sige6](/armsom-sige6) 和 [Sige7S](/armsom-sige7s) 推荐使用 5 V / 3 A 电源。连接多个 USB 外设时可选 5 V / 4 A 款，多留出 1 A 的供电余量。实际电流取决于板卡和外设的负载。
-- **12 V DC 圆孔电源**的插头极性为**内正外负**。选购前请核对插头内外径和板端极性。例如，[CM1-IO V1.1](/armsom-cm1) 要求 12 V / 2 A 供电，插头外径为 5.5 mm，内孔应与插座直径 2.0 mm 的中心针匹配。
-
-:::warning 请核对板卡的供电要求
-部分板卡通过 Type-C 供电时需要 USB PD 协议。例如，[W3](/armsom-w3) 的 Type-C 口要求 PD 9 V、12 V 或 15 V，电流为 2 A，圆孔电源口要求 12 V / 2.5 A。本文三款电源均不满足 W3 的供电要求。
-:::
+| 供电接口 | 可选电源 | 适用产品 |
+| --- | --- | --- |
+| Type-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1)、[Sige3](/armsom-sige3)、[Sige5](/armsom-sige5)、[Sige6](/armsom-sige6)、[Sige7](/armsom-sige7)、[Sige7S](/armsom-sige7s)、[CM1](/armsom-cm1)、[Forge1](/armsom-forge1)、[P2pro](/armsom-p2pro) |
+| DC 圆孔 | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-硬件接口)、[CM5-IO](/armsom-cm5#cm5-io)、[CM7S-IO](/armsom-cm7s#cm7s-io-简介)、[AIM-IO](/armsom-aim7#aim-io)、[W3](/armsom-w3)、[Forge1](/armsom-forge1)、[KVM](/armsom-kvm) |
 
 ## 4. 连接与使用 {#connection}
 

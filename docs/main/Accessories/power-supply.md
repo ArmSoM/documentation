@@ -47,12 +47,10 @@ These figures are reference values for the models shown. Check the actual adapte
 
 ## 3. Choosing a supply {#selection}
 
-- **5 V USB-C.** [Sige6](/armsom-sige6) and [Sige7S](/armsom-sige7s) specify 5 V / 3 A. For a board that accepts fixed 5 V, the 4 A model provides an extra 1 A of capacity for peripherals. The board determines how much current it draws.
-- **12 V DC barrel.** The plug is center positive and sleeve negative. Check both plug diameters and the polarity against the board manual. For example, [CM1-IO V1.1](/armsom-cm1) specifies 12 V / 2 A, a 5.5 mm outer diameter and a jack with a 2.0 mm center pin. Confirm the fit before ordering.
-
-:::warning Check the power requirements
-Some USB-C inputs require USB Power Delivery (PD). For example, [W3](/armsom-w3) specifies 9 V, 12 V or 15 V at 2 A over PD, or 12 V / 2.5 A through its DC jack. None of the three adapters here meets those requirements.
-:::
+| Power input | Power options | Compatible products |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige6](/armsom-sige6), [Sige7](/armsom-sige7), [Sige7S](/armsom-sige7s), [CM1](/armsom-cm1), [Forge1](/armsom-forge1), [P2pro](/armsom-p2pro) |
+| DC barrel jack | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface), [CM5-IO](/armsom-cm5#cm5-io), [CM7S-IO](/armsom-cm7s#cm7s-io-introduction), [AIM-IO](/armsom-aim7#aim-io), [W3](/armsom-w3), [Forge1](/armsom-forge1), [KVM](/armsom-kvm) |
 
 ## 4. Connection {#connection}
 

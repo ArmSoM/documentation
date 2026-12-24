@@ -41,13 +41,18 @@
   overflow-wrap: anywhere;
 }
 
+:global(.theme-doc-markdown):has(.pair) > :global(#selection) + table a,
+:global(.theme-doc-markdown):has(.pair) > :global(#selection) + table th:first-child {
+  white-space: nowrap;
+}
+
 @media (max-width: 480px) {
   :global(.theme-doc-markdown):has(.pair) > table :is(td, th) {
     padding: .6rem .4rem;
     font-size: .8125rem;
   }
 
-  :global(.theme-doc-markdown):has(.pair) > table td {
+  :global(.theme-doc-markdown):has(.pair) > table:first-of-type td {
     white-space: nowrap;
   }
 

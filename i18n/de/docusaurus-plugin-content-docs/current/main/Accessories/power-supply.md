@@ -47,12 +47,10 @@ Die Angaben sind Richtwerte für die abgebildeten Modelle. Bei wenig Platz prüf
 
 ## 3. Auswahl {#selection}
 
-- **USB-C mit 5 V.** Für [Sige6](/armsom-sige6) und [Sige7S](/armsom-sige7s) sind 5 V / 3 A angegeben. Bei Boards mit fester Eingangsspannung von 5 V bietet das 4-A-Modell zusätzlich 1 A Reserve für Peripheriegeräte. Wie viel Strom tatsächlich fließt, hängt vom Bedarf des Boards ab.
-- **DC-Hohlstecker mit 12 V.** Der Pluspol liegt innen, der Minuspol außen. Prüfen Sie anhand des Board-Handbuchs den Außen- und Innendurchmesser des Steckers sowie die Polarität. Für das [CM1-IO V1.1](/armsom-cm1) sind beispielsweise 12 V / 2 A, ein Stecker mit 5,5 mm Außendurchmesser und eine Buchse mit 2,0 mm dickem Mittelstift angegeben. Prüfen Sie vor der Bestellung, ob der Stecker passt.
-
-:::warning Anforderungen an die Stromversorgung prüfen
-Manche USB-C-Eingänge setzen USB Power Delivery (PD) voraus. Das [W3](/armsom-w3) benötigt beispielsweise über PD 9 V, 12 V oder 15 V bei jeweils 2 A oder über die DC-Buchse 12 V / 2,5 A. Keines der drei hier gezeigten Netzteile erfüllt diese Anforderungen.
-:::
+| Anschluss | Netzteile | Passende Produkte |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige6](/armsom-sige6), [Sige7](/armsom-sige7), [Sige7S](/armsom-sige7s), [CM1](/armsom-cm1), [Forge1](/armsom-forge1), [P2pro](/armsom-p2pro) |
+| DC-Hohlbuchse | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface), [CM5-IO](/armsom-cm5#cm5-io), [CM7S-IO](/armsom-cm7s#cm7s-io-introduction), [AIM-IO](/armsom-aim7#aim-io), [W3](/armsom-w3), [Forge1](/armsom-forge1), [KVM](/armsom-kvm) |
 
 ## 4. Anschluss {#connection}
 

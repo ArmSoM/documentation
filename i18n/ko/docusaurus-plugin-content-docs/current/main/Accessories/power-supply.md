@@ -47,12 +47,10 @@ ArmSoM 전원 어댑터는 **5 V USB-C** 2종과 **12 V DC 배럴 플러그** 1�
 
 ## 3. 선택 방법 {#selection}
 
-- **5 V USB-C** [Sige6](/armsom-sige6)와 [Sige7S](/armsom-sige7s)의 전원 사양은 5 V / 3 A입니다. 고정 5 V 입력을 지원하는 보드에서 4 A 모델을 사용하면 주변 기기에 공급할 수 있는 전류가 1 A 늘어납니다. 실제 소비 전류는 보드의 부하에 따라 달라집니다.
-- **12 V DC 배럴 플러그** 플러그의 중심은 양극(+)이고 바깥쪽은 음극(−)입니다. 보드 설명서에서 플러그의 외경과 내경, 극성을 확인하세요. 예를 들어 [CM1-IO V1.1](/armsom-cm1)의 전원 사양은 12 V / 2 A이며, 플러그 외경은 5.5 mm이고 잭의 중심 핀 지름은 2.0 mm입니다. 주문 전에 플러그가 맞는지 확인하세요.
-
-:::warning 보드의 전원 사양을 확인하세요
-일부 보드는 USB-C 입력에 USB Power Delivery(PD)가 필요합니다. 예를 들어 [W3](/armsom-w3)는 USB PD로 전원을 공급할 때 9 V, 12 V 또는 15 V에서 2 A가 필요하며, DC 잭을 사용할 때는 12 V / 2.5 A가 필요합니다. 여기서 소개하는 세 모델은 모두 이 조건을 충족하지 않습니다.
-:::
+| 전원 입력 | 전원 어댑터 | 호환 제품 |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige6](/armsom-sige6), [Sige7](/armsom-sige7), [Sige7S](/armsom-sige7s), [CM1](/armsom-cm1), [Forge1](/armsom-forge1), [P2pro](/armsom-p2pro) |
+| DC 배럴 잭 | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface), [CM5-IO](/armsom-cm5#cm5-io), [CM7S-IO](/armsom-cm7s#cm7s-io-introduction), [AIM-IO](/armsom-aim7#aim-io), [W3](/armsom-w3), [Forge1](/armsom-forge1), [KVM](/armsom-kvm) |
 
 ## 4. 연결 방법 {#connection}
 

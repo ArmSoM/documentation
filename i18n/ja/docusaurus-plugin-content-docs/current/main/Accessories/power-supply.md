@@ -47,12 +47,10 @@ ArmSoM のACアダプターには、**5 V の USB-C タイプ**が2種類、**12
 
 ## 3. 選び方 {#selection}
 
-- **5 V USB-C**　[Sige6](/armsom-sige6) と [Sige7S](/armsom-sige7s) の指定電源は 5 V / 3 A です。固定 5 V 入力に対応するボードでは、4 A モデルを選ぶと周辺機器用に 1 A の余裕ができます。実際に流れる電流はボードの負荷によって決まります。
-- **12 V DCプラグ**　極性はセンタープラス（内側がプラス、外側がマイナス）です。ボードのマニュアルでプラグの外径・内径と極性を確認してください。たとえば [CM1-IO V1.1](/armsom-cm1) の指定電源は 12 V / 2 A で、プラグの外径は 5.5 mm、ジャックのセンターピン径は 2.0 mm です。注文前にプラグが適合することを確認してください。
-
-:::warning ボードの電源仕様をご確認ください
-USB-C 端子からの給電に USB Power Delivery（PD）が必要なボードもあります。たとえば [W3](/armsom-w3) は、USB PD では 9 V、12 V、15 V のいずれかで 2 A、DCジャックでは 12 V / 2.5 A の電源が必要です。ここで紹介する3機種はいずれもこの条件を満たしません。
-:::
+| 電源入力 | 対応電源 | 対応製品 |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1)、[Sige3](/armsom-sige3)、[Sige5](/armsom-sige5)、[Sige6](/armsom-sige6)、[Sige7](/armsom-sige7)、[Sige7S](/armsom-sige7s)、[CM1](/armsom-cm1)、[Forge1](/armsom-forge1)、[P2pro](/armsom-p2pro) |
+| DCジャック | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface)、[CM5-IO](/armsom-cm5#cm5-io)、[CM7S-IO](/armsom-cm7s#cm7s-io-introduction)、[AIM-IO](/armsom-aim7#aim-io)、[W3](/armsom-w3)、[Forge1](/armsom-forge1)、[KVM](/armsom-kvm) |
 
 ## 4. 接続方法 {#connection}
 

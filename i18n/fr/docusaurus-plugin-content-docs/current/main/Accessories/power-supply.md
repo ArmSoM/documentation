@@ -47,12 +47,10 @@ Ces valeurs sont indicatives pour les modèles présentés. Si l’espace est li
 
 ## 3. Choix du modèle {#selection}
 
-- **USB-C 5 V.** Les fiches techniques des cartes [Sige6](/armsom-sige6) et [Sige7S](/armsom-sige7s) indiquent une alimentation de 5 V / 3 A. Si votre carte accepte une tension fixe de 5 V, le modèle de 4 A offre une marge supplémentaire de 1 A pour les périphériques. La carte ne consomme que le courant dont elle a besoin.
-- **Fiche cylindrique 12 V CC.** Le contact central est positif et le contact extérieur négatif. Vérifiez les diamètres intérieur et extérieur de la fiche ainsi que la polarité dans le manuel de la carte. Par exemple, la carte [CM1-IO V1.1](/armsom-cm1) requiert une alimentation de 12 V / 2 A et une fiche de 5,5 mm de diamètre extérieur adaptée à la broche centrale de 2,0 mm de la prise. Vérifiez la compatibilité avant de commander.
-
-:::warning Vérifiez les exigences d’alimentation
-Certaines entrées USB-C nécessitent le protocole USB Power Delivery (PD). Par exemple, la carte [W3](/armsom-w3) requiert 9 V, 12 V ou 15 V à 2 A via USB PD, ou 12 V / 2,5 A via sa prise CC. Aucun des trois modèles présentés ici ne répond à ces exigences.
-:::
+| Entrée | Alimentations | Produits compatibles |
+| --- | --- | --- |
+| USB-C | [5 V / 3 A](#usb-c-3a)<br/>[5 V / 4 A](#usb-c-4a) | [Sige1](/armsom-sige1), [Sige3](/armsom-sige3), [Sige5](/armsom-sige5), [Sige6](/armsom-sige6), [Sige7](/armsom-sige7), [Sige7S](/armsom-sige7s), [CM1](/armsom-cm1), [Forge1](/armsom-forge1), [P2pro](/armsom-p2pro) |
+| Prise cylindrique CC | [12 V / 2 A](#dc-12v) | [CM1-IO](/armsom-cm1#cm1-io-hardware-interface), [CM5-IO](/armsom-cm5#cm5-io), [CM7S-IO](/armsom-cm7s#cm7s-io-introduction), [AIM-IO](/armsom-aim7#aim-io), [W3](/armsom-w3), [Forge1](/armsom-forge1), [KVM](/armsom-kvm) |
 
 ## 4. Branchement {#connection}
 
