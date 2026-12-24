@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
@@ -51,11 +52,12 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 | 入力電圧の上限 | 5.5V。超えてはならない上限であり、推奨動作電圧ではありません |
 | ピーク入力電流 | モジュール入力側で 3A（キャリアボードと周辺機器を除く） |
 
-**モジュールに 5V を直接供給できますか？**
+:::tip モジュールに 5V を直接供給できますか？
 
 標準の電源設計には、5V ではなく安定化した 4.0V を推奨します。PMIC の入力は 5.5V を超えてはなりません。DC-DC 出力の誤差、起動時のオーバーシュート、負荷変動による過渡的な過電圧で上限を超えると、PMIC が損傷するおそれがあります。公称電圧だけで判断せず、電圧の余裕を確保してください。
 
 電源はモジュールのピーク入力電流 3A に対応し、キャリアボード、周辺機器、負荷変動に対する余裕も別途確保してください。モジュール入力端で電圧、リップル、起動時および負荷切り替え時のオーバーシュートを確認してください。この値はモジュール入力専用です。キャリアの DC 端子、USB、周辺機器にはそれぞれの仕様を適用し、12V などのキャリア入力をモジュールの電源ピンに直接接続しないでください。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -74,6 +76,10 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
         </div>
     </div>
 </a>
+
+### 付属品 {#accessories}
+
+<ProductAccessories model="aim3" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

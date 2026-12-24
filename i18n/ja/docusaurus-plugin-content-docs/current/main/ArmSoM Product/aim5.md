@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -61,11 +60,12 @@ ARM PC、エッジ コンピューティング、パーソナル モバイル �
 | 入力電圧の上限 | 5.5V。超えてはならない上限であり、推奨動作電圧ではありません |
 | ピーク入力電流 | モジュール入力側で 3A（キャリアボードと周辺機器を除く） |
 
-**モジュールに 5V を直接供給できますか？**
+:::tip モジュールに 5V を直接供給できますか？
 
 標準の電源設計には、5V ではなく安定化した 4.0V を推奨します。PMIC の入力は 5.5V を超えてはなりません。DC-DC 出力の誤差、起動時のオーバーシュート、負荷変動による過渡的な過電圧で上限を超えると、PMIC が損傷するおそれがあります。公称電圧だけで判断せず、電圧の余裕を確保してください。
 
 電源はモジュールのピーク入力電流 3A に対応し、キャリアボード、周辺機器、負荷変動に対する余裕も別途確保してください。モジュール入力端で電圧、リップル、起動時および負荷切り替え時のオーバーシュートを確認してください。この値はモジュール入力専用です。キャリアの DC 端子、USB、周辺機器にはそれぞれの仕様を適用し、12V などのキャリア入力をモジュールの電源ピンに直接接続しないでください。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -467,43 +467,7 @@ ArmSoM で動作確認した SanDisk 製カードは、開発用の 32 GB microS
 
 #### 付属品 {#accessories}
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 インチの MIPI DSI タッチディスプレイ。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 センサーを搭載した MIPI CSI-2 カメラモジュール。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュール。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="aim5" />
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 

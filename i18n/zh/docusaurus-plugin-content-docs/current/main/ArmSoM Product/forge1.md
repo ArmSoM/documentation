@@ -12,8 +12,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -302,21 +302,7 @@ Forge1 使用手册，帮助用户了解Forge1产品的基本使用和需要的�
 
 #### 配件
 
-我们为 ArmSoM-Sige 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-7-hd</h2>
-        <p>7 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="forge1" />
 
 ### 烧录方式选择
 

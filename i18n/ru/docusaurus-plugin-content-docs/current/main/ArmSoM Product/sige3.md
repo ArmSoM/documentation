@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -480,54 +479,7 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
 
 #### Аксессуары {#accessories}
 
-Официальные аксессуары, разработанные для ArmSoM-Sige, призваны помочь вам добиться оптимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 1</h2>
-        <p>Модуль камеры 1, совместимый с датчиком OV13850, представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-HD</h2>
-        <p>Сенсорный дисплей размером 10.1 дюймов идеально подходит для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Чехол Sige DIY 1</h2>
-        <p>Металлический корпус, сочетающий в себе высококачественную конструкцию и лаконичный минималистский дизайн, придает устройству премиальный вид.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения</h2>
-        <p>Комплект активного охлаждения обеспечивает бесперебойную работу Sige даже при выполнении самых ресурсоемких задач.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="sige3" />
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 

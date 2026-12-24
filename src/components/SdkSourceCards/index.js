@@ -13,7 +13,6 @@ const p2 = github + 'armsom-p2pro-bsp';
 const allwinner = 'https://cnb.cool/armsom-2025/T527_AIOT_V1.4.8';
 
 // Use board-specific files from the BSP when the board has its own SDK.
-const cm5IoDts = 'rk3576-armsom-cm5-io.dts';
 const boards = {
   sige1: {name: 'Sige1', chip: 'RK3528', dts: 'rk3528-armsom-sige1.dts', upstream: true},
   sige5: {name: 'Sige5', chip: 'RK3576', dts: 'rk3576-armsom-sige5.dts', upstream: true, android: true, llm: true},
@@ -21,8 +20,7 @@ const boards = {
   sige7s: {name: 'Sige7s', chip: 'RK3588S', dts: 'rk3588s-armsom-sige7s.dts', llm: true},
   aim5: {name: 'AIM5', chip: 'RK3576', carrier: 'AIM5-IO', dts: 'rk3576-armsom-aim5-io.dts', llm: true},
   aim7: {name: 'AIM7', chip: 'RK3588', carrier: 'AIM7-IO', dts: 'rk3588-armsom-aim7-io.dts', llm: true},
-  cm5: {name: 'CM5', chip: 'RK3576', dts: 'rk3576-armsom-cm5.dtsi', ioDts: cm5IoDts, upstream: true, llm: true},
-  'cm5-io': {name: 'CM5-IO', chip: 'RK3576', dts: cm5IoDts, upstream: true, android: true, llm: true},
+  cm5: {name: 'CM5', chip: 'RK3576', dts: 'rk3576-armsom-cm5.dtsi', ioDts: 'rk3576-armsom-cm5-io.dts', upstream: true, android: true, llm: true},
   cm7s: {name: 'CM7s', chip: 'RK3588S', dts: 'rk3588s-armsom-cm7s.dtsi', ioDts: 'rk3588s-armsom-cm7s-io.dts', llm: true},
   lm7: {name: 'LM7', chip: 'RK3588', carrier: 'W3', dts: 'rk3588-armsom-w3.dts', upstream: 'rk3588-armsom-lm7.dtsi', llm: true},
   w3: {name: 'W3', chip: 'RK3588', dts: 'rk3588-armsom-w3.dts', upstream: true, llm: true},
@@ -89,7 +87,13 @@ function sources(board, t) {
     add(linux61 + rockchip + ioDts, '📘', title(t.tree, name + '-IO'), chip + ' · ' + treeInfo);
   }
   if (upstream) {
-    add(mainline + (upstream === true ? dts : upstream), '📘', t.mainline, name + ' · ' + chip);
+    const file = upstream === true ? dts : upstream;
+    if (ioDts) {
+      add(mainline + file, '📘', name + ' · ' + t.mainline, chip);
+      add(mainline + ioDts, '📘', name + '-IO · ' + t.mainline, chip);
+    } else {
+      add(mainline + file, '📘', t.mainline, name + ' · ' + chip);
+    }
   }
   if (llm) {
     add('/advanced-manual/rknn-llm', '📕', t.llm, t.deploy);

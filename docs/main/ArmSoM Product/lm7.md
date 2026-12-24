@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="lm7" title="Product Introduction: LM7" />
@@ -81,13 +80,14 @@ With the powerful ecosystem and variety of extension modules, ArmSoM can help us
 | Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
 | Peak input current | 3A at the module input, excluding the carrier and peripherals |
 
-**Can the module be powered directly from 5V?**
+:::tip Can the module be powered directly from 5V?
 
 Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
 
 The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
 
 The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the recommended regulation target. The 5.5V ceiling does not establish the entire 3.8–5.5V interval as a validated operating range.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -123,31 +123,7 @@ The original LM7 specification of 4.0V ±5% (3.8–4.2V) is retained as the reco
 
 These accessories connect to the LM7 through the W3 carrier board.
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1-inch MIPI DSI touch display.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 camera module with a MIPI CSI-2 interface.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="lm7" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

@@ -12,10 +12,9 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -414,31 +413,7 @@ Branchez l'alimentation dans le port marqué "POWER IN", et assurez-vous d'utili
 
 #### Accessoires {#accessories}
 
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Module caméra MIPI CSI-2 de 8 mégapixels avec capteur Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-emmc-module" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/emmc-module.webp')} alt="64GB eMMC" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>64GB eMMC</h2>
-        <p>Module eMMC amovible de 64 Go pour Sige7S.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="sige7s" />
 
 ### 2. Modes de flashage {#2-choose-burning-method}
 

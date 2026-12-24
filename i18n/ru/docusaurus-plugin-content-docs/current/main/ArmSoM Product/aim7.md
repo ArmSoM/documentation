@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -82,11 +81,12 @@ AIM7 может применяться к ПК ARM, периферийным в�
 | Верхний предел входного напряжения | 5.5V — предел, который нельзя превышать, а не рекомендуемое рабочее напряжение |
 | Пиковый входной ток | 3A на входе модуля, без платы-носителя и периферии |
 
-**Можно ли подавать на модуль 5V напрямую?**
+:::tip Можно ли подавать на модуль 5V напрямую?
 
 Проектируйте питание на стабилизированные 4.0V, а не выбирайте 5V по умолчанию. Напряжение на входе PMIC не должно превышать 5.5V. Погрешность DC-DC, выброс при включении или изменении нагрузки могут превысить этот предел и повредить PMIC. Предусмотрите запас по напряжению; одного номинального значения источника недостаточно.
 
 Источник должен обеспечивать пиковый входной ток модуля 3A с дополнительным запасом для платы-носителя, периферии и переходных процессов. Проверьте напряжение, пульсации и выбросы при включении и изменении нагрузки на входе модуля. Эти значения относятся только к модулю. Для DC-разъёма платы-носителя, USB и периферии действуют отдельные требования. Нельзя подавать входное напряжение платы-носителя, например 12V, непосредственно на выводы питания модуля.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -1079,67 +1079,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 #### Аксессуары {#accessories}
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 7 HD</h2>
-        <p>7-дюймовый сенсорный дисплей MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>8-мегапиксельный модуль камеры MIPI CSI-2 с датчиком Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#aim7" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · AIM7" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения ArmSoM</h2>
-        <p>Радиатор и вентилятор для AIM7.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="aim7" />
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 

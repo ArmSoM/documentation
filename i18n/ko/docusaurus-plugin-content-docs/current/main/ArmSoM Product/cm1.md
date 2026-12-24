@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -343,21 +342,7 @@ ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작�
 
 #### 액세서리 {#accessories}
 
-ArmSoM-CM1 키트용으로 디자인된 공식 액세서리는 컴퓨터에서 최고의 성능을 얻을 수 있도록 돕는 것을 목표로 합니다.
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>디스플레이-7-hd</h2>
-        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트에 적합한 7인치 터치스크린 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm1" />
 
 ### 전원 {#power-supply}
 

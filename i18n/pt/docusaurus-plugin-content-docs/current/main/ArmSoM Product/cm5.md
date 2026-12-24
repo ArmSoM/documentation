@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -79,13 +78,14 @@ Há um problema com o Pin 21 no ArmSoM-CM5 v1.2 não funcionando corretamente, m
 | Limite superior de entrada | 5.5V; limite que não pode ser ultrapassado, não a tensão de funcionamento recomendada |
 | Corrente de pico de entrada | 3A na entrada do módulo, excluindo a placa portadora e os periféricos |
 
-**O módulo pode ser alimentado diretamente com 5V?**
+:::tip O módulo pode ser alimentado diretamente com 5V?
 
 Dimensione a alimentação para 4.0V regulados, em vez de adotar 5V como padrão. A entrada do PMIC não pode ultrapassar 5.5V. O erro do conversor DC-DC, a sobretensão no arranque ou os transientes de carga podem ultrapassar esse limite e danificar o PMIC. Reserve margem de tensão; não considere apenas o valor nominal da fonte.
 
 A fonte deve suportar os 3A de pico do módulo, com margem adicional para a placa portadora, os periféricos e os transientes. Verifique a tensão, a ondulação e as sobretensões no arranque e nas mudanças de carga na entrada do módulo. Estes valores aplicam-se apenas ao módulo. Siga as especificações próprias das entradas DC, USB e dos periféricos. Não ligue uma entrada da portadora, como 12V, diretamente aos pinos de alimentação do módulo.
 
 As correntes do teste de esforço da CPU correspondem às condições medidas, não aos picos de todas as cargas. A fonte do módulo deve continuar a suportar uma corrente de pico de 3A.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -269,6 +269,8 @@ CM5-IO usa PCIe0 para M.2 e o modo USB da outra interface combinada para seu hub
 
 <div className="armsom-image-caption">ArmSoM-cm5-lista de pinos</div>
 
+[ArmSoM-CM5 tabela de pinos](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true)
+
 
 ### Características elétricas {#electrical-characteristics}
 Aqui está uma tabela que mostra o consumo atual de ArmSoM-CM5 e ArmSoM-CM5-IO em diferentes estados:
@@ -420,15 +422,25 @@ Fixar 28 ações `PWM2_CH6_M2 / SAI3_MCLK_M2` com controle de ventilador; estas 
 
 <span id="product-resources" className="armsom-section-anchor" />
 
+<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
+
+<span id="cm5-io-resources" className="armsom-section-anchor" />
+
 ## Recursos {#resources}
+
+<span id="cm5-io-sdk-source-code" className="armsom-section-anchor" />
 
 ### Código-fonte do SDK {#sdk-source-code}
 
 <SdkSourceCards model="cm5" />
 
+<span id="cm5-io-official-images" className="armsom-section-anchor" />
+
 ### Imagem Oficial {#official-image}
 
 ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](/getting-start/flash-img)📤
+
+<span id="cm5-io-download" className="armsom-section-anchor" />
 
 #### Baixar {#download}
 
@@ -441,9 +453,11 @@ Endereço do disco de rede:
 
 | logotipo  | Descrição  | Baixar|
 |:--------: | :---------: | :--------:  | 
-| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para CM5:** <br/>Debian 12 (Bookworm) imagens do sistema. Abra a pasta do produto correspondente na unidade compartilhada; as versões disponíveis e variantes de desktop estão listadas lá. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-|![Android](/img/sige/android.png) | **Android14 para CM5:** <br/>Torne o seu dispositivo mais pessoal, protegido e acessível com a mais recente atualização do sistema operacional. Qualidade de foto aprimorada, novos temas e papéis de parede gerados por IA. Atualizações de privacidade para sua saúde, segurança e dados. E recursos de acessibilidade expandidos. |[Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 LTS para CM5:** <br/>Ubuntu 22.04 Imagens do sistema LTS (Jammy Jellyfish). Selecione a imagem correspondente na pasta do produto no drive compartilhado. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para CM5 / CM5-IO:** <br/>Debian 12 (Bookworm) imagens do sistema. Abra a pasta do produto correspondente na unidade compartilhada; as versões disponíveis e variantes de desktop estão listadas lá. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **Android 14 para CM5 / CM5-IO:** <br/>Torne o seu dispositivo mais pessoal, protegido e acessível com a mais recente atualização do sistema operacional. Qualidade de foto aprimorada, novos temas e papéis de parede gerados por IA. Atualizações de privacidade para sua saúde, segurança e dados. E recursos de acessibilidade expandidos. |[Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 LTS para CM5 / CM5-IO:** <br/>Ubuntu 22.04 Imagens do sistema LTS (Jammy Jellyfish). Selecione a imagem correspondente na pasta do produto no drive compartilhado. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+
+<span id="cm5-io-third-party-images" className="armsom-section-anchor" />
 
 ### Sistema de Terceiros   {#third-party-system}
 
@@ -453,14 +467,14 @@ Endereço do disco de rede:
 |![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **ubuntu-rockchip para CM5:** <br/> Este projeto visa fornecer uma experiência Ubuntu padrão para dispositivos Rockchip RK3576. Comece hoje mesmo com uma imagem de servidor ou desktop Ubuntu para um ambiente familiar. | [imagem ubuntu-rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 | ![Maskrom Studio](/img/maskrom-studio-logo.png) | **Windows on Arm para CM5-IO (UEFI da comunidade)** <br/> O Windows 11 23H2 inicia pela eMMC com [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 0.6.2 ou posterior. O [woa-rk3576](https://github.com/gahingwoo/woa-rk3576) a partir da versão 0.6.3 (WinPE) e o Maskrom Studio a partir da 0.2.6 aceitam 32, 64 e 128 GB. A instalação foi testada em um CM5-IO com o módulo de 32 GB. As configurações de 64 e 128 GB foram verificadas apenas em CI. Projeto da comunidade sem suporte da ArmSoM. [Instalação e suporte ao hardware](../Getting%20Started/16.windows-on-arm-cm5-io.md) | **CM5-IO** <br/> [Firmware UEFI](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Drivers do Windows](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
 
+<span id="cm5-io-hardware-resources" className="armsom-section-anchor" />
+
 ### Recursos de hardware  {#hardware-resources}
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>CM5 Recursos de hardware</span>
+  <span>CM5 / CM5-IO Recursos de hardware</span>
 </a>
 <br/>
-
-[ArmSoM-CM5 tabela de pinos](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - mesa de pinos
 
 <div class="cards">
     <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
@@ -470,7 +484,7 @@ Endereço do disco de rede:
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH,2D</p>
+                <p>SCH, 2D</p>
             </div>
         </div>
     </a>
@@ -481,7 +495,7 @@ Endereço do disco de rede:
             </div>
             <div class="content">
                 <h2>CM5-IO</h2>
-                <p>SCH,PCB,2D,SMD</p>
+                <p>SCH, PCB, 2D (DXF), SMD</p>
             </div>
         </div>
 </a>
@@ -497,90 +511,6 @@ Endereço do disco de rede:
     </div>
 </a>
 </div>
-
-<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
-
-### CM5-IO Recursos {#cm5-io-resources}
-
-#### Código-fonte do SDK {#cm5-io-sdk-source-code}
-
-<SdkSourceCards model="cm5-io" />
-
-#### Imagens Oficiais {#cm5-io-official-images}
-
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](/getting-start/flash-img)📤
-
-##### Baixar {#cm5-io-download}
-
-Os seguintes sistemas foram testados e verificados pelo oficial ArmSoM:
-
-Endereço do disco de rede: 
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>Link do Google Drive</span>
-</a>
-
-| Logotipo | Descrição | Baixar |
-|:----:|:-----------:|:--------:|
-| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 para CM5-IO:** <br/>Debian 12 (Bookworm) imagens do sistema. Abra a pasta do produto correspondente na unidade compartilhada; as versões disponíveis e variantes de desktop estão listadas lá. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 LTS para CM5-IO:** <br/>Ubuntu 22.04 Imagens do sistema LTS (Jammy Jellyfish). Selecione a imagem correspondente na pasta do produto no drive compartilhado. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Android](/img/sige/android.png) | **Android 14 para CM5:** <br/> A atualização mais recente do sistema operacional torna seu dispositivo mais personalizado, seguro e acessível. Oferece qualidade de foto aprimorada, novos temas e papéis de parede gerados por IA. As atualizações de privacidade protegem sua saúde, segurança e dados, ao mesmo tempo que expandem os recursos de acessibilidade. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-
-#### Imagens de terceiros {#cm5-io-third-party-images}
-
-| Logotipo | Descrição | Baixar |
-|:----:|:-----------:|:--------:|
-| ![armbian-logo](/img/armbian-logo.png) | **Armbian para CM5:** <br/> Armbian é uma estrutura de construção que permite aos usuários criar imagens prontas para uso com um kernel funcional baseado em várias configurações de espaço de usuário para computadores de placa única. Ele fornece uma variedade de imagens pré-construídas para alguns SBCs suportados, normalmente baseados em Debian ou Ubuntu. | [Armbian Imagem](https://armbian.com/boards/armsom-cm5-io) |
-| ![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4) | **Ubuntu-Rockchip para CM5:** <br/> Este projeto visa fornecer a experiência Ubuntu padrão para dispositivos Rockchip RK3576. Comece imediatamente escolhendo o servidor Ubuntu apropriado ou imagem de desktop e desfrute de um ambiente familiar. | [Ubuntu-Rockchip Imagem](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
-| ![Maskrom Studio](/img/maskrom-studio-logo.png) | **Windows on Arm para CM5-IO (UEFI da comunidade)** <br/> O Windows 11 23H2 inicia pela eMMC com [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 0.6.2 ou posterior. O [woa-rk3576](https://github.com/gahingwoo/woa-rk3576) a partir da versão 0.6.3 (WinPE) e o Maskrom Studio a partir da 0.2.6 aceitam 32, 64 e 128 GB. A instalação foi testada em um CM5-IO com o módulo de 32 GB. As configurações de 64 e 128 GB foram verificadas apenas em CI. Projeto da comunidade sem suporte da ArmSoM. [Instalação e suporte ao hardware](../Getting%20Started/16.windows-on-arm-cm5-io.md) | [Firmware UEFI](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Drivers do Windows](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
-
-#### Recursos de hardware {#cm5-io-hardware-resources}
-
-Obtenha esquemas, PCB, DXF e outras documentações de hardware para o kit de desenvolvimento cm5-io para iniciar seu desenvolvimento rapidamente.
-
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>CM5 Recursos de hardware</span>
-</a>
-<br/>
-
-[ArmSoM-CM5 tabela de pinos](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - mesa de pinos
-
-<div class="cards">
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📦</i>
-            </div>
-            <div class="content">
-                <h2>CM5</h2>
-                <p>SCH,2D</p>
-            </div>
-        </div>
-    </a>
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📗</i>
-            </div>
-            <div class="content">
-                <h2>CM5-IO</h2>
-                <p>SCH,PCB,2D,SMD</p>
-            </div>
-        </div>
-</a>
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>Ficha técnica</h2>
-            <p>IC, ficha técnica do conector</p>
-        </div>
-    </div>
-</a>
-</div>
-
 
 <span id="product-manual" className="armsom-section-anchor" />
 
@@ -621,58 +551,7 @@ Conecte a fonte de 12 V CC ao conector cilíndrico de CM5-IO, com polo positivo 
 
 #### Acessórios {#accessories}
 
-Os acessórios oficiais projetados para ArmSoM-CM5-IO destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Tela-10-HD</h2>
-        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 1</h2>
-        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 2</h2>
-        <p>Módulo de câmera MIPI CSI-2 de 8 megapixels com sensor Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Kit de refrigeração ativa ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refrigeração ativa ArmSoM</h2>
-        <p>Kit com dissipador de calor e ventilador para CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm5" />
 
 #### Opções de gravação {#cm5-io-choosing-a-flashing-method}
 
@@ -1563,6 +1442,10 @@ Reinicie o dispositivo para aplicar as configurações de sobreposições e ativ
 
 ArmSoM-CM5 permanecerá em produção pelo menos até agosto 2034.
 
+<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+
+<span id="cm5-io-purchase-samples" className="armsom-section-anchor" />
+
 ## Comprar amostras {#purchase-samples}
 
 ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1573,17 +1456,9 @@ ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=842137173767](h
 
 Para OEM e ODM, entre em contato com: sales@armsom.org
 
-<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 
-### CM5-IO · Compra de amostras {#cm5-io-purchase-samples}
-
-ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
-
-ArmSoM Loja oficial do AliExpress: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-Para OEM e ODM, entre em contato com: sales@armsom.org
+<span id="cm5-io-what-do-others-say-about-the-cm5" className="armsom-section-anchor" />
 
 ## O que os outros dizem sobre o CM5? {#what-do-others-say-about-the-cm5}
 
@@ -1592,38 +1467,13 @@ Para OEM e ODM, entre em contato com: sales@armsom.org
 - [Platima Tinkers](https://www.youtube.com/watch?v=p55ehXBBLPE): ArmSoM CM5 Revisão: RK3576 Módulo de computação com REAL CM4 Compatibilidade
 - [comparar](https://sbc.compare/83-armsom-cm5-8gb): CM5 Comparação de benchmark em sbc.compare
 
-<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
-
-### CM5-IO · O que os outros dizem sobre o CM5? {#cm5-io-what-do-others-say-about-the-cm5}
-
-- [seu foss ArmSoM-CM5](https://itsfoss.com/armsom-cm5):ArmSoM CM5 Substituição poderosa para Raspberry Pi CM4
-- [Tecnicamente inseguro](https://www.youtube.com/watch?v=pfsBDO3XehA&list=PLtGrcSFVfrfRbFqx8nbtYvVVwbHp_Nza4): ArmSoM CM5 &#124; Ele consegue vencer o Raspberry Pi CM5?
-
 ## Caso de uso {#use-case}
 
 - [aprendizado de máquina de ponta](https://www.armsom.org/post/accelerating-conservation-science-with-armsom-cm5-som): aprendizado de máquina de ponta
 
+<span id="cm5-io-notes" className="armsom-section-anchor" />
+
 ## Notas {#notes}
-
-:::caution [Proteção Eletrostática]
-1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.
-2. A montagem deve ser realizada em ambiente seguro eletrostático, evitando operações em condições secas e de baixa umidade.
-3. Quando não estiver em uso, guarde o dispositivo em um saco antiestático e mantenha-o em um ambiente com temperatura controlada e baixa umidade para evitar o acúmulo de eletricidade estática.
-4. Ao manusear o dispositivo, evite atritos ou colisões para evitar a geração de eletricidade estática que pode causar danos.
-5. Ao segurar o dispositivo, tente evitar o contato direto com os chips da placa-mãe para evitar danos estáticos.
-6. Não conecte ou desconecte fios ou outros dispositivos enquanto o dispositivo estiver funcionando para evitar danos causados por picos elétricos.
-7. Ao conectar ou desconectar as interfaces de expansão GPIO/MIPI, certifique-se de desligar a energia e desconectar o cabo de alimentação para evitar danos causados pela corrente elétrica.
-
-:::
-
-:::danger
-perigo [Gerenciamento de calor]
-
-Sem medidas eficazes de resfriamento, a temperatura da superfície do chip principal pode exceder 60 graus. Ao manusear o dispositivo, evite o contato direto com o SoC e os indutores de energia circundantes para evitar queimaduras. Certifique-se de que o ambiente esteja bem ventilado durante a operação para evitar o acúmulo de calor localizado, o que pode levar ao superaquecimento. Além disso, não coloque o dispositivo sob luz solar direta. Recomenda-se escolher entre o oficial [dissipador de calor dedicado](./sige-active-cooling-kit#cm5-cm7s), ou kits de resfriamento de terceiros com base em condições de uso específicas para garantir desempenho ideal de resfriamento.
-
-:::
-
-### CM5-IO · Notas {#cm5-io-notes}
 
 :::caution [Proteção Eletrostática]
 1. Antes de manusear o dispositivo, certifique-se de usar uma pulseira antiestática ou tomar medidas de descarga eletrostática para evitar danos à placa de desenvolvimento.

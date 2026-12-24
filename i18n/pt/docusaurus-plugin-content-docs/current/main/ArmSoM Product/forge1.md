@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -316,21 +315,8 @@ Prepare a ArmSoM Forge1, escolha uma fonte de alimentação e separe o material 
 | Rede com fios | Cabo Ethernet para ligar a Forge1 a um router ou switch. |
 
 #### Acessórios {#accessories}
-Projetamos o acessório oficial ArmSoM-Sige​​ para ajudá-lo a obter o desempenho ideal do seu computador.
 
-<div class="cards">
-  <a href="./armsom-display-7-hd" class="card-link">
-    <div class="card">
-      <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>
-      <div class="card-content">
-        <h2>Tela-7-HD</h2>
-        <p>Uma tela sensível ao toque de 7 polegadas projetada para projetos interativos, como sistemas de entretenimento e painéis de informações.</p>
-      </div>
-    </div>
-  </a>
-</div>
+<ProductAccessories model="forge1" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

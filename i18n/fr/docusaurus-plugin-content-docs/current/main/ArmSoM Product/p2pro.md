@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -278,6 +279,8 @@ ArmSoM a testé les cartes SanDisk suivantes : 8 Go classe 10, microSD 32 Go pou
 | Réseau filaire | Câble Ethernet. Le port prend en charge jusqu’à 100 Mbit/s. |
 | Wi-Fi / Bluetooth | L’AP6256 intégré prend en charge le 802.11a/b/g/n/ac et le Bluetooth 5.0. |
 | Sortie audio | Casque avec prise jack 3,5 mm ou enceintes amplifiées avec câble audio. |
+
+<ProductAccessories model="p2pro" />
 
 ### Modes de flashage {#image-flashing}
 

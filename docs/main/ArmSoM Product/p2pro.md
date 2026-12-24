@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -278,6 +279,8 @@ ArmSoM has tested these SanDisk cards: 8 GB Class 10, 32 GB microSD for developm
 | Wired network | An Ethernet cable. The port supports up to 100 Mbit/s. |
 | Wi-Fi / Bluetooth | The onboard AP6256 supports 802.11a/b/g/n/ac and Bluetooth 5.0. |
 | Audio output | 3.5 mm headphones, or powered speakers with an audio cable. |
+
+<ProductAccessories model="p2pro" />
 
 ### Flashing Options {#image-flashing}
 

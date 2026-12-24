@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="Introdução do produto" />
@@ -159,6 +160,10 @@ Localização do firmware: 3. Linux imagem/debian/ArmSoM-P2pro
 Confira as [interfaces de hardware](#interface-topology) antes de conectar a placa.
 
 [Inicialização](./getting-start/startup#doc-section-1) · [Login](./getting-start/startup#doc-section-3)
+
+### Acessórios {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

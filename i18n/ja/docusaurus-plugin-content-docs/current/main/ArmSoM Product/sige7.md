@@ -12,10 +12,9 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -631,54 +630,7 @@ Class 10 の 8 GB カード、開発用の 32 GB カード、連続運転用の�
 
 #### 付属品 {#accessories}
 
-ArmSoM-Sige 用に設計された公式アクセサリは、コンピュータから最適なパフォーマンスを実現できるようにすることを目的としています。
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>カメラモジュール 1</h2>
-        <p>OV13850 センサーと互換性のあるカメラ モジュール 1 は、低電力カメラ モジュールです。</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>ディスプレイ-10-HD</h2>
-        <p>10.1 インチのタッチスクリーン ディスプレイは、エンターテイメント システムや情報ダッシュボードなどのインタラクティブなプロジェクトに最適です。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige DIY ケース 1</h2>
-        <p>高品質の構造とクリーンでミニマルなデザインを組み合わせた金属製の筐体が高級感を与えます。</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>アクティブ冷却キット</h2>
-        <p>アクティブ冷却キットにより、最も要求の厳しいタスクでも Sige がスムーズに動作します。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="sige7" />
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 

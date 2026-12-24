@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="aim3" />
@@ -48,11 +49,12 @@ ArmSoM-AIM3是一款定位中高端的通用型S0C，是一款高性能低功耗
 | 输入电压上限 | 5.5V；这是不可超过的上限，不是推荐工作电压 |
 | 峰值输入电流 | 3A（核心板输入侧，不包含载板及外设） |
 
-**核心板可以直接使用 5V 供电吗？**
+:::tip 核心板可以直接使用 5V 供电吗？
 
 建议以稳压 4.0V 作为设计目标，不建议把 5V 作为默认供电方案。PMIC 输入电压最高为 5.5V；DC-DC 输出误差、上电过冲或负载变化引起的瞬态过压可能使输入超过该上限，损坏 PMIC。因此，电源设计需留出电压裕量，而不能仅按电源标称值判断。
 
 电源应能满足核心板 3A 的峰值输入电流，并为载板、外设及负载瞬态另外预留余量。请在核心板输入端核查电压、纹波与上电/负载切换过冲。这里的参数仅针对核心板输入；载板 DC 插座、USB 及外设电源请遵循各自规格，不要将载板的 12V 等输入直接接到核心板供电引脚。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -69,6 +71,10 @@ ArmSoM-AIM3是一款定位中高端的通用型S0C，是一款高性能低功耗
         </div>
     </div>
 </a>
+
+### 配件
+
+<ProductAccessories model="aim3" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

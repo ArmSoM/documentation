@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -82,11 +81,12 @@ AIM7 ARM PC, 엣지 컴퓨팅, 클라우드 서버, 인공지능, 클라우드 �
 | 입력 전압 상한 | 5.5V: 초과하면 안 되는 상한이며 권장 동작 전압이 아닙니다 |
 | 피크 입력 전류 | 모듈 입력 측 3A (캐리어 보드 및 주변 장치 제외) |
 
-**모듈에 5V를 직접 공급해도 되나요?**
+:::tip 모듈에 5V를 직접 공급해도 되나요?
 
 5V를 기본값으로 사용하기보다 안정화된 4.0V를 설계 목표로 권장합니다. PMIC 입력 전압은 5.5V를 초과하면 안 됩니다. DC-DC 출력 오차, 기동 오버슈트, 부하 변동에 따른 순간 과전압이 상한을 넘으면 PMIC가 손상될 수 있습니다. 공칭 전압만으로 판단하지 말고 전압 여유를 확보하세요.
 
 전원은 모듈의 피크 입력 전류 3A를 공급할 수 있어야 하며 캐리어, 주변 장치 및 부하 과도응답에 대한 여유를 별도로 확보해야 합니다. 모듈 입력에서 전압, 리플, 기동 및 부하 전환 오버슈트를 확인하세요. 이 값은 모듈 입력에만 적용됩니다. 캐리어 DC 잭, USB 및 주변 장치는 각각의 사양을 따르며, 12V 같은 캐리어 입력을 모듈 전원 핀에 직접 연결하지 마세요.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -1079,67 +1079,7 @@ ArmSoM에서 확인한 SanDisk 카드는 개발용 32 GB microSD, 상시 동작�
 
 #### 액세서리 {#accessories}
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 7 HD</h2>
-        <p>7인치 MIPI DSI 터치 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1인치 MIPI DSI 터치 디스플레이입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850 센서를 탑재한 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>Sony IMX219 센서를 탑재한 800만 화소 MIPI CSI-2 카메라 모듈입니다.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#aim7" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="ArmSoM 능동 냉각 키트 · AIM7" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 능동 냉각 키트</h2>
-        <p>AIM7용 방열판 및 팬 키트입니다.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="aim7" />
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 

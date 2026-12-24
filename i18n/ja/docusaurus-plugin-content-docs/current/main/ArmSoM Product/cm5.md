@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -79,13 +78,14 @@ ArmSoM-CM5 v1.2 のピン 21 が正しく動作しないという問題があり
 | 入力電圧の上限 | 5.5V。超えてはならない上限であり、推奨動作電圧ではありません |
 | ピーク入力電流 | モジュール入力側で 3A（キャリアボードと周辺機器を除く） |
 
-**モジュールに 5V を直接供給できますか？**
+:::tip モジュールに 5V を直接供給できますか？
 
 標準の電源設計には、5V ではなく安定化した 4.0V を推奨します。PMIC の入力は 5.5V を超えてはなりません。DC-DC 出力の誤差、起動時のオーバーシュート、負荷変動による過渡的な過電圧で上限を超えると、PMIC が損傷するおそれがあります。公称電圧だけで判断せず、電圧の余裕を確保してください。
 
 電源はモジュールのピーク入力電流 3A に対応し、キャリアボード、周辺機器、負荷変動に対する余裕も別途確保してください。モジュール入力端で電圧、リップル、起動時および負荷切り替え時のオーバーシュートを確認してください。この値はモジュール入力専用です。キャリアの DC 端子、USB、周辺機器にはそれぞれの仕様を適用し、12V などのキャリア入力をモジュールの電源ピンに直接接続しないでください。
 
 表の CPU ストレステスト電流は、その試験条件での測定値であり、すべての負荷でのピークではありません。モジュール電源には引き続き 3A のピーク入力電流への対応が必要です。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -269,6 +269,8 @@ CM5-IO は、M.2 に PCIe0 を使用し、USB ハブには他のコンボ イン
 
 <div className="armsom-image-caption">ArmSoM-cm5-ピンリスト</div>
 
+[ArmSoM-CM5 ピンテーブル](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true)
+
 
 ### 電気的特性 {#electrical-characteristics}
 以下は、さまざまな状態におけるArmSoM-CM5 および ArmSoM-CM5-IO の電流消費を示す表です。
@@ -420,15 +422,25 @@ cm5-io ボードは 12V DC 電源を使用します。
 
 <span id="product-resources" className="armsom-section-anchor" />
 
+<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
+
+<span id="cm5-io-resources" className="armsom-section-anchor" />
+
 ## リソース {#resources}
+
+<span id="cm5-io-sdk-source-code" className="armsom-section-anchor" />
 
 ### SDK ソースコード {#sdk-source-code}
 
 <SdkSourceCards model="cm5" />
 
+<span id="cm5-io-official-images" className="armsom-section-anchor" />
+
 ### 公式画像 {#official-image}
 
 ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [画像をフラッシュする方法](/getting-start/flash-img)📤
+
+<span id="cm5-io-download" className="armsom-section-anchor" />
 
 #### ダウンロード {#download}
 
@@ -441,9 +453,11 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 
 | ロゴ  | 説明  | ダウンロード|
 |:--------: | :---------: | :--------:  | 
-| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 CM5:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-|![Android](/img/sige/android.png) | **CM5 の Android14 :** <br/>最新の OS アップグレードにより、デバイスをより個人的なものにし、保護し、アクセスしやすくします。写真品質の向上、新しいテーマ、AI 生成の壁紙。あなたの健康、安全、データに関するプライバシーの最新情報。そしてアクセシビリティ機能も拡張されました。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 CM5 の LTS:** <br/>Ubuntu 22.04 LTS (Jammy Jellyfish) システムのイメージ。共有ドライブの製品フォルダーにある一致するイメージを選択します。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 CM5 / CM5-IO:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+|![Android](/img/sige/android.png) | **CM5 / CM5-IO の Android 14 :** <br/>最新の OS アップグレードにより、デバイスをより個人的なものにし、保護し、アクセスしやすくします。写真品質の向上、新しいテーマ、AI 生成の壁紙。あなたの健康、安全、データに関するプライバシーの最新情報。そしてアクセシビリティ機能も拡張されました。 |[Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 CM5 / CM5-IO の LTS:** <br/>Ubuntu 22.04 LTS (Jammy Jellyfish) システムのイメージ。共有ドライブの製品フォルダーにある一致するイメージを選択します。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+
+<span id="cm5-io-third-party-images" className="armsom-section-anchor" />
 
 ### サードパーティシステム   {#third-party-system}
 
@@ -453,14 +467,14 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
 |![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **CM5 用の ubuntu-rockchip :** <br/> このプロジェクトは、Rockchip RK3576 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。使い慣れた環境用の Ubuntu サーバーまたはデスクトップ イメージを今すぐ始めてください。 | [ubuntu-rockchip イメージ](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
 | ![Maskrom Studio](/img/maskrom-studio-logo.png) | **CM5-IO 用 Windows on Arm（コミュニティ版 UEFI）** <br/> [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 0.6.2 以降を使い、eMMC から Windows 11 23H2 を起動します。[woa-rk3576](https://github.com/gahingwoo/woa-rk3576) 0.6.3 以降の WinPE または Maskrom Studio 0.2.6 以降で 32、64、128 GB に対応します。32 GB モジュールでは CM5-IO 実機へのインストールを確認済みです。64 GB と 128 GB は CI のみで検証されています。ArmSoM の公式サポート対象外です。 [インストール手順と対応機能](../Getting%20Started/16.windows-on-arm-cm5-io.md) | **CM5-IO** <br/> [UEFI ファームウェア](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Windows ドライバー](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
 
+<span id="cm5-io-hardware-resources" className="armsom-section-anchor" />
+
 ### ハードウェアリソース  {#hardware-resources}
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>CM5 ハードウェア リソース</span>
+  <span>CM5 / CM5-IO ハードウェア リソース</span>
 </a>
 <br/>
-
-[ArmSoM-CM5 ピンテーブル](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - ピンテーブル
 
 <div class="cards">
     <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
@@ -470,7 +484,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH、2D</p>
+                <p>SCH, 2D</p>
             </div>
         </div>
     </a>
@@ -481,7 +495,7 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
             </div>
             <div class="content">
                 <h2>CM5-IO</h2>
-                <p>SCH、PCB、2D、SMD</p>
+                <p>SCH, PCB, 2D (DXF), SMD</p>
             </div>
         </div>
 </a>
@@ -497,90 +511,6 @@ ArmSoM は、次の公式システム イメージを提供します。共有ド
     </div>
 </a>
 </div>
-
-<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
-
-### CM5-IO リソース {#cm5-io-resources}
-
-#### SDK ソースコード {#cm5-io-sdk-source-code}
-
-<SdkSourceCards model="cm5-io" />
-
-#### 公式画像 {#cm5-io-official-images}
-
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [画像をフラッシュする方法](/getting-start/flash-img)📤
-
-##### ダウンロード {#cm5-io-download}
-
-以下のシステムは、ArmSoM 公式によってテストおよび検証されています。
-
-ネットワークディスクアドレス: 
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>Googleドライブのリンク</span>
-</a>
-
-| ロゴ | 説明 | ダウンロード |
-|:----:|:-----------:|:--------:|
-| ![Debian 12](/img/sige/debian12-1.png) | **Debian 12 CM5-IO:** <br/>Debian 12 (本の虫) システム イメージ。共有ドライブ内の一致する製品フォルダーを開きます。利用可能なバージョンとデスクトップのバージョンがそこにリストされています。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu 22.04 CM5-IO の LTS:** <br/>Ubuntu 22.04 LTS (Jammy Jellyfish) システムのイメージ。共有ドライブの製品フォルダーにある一致するイメージを選択します。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-| ![Android](/img/sige/android.png) | **Android 14 CM5:** <br/> 最新の OS アップグレードにより、デバイスはよりパーソナライズされ、安全でアクセスしやすくなります。向上した写真品質、新しいテーマ、AI 生成の壁紙が提供されます。プライバシーの更新により、ユーザーの健康、安全、データが保護されると同時に、アクセシビリティ機能が拡張されます。 | [Googleドライブのルートフォルダ](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
-
-#### サードパーティの画像 {#cm5-io-third-party-images}
-
-| ロゴ | 説明 | ダウンロード |
-|:----:|:-----------:|:--------:|
-| ![armbian-logo](/img/armbian-logo.png) | **Armbian CM5:** <br/> Armbian は、シングルボード コンピューターのさまざまなユーザー空間構成に基づいて、動作するカーネルを備えたすぐに使用できるイメージをユーザーが作成できるようにするビルド フレームワークです。通常、Debian または Ubuntu に基づいた、サポートされている一部の SBC 用のさまざまな事前構築済みイメージが提供されます。 | [Armbian 画像](https://armbian.com/boards/armsom-cm5-io) |
-| ![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4) | **Ubuntu-Rockchip (CM5):** <br/> このプロジェクトは、Rockchip RK3576 デバイスにデフォルトの Ubuntu エクスペリエンスを提供することを目的としています。適切な Ubuntu サーバーまたはデスクトップ イメージを選択してすぐに開始し、使い慣れた環境をお楽しみください。 | [Ubuntu-Rockchip 画像](https://github.com/Joshua-Riek/ubuntu-rockchip/releases) |
-| ![Maskrom Studio](/img/maskrom-studio-logo.png) | **CM5-IO 用 Windows on Arm（コミュニティ版 UEFI）** <br/> [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 0.6.2 以降を使い、eMMC から Windows 11 23H2 を起動します。[woa-rk3576](https://github.com/gahingwoo/woa-rk3576) 0.6.3 以降の WinPE または Maskrom Studio 0.2.6 以降で 32、64、128 GB に対応します。32 GB モジュールでは CM5-IO 実機へのインストールを確認済みです。64 GB と 128 GB は CI のみで検証されています。ArmSoM の公式サポート対象外です。 [インストール手順と対応機能](../Getting%20Started/16.windows-on-arm-cm5-io.md) | [UEFI ファームウェア](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Windows ドライバー](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
-
-#### ハードウェアリソース {#cm5-io-hardware-resources}
-
-cm5-io 開発キットの回路図、PCB、DXF、その他のハードウェア ドキュメントを入手して、開発をすぐに開始できます。
-
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>CM5 ハードウェア リソース</span>
-</a>
-<br/>
-
-[ArmSoM-CM5 ピンテーブル](https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit?usp=drive_link&ouid=116290908759287485424&rtpof=true&sd=true) - ピンテーブル
-
-<div class="cards">
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📦</i>
-            </div>
-            <div class="content">
-                <h2>CM5</h2>
-                <p>SCH、2D</p>
-            </div>
-        </div>
-    </a>
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📗</i>
-            </div>
-            <div class="content">
-                <h2>CM5-IO</h2>
-                <p>SCH、PCB、2D、SMD</p>
-            </div>
-        </div>
-</a>
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>データシート</h2>
-            <p>IC、コネクタ データシート</p>
-        </div>
-    </div>
-</a>
-</div>
-
 
 <span id="product-manual" className="armsom-section-anchor" />
 
@@ -621,58 +551,7 @@ CM5-IO の DC ジャックにセンタープラスの DC 12 V アダプターを
 
 #### 付属品 {#accessories}
 
-ArmSoM-CM5-IO 用に設計された公式アクセサリは、コンピュータから最適なパフォーマンスを実現できるようにすることを目的としています。
-
-<div class="cards cards--two-column">
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>ディスプレイ-10-HD</h2>
-        <p>10.1 インチのタッチスクリーン ディスプレイは、エンターテイメント システムや情報ダッシュボードなどのインタラクティブなプロジェクトに最適です。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>カメラモジュール 1</h2>
-        <p>OV13850 センサーと互換性のあるカメラ モジュール 1 は、低電力カメラ モジュールです。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>カメラモジュール 2</h2>
-        <p>Sony IMX219 センサーを搭載した 800 万画素の MIPI CSI-2 カメラモジュールです。</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM アクティブ冷却キット · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM アクティブ冷却キット</h2>
-        <p>CM5 / CM7S 用のヒートシンクとファンのセットです。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm5" />
 
 #### 書き込み方法の選択 {#cm5-io-choosing-a-flashing-method}
 
@@ -1563,6 +1442,10 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 
 ArmSoM～CM5 は少なくとも2034 8 月まで生産されます。
 
+<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+
+<span id="cm5-io-purchase-samples" className="armsom-section-anchor" />
+
 ## サンプルを購入する {#purchase-samples}
 
 ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1573,17 +1456,9 @@ ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=8421371
 
 OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
 
-<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 
-### CM5-IO · サンプルを購入する {#cm5-io-purchase-samples}
-
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
-
-ArmSoM AliExpress公式ストア: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+<span id="cm5-io-what-do-others-say-about-the-cm5" className="armsom-section-anchor" />
 
 ## CM5 について他の人は何と言っていますか? {#what-do-others-say-about-the-cm5}
 
@@ -1592,37 +1467,13 @@ OEM および ODM については、以下にお問い合わせください。 s
 - [プラティマ・ティンカーズ](https://www.youtube.com/watch?v=p55ehXBBLPE): ArmSoM CM5 レビュー: RK3576 REAL CM4 互換性のあるコンピューティングモジュール
 - [SBC比較](https://sbc.compare/83-armsom-cm5-8gb): CM5 sbc.compare でのベンチマーク比較
 
-<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
-
-### CM5-IO · CM5 について他の人は何と言っていますか? {#cm5-io-what-do-others-say-about-the-cm5}
-
-- [そのフォス ArmSoM-CM5](https://itsfoss.com/armsom-cm5)：ArmSoM CM5 Raspberry Pi CM4 の強力な代替品
-- [技術的に不明](https://www.youtube.com/watch?v=pfsBDO3XehA&list=PLtGrcSFVfrfRbFqx8nbtYvVVwbHp_Nza4): ArmSoM CM5 &#124; Raspberry Pi CM5 に勝てるでしょうか?
-
 ## ユースケース {#use-case}
 
 - [エッジ機械学習](https://www.armsom.org/post/accelerating-conservation-science-with-armsom-cm5-som): エッジ機械学習
 
+<span id="cm5-io-notes" className="armsom-section-anchor" />
+
 ## 注意事項 {#notes}
-
-:::caution [静電気保護]
-1. デバイスを取り扱う前に、開発ボードへの損傷を防ぐために、静電気防止リスト ストラップを着用するか、静電気対策を講じてください。
-2. 組み立ては静電気に安全な環境で行う必要があり、乾燥した低湿度の環境での作業は避けてください。
-3. 使用しないときは、静電気の発生を防ぐため、デバイスを静電気防止袋に入れ、適切に温度管理された低湿度の環境に保管してください。
-4. デバイスを取り扱うときは、損傷の原因となる静電気の発生を防ぐため、摩擦や衝突を避けてください。
-5. デバイスを持つときは、静電気による損傷を防ぐために、メインボード上のチップに直接触れないようにしてください。
-6. 電気サージによる損傷を避けるため、デバイスの動作中にワイヤやその他のデバイスを抜き差ししないでください。
-7. GPIO/MIPI 拡張インターフェイスを接続または取り外すときは、電流による損傷を防ぐために、必ず電源を切り、電源ケーブルを抜いてください。
-
-:::
-
-:::danger [熱管理]
-
-効果的な冷却手段がなければ、メインチップの表面温度が 60 度を超える可能性があります。デバイスを取り扱う際は、火傷を防ぐため、SoC や周囲のパワー インダクタとの直接接触を避けてください。過熱につながる局所的な熱の蓄積を防ぐために、動作中は環境が十分に換気されていることを確認してください。また、直射日光の当たる場所に置かないでください。公式から選ぶのがおすすめ [専用ヒートシンク](./sige-active-cooling-kit#cm5-cm7s)、または特定の使用条件に基づいたサードパーティの冷却キットを使用して、最適な冷却パフォーマンスを確保します。
-
-:::
-
-### CM5-IO・注意事項 {#cm5-io-notes}
 
 :::caution [静電気保護]
 1. デバイスを取り扱う前に、開発ボードへの損傷を防ぐために、静電気防止リスト ストラップを着用するか、静電気対策を講じてください。

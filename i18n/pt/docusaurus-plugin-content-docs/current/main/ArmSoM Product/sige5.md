@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -622,54 +621,7 @@ Insira a fonte de alimentação na porta identificada como “PD Only”. Certif
 
 #### Acessórios {#accessories}
 
-Os acessórios oficiais projetados para o ArmSoM-Sige destinam-se a ajudá-lo a obter o desempenho ideal do seu computador.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de câmera 1</h2>
-        <p>O módulo de câmera 1, compatível com o sensor OV13850, é um módulo de câmera de baixa potência.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Tela-10-HD</h2>
-        <p>Uma tela sensível ao toque de 10.1 polegadas, ideal para projetos interativos como sistemas de entretenimento e painéis de informações.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Estojo DIY Sige 1</h2>
-        <p>Combinando uma construção de alta qualidade com um design limpo e minimalista, a caixa metálica acrescenta um toque premium.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de resfriamento ativo</h2>
-        <p>O kit de resfriamento ativo garante que o Sige funcione perfeitamente mesmo durante as tarefas mais exigentes.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="sige5" />
 
 <span id="sige-manual-doc-section-2" className="armsom-section-anchor" />
 

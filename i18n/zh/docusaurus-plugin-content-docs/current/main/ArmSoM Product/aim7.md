@@ -12,9 +12,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -75,11 +74,12 @@ AIM7 可适用于ARM PC、边缘计算、云服务器、人工智能、云计算
 | 输入电压上限 | 5.5V；这是不可超过的上限，不是推荐工作电压 |
 | 峰值输入电流 | 3A（核心板输入侧，不包含载板及外设） |
 
-**核心板可以直接使用 5V 供电吗？**
+:::tip 核心板可以直接使用 5V 供电吗？
 
 建议以稳压 4.0V 作为设计目标，不建议把 5V 作为默认供电方案。PMIC 输入电压最高为 5.5V；DC-DC 输出误差、上电过冲或负载变化引起的瞬态过压可能使输入超过该上限，损坏 PMIC。因此，电源设计需留出电压裕量，而不能仅按电源标称值判断。
 
 电源应能满足核心板 3A 的峰值输入电流，并为载板、外设及负载瞬态另外预留余量。请在核心板输入端核查电压、纹波与上电/负载切换过冲。这里的参数仅针对核心板输入；载板 DC 插座、USB 及外设电源请遵循各自规格，不要将载板的 12V 等输入直接接到核心板供电引脚。
+:::
 
 
 <span id="doc-section-1" className="armsom-section-anchor" />
@@ -1026,67 +1026,7 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 
 #### 配件 {#accessories}
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-7-hd.webp')} alt="Display 7 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 7 HD</h2>
-        <p>7 英寸 MIPI DSI 触摸屏。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="Camera Module 2" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#aim7" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/aim7-front-optimized.webp')} alt="ArmSoM 主动散热套件 · AIM7" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 主动散热套件</h2>
-        <p>适用于 AIM7 的散热器和风扇套件。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="aim7" />
 
 <span id="aim-io-doc-section-4" className="armsom-section-anchor" />
 

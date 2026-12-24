@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
@@ -51,11 +52,12 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 | 입력 전압 상한 | 5.5V: 초과하면 안 되는 상한이며 권장 동작 전압이 아닙니다 |
 | 피크 입력 전류 | 모듈 입력 측 3A (캐리어 보드 및 주변 장치 제외) |
 
-**모듈에 5V를 직접 공급해도 되나요?**
+:::tip 모듈에 5V를 직접 공급해도 되나요?
 
 5V를 기본값으로 사용하기보다 안정화된 4.0V를 설계 목표로 권장합니다. PMIC 입력 전압은 5.5V를 초과하면 안 됩니다. DC-DC 출력 오차, 기동 오버슈트, 부하 변동에 따른 순간 과전압이 상한을 넘으면 PMIC가 손상될 수 있습니다. 공칭 전압만으로 판단하지 말고 전압 여유를 확보하세요.
 
 전원은 모듈의 피크 입력 전류 3A를 공급할 수 있어야 하며 캐리어, 주변 장치 및 부하 과도응답에 대한 여유를 별도로 확보해야 합니다. 모듈 입력에서 전압, 리플, 기동 및 부하 전환 오버슈트를 확인하세요. 이 값은 모듈 입력에만 적용됩니다. 캐리어 DC 잭, USB 및 주변 장치는 각각의 사양을 따르며, 12V 같은 캐리어 입력을 모듈 전원 핀에 직접 연결하지 마세요.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -74,6 +76,10 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
         </div>
     </div>
 </a>
+
+### 액세서리 {#accessories}
+
+<ProductAccessories model="aim3" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

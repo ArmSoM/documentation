@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="製品紹介" />
@@ -159,6 +160,10 @@ ArmSoM チームは、公式オペレーティング システムとして Debia
 ボードを接続する前に[ハードウェアインターフェース](#interface-topology)を確認してください。
 
 [システムの起動](./getting-start/startup#doc-section-1) · [ログイン](./getting-start/startup#doc-section-3)
+
+### 付属品 {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

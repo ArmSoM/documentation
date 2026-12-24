@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ ArmSoM-CM3 — это компьютерный модуль. Он оснащен
 Проверьте [аппаратные интерфейсы](#hardware-interfaces) перед подключением платы.
 
 [Запуск системы](./getting-start/startup#doc-section-1) · [Вход в систему](./getting-start/startup#doc-section-3)
+
+### Аксессуары {#accessories}
+
+<ProductAccessories model="cm3" />

@@ -12,9 +12,8 @@ toc_max_heading_level: 5
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -76,11 +75,12 @@ armsom-cm7s v1.1 Los pines CN2 2 y 4 no funcionan, se solucionarán en la próxi
 | Límite superior de entrada | 5.5V; límite que no debe superarse, no tensión de funcionamiento recomendada |
 | Corriente de entrada de pico | 3A en la entrada del módulo, sin la placa portadora ni los periféricos |
 
-**¿Se puede alimentar el módulo directamente con 5V?**
+:::tip ¿Se puede alimentar el módulo directamente con 5V?
 
 Diseñe la alimentación para 4.0V regulados en lugar de adoptar 5V por defecto. La entrada del PMIC no debe superar 5.5V. El error del convertidor DC-DC, el sobreimpulso de arranque o los transitorios de carga pueden superar ese límite y dañar el PMIC. Deje margen de tensión; no se base únicamente en el valor nominal de la fuente.
 
 La fuente debe suministrar los 3A de pico del módulo, con margen adicional para la placa portadora, los periféricos y los transitorios. Compruebe tensión, rizado y sobreimpulsos de arranque y de cambios de carga en la entrada del módulo. Estos valores solo se aplican al módulo. Respete las especificaciones independientes de los conectores DC, USB y periféricos. No conecte una entrada de la portadora, como 12V, directamente a los pines de alimentación del módulo.
+:::
 
 
 ### Interfaces de módulo y funciones multiplexadas {#module-interfaces}
@@ -249,71 +249,6 @@ Aquí hay un cuadro comparativo de las especificaciones del ArmSoM CM7s y el Ras
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
 </a>
-<br/>
-
-### documentación de hardware {#hardware-documentation}
-
-Obtenga esquemas CM7s y CM7s-IO, archivos DXF y otros materiales de hardware
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>Enlace de Google Drive</span>
-</a>
-
-<br/>
-<div class="cards">
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📄</i>
-            </div>
-            <div class="content">
-                <h2>CM7s / CM7s-IO SCH</h2>
-            </div>
-        </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📜</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO SMD</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📑</i>
-        </div>
-        <div class="content">
-            <h2>Hoja de datos</h2>
-        </div>
-    </div>
-</a>
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>💡</i>
-        </div>
-        <div class="content">
-            <h2>Caso 3D</h2>
-        </div>
-    </div>
-</a>
-</div>
 <br/>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
@@ -485,6 +420,71 @@ Los siguientes sistemas han sido probados y verificados oficialmente por ArmSoM:
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian para CM7s-IO:** <br/>  Armbian es un marco de compilación informática que permite a los usuarios crear imágenes listas para usar con núcleos funcionales basados en varias configuraciones de computadora de placa única. Proporciona una variedad de imágenes prediseñadas para algunas computadoras de placa única compatibles, generalmente basadas en Debian o Ubuntu. | [Armbian Imagen](https://armbian.com/boards/armsom-cm7s-io) |
 
+### documentación de hardware {#hardware-documentation}
+
+Obtenga esquemas CM7s y CM7s-IO, archivos DXF y otros materiales de hardware
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Enlace de Google Drive</span>
+</a>
+
+<br/>
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📄</i>
+            </div>
+            <div class="content">
+                <h2>CM7s / CM7s-IO SCH</h2>
+            </div>
+        </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO 2D</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📜</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO SMD</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📑</i>
+        </div>
+        <div class="content">
+            <h2>Hoja de datos</h2>
+        </div>
+    </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💡</i>
+        </div>
+        <div class="content">
+            <h2>Caso 3D</h2>
+        </div>
+    </div>
+</a>
+</div>
+<br/>
+
 <span id="product-manual" className="armsom-section-anchor" />
 
 ## Manual de usuario {#user-manual}
@@ -519,57 +519,7 @@ Conecte la fuente de 12 V CC al conector cilíndrico de CM7s-IO, con el polo pos
 
 #### Accesorio {#accessory}
 
-Los accesorios oficiales que diseñamos para ArmSoM-CM7s-IO están pensados para ayudarle a obtener el mejor rendimiento de su computadora.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Pantalla-10-hd</h2>
-        <p>Pantalla táctil de 10.1 pulgadas que se puede utilizar para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de cámara 1</h2>
-        <p>El módulo de cámara1 es compatible con el OV13850 y es un módulo de cámara de bajo consumo.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Módulo de cámara 2</h2>
-        <p>Módulo de cámara MIPI CSI-2 de 8 megapíxeles con sensor Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Kit de refrigeración activa ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Kit de refrigeración activa ArmSoM</h2>
-        <p>Kit de disipador y ventilador para CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm7s" />
 
 ### 2. Opciones de grabación {#2-choose-burning-method}
 

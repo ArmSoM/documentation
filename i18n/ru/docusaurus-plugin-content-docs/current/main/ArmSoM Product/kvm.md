@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="Введение продукта" />
@@ -159,6 +160,10 @@ ArmSoM тесно сотрудничает с ikasinfo, чтобы предос�
 Проверьте [аппаратные интерфейсы](#interface-topology) перед подключением платы.
 
 [Запуск системы](./getting-start/startup#doc-section-1) · [Вход в систему](./getting-start/startup#doc-section-3)
+
+### Аксессуары {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

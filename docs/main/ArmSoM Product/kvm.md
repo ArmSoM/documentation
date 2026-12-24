@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="Product Introduction" />
@@ -156,6 +157,10 @@ Firmware location: 3. Linux image/debian/ArmSoM-P2pro
 Check the [hardware interfaces](#interface-topology) before connecting the board.
 
 [Startup](./getting-start/startup#doc-section-1) · [Login](./getting-start/startup#doc-section-3)
+
+### Accessories {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

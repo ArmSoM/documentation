@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="Présentation du produit" />
@@ -157,6 +158,10 @@ Emplacement du micrologiciel: 3. Linux image/debian/ArmSoM-P2pro
 Vérifiez les [interfaces matérielles](#interface-topology) avant de brancher la carte.
 
 [Démarrage](./getting-start/startup#doc-section-1) · [Connexion](./getting-start/startup#doc-section-3)
+
+### Accessoires {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

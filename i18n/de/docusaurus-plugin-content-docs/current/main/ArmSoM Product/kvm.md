@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="Produkteinführung" />
@@ -159,6 +160,10 @@ Firmware-Speicherort: 3. Linux image/debian/ArmSoM-P2pro
 Prüfen Sie die [Hardware-Schnittstellen](#interface-topology) vor dem Anschließen der Platine.
 
 [Systemstart](./getting-start/startup#doc-section-1) · [Anmeldung](./getting-start/startup#doc-section-3)
+
+### Zubehör {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

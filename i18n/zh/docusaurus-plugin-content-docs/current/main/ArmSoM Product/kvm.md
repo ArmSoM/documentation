@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="产品简介" className="armsom-section-anchor" />
@@ -141,6 +142,10 @@ ArmSoM团队以 Debian bullseye 为基础作为官方操作系统。[如何烧�
 ## 使用手册
 
 连接设备时，请对照[接口拓扑图](#接口拓扑)确认接线位置。启动与登录步骤请参考[启动系统与系统登录](./getting-start/startup)。
+
+### 配件
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

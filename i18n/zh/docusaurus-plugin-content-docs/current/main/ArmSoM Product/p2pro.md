@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -264,13 +265,15 @@ P2pro 使用手册，帮助用户了解P2pro的基本使用和需要的准备工
 
 ArmSoM 已测试的 SanDisk 卡包括 8 GB Class 10、32 GB microSD（开发用）、32 GB 行车记录仪和安防监控用卡（长期运行）以及 128 GB microSDXC（48 MB/s）。
 
-**按需准备的配件**
+#### 按需准备的配件 {#optional-options}
 
 | 使用场景 | 需要准备 |
 | --- | --- |
 | 有线网络 | 以太网线，网口最高速率为 100 Mbit/s。 |
 | Wi-Fi / 蓝牙 | 板载 AP6256 支持 802.11a/b/g/n/ac 和蓝牙 5.0。 |
 | 音频输出 | 3.5 mm 耳机或有源音箱及音频线。 |
+
+<ProductAccessories model="p2pro" />
 
 ### 烧录方式选择
 

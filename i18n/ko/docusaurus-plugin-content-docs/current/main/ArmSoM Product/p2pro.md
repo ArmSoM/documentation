@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -281,6 +282,8 @@ ArmSoM이 시험한 SanDisk 카드는 8 GB Class 10, 개발용 32 GB microSD, �
 | 유선 네트워크 | 이더넷 케이블. 포트는 최대 100 Mbit/s를 지원합니다. |
 | Wi-Fi / Bluetooth | 내장 AP6256이 802.11a/b/g/n/ac 및 Bluetooth 5.0을 지원합니다. |
 | 오디오 출력 | 3.5 mm 헤드폰 또는 오디오 케이블과 앰프 내장 스피커. |
+
+<ProductAccessories model="p2pro" />
 
 ### 이미지 기록 방법 {#image-flashing}
 

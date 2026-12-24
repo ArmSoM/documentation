@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ Le ArmSoM-CM3 est un module informatique. Il est équipé du processeur quad-cor
 Vérifiez les [interfaces matérielles](#hardware-interfaces) avant de brancher la carte.
 
 [Démarrage](./getting-start/startup#doc-section-1) · [Connexion](./getting-start/startup#doc-section-3)
+
+### Accessoires {#accessories}
+
+<ProductAccessories model="cm3" />

@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
@@ -85,13 +84,14 @@ Com o poderoso ecossistema e a variedade de módulos de extensão, o ArmSoM pode
 | Limite superior de entrada | 5.5V; limite que não pode ser ultrapassado, não a tensão de funcionamento recomendada |
 | Corrente de pico de entrada | 3A na entrada do módulo, excluindo a placa portadora e os periféricos |
 
-**O módulo pode ser alimentado diretamente com 5V?**
+:::tip O módulo pode ser alimentado diretamente com 5V?
 
 Dimensione a alimentação para 4.0V regulados, em vez de adotar 5V como padrão. A entrada do PMIC não pode ultrapassar 5.5V. O erro do conversor DC-DC, a sobretensão no arranque ou os transientes de carga podem ultrapassar esse limite e danificar o PMIC. Reserve margem de tensão; não considere apenas o valor nominal da fonte.
 
 A fonte deve suportar os 3A de pico do módulo, com margem adicional para a placa portadora, os periféricos e os transientes. Verifique a tensão, a ondulação e as sobretensões no arranque e nas mudanças de carga na entrada do módulo. Estes valores aplicam-se apenas ao módulo. Siga as especificações próprias das entradas DC, USB e dos periféricos. Não ligue uma entrada da portadora, como 12V, diretamente aos pinos de alimentação do módulo.
 
 Mantém-se 4.0V ±5% (3.8–4.2V) como objetivo de regulação recomendado para LM7. O limite de 5.5V não valida todo o intervalo 3.8–5.5V como gama de funcionamento.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -127,31 +127,7 @@ Mantém-se 4.0V ±5% (3.8–4.2V) como objetivo de regulação recomendado para 
 
 Estes acessórios se conectam ao LM7 por meio da placa portadora W3.
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>Tela sensível ao toque MIPI DSI de 10,1 polegadas.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Módulo de câmera OV13850 com interface MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="lm7" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -341,21 +340,7 @@ ArmSoM a testé ces cartes SanDisk : microSD de 32 Go pour le développement, c
 
 #### Accessoires {#accessories}
 
-Nos accessoires officiels conçus pour le kit ArmSoM-CM1 visent à vous aider à obtenir les meilleures performances de votre ordinateur.
-
-<div class="cards">
-<a href="./armsom-display-7-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="ArmSoM Display 7 HD"/>
-    </div>
-    <div class="card-content">
-        <h2>Affichage-7-hd</h2>
-        <p>Un écran tactile 7-inch adapté aux projets interactifs comme les systèmes de divertissement et les tableaux de bord d'information.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm1" />
 
 ### Alimentation {#power-supply}
 

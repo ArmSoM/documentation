@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
@@ -85,13 +84,14 @@ Mit dem leistungsstarken Ökosystem und der Vielfalt an Erweiterungsmodulen kann
 | Obergrenze der Eingangsspannung | 5.5V; nicht zu überschreitende Obergrenze, keine empfohlene Betriebsspannung |
 | Spitzeneingangsstrom | 3A am Moduleingang, ohne Trägerplatine und Peripherie |
 
-**Kann das Modul direkt mit 5V versorgt werden?**
+:::tip Kann das Modul direkt mit 5V versorgt werden?
 
 Legen Sie die Versorgung auf geregelte 4.0V aus, statt standardmäßig 5V zu verwenden. Der PMIC-Eingang darf 5.5V nicht überschreiten. DC-DC-Regelabweichungen, Einschaltüberschwingen und Lastwechsel können diese Grenze überschreiten und den PMIC beschädigen. Planen Sie Spannungsreserve ein; die Nennspannung allein reicht zur Beurteilung nicht aus.
 
 Die Versorgung muss den Spitzenstrom von 3A des Moduls liefern können. Trägerplatine, Peripherie und Lastwechsel erfordern zusätzliche Reserve. Prüfen Sie Spannung, Restwelligkeit und Überschwingen am Moduleingang. Diese Angaben gelten nur für das Modul. Für DC-Buchsen, USB und Peripherie gelten die jeweiligen Spezifikationen. Eine Träger-Eingangsspannung wie 12V darf nicht direkt an die Versorgungspins des Moduls angeschlossen werden.
 
 Die ursprünglichen 4.0V ±5% (3.8–4.2V) bleiben das empfohlene Regelziel für LM7. Die Obergrenze von 5.5V bestätigt nicht den gesamten Bereich von 3.8–5.5V als geprüften Betriebsbereich.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -127,31 +127,7 @@ Die ursprünglichen 4.0V ±5% (3.8–4.2V) bleiben das empfohlene Regelziel für
 
 Dieses Zubehör wird über das W3-Trägerboard mit dem LM7 verbunden.
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-Zoll-Touchdisplay mit MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>OV13850-Kameramodul mit MIPI-CSI-2-Schnittstelle.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="lm7" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

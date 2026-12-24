@@ -12,9 +12,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -72,13 +71,14 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
 | 输入电压上限 | 5.5V；这是不可超过的上限，不是推荐工作电压 |
 | 峰值输入电流 | 3A（核心板输入侧，不包含载板及外设） |
 
-**核心板可以直接使用 5V 供电吗？**
+:::tip 核心板可以直接使用 5V 供电吗？
 
 建议以稳压 4.0V 作为设计目标，不建议把 5V 作为默认供电方案。PMIC 输入电压最高为 5.5V；DC-DC 输出误差、上电过冲或负载变化引起的瞬态过压可能使输入超过该上限，损坏 PMIC。因此，电源设计需留出电压裕量，而不能仅按电源标称值判断。
 
 电源应能满足核心板 3A 的峰值输入电流，并为载板、外设及负载瞬态另外预留余量。请在核心板输入端核查电压、纹波与上电/负载切换过冲。这里的参数仅针对核心板输入；载板 DC 插座、USB 及外设电源请遵循各自规格，不要将载板的 12V 等输入直接接到核心板供电引脚。
 
 表中的 CPU 压力测试电流是对应测试条件下的测量值，不等于所有工况下的峰值；核心板电源设计仍需满足 3A 峰值输入电流。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -406,91 +406,21 @@ CM5-IO Board 使用12V DC供电。
 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
+<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
+
+<span id="cm5-io-开发资料" className="armsom-section-anchor" />
+
 ## 开发资料
+
+<span id="cm5-io-sdk源码" className="armsom-section-anchor" />
 
 ### SDK 源码 {#sdk源码}
 
 <SdkSourceCards model="cm5" />
 
+<span id="cm5-io-官方镜像" className="armsom-section-anchor" />
+
 ### 官方镜像
-
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤📤
-
-以下系统已由ArmSoM官方测试验证：
-
-网盘地址：
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
-  <span>百度网盘链接</span>
-</a>
-
-| 标识 | 系统镜像 | 下载入口 |
-|:--------: | :---------: | :--------:  | 
-| ![Debian 12](/img/sige/debian12-1.png) | **适用于 CM5 的 Debian 12：** <br/>Debian 12（Bookworm）系统镜像。请在网盘中选择对应产品文件夹，镜像版本及桌面类型以实际文件为准。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
-|![Android](/img/sige/android.png) | **Android14 for CM5-IO :** <br/>最新的操作系统升级，让您的设备更加个性化、更安全、更易访问。照片质量提升、新主题和 AI 生成的壁纸。隐私更新，保护您的健康、安全和数据。并扩展了无障碍功能。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)  |
-| ![Ubuntu](/img/sige/ubuntu.png) | **适用于 CM5 的 Ubuntu 22.04 LTS：** <br/>Ubuntu 22.04 LTS（Jammy Jellyfish）系统镜像。请在网盘中按产品型号选择对应镜像。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
-
-### 第三方镜像
-
-| 标识 | 介绍 | 固件下载 |
-|:--------: | :---------: | :--------:  | 
-|![armbian-logo](/img/armbian-logo.png) | **适用于 CM5 的 Armbian：** <br/>  Armbian 是一个计算构建框架，允许用户根据各种单板计算机的可变用户空间配置创建带有工作内核的即用镜像。它为一些支持的单板计算机提供各种预构建镜像，通常基于 Debian 或 Ubuntu。 | **CM5-IO**:[Armbian 固件下载](https://armbian.com/boards/armsom-cm5-io)   <br/>  **CM5-RPI-CM4-IO**:[Armbian 固件下载](https://armbian.com/boards/armsom-cm5-rpi-cm4-io) |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **适用于 CM5 的 ubuntu-rockchip：** <br/> 该项目旨在为Rockchip RK3576设备提供默认的Ubuntu体验。立即开始，选择适合的Ubuntu服务器或桌面镜像，享受熟悉的环境。 | [Ubuntu-Rockchip 固件下载](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
-| ![Maskrom Studio](/img/maskrom-studio-logo.png) | **适用于 CM5-IO 的 Windows on Arm（社区 UEFI）：** <br/> 使用社区项目 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件和 [woa-rk3576](https://github.com/gahingwoo/woa-rk3576) 驱动，在 eMMC 上运行 Windows 11 23H2，用 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 或 WinPE U 盘安装。建议使用 edk2-rk3576 0.6.2 或更高版本，搭配 woa-rk3576 0.6.3 或更高版本（WinPE），或 Maskrom Studio 0.2.6 或更高版本。32 GB CM5 已在 CM5-IO 上完成实机安装。64 GB 和 128 GB 配置仅通过持续集成（CI）验证。第三方项目，非 ArmSoM 官方支持。可用功能见 [Windows on Arm（CM5-IO）](../Getting%20Started/16.windows-on-arm-cm5-io.md)。 | **CM5-IO**: <br/> [UEFI 固件下载](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Windows 驱动下载](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio 下载](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
-
-### 硬件资料
-
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
-  <span>CM5 硬件资料</span>
-</a>
-<br/>
-
-[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) - 引脚功能表格下载
-
-<div class="cards">
-    <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📦</i>
-            </div>
-            <div class="content">
-                <h2>CM5</h2>
-                <p>SCH,2D</p>
-            </div>
-        </div>
-    </a>
-    <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📗</i>
-            </div>
-            <div class="content">
-                <h2>CM5-IO</h2>
-                <p>SCH,PCB,2D,SMD</p>
-            </div>
-        </div>
-</a>
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>Datasheet</h2>
-            <p>ic,connector datasheet</p>
-        </div>
-    </div>
-</a>
-</div>
-
-<span id="cm5-io-doc-section-2" className="armsom-section-anchor" />
-
-### CM5-IO 开发资料 {#cm5-io-开发资料}
-
-#### SDK 源码 {#cm5-io-sdk源码}
-
-<SdkSourceCards model="cm5-io" />
-
-#### 官方镜像 {#cm5-io-官方镜像}
 
 ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤
 
@@ -503,28 +433,28 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 
 | 标识 | 系统镜像 | 下载入口 |
 |:--------: | :---------: | :--------:  | 
-| ![Debian 12](/img/sige/debian12-1.png) | **适用于 CM5-IO 的 Debian 12：** <br/>Debian 12（Bookworm）系统镜像。请在网盘中选择对应产品文件夹，镜像版本及桌面类型以实际文件为准。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
-| ![Ubuntu](/img/sige/ubuntu.png) | **适用于 CM5-IO 的 Ubuntu 22.04 LTS：** <br/>Ubuntu 22.04 LTS（Jammy Jellyfish）系统镜像。请在网盘中按产品型号选择对应镜像。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
-|![Android](/img/sige/android.png) | **Android14 for cm5 :** <br/>最新的操作系统升级，让您的设备更加个性化、更安全、更易访问。照片质量提升、新主题和 AI 生成的壁纸。隐私更新，保护您的健康、安全和数据。并扩展了无障碍功能。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)  |
+| ![Debian 12](/img/sige/debian12-1.png) | **适用于 CM5 / CM5-IO 的 Debian 12：** <br/>Debian 12（Bookworm）系统镜像。请在网盘中选择对应产品文件夹，镜像版本及桌面类型以实际文件为准。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
+|![Android](/img/sige/android.png) | **适用于 CM5 / CM5-IO 的 Android 14：** <br/>最新的操作系统升级，让您的设备更加个性化、更安全、更易访问。照片质量提升、新主题和 AI 生成的壁纸。隐私更新，保护您的健康、安全和数据。并扩展了无障碍功能。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F)  |
+| ![Ubuntu](/img/sige/ubuntu.png) | **适用于 CM5 / CM5-IO 的 Ubuntu 22.04 LTS：** <br/>Ubuntu 22.04 LTS（Jammy Jellyfish）系统镜像。请在网盘中按产品型号选择对应镜像。 | [百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) |
 
-#### 第三方镜像 {#cm5-io-第三方镜像}
+<span id="cm5-io-第三方镜像" className="armsom-section-anchor" />
+
+### 第三方镜像
 
 | 标识 | 介绍 | 固件下载 |
 |:--------: | :---------: | :--------:  | 
-|![armbian-logo](/img/armbian-logo.png) | **适用于 cm5 的 Armbian：** <br/>  Armbian 是一个计算构建框架，允许用户根据各种单板计算机的可变用户空间配置创建带有工作内核的即用镜像。它为一些支持的单板计算机提供各种预构建镜像，通常基于 Debian 或 Ubuntu。 | [Armbian 固件下载](https://armbian.com/boards/armsom-cm5-io)     |
-|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **适用于 cm5 的 ubuntu-rockchip：** <br/> 该项目旨在为Rockchip RK3576设备提供默认的Ubuntu体验。立即开始，选择适合的Ubuntu服务器或桌面镜像，享受熟悉的环境。 | [Ubuntu-Rockchip 固件下载](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
-| ![Maskrom Studio](/img/maskrom-studio-logo.png) | **适用于 CM5-IO 的 Windows on Arm（社区 UEFI）：** <br/> 使用社区项目 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件和 [woa-rk3576](https://github.com/gahingwoo/woa-rk3576) 驱动，在 eMMC 上运行 Windows 11 23H2，用 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 或 WinPE U 盘安装。建议使用 edk2-rk3576 0.6.2 或更高版本，搭配 woa-rk3576 0.6.3 或更高版本（WinPE），或 Maskrom Studio 0.2.6 或更高版本。32 GB CM5 已在 CM5-IO 上完成实机安装。64 GB 和 128 GB 配置仅通过持续集成（CI）验证。第三方项目，非 ArmSoM 官方支持。可用功能见 [Windows on Arm（CM5-IO）](../Getting%20Started/16.windows-on-arm-cm5-io.md)。 | [UEFI 固件下载](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Windows 驱动下载](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio 下载](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
+|![armbian-logo](/img/armbian-logo.png) | **适用于 CM5 的 Armbian：** <br/>  Armbian 是一个计算构建框架，允许用户根据各种单板计算机的可变用户空间配置创建带有工作内核的即用镜像。它为一些支持的单板计算机提供各种预构建镜像，通常基于 Debian 或 Ubuntu。 | **CM5-IO**:[Armbian 固件下载](https://armbian.com/boards/armsom-cm5-io)   <br/>  **CM5-RPI-CM4-IO**:[Armbian 固件下载](https://armbian.com/boards/armsom-cm5-rpi-cm4-io) |
+|![Joshua Riek](https://avatars.githubusercontent.com/u/10427125?v=4)          | **适用于 CM5 的 ubuntu-rockchip：** <br/> 该项目旨在为Rockchip RK3576设备提供默认的Ubuntu体验。立即开始，选择适合的Ubuntu服务器或桌面镜像，享受熟悉的环境。 | [Ubuntu-Rockchip 固件下载](https://github.com/Joshua-Riek/ubuntu-rockchip/releases)      |
+| ![Maskrom Studio](/img/maskrom-studio-logo.png) | **适用于 CM5-IO 的 Windows on Arm（社区 UEFI）：** <br/> 使用社区项目 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件和 [woa-rk3576](https://github.com/gahingwoo/woa-rk3576) 驱动，在 eMMC 上运行 Windows 11 23H2，用 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 或 WinPE U 盘安装。建议使用 edk2-rk3576 0.6.2 或更高版本，搭配 woa-rk3576 0.6.3 或更高版本（WinPE），或 Maskrom Studio 0.2.6 或更高版本。32 GB CM5 已在 CM5-IO 上完成实机安装。64 GB 和 128 GB 配置仅通过持续集成（CI）验证。第三方项目，非 ArmSoM 官方支持。可用功能见 [Windows on Arm（CM5-IO）](../Getting%20Started/16.windows-on-arm-cm5-io.md)。 | **CM5-IO**: <br/> [UEFI 固件下载](https://github.com/gahingwoo/edk2-rk3576/releases/latest) <br/> [Windows 驱动下载](https://github.com/gahingwoo/woa-rk3576/releases/latest) <br/> [Maskrom Studio 下载](https://github.com/gahingwoo/maskrom-studio/releases/latest) |
 
-#### 硬件资料 {#cm5-io-硬件资料}
+<span id="cm5-io-硬件资料" className="armsom-section-anchor" />
 
-获取CM5-IO开发套件原理图、PCB、DXF等硬件资料，快速投入开发
+### 硬件资料
 
 <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
-  <span>CM5 硬件资料</span>
+  <span>CM5 / CM5-IO 硬件资料</span>
 </a>
 <br/>
-
-[百度网盘总目录](https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F) - 引脚功能表格下载
 
 <div class="cards">
     <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
@@ -533,8 +463,8 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
                 <i>📦</i>
             </div>
             <div class="content">
-                <h2>CM5</h2>
-                <p>SCH,2D</p>
+                <h2>CM5 核心板</h2>
+                <p>原理图、二维图纸</p>
             </div>
         </div>
     </a>
@@ -544,8 +474,8 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
                 <i>📗</i>
             </div>
             <div class="content">
-                <h2>CM5-IO</h2>
-                <p>SCH,PCB,2D,SMD</p>
+                <h2>CM5-IO 底板</h2>
+                <p>原理图、PCB、二维图纸（DXF）、位号图</p>
             </div>
         </div>
 </a>
@@ -555,8 +485,8 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>Datasheet</h2>
-            <p>ic,connector datasheet</p>
+            <h2>数据手册</h2>
+            <p>芯片和连接器规格</p>
         </div>
     </div>
 </a>
@@ -595,57 +525,7 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 
 #### 配件
 
-我们为 ArmSoM-CM5-IO 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>camera-module1适用OV13850，是低功耗相机模块</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 主动散热套件 · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 主动散热套件</h2>
-        <p>适用于 CM5 / CM7S 的散热器和风扇套件。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm5" />
 
 #### 烧录方式选择 {#cm5-io-烧录方式选择}
 
@@ -1548,6 +1428,10 @@ armsom@armsom:~$ sudo insmod /usr/lib/modules/6.1.75-vendor-rk35xx/kernel/driver
 
 ArmSoM-CM5 将至少生产到 2034 年 8 月。
 
+<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+
+<span id="cm5-io-样品购买" className="armsom-section-anchor" />
+
 ## 样品购买
 
 ArmSoM 独立站: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
@@ -1558,17 +1442,9 @@ ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=842137173767](https
 
 OEM&ODM,  请联系: sales@armsom.org
 
-<span id="cm5-io-doc-section-5" className="armsom-section-anchor" />
+<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 
-### CM5-IO · 样品购买 {#cm5-io-样品购买}
-
-ArmSoM 独立站: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
-
-ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-OEM&ODM,  请联系: sales@armsom.org
+<span id="cm5-io-专家视角" className="armsom-section-anchor" />
 
 ## 专家视角
 
@@ -1577,16 +1453,12 @@ OEM&ODM,  请联系: sales@armsom.org
 - [Platima Tinkers](https://www.youtube.com/watch?v=p55ehXBBLPE)：ArmSoM CM5 评测：RK3576 计算模块，真正兼容 CM4
 - [sbc compare](https://sbc.compare/83-armsom-cm5-8gb): CM5  Benchmark Comparison on sbc.compare
 
-<span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
-
-### CM5-IO · 专家视角 {#cm5-io-专家视角}
-
-- [itsfoss ArmSoM-CM5](https://itsfoss.com/armsom-cm5)：ArmSoM CM5 Powerful Replacement for Raspberry Pi CM4
-
 ## 用户案例
 
 - [edge machine learning](https://www.armsom.org/post/accelerating-conservation-science-with-armsom-cm5-som): edge machine learning
 
+
+<span id="cm5-io-注意事项" className="armsom-section-anchor" />
 
 ## 注意事项
 
@@ -1605,22 +1477,3 @@ OEM&ODM,  请联系: sales@armsom.org
 在未采取有效散热措施的情况下，主芯片的表面温度可能超过 60 度。在处理设备时，请避免直接接触 SoC 及其周围的电源电感，以免造成烫伤。使用设备时，请确保环境通风良好，以防止局部热量聚集导致过热。同时，请勿将单板机放置在阳光直射的区域。建议根据具体使用情况，选择官方 [ArmSoM 主动散热套件](./sige-active-cooling-kit#cm5-cm7s)，或者第三方散热套件，以确保设备的良好散热性能。
 
 :::
-
-### CM5-IO · 注意事项 {#cm5-io-注意事项}
-
-:::caution [静电保护]
-1. 在接触设备之前，请务必佩戴静电手环或采取静电释放措施，以避免静电对开发板造成损害。
-2. 进行组装时，应在静电消除环境中进行，避免在干燥和低湿度的条件下操作。
-3. 不使用时，请将设备放置在静电袋内，并存储于温度适宜、低湿度的环境中，以防止静电产生。
-4. 在处理设备时，请避免摩擦或碰撞，以防产生静电并造成损坏。
-5. 握持设备时，尽量避免直接接触主板上的芯片，以免静电损坏芯片。
-6. 使用设备时，请勿在运行过程中插拔电线或其他设备，以避免电流冲击导致的损害。
-7. 在插拔扩展GPIO/MIPI接口时，请先关闭电源并断开电源线，以避免电流对设备造成损害。
-:::
-
-:::danger [注意散热]
-
-在未采取有效散热措施的情况下，主芯片的表面温度可能超过 60 度。在处理设备时，请避免直接接触 SoC 及其周围的电源电感，以免造成烫伤。使用设备时，请确保环境通风良好，以防止局部热量聚集导致过热。同时，请勿将单板机放置在阳光直射的区域。建议根据具体使用情况，选择官方 [ArmSoM 主动散热套件](./sige-active-cooling-kit#cm5-cm7s)，或者第三方散热套件，以确保设备的良好散热性能。
-
-:::
-

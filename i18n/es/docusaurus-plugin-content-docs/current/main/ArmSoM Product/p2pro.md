@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -281,6 +282,8 @@ ArmSoM ha probado las siguientes tarjetas SanDisk: 8 GB clase 10, microSD de 32 
 | Red cableada | Cable Ethernet. El puerto admite hasta 100 Mbit/s. |
 | Wi-Fi / Bluetooth | El AP6256 integrado admite 802.11a/b/g/n/ac y Bluetooth 5.0. |
 | Salida de audio | Auriculares de 3,5 mm o altavoces activos con cable de audio. |
+
+<ProductAccessories model="p2pro" />
 
 ### Opciones de grabación {#image-flashing}
 

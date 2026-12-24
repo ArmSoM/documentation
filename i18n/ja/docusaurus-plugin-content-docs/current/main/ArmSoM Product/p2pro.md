@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -281,6 +282,8 @@ ArmSoM で動作確認済みの SanDisk 製カードは、8 GB Class 10、開発
 | 有線ネットワーク | Ethernet ケーブル。ポートの通信速度は最大 100 Mbit/s です。 |
 | Wi-Fi / Bluetooth | 内蔵の AP6256 が 802.11a/b/g/n/ac と Bluetooth 5.0 に対応します。 |
 | 音声出力 | 3.5 mm プラグのヘッドホン、またはアンプ内蔵スピーカーとオーディオケーブル。 |
+
+<ProductAccessories model="p2pro" />
 
 ### 書き込み方法の選択 {#image-flashing}
 

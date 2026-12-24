@@ -13,6 +13,7 @@ toc_max_heading_level: 4
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="cm3" />
@@ -49,3 +50,7 @@ ArmSoM-CM3 是一款计算机模块，采用Rockchip RK3568四核ARM Cortex-A55 
 ## 使用手册
 
 使用 CM3 时，先核对[核心板与载板的接口](#硬件接口)。系统启动和登录可参考通用指南中的[启动方式](./getting-start/startup#doc-section-1)和[登录方式](./getting-start/startup#doc-section-3)。
+
+### 配件
+
+<ProductAccessories model="cm3" />

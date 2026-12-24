@@ -12,9 +12,8 @@ toc_max_heading_level: 5
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -70,11 +69,12 @@ armsom-cm7s v1.1 CN2 pins 2 and 4 aren't working, will be fixed in the next v1.2
 | Input voltage ceiling | 5.5V; a ceiling that must not be exceeded, not the recommended operating voltage |
 | Peak input current | 3A at the module input, excluding the carrier and peripherals |
 
-**Can the module be powered directly from 5V?**
+:::tip Can the module be powered directly from 5V?
 
 Use a regulated 4.0V supply as the design target rather than adopting 5V as the default. The PMIC input must not exceed 5.5V. DC-DC output error, startup overshoot or load transients can raise the input above this limit and damage the PMIC. Allow voltage margin instead of relying only on the nominal supply rating.
 
 The supply must support the module’s 3A peak input current, with additional allowance for the carrier, peripherals and load transients. Check voltage, ripple and startup/load-switching overshoot at the module input. These values apply only to the module input; follow the separate specifications for carrier DC jacks, USB and peripheral supplies. Do not connect a carrier input such as 12V directly to module power pins.
+:::
 
 
 ### Module interfaces and multiplexed functions {#module-interfaces}
@@ -240,71 +240,6 @@ Here's a comparison chart of the specs for the ArmSoM CM7s and the Raspberry Pi 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
 </a>
-<br/>
-
-### hardware documentation
-
-Get CM7s and CM7s-IO schematics, DXF files, and other hardware materials
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>Google Drive link</span>
-</a>
-
-<br/>
-<div class="cards">
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📄</i>
-            </div>
-            <div class="content">
-                <h2>CM7s / CM7s-IO SCH</h2>
-            </div>
-        </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📜</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO SMD</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📑</i>
-        </div>
-        <div class="content">
-            <h2>Datasheet</h2>
-        </div>
-    </div>
-</a>
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>💡</i>
-        </div>
-        <div class="content">
-            <h2>Case 3D</h2>
-        </div>
-    </div>
-</a>
-</div>
 <br/>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
@@ -474,6 +409,71 @@ The following systems have been officially tested and verified by ArmSoM:
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian for CM7s-IO:** <br/>  Armbian is a computing build framework that lets users create ready-to-use images with working kernels based on various single-board computer configurations. It provides a variety of pre-built images for some supported single-board computers, usually based on Debian or Ubuntu. | [Armbian Image](https://armbian.com/boards/armsom-cm7s-io) |
 
+### hardware documentation
+
+Get CM7s and CM7s-IO schematics, DXF files, and other hardware materials
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Google Drive link</span>
+</a>
+
+<br/>
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📄</i>
+            </div>
+            <div class="content">
+                <h2>CM7s / CM7s-IO SCH</h2>
+            </div>
+        </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO 2D</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📜</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO SMD</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📑</i>
+        </div>
+        <div class="content">
+            <h2>Datasheet</h2>
+        </div>
+    </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💡</i>
+        </div>
+        <div class="content">
+            <h2>Case 3D</h2>
+        </div>
+    </div>
+</a>
+</div>
+<br/>
+
 <span id="product-manual" className="armsom-section-anchor" />
 
 ## User Manual
@@ -508,57 +508,7 @@ Connect the 12 V DC adapter to the centre-positive barrel jack on CM7s-IO.
 
 #### Accessory
 
-The official accessories we designed for the ArmSoM-CM7s-IO are meant to help you get the best performance from your computer.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1-inch touchscreen display, can be used for interactive projects like entertainment systems and information dashboards.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>The camera-module1 is compatible with the OV13850 and is a low-power camera module.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>An 8-megapixel MIPI CSI-2 camera module with a Sony IMX219 sensor.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM Active Cooling Kit · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM Active Cooling Kit</h2>
-        <p>Heatsink and fan kit for CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm7s" />
 
 ### 2. Flashing Options {#2-choose-burning-method}
 

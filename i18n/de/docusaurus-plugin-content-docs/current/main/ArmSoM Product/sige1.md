@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -513,54 +512,7 @@ Stecken Sie das Netzteil in den mit „DC IN“ gekennzeichneten Anschluss. Bitt
 
 #### Zubehör {#accessories}
 
-Das offizielle Zubehör für den ArmSoM-Sige soll Ihnen dabei helfen, die optimale Leistung Ihres Computers zu erreichen.
-
-<div class="cards cards--two-column">
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Kameramodul 1</h2>
-        <p>Das Kameramodul 1, kompatibel mit dem OV13850-Sensor, ist ein Kameramodul mit geringem Stromverbrauch.</p>
-    </div>
-</div>
-</a>
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Anzeige-10-HD</h2>
-        <p>Ein 10.1-Zoll-Touchscreen-Display, ideal für interaktive Projekte wie Unterhaltungssysteme und Informations-Dashboards.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-diy-case1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-diy-case.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Sige DIY-Koffer 1</h2>
-        <p>Das Metallgehäuse kombiniert eine hochwertige Konstruktion mit einem klaren, minimalistischen Design und verleiht ihm einen erstklassigen Touch.</p>
-    </div>
-</div>
-</a>
-<a href="./sige-active-cooling-kit#sige-blower" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/sige-active-cooling-fan-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Aktives Kühlset</h2>
-        <p>Das aktive Kühlkit sorgt dafür, dass Sige auch bei anspruchsvollsten Aufgaben reibungslos läuft.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="sige1" />
 
 [0.8mm Anschlüsse](https://item.taobao.com/item.htm?id=742624228081)
 

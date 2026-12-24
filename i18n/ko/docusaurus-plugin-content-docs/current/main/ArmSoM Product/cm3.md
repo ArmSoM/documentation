@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ ArmSoM-CM3은 컴퓨터 모듈입니다. Rockchip RK3568 쿼드 코어 ARM Corte
 보드를 연결하기 전에 [하드웨어 인터페이스](#hardware-interfaces)를 확인하세요.
 
 [시스템 시작](./getting-start/startup#doc-section-1) · [로그인](./getting-start/startup#doc-section-3)
+
+### 액세서리 {#accessories}
+
+<ProductAccessories model="cm3" />

@@ -12,9 +12,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -67,11 +66,12 @@ armsom-cm7sv1.1 CN2 第2pin和第4pin不工作，将在下个v1.2 版本修复
 | 输入电压上限 | 5.5V；这是不可超过的上限，不是推荐工作电压 |
 | 峰值输入电流 | 3A（核心板输入侧，不包含载板及外设） |
 
-**核心板可以直接使用 5V 供电吗？**
+:::tip 核心板可以直接使用 5V 供电吗？
 
 建议以稳压 4.0V 作为设计目标，不建议把 5V 作为默认供电方案。PMIC 输入电压最高为 5.5V；DC-DC 输出误差、上电过冲或负载变化引起的瞬态过压可能使输入超过该上限，损坏 PMIC。因此，电源设计需留出电压裕量，而不能仅按电源标称值判断。
 
 电源应能满足核心板 3A 的峰值输入电流，并为载板、外设及负载瞬态另外预留余量。请在核心板输入端核查电压、纹波与上电/负载切换过冲。这里的参数仅针对核心板输入；载板 DC 插座、USB 及外设电源请遵循各自规格，不要将载板的 12V 等输入直接接到核心板供电引脚。
+:::
 
 
 ### 核心板接口与复用功能 {#module-interfaces}
@@ -238,72 +238,6 @@ CM7s 通过板对板连接器引出显示、摄像头、USB 和存储扩展信�
 </a>
 <br/>
 
-### 硬件资料
-
-获取 CM7s 与 CM7s-IO 的原理图、DXF 等硬件资料
-
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
-  <span>百度网盘链接</span>
-</a>
-<br/>
-
-<div class="cards">
-    <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📄</i>
-            </div>
-            <div class="content">
-                <h2>CM7s / CM7s-IO SCH</h2>
-            </div>
-        </div>
-</a>
-
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📜</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO SMD</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📑</i>
-        </div>
-        <div class="content">
-            <h2>Datasheet</h2>
-        </div>
-    </div>
-</a>
-<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>💡</i>
-        </div>
-        <div class="content">
-            <h2>Case 3D</h2>
-        </div>
-    </div>
-</a>
-</div>
-<br/>
-
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## CM7s-IO 简介
@@ -424,7 +358,7 @@ CM7s-IO Board 使用12V DC供电。
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
-## 使用手册
+## 快速入门 {#使用手册}
 
 <a href="#使用手册-1" class="card-link">
     <div class="card">
@@ -469,7 +403,73 @@ ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所�
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **适用于 CM7s-IO 的 Armbian：** <br/>  Armbian 是一个计算构建框架，允许用户根据各种单板计算机的可变用户空间配置创建带有工作内核的即用镜像。它为一些支持的单板计算机提供各种预构建镜像，通常基于 Debian 或 Ubuntu。 | [Armbian 固件下载](https://armbian.com/boards/armsom-cm7s-io) |
 
-## 使用手册
+### 硬件资料
+
+获取 CM7s 与 CM7s-IO 的原理图、DXF 等硬件资料
+
+<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
+  <span>百度网盘链接</span>
+</a>
+<br/>
+
+<div class="cards">
+    <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📄</i>
+            </div>
+            <div class="content">
+                <h2>CM7s / CM7s-IO SCH</h2>
+            </div>
+        </div>
+</a>
+
+<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO 2D</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📜</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO SMD</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📑</i>
+        </div>
+        <div class="content">
+            <h2>Datasheet</h2>
+        </div>
+    </div>
+</a>
+<a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💡</i>
+        </div>
+        <div class="content">
+            <h2>Case 3D</h2>
+        </div>
+    </div>
+</a>
+</div>
+<br/>
+
+## 使用手册 {#使用手册-1}
 ### 1. 入门准备
 
 #### 工具准备
@@ -501,57 +501,7 @@ ArmSoM 已验证的 SanDisk 卡包括 32 GB microSD（开发）、32 GB 行车�
 
 #### 配件
 
-我们为 ArmSoM-CM7s-IO 设计的官方配件旨在帮助您从计算机获得最佳性能。
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Display-10-hd</h2>
-        <p>10.1 英寸触摸屏显示器，可用于娱乐系统和信息仪表板等交互式项目。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera-module1</h2>
-        <p>camera-module1适用OV13850，是低功耗相机模块</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 2</h2>
-        <p>采用 Sony IMX219 传感器的 800 万像素 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="ArmSoM 主动散热套件 · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>ArmSoM 主动散热套件</h2>
-        <p>适用于 CM5 / CM7S 的散热器和风扇套件。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm7s" />
 
 ### 2. 烧录方式选择
 

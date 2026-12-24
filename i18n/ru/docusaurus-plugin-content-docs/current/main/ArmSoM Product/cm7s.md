@@ -12,9 +12,8 @@ toc_max_heading_level: 5
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -76,11 +75,12 @@ Armom-cm7s v1.1 Контакты CN2 2 и 4 не работают, будут и
 | Верхний предел входного напряжения | 5.5V — предел, который нельзя превышать, а не рекомендуемое рабочее напряжение |
 | Пиковый входной ток | 3A на входе модуля, без платы-носителя и периферии |
 
-**Можно ли подавать на модуль 5V напрямую?**
+:::tip Можно ли подавать на модуль 5V напрямую?
 
 Проектируйте питание на стабилизированные 4.0V, а не выбирайте 5V по умолчанию. Напряжение на входе PMIC не должно превышать 5.5V. Погрешность DC-DC, выброс при включении или изменении нагрузки могут превысить этот предел и повредить PMIC. Предусмотрите запас по напряжению; одного номинального значения источника недостаточно.
 
 Источник должен обеспечивать пиковый входной ток модуля 3A с дополнительным запасом для платы-носителя, периферии и переходных процессов. Проверьте напряжение, пульсации и выбросы при включении и изменении нагрузки на входе модуля. Эти значения относятся только к модулю. Для DC-разъёма платы-носителя, USB и периферии действуют отдельные требования. Нельзя подавать входное напряжение платы-носителя, например 12V, непосредственно на выводы питания модуля.
+:::
 
 
 ### Интерфейсы модулей и мультиплексированные функции {#module-interfaces}
@@ -249,71 +249,6 @@ CM7s передает сигналы дисплея, камеры, USB и рас
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>ArmSoM-CM7s_Pinout</span>
 </a>
-<br/>
-
-### документация по оборудованию {#hardware-documentation}
-
-Получите схемы CM7s и CM7s-IO, файлы DXF и другие материалы по аппаратному обеспечению.
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
-  <span>Ссылка на Google Диск</span>
-</a>
-
-<br/>
-<div class="cards">
-    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-        <div class="card">
-            <div class="icon">
-                <i>📄</i>
-            </div>
-            <div class="content">
-                <h2>CM7s / CM7s-IO SCH</h2>
-            </div>
-        </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📃</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📜</i>
-        </div>
-        <div class="content">
-            <h2>CM7s / CM7s-IO SMD</h2>
-        </div>
-    </div>
-</a>
-
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>📑</i>
-        </div>
-        <div class="content">
-            <h2>Технический паспорт</h2>
-        </div>
-    </div>
-</a>
-<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
-    <div class="card">
-        <div class="icon">
-            <i>💡</i>
-        </div>
-        <div class="content">
-            <h2>Дело 3D</h2>
-        </div>
-    </div>
-</a>
-</div>
 <br/>
 
 <span id="doc-section-3" className="armsom-section-anchor" />
@@ -485,6 +420,71 @@ ArmSoM предоставляет следующие официальные об
 |:--------: | :---------: | :--------:  | 
 |![armbian-logo](/img/armbian-logo.png) | **Armbian для CM7s-IO:** <br/>  Armbian — это среда сборки вычислений, которая позволяет пользователям создавать готовые к использованию образы с работающими ядрами на основе различных конфигураций одноплатного компьютера. Он предоставляет множество готовых образов для некоторых поддерживаемых одноплатных компьютеров, обычно на основе Debian или Ubuntu. | [Armbian Изображение](https://armbian.com/boards/armsom-cm7s-io) |
 
+### документация по оборудованию {#hardware-documentation}
+
+Получите схемы CM7s и CM7s-IO, файлы DXF и другие материалы по аппаратному обеспечению.
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
+  <span>Ссылка на Google Диск</span>
+</a>
+
+<br/>
+<div class="cards">
+    <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+        <div class="card">
+            <div class="icon">
+                <i>📄</i>
+            </div>
+            <div class="content">
+                <h2>CM7s / CM7s-IO SCH</h2>
+            </div>
+        </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📃</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO 2D</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📜</i>
+        </div>
+        <div class="content">
+            <h2>CM7s / CM7s-IO SMD</h2>
+        </div>
+    </div>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>📑</i>
+        </div>
+        <div class="content">
+            <h2>Технический паспорт</h2>
+        </div>
+    </div>
+</a>
+<a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="card-link">
+    <div class="card">
+        <div class="icon">
+            <i>💡</i>
+        </div>
+        <div class="content">
+            <h2>Дело 3D</h2>
+        </div>
+    </div>
+</a>
+</div>
+<br/>
+
 <span id="product-manual" className="armsom-section-anchor" />
 
 ## Руководство пользователя {#user-manual}
@@ -519,57 +519,7 @@ ArmSoM проверила карты SanDisk: microSD на 32 ГБ для раз
 
 #### Аксессуар {#accessory}
 
-Официальные аксессуары, которые мы разработали для ArmSoM-CM7s-IO, призваны помочь вам добиться максимальной производительности вашего компьютера.
-
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Дисплей-10-hd</h2>
-        <p>10.1-дюймовый сенсорный дисплей можно использовать для интерактивных проектов, таких как развлекательные системы и информационные панели.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-camera-module1-real.png')} alt="Card Image"/>
-    </div>
-    <div class="card-content">
-        <h2>Камера-модуль1</h2>
-        <p>Модуль камеры1 совместим с OV13850 и представляет собой модуль камеры с низким энергопотреблением.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module2" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module2.webp')} alt="ArmSoM Camera Module 2 (IMX219)"/>
-    </div>
-    <div class="card-content">
-        <h2>Модуль камеры 2</h2>
-        <p>Модуль камеры MIPI CSI-2 с 8-мегапиксельным сенсором Sony IMX219.</p>
-    </div>
-</div>
-</a>
-
-<a href="./sige-active-cooling-kit#cm5-cm7s" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/heatsinks/cm5-cm7s-front-optimized.webp')} alt="Комплект активного охлаждения ArmSoM · CM5 / CM7S" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Комплект активного охлаждения ArmSoM</h2>
-        <p>Радиатор и вентилятор для CM5 / CM7S.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="cm7s" />
 
 ### 2. Способы записи образа {#2-choose-burning-method}
 

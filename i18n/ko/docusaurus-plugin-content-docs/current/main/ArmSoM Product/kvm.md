@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="kvm" title="제품소개" />
@@ -159,6 +160,10 @@ ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미�
 보드를 연결하기 전에 [하드웨어 인터페이스](#interface-topology)를 확인하세요.
 
 [시스템 시작](./getting-start/startup#doc-section-1) · [로그인](./getting-start/startup#doc-section-3)
+
+### 액세서리 {#accessories}
+
+<ProductAccessories model="kvm" />
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

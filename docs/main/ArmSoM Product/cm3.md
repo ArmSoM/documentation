@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <ProductIntro model="cm3" title="Product Introduction: ArmSoM-CM3" />
@@ -56,3 +57,7 @@ The ArmSoM-CM3 is a computer module. It is equipped with the Rockchip RK3568 qua
 Check the [hardware interfaces](#hardware-interfaces) before connecting the board.
 
 [Startup](./getting-start/startup#doc-section-1) · [Login](./getting-start/startup#doc-section-3)
+
+### Accessories {#accessories}
+
+<ProductAccessories model="cm3" />

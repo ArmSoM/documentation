@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
@@ -85,13 +84,14 @@ import SdkSourceCards from '@site/src/components/SdkSourceCards';
 | Верхний предел входного напряжения | 5.5V — предел, который нельзя превышать, а не рекомендуемое рабочее напряжение |
 | Пиковый входной ток | 3A на входе модуля, без платы-носителя и периферии |
 
-**Можно ли подавать на модуль 5V напрямую?**
+:::tip Можно ли подавать на модуль 5V напрямую?
 
 Проектируйте питание на стабилизированные 4.0V, а не выбирайте 5V по умолчанию. Напряжение на входе PMIC не должно превышать 5.5V. Погрешность DC-DC, выброс при включении или изменении нагрузки могут превысить этот предел и повредить PMIC. Предусмотрите запас по напряжению; одного номинального значения источника недостаточно.
 
 Источник должен обеспечивать пиковый входной ток модуля 3A с дополнительным запасом для платы-носителя, периферии и переходных процессов. Проверьте напряжение, пульсации и выбросы при включении и изменении нагрузки на входе модуля. Эти значения относятся только к модулю. Для DC-разъёма платы-носителя, USB и периферии действуют отдельные требования. Нельзя подавать входное напряжение платы-носителя, например 12V, непосредственно на выводы питания модуля.
 
 Для LM7 сохраняется рекомендуемая стабилизация 4.0V ±5% (3.8–4.2V). Предел 5.5V не означает, что весь интервал 3.8–5.5V проверен как рабочий диапазон.
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -127,31 +127,7 @@ import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 Эти аксессуары подключаются к LM7 через плату-носитель W3.
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10,1-дюймовый сенсорный дисплей MIPI DSI.</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>Модуль камеры OV13850 с интерфейсом MIPI CSI-2.</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="lm7" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

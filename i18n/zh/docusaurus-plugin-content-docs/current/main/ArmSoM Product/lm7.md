@@ -12,8 +12,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="lm7-产品简介" className="armsom-section-anchor" />
@@ -74,13 +74,14 @@ ArmSoM-LM7采用Rockchip RK3588新一代旗舰级八核64位处理器，主频�
 | 输入电压上限 | 5.5V；这是不可超过的上限，不是推荐工作电压 |
 | 峰值输入电流 | 3A（核心板输入侧，不包含载板及外设） |
 
-**核心板可以直接使用 5V 供电吗？**
+:::tip 核心板可以直接使用 5V 供电吗？
 
 建议以稳压 4.0V 作为设计目标，不建议把 5V 作为默认供电方案。PMIC 输入电压最高为 5.5V；DC-DC 输出误差、上电过冲或负载变化引起的瞬态过压可能使输入超过该上限，损坏 PMIC。因此，电源设计需留出电压裕量，而不能仅按电源标称值判断。
 
 电源应能满足核心板 3A 的峰值输入电流，并为载板、外设及负载瞬态另外预留余量。请在核心板输入端核查电压、纹波与上电/负载切换过冲。这里的参数仅针对核心板输入；载板 DC 插座、USB 及外设电源请遵循各自规格，不要将载板的 12V 等输入直接接到核心板供电引脚。
 
 LM7 原规格中的 4.0V ±5%（3.8–4.2V）作为推荐稳压目标保留；5.5V 上限不表示整个 3.8–5.5V 区间都已验证为正常工作范围。
+:::
 
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -112,31 +113,7 @@ LM7 原规格中的 4.0V ±5%（3.8–4.2V）作为推荐稳压目标保留；5.
 
 以下配件通过 W3 载板连接 LM7。
 
-<div class="cards cards--two-column">
-<a href="./armsom-display-10-hd" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/display-10-hd.webp')} alt="Display 10 HD" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Display 10 HD</h2>
-        <p>10.1 英寸 MIPI DSI 触摸屏。</p>
-    </div>
-</div>
-</a>
-
-<a href="./armsom-camera-module1" class="card-link">
-<div class="card">
-    <div class="card-image">
-        <img src={useBaseUrl('/img/catalog/camera-module1.webp')} alt="Camera Module 1" loading="lazy"/>
-    </div>
-    <div class="card-content">
-        <h2>Camera Module 1</h2>
-        <p>采用 OV13850 传感器的 MIPI CSI-2 摄像头模组。</p>
-    </div>
-</div>
-</a>
-</div>
+<ProductAccessories model="lm7" />
 
 <span id="doc-section-3" className="armsom-section-anchor" />
 

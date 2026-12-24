@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -316,21 +315,8 @@ ArmSoM-Forge1 本体を用意し、電源を1種類選びます。起動に使�
 | 有線ネットワーク | Forge1 をルーターやスイッチに接続する Ethernet ケーブル。 |
 
 #### 付属品 {#accessories}
-私たちは、コンピューターから最適なパフォーマンスを達成できるように、公式アクセサリ ArmSoM-Sige を設計しました。
 
-<div class="cards">
-  <a href="./armsom-display-7-hd" class="card-link">
-    <div class="card">
-      <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>
-      <div class="card-content">
-        <h2>ディスプレイ-7-HD</h2>
-        <p>エンターテイメント システムや情報ダッシュボードなどのインタラクティブ プロジェクト向けに設計された 7 インチのタッチスクリーン ディスプレイ。</p>
-      </div>
-    </div>
-  </a>
-</div>
+<ProductAccessories model="forge1" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

@@ -25,7 +25,7 @@ function layout(file) {
     entries: [...directory.matchAll(/^ +([^:\n]+): .*summary:/gm)].map(m => m[1]).sort(),
     faq: [...source.matchAll(/<details\b[^>]*armsom-directory-faq[^>]*>/g)]
       .map(([tag]) => /\bopen\b/.test(tag)),
-    product: [...source.matchAll(/<(ProductIntro|FlashOptions)\b[^>]*\/>/g)]
+    product: [...source.matchAll(/<(ProductIntro|ProductAccessories|FlashOptions)\b[^>]*\/>/g)]
       .map(([tag, component]) => [component, attr(tag, 'model')]),
   };
 }

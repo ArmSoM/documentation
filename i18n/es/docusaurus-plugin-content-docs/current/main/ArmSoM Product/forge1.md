@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -316,21 +315,8 @@ Prepara la placa ArmSoM-Forge1, elige una fuente de alimentación y reúne el ma
 | Red cableada | Cable Ethernet para conectar Forge1 a un rúter o conmutador. |
 
 #### Accesorios {#accessories}
-Diseñamos el accesorio oficial ArmSoM-Sige​​ para ayudarte a lograr un rendimiento óptimo desde tu computadora.
 
-<div class="cards">
-  <a href="./armsom-display-7-hd" class="card-link">
-    <div class="card">
-      <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>
-      <div class="card-content">
-        <h2>Pantalla-7-HD</h2>
-        <p>Una pantalla táctil de 7 pulgadas diseñada para proyectos interactivos como sistemas de entretenimiento y paneles de información.</p>
-      </div>
-    </div>
-  </a>
-</div>
+<ProductAccessories model="forge1" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

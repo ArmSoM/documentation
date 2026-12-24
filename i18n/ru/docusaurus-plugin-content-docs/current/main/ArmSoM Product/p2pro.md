@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -281,6 +282,8 @@ ArmSoM проверила карты SanDisk: 8 ГБ Class 10, microSD 32 ГБ �
 | Проводная сеть | Кабель Ethernet. Порт поддерживает скорость до 100 Мбит/с. |
 | Wi-Fi / Bluetooth | Встроенный AP6256 поддерживает 802.11a/b/g/n/ac и Bluetooth 5.0. |
 | Вывод звука | Наушники со штекером 3,5 мм или активные колонки с аудиокабелем. |
+
+<ProductAccessories model="p2pro" />
 
 ### Способы записи образа {#image-flashing}
 

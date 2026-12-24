@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ ArmSoM-CM3 はコンピューターモジュールです。 Rockchip RK3568 ク�
 ボードを接続する前に[ハードウェアインターフェース](#hardware-interfaces)を確認してください。
 
 [システムの起動](./getting-start/startup#doc-section-1) · [ログイン](./getting-start/startup#doc-section-3)
+
+### 付属品 {#accessories}
+
+<ProductAccessories model="cm3" />

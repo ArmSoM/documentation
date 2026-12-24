@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -316,21 +315,8 @@ Préparez la carte ArmSoM-Forge1, choisissez une alimentation et réunissez le m
 | Réseau filaire | Câble Ethernet pour relier la Forge1 à un routeur ou à un commutateur. |
 
 #### Accessoires {#accessories}
-Nous avons conçu l'accessoire officiel ArmSoM-Sige pour vous aider à obtenir des performances optimales de votre ordinateur.
 
-<div class="cards">
-  <a href="./armsom-display-7-hd" class="card-link">
-    <div class="card">
-      <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>
-      <div class="card-content">
-        <h2>Affichage-7-HD</h2>
-        <p>Un écran tactile 7-inch conçu pour des projets interactifs tels que les systèmes de divertissement et les tableaux de bord d'information.</p>
-      </div>
-    </div>
-  </a>
-</div>
+<ProductAccessories model="forge1" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 

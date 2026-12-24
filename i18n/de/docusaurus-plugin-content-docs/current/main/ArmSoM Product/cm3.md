@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ Das ArmSoM-CM3 ist ein Computermodul. Es ist mit der Rockchip RK3568 Quad-Core-A
 Prüfen Sie die [Hardware-Schnittstellen](#hardware-interfaces) vor dem Anschließen der Platine.
 
 [Systemstart](./getting-start/startup#doc-section-1) · [Anmeldung](./getting-start/startup#doc-section-3)
+
+### Zubehör {#accessories}
+
+<ProductAccessories model="cm3" />

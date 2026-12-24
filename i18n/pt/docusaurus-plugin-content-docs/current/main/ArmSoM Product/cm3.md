@@ -13,6 +13,7 @@ hide_title: true
 ---
 
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 
 <span id="product-introduction-armsom-cm3" className="armsom-section-anchor" />
@@ -58,3 +59,7 @@ O ArmSoM-CM3 é um módulo de computador. É equipado com CPU ARM Cortex-A55 qua
 Confira as [interfaces de hardware](#hardware-interfaces) antes de conectar a placa.
 
 [Inicialização](./getting-start/startup#doc-section-1) · [Login](./getting-start/startup#doc-section-3)
+
+### Acessórios {#accessories}
+
+<ProductAccessories model="cm3" />

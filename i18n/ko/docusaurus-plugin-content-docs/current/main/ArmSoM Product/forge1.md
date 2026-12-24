@@ -12,9 +12,8 @@ toc_max_heading_level: 4
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 import ProductIntro from '@site/src/components/ProductIntro';
+import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
@@ -316,21 +315,8 @@ ArmSoM-Forge1 보드를 준비하고 전원 공급 방법을 하나 선택합니
 | 유선 네트워크 | Forge1을 라우터 또는 스위치에 연결할 이더넷 케이블. |
 
 #### 액세서리 {#accessories}
-우리는 컴퓨터에서 최적의 성능을 얻을 수 있도록 공식 액세서리 ​​ArmSoM-Sige​​를 디자인했습니다.
 
-<div class="cards">
-  <a href="./armsom-display-7-hd" class="card-link">
-    <div class="card">
-      <div class="card-image">
-        <img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="Card Image"/>
-      </div>
-      <div class="card-content">
-        <h2>디스플레이-7-HD</h2>
-        <p>엔터테인먼트 시스템 및 정보 대시보드와 같은 대화형 프로젝트를 위해 설계된 7인치 터치스크린 디스플레이입니다.</p>
-      </div>
-    </div>
-  </a>
-</div>
+<ProductAccessories model="forge1" />
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
