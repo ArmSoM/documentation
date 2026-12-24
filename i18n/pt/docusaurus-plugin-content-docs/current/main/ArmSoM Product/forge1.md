@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 | RK3506J Documentação do Conselho de Desenvolvimento Industrial"
-description: "ArmSom-Forge1 adota o chip incorporado de nível industrial de alto desempenho de próxima geração Rockchip RK3506, apresentando um design heterogêneo multi-core com três núcleos Cortex-A7 e um núcleo Cortex-M0, com frequências principais de 1.5GHz e 200MHz respectivamente. Este chip é amplamente utilizado em controle industrial, comunicação industrial, interação homem-máquina e outros campos devido à sua alta integração, baixo consumo de energia, alto desempenho em tempo real e ricos recursos de interface."
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J – Placa industrial e imagens Linux"
+description: "Consulte as interfaces da placa ArmSoM Forge1, escolha uma imagem Buildroot para cartão SD ou NAND e localize a árvore de dispositivos no Linux mainline."
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -20,20 +20,20 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" title="Forge1 Introdução do produto" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 com RK3506J" />
 
-Vamos conhecer Forge1 em 5 minutos.
+[Especificações e conectores da placa](https://www.armsom.org/pt-br/armsom-forge1) · [Linux mainline e SDK da ArmSoM](#linux-support) · [Baixar imagens](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
 <span id="product-introduction" className="armsom-section-anchor" />
 
 ## Visão geral   {#overview}
-Forge1​​ é um produto de nível industrial equipado com o processador de aplicação Cortex-A7 de três núcleos RK3506J. Operando em uma faixa de temperatura de -40℃ a 85℃​​, ele é projetado especificamente para gateways industriais, IHMs (interfaces homem-máquina), PLCs (controladores lógicos programáveis), dispositivos POS (pontos de venda) portáteis e aplicações de exibição/controle de eletrodomésticos.
+A ArmSoM Forge1 é uma placa industrial com o processador Rockchip RK3506J de três núcleos Cortex-A7. A faixa de temperatura de operação é de −40 °C a 85 °C. A placa foi projetada para gateways industriais, interfaces homem-máquina (IHMs), controladores lógicos programáveis (CLPs), terminais portáteis de pagamento e painéis de controle de eletrodomésticos.
 
 O mecanismo de hardware 2D integrado e o mecanismo de saída de vídeo minimizam a sobrecarga da CPU para atender aos exigentes requisitos de renderização gráfica.
 
-Com um conjunto abrangente de interfaces periféricas — incluindo RS485​​, ​​USB2​​, ​​RMII​​ (Reduced Media Independent Interface), ​​CAN​​ (Controller Area Network), ​​DSMC​​ (Digital Signal Microcontroller), ​​Flexbus​​ e muito mais — ele acomoda diversas necessidades de desenvolvimento de aplicativos enquanto reduz a complexidade de hardware e os custos de desenvolvimento.
+A placa oferece RS485, USB 2.0, RMII, CAN, DSMC e Flexbus para integrar sensores, controladores e outros periféricos.
 
 ![ArmSoM-Forge1](/img/forge/forge1-banner-en.jpg)
 
@@ -212,11 +212,25 @@ Com um conjunto abrangente de interfaces periféricas — incluindo RS485​​,
 
 <SdkSourceCards model="forge1" />
 
+### Linux mainline e SDK da ArmSoM {#linux-support}
+
+**Primeira inicialização** — Escolha a imagem Buildroot da Forge1 para cartão SD ou memória NAND. Ambas usam Linux 6.1. Mantenha o kernel e a árvore de dispositivos da mesma versão do pacote.
+
+**Desenvolvimento com Linux mainline** — O repositório principal do Linux inclui o arquivo [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts). Ele descreve os dois controladores Ethernet, a memória SPI NAND, a interface do cartão SD e a UART0. Verifique USB, CAN, RS485 e vídeo na revisão da placa e na versão do kernel que você pretende usar.
+
+**Como verificar o sistema em execução** — No terminal da placa, confira a versão do kernel, o modelo informado pela árvore de dispositivos carregada e as interfaces de rede. O modelo por si só não identifica a origem do kernel. Verifique a conexão de cada porta separadamente.
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
+
 <span id="flash-images" className="armsom-section-anchor" />
 
 ### Imagem Oficial {#official-image}
 
-ArmSoM organiza suas imagens oficiais por quadro. No Google Drive, abra `ArmSoM-Forge1/software` para encontrar as imagens Forge1. [Guia de flash de imagem](/getting-start/flash-img)
+A ArmSoM organiza as imagens oficiais por modelo de placa. No Google Drive, abra `ArmSoM-Forge1/software` para encontrar as imagens da Forge1. [Guia de gravação de imagens](/getting-start/flash-img)
 
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" className="btn">
   <span>Link do Google Drive</span>
@@ -224,7 +238,7 @@ ArmSoM organiza suas imagens oficiais por quadro. No Google Drive, abra `ArmSoM-
 
 | Logotipo | Imagem do sistema | Baixar |
 | :---: | :---: | :---: |
-| ![Buildroot](/img/forge/buildroot-logo.png) | **Buildroot para Forge1**<br/>Linux 6.1 imagens para cartões SD ou flash NAND. O SDK oferece suporte a LVGL, RT-Thread 4.1, aplicativos bare-metal e multiprocessamento heterogêneo (AMP) e inclui patches em tempo real para PREEMPT_RT e Xenomai. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
+| ![Buildroot](/img/forge/buildroot-logo.png) | **Buildroot para Forge1**<br/>Imagens com Linux 6.1 para cartão SD ou memória NAND. O SDK oferece suporte a LVGL, RT-Thread 4.1, aplicativos bare-metal e multiprocessamento heterogêneo (AMP) e inclui patches em tempo real para PREEMPT_RT e Xenomai. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![Ubuntu](/img/sige/ubuntu.png) | **Ubuntu para Forge1**<br/>Selecione a imagem Ubuntu para o seu lançamento na pasta do produto Forge1 no Google Drive. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 | ![Debian](/img/sige/debian12-1.png) | **Debian para Forge1**<br/>Verifique os nomes dos arquivos na pasta do produto Forge1 para versões Debian disponíveis e variantes de desktop. | [Pasta raiz do Google Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56) |
 
@@ -286,19 +300,19 @@ ArmSoM organiza suas imagens oficiais por quadro. No Google Drive, abra `ArmSoM-
 
 ### Preparação de ferramentas {#tools-preparation}
 
-Prepare a placa ArmSoM-Forge1, escolha uma fonte de alimentação e reúna o material para o dispositivo de arranque que vai utilizar.
+Prepare a ArmSoM Forge1, escolha uma fonte de alimentação e separe o material de acordo com o meio de inicialização.
 
 | Utilização | Material necessário |
 | --- | --- |
 | Alimentação (escolha uma opção) | Adaptador CC de 12 V (plugue com diâmetro externo de 5,5 mm e pino central de 2,0 mm na tomada J1) ou fonte USB-C de 5 V / 2 A. |
-| Arranque por microSD | Cartão microSD (TF) com uma imagem do sistema, com pelo menos 8 GB e classe 10 ou superior. Para gravar a imagem, precisa de um computador e de um leitor de cartões. |
-| Arranque pelo armazenamento integrado | Utilize o armazenamento instalado na placa. Para gravar uma imagem, ligue o computador à porta USB-C de programação da Forge1 com um cabo de dados USB-C. |
+| Inicialização pelo cartão microSD | Cartão microSD (TF) com uma imagem do sistema, com pelo menos 8 GB e classe 10 ou superior. Para gravar a imagem, precisa de um computador e de um leitor de cartões. |
+| Inicialização pela memória interna | Utilize o armazenamento instalado na placa. Para gravar uma imagem, ligue o computador à porta USB-C de programação da Forge1 com um cabo de dados USB-C. |
 
 **Acessórios opcionais**
 
 | Utilização | Material necessário |
 | --- | --- |
-| Depuração por porta série | Cabo série USB–TTL para consultar o registo de arranque e aceder à consola. |
+| Depuração pela porta serial | Cabo serial USB–TTL para acompanhar o log de inicialização e acessar o console. |
 | Rede com fios | Cabo Ethernet para ligar a Forge1 a um router ou switch. |
 
 #### Acessórios {#accessories}

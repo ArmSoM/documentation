@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 | RK3506J 산업 개발위원회 문서"
-description: "ArmSom-Forge1는 Rockchip RK3506 차세대 고성능 산업용 등급 임베디드 칩을 채택했으며, 주요 주파수는 각각 1.5GHz 및 200MHz인 3개의 Cortex-A7 코어와 1개의 Cortex-M0 코어를 갖춘 멀티 코어 이기종 설계를 특징으로 합니다. 이 칩은 높은 통합성, 낮은 전력 소비, 높은 실시간 성능 및 풍부한 인터페이스 리소스로 인해 산업 제어, 산업 통신, 인간-기계 상호 작용 및 기타 분야에서 널리 사용됩니다."
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J Linux 이미지 및 보드 설명서"
+description: "Forge1의 SD 카드 또는 NAND용 Buildroot 이미지를 선택하고 메인라인 Linux의 RK3506J 장치 트리와 실행 중인 커널 및 네트워크 인터페이스를 확인하세요."
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -20,9 +20,9 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" title="Forge1 제품 소개" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 하드웨어 및 Linux 가이드" />
 
-5분 안에 Forge1에 대해 알아봅시다.
+[보드 사양 및 커넥터 배치](https://www.armsom.org/ko/armsom-forge1) · [메인라인 Linux와 ArmSoM SDK](#linux-support) · [이미지 다운로드](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -211,6 +211,20 @@ RS485​, ​​USB2​​, ​​RMII​(Reduced Media Independent Interface), 
 ### SDK 소스 코드 {#sdk-source-code}
 
 <SdkSourceCards model="forge1" />
+
+### 메인라인 Linux와 ArmSoM SDK {#linux-support}
+
+**첫 부팅** — 부팅 매체에 맞는 SD 카드용 또는 NAND용 Forge1 Buildroot 이미지를 선택하세요. 두 이미지 모두 Linux 6.1을 사용합니다. 같은 패키지에 들어 있는 커널과 장치 트리를 함께 사용하세요.
+
+**메인라인 개발** — 메인라인 Linux에 포함된 파일은 [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts)입니다. 이 파일은 이더넷 컨트롤러 두 개, SPI NAND, SD 카드 인터페이스 및 UART0을 기술합니다. 사용할 보드 리비전과 커널에서 USB, CAN, RS485 및 디스플레이를 각각 검증하세요.
+
+**실행 중인 시스템 확인** — 보드 터미널에서 커널 버전, 로드된 장치 트리의 모델명과 네트워크 인터페이스를 확인하세요. 모델명만으로는 커널 출처를 알 수 없습니다. 포트별로 연결 상태를 점검하세요.
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
 
 <span id="flash-images" className="armsom-section-anchor" />
 

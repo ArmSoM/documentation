@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 | RK3506J 産業開発委員会のドキュメント"
-description: "ArmSom-Forge1 は、次世代高性能産業グレード組み込みチップRockchip RK3506 を採用しており、3 つの Cortex-A7 コアと 1 つの Cortex-M0 コアを備えたマルチコアヘテロジニアス設計を特徴とし、メイン周波数はそれぞれ1.5GHz と200MHz です。このチップは、高集積、低消費電力、高いリアルタイム性能、豊富なインターフェイス リソースにより、産業用制御、産業用通信、ヒューマン マシン インタラクションなどの分野で広く使用されています。"
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J｜Linux イメージとボードマニュアル"
+description: "Forge1 の SD カード用と NAND 用の Buildroot イメージの選び方、Linux メインラインのデバイスツリー、カーネルとネットワークの確認方法を紹介します。"
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -20,9 +20,9 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" title="Forge1 製品紹介" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 ハードウェアと Linux の手引き" />
 
-5 分で Forge1 について知りましょう。
+[ボードの仕様と端子の配置](https://www.armsom.org/ja/armsom-forge1) · [Linux メインラインと ArmSoM SDK](#linux-support) · [イメージをダウンロード](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -211,6 +211,20 @@ RS485、USB2、RMII (Reduced Media Independent Interface)、CAN (Controller Area
 ### SDK ソースコード {#sdk-source-code}
 
 <SdkSourceCards model="forge1" />
+
+### Linux メインラインと ArmSoM SDK {#linux-support}
+
+**初回起動** — 起動メディアに合わせて SD カード用か NAND 用の Forge1 Buildroot イメージを選びます。どちらも Linux 6.1 ベースです。カーネルとデバイスツリーは同じ配布物のものを組み合わせてください。
+
+**メインラインでの開発** — Linux メインラインに含まれるファイルは [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts) です。 このファイルには 2 基の Ethernet コントローラー、SPI NAND、SD カードインターフェース、UART0 が記述されています。USB、CAN、RS485、画面出力は対象のボードリビジョンとカーネルで個別に検証してください。
+
+**動作中のシステムの確認** — ボードの端末で、カーネルのバージョン、読み込んだデバイスツリーのモデル名、ネットワークインターフェースを確認します。モデル名だけではカーネルの出所を特定できません。各ポートのリンク状態も個別に確認してください。
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
 
 <span id="flash-images" className="armsom-section-anchor" />
 

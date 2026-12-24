@@ -1,8 +1,8 @@
 ---
-title: "ArmSoM Forge1｜RK3506J 工业开发板文档"
-image: /img/armsom-social-card.png
-description: ArmSoM-forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器，工作温度可达 -40℃~85℃，专为工业网关、HMI、PLC、手持POS和家电显控应用而设计。
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506产品介绍]
+title: "ArmSoM Forge1 RK3506J｜Linux 镜像与开发板手册"
+image: /img/forge/armsom-forge1.png
+description: "选择适用于 SD 卡或 NAND 的 Forge1 Buildroot 镜像，查阅 Linux 主线中的 RK3506J 设备树，核对实际运行的内核、板型和网口。"
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
@@ -19,9 +19,9 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-产品简介" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 硬件与 Linux 使用指南" />
 
-让我们在 5 分钟内了解 Forge1。
+[查看开发板规格与接口布局](https://www.armsom.org/zh/armsom-forge1) · [Linux 主线与 ArmSoM SDK](#linux-support) · [下载镜像](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -197,6 +197,22 @@ Forge1 是一款工业级产品，采用RK3506J 三核Cortex-A7应用处理器�
 ### SDK 源码 {#sdk源码}
 
 <SdkSourceCards model="forge1" />
+
+### Linux 主线与 ArmSoM SDK {#linux-support}
+
+**首次启动** — 按启动介质选择 SD 卡或 NAND 版 Forge1 Buildroot 镜像。这两种镜像均基于 Linux 6.1，请配套使用镜像中的内核与设备树。
+
+**主线开发** — Linux 主线已包含 [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts)。 该文件描述两个以太网控制器、SPI NAND、SD 卡接口和 UART0。请在目标板卡版本和内核上分别验证 USB、CAN、RS485 和显示功能。
+
+**检查运行环境** — 在板端终端依次查看内核版本、已加载设备树声明的板型和网络接口。仅凭板型无法判断内核来自哪套源码。请逐口接入网线，确认各自的连接状态。
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
+
+<span id="flash-images" className="armsom-section-anchor" />
 
 ### 官方镜像
 

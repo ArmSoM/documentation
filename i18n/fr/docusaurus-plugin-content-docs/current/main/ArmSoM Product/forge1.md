@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 Ohio RK3506J Conseil du développement industriel Documentation"
-description: "ArmSom-Forge1 adopte la puce intégrée de qualité industrielle de nouvelle génération Rockchip RK3506, avec un design hétérogène multi-cœur avec trois cœurs Cortex-A7 et un cœur Cortex-M0, avec les fréquences principales de 1.5GHz et 200MHz respectivement. Cette puce est largement utilisée dans le contrôle industriel, la communication industrielle, l'interaction homme-machine et d'autres domaines en raison de sa forte intégration, faible consommation d'énergie, haute performance en temps réel et riches ressources d'interface."
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J – Images Linux et manuel"
+description: "Choisissez une image Buildroot pour carte SD ou NAND, consultez l’arbre de périphériques du RK3506J dans Linux et vérifiez le noyau et les ports réseau."
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -20,9 +20,9 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" title="Forge1 Introduction du produit" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 – Guide du matériel et de Linux" />
 
-Let ès apprendre à connaître Forge1 en 5 minutes.
+[Caractéristiques et emplacement des connecteurs](https://www.armsom.org/fr/armsom-forge1) · [Noyau Linux principal et SDK ArmSoM](#linux-support) · [Télécharger les images](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -211,6 +211,20 @@ Avec un ensemble complet d'interfaces périphériques – dont RS485 , USB2 , RM
 ### Code source du SDK {#sdk-source-code}
 
 <SdkSourceCards model="forge1" />
+
+### Noyau Linux principal et SDK ArmSoM {#linux-support}
+
+**Premier démarrage** — Choisissez l’image Buildroot de la Forge1 pour carte SD ou mémoire NAND. Toutes deux utilisent Linux 6.1. Conservez le noyau et l’arbre de périphériques fournis ensemble.
+
+**Développement sur le noyau principal** — La branche principale de Linux contient le fichier [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts). Il décrit les deux contrôleurs Ethernet, la mémoire SPI NAND, le lecteur SD et UART0. Vérifiez USB, CAN, RS485 et l’affichage sur la révision de carte et le noyau retenus.
+
+**Vérifier le système en cours d’exécution** — Dans le terminal de la carte, relevez la version du noyau, le modèle indiqué par l’arbre chargé et les interfaces réseau. Le nom du modèle seul ne permet pas de connaître l’origine du noyau. Testez chaque port séparément.
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
 
 <span id="flash-images" className="armsom-section-anchor" />
 

@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 | RK3506J Industrial Development Board Documentation"
-description: ArmSom-Forge1 adopts the Rockchip RK3506 next-generation high-performance industrial-grade embedded chip, featuring a multi-core heterogeneous design with three Cortex-A7 cores and one Cortex-M0 core, with main frequencies of 1.5GHz and 200MHz respectively. This chip is widely used in industrial control, industrial communication, human-machine interaction, and other fields due to its high integration, low power consumption, high real-time performance, and rich interface resources.
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J – Linux images and board manual"
+description: "Choose a Forge1 Buildroot image for SD or NAND, find the RK3506J device tree in mainline Linux and check the running kernel and network interfaces."
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -18,9 +18,9 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
 
-<ProductIntro model="forge1" title="Forge1 Product Introduction" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 hardware and Linux guide" />
 
-Let’s get to know Forge1 in 5 minutes.
+[Board overview and connector layout](https://www.armsom.org/armsom-forge1) · [Mainline Linux and the ArmSoM SDK](#linux-support) · [Download images](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -209,6 +209,20 @@ With a comprehensive set of peripheral interfaces—including ​​RS485​​,
 ### SDK Source Code {#sdk-source-code}
 
 <SdkSourceCards model="forge1" />
+
+### Mainline Linux and the ArmSoM SDK {#linux-support}
+
+**First boot** — Use the Forge1 Buildroot image for your boot medium (SD card or NAND). These images use Linux 6.1. Keep the matching kernel and device tree together.
+
+**Upstream development** — The Linux tree contains [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts). It describes both Ethernet controllers, SPI NAND, the SD card interface and UART0. Test USB, CAN, RS485 and the display on your chosen kernel and board revision.
+
+**Check the running system** — From a shell on the board, read the kernel release, the model reported by the loaded device tree and the available network interfaces. The model alone cannot identify the source tree. Check the link on each port separately.
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
 
 <span id="flash-images" className="armsom-section-anchor" />
 

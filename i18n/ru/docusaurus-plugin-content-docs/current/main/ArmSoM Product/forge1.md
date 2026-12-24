@@ -1,11 +1,11 @@
 ---
-title: "ArmSoM Forge1 | RK3506J Документация Совета по промышленному развитию"
-description: "В ArmSom-Forge1 используется высокопроизводительный встроенный чип промышленного класса Rockchip RK3506 следующего поколения, имеющий многоядерную гетерогенную конструкцию с тремя ядрами Cortex-A7 и одним ядром Cortex-M0 с основными частотами 1.5GHz и 200MHz соответственно. Этот чип широко используется в промышленном управлении, промышленной связи, взаимодействии человека и машины и других областях благодаря своей высокой интеграции, низкому энергопотреблению, высокой производительности в реальном времени и богатым ресурсам интерфейса."
-keywords: [ArmSoM, armsom-forge1, maker kit, Rockchip, rk3506 product introduction]
+title: "ArmSoM Forge1 RK3506J — образы Linux и руководство"
+description: "Выберите образ Buildroot для SD или NAND, найдите дерево устройств RK3506J в основном дереве Linux и проверьте версию ядра и сетевые интерфейсы."
+keywords: [ArmSoM, Forge1, RK3506J, Linux, Buildroot, Device Tree]
 sidebar_label: "Forge1"
 sidebar_position: 10
 slug: /armsom-forge1
-image: /img/forge/forge1-bananer.png
+image: /img/forge/armsom-forge1.png
 toc_collapsible: true
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -20,9 +20,9 @@ import FlashOptions from '@site/src/components/FlashOptions';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
-<ProductIntro model="forge1" title="Forge1 Знакомство с продуктом" />
+<ProductIntro model="forge1" title="ArmSoM Forge1 — оборудование и Linux" />
 
-Давайте познакомимся с Forge1 за 5 минут.
+[Характеристики платы и расположение разъёмов](https://www.armsom.org/ru/armsom-forge1) · [Основное ядро Linux и SDK ArmSoM](#linux-support) · [Скачать образы](#flash-images)
 
 <span id="doc-section-1" className="armsom-section-anchor" />
 
@@ -211,6 +211,20 @@ Forge1​​ — это продукт промышленного уровня, 
 ### Исходный код SDK {#sdk-source-code}
 
 <SdkSourceCards model="forge1" />
+
+### Основное ядро Linux и SDK ArmSoM {#linux-support}
+
+**Первый запуск** — Выберите образ Buildroot для Forge1 под ваш носитель (SD или NAND). Оба образа используют Linux 6.1. Используйте ядро и дерево устройств из одного комплекта.
+
+**Разработка на основном ядре** — В основное дерево Linux включён файл [`rk3506j-armsom-forge1.dts`](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts). В нём описаны два контроллера Ethernet, SPI NAND, интерфейс SD и UART0. Проверьте USB, CAN, RS485 и дисплей на своей ревизии платы с выбранным ядром.
+
+**Проверка работающей системы** — В терминале платы проверьте версию ядра, модель из загруженного дерева устройств и список сетевых интерфейсов. По модели нельзя определить происхождение ядра. Проверьте соединение на каждом порту отдельно.
+
+```sh
+uname -r
+cat /proc/device-tree/model && echo
+ls /sys/class/net
+```
 
 <span id="flash-images" className="armsom-section-anchor" />
 
