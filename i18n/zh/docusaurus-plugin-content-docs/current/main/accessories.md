@@ -1,6 +1,6 @@
 ---
 title: 配件
-description: "查找 ArmSoM 摄像头、显示屏、散热套件、外壳与存储模块，了解规格、适用板型及安装方法。选购和连接前，请查看配件页面中的兼容说明。"
+description: "查找 ArmSoM 摄像头、显示屏、散热套件、外壳、存储模块与电源，了解规格、适用板型及安装方法。选购和连接前，请查看配件页面中的兼容说明。"
 image: /img/armsom-social-card.png
 slug: /accessories
 toc_max_heading_level: 2
@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "ArmSoM 主动散热套件", summary: "4 款 · 按板型选择散热器"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "铝合金 · 保护板卡并辅助散热"}
   emmc-module: {label: "ArmSoM eMMC 模块", summary: "64 GB · 适用于 Sige7S"}
+  power-supply: {label: "电源", summary: "5 V Type-C · 12 V DC 圆孔"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ import CategoryDocCards from '@site/src/components/CategoryDocCards';
 ## 存储与扩展 {#3-存储与扩展}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## 供电 {#power}
+
+<CategoryDocCards section="accessories" group="power" />

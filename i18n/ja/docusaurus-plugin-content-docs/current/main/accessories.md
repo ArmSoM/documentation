@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "ArmSoM アクティブ冷却キット", summary: "対応ボード別に 4 種類"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "アルミ合金 · 保護と放熱"}
   emmc-module: {label: "ArmSoM eMMC モジュール", summary: "64 GB · Sige7S 用"}
+  power-supply: {label: "ACアダプター", summary: "USB-C 5 V · DCプラグ 12 V"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ import CategoryDocCards from '@site/src/components/CategoryDocCards';
 ## ストレージと拡張 {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## 電源 {#power}
+
+<CategoryDocCards section="accessories" group="power" />

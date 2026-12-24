@@ -1,6 +1,6 @@
 ---
 title: Accessories
-description: "Explore ArmSoM camera modules, displays, cooling kits, cases and storage modules. Each product page includes specifications, compatible boards and installation guidance."
+description: "Explore ArmSoM camera modules, displays, cooling kits, cases, storage modules and power supplies. Each product page includes specifications, compatible boards and installation guidance."
 image: /img/armsom-social-card.png
 slug: /accessories
 toc_max_heading_level: 2
@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "ArmSoM Active Cooling Kit", summary: "4 options by board model"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "Aluminium · Protection and cooling"}
   emmc-module: {label: "ArmSoM eMMC Module", summary: "64 GB · For Sige7S"}
+  power-supply: {label: "Power Supply", summary: "5 V USB-C · 12 V DC barrel"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ Compare specifications. Check board compatibility and wiring in the accessory gu
 ## Storage and expansion {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## Power {#power}
+
+<CategoryDocCards section="accessories" group="power" />

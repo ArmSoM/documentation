@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "ArmSoM 액티브 쿨링 키트", summary: "보드별 4종"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "알루미늄 합금 · 보드 보호 및 방열"}
   emmc-module: {label: "ArmSoM eMMC 모듈", summary: "64 GB · Sige7S용"}
+  power-supply: {label: "전원 어댑터", summary: "USB-C 5 V · DC 배럴 플러그 12 V"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ import CategoryDocCards from '@site/src/components/CategoryDocCards';
 ## 스토리지 및 확장 {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## 전원 공급 {#power}
+
+<CategoryDocCards section="accessories" group="power" />

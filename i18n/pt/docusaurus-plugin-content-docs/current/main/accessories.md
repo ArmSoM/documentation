@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "Kit de refrigeração ArmSoM", summary: "4 opções conforme a placa"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "Alumínio · Proteção e refrigeração"}
   emmc-module: {label: "Módulo eMMC ArmSoM", summary: "64 GB · Para Sige7S"}
+  power-supply: {label: "Fonte de alimentação", summary: "USB-C de 5 V · Conector cilíndrico de 12 V CC"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ Compare as especificações e consulte a compatibilidade e a ligação no guia a
 ## Armazenamento e expansão {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## Alimentação {#power}
+
+<CategoryDocCards section="accessories" group="power" />

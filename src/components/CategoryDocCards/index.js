@@ -10,7 +10,7 @@ import './overview.css';
 
 const thumbnails = new Set([
   ...Object.keys(products), 'camera-module1', 'camera-module2', 'display-10-hd',
-  'display-7-hd', 'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module',
+  'display-7-hd', 'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module', 'power-supply',
 ]);
 
 const icons = {
@@ -93,6 +93,7 @@ const groups = {
     cameras: /^camera-module\d+$/,
     displays: /^display-/,
     cooling: /^(sige-active-cooling-kit|sige-diy-case1)$/,
+    power: /^power-supply$/,
     storage: /.*/,
   },
   community: {

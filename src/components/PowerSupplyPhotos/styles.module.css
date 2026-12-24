@@ -1,0 +1,57 @@
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1rem 0 1.5rem;
+  border: 1px solid #dfe7ec;
+  border-radius: 12px;
+  background: #f6f9fb;
+  color: #365367;
+  text-align: center;
+}
+
+.pair figure {
+  margin: 0;
+  padding: 1rem .5rem;
+}
+
+.pair figure + figure {
+  border-inline-start: 1px solid #dfe7ec;
+}
+
+.pair img {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  margin: auto;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 14%));
+}
+
+.pair figcaption {
+  margin-top: .75rem;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pair figcaption span {
+  display: block;
+  font-size: .8rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :global(.theme-doc-markdown):has(.pair) > table :is(td, th) {
+    padding: .6rem .4rem;
+    font-size: .8125rem;
+  }
+
+  :global(.theme-doc-markdown):has(.pair) > table td {
+    white-space: nowrap;
+  }
+
+  .pair figure { padding: .75rem .25rem; }
+  .pair figcaption { font-size: .8rem; }
+  .pair figcaption span { font-size: .7rem; }
+}

@@ -12,6 +12,7 @@ directory:
   sige-active-cooling-kit: {label: "Активное охлаждение ArmSoM", summary: "4 варианта под разные платы"}
   sige-diy-case1: {label: "Sige DIY Case 1", summary: "Алюминий · Защита и охлаждение"}
   emmc-module: {label: "Модуль eMMC ArmSoM", summary: "64 ГБ · Для Sige7S"}
+  power-supply: {label: "Блок питания", summary: "USB-C 5 В · Круглый разъём 12 В"}
 ---
 
 import CategoryDocCards from '@site/src/components/CategoryDocCards';
@@ -37,3 +38,7 @@ import CategoryDocCards from '@site/src/components/CategoryDocCards';
 ## Хранение и расширение {#3-storage-and-expansion}
 
 <CategoryDocCards section="accessories" group="storage" />
+
+## Питание {#power}
+
+<CategoryDocCards section="accessories" group="power" />
