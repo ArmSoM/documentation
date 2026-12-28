@@ -405,7 +405,7 @@ Links do Google Drive, incluindo informações de software e hardware:
 
 ### Espelho oficial {#official-mirror}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como faço para atualizar uma imagem do sistema?](/getting-start/flash-img)📤📤
+No Google Drive, abra a pasta da sua placa e escolha uma imagem. [Ver alterações do ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Gravar uma imagem do sistema](/getting-start/flash-img)
 
 Os seguintes sistemas foram oficialmente testados e verificados por ArmSoM:
 

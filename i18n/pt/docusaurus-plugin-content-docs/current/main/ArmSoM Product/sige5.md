@@ -458,7 +458,7 @@ Verificado em relação ao esquema V1.3. Os números no diagrama são pinos fís
  
 ### Imagem Oficial {#official-image}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado. [Como fazer flash de imagem](/getting-start/flash-img)📤
+No Google Drive, abra a pasta da sua placa e escolha uma imagem. [Ver alterações do ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Gravar uma imagem do sistema](/getting-start/flash-img)
 
 #### Baixar {#download}
 

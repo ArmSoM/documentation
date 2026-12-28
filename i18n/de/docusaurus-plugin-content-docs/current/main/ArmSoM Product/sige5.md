@@ -458,7 +458,7 @@ Geprüft anhand des V1.3-Schaltplans. Die Zahlen im Diagramm sind physische Pins
  
 ### Offizielles Bild {#official-image}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [So flashen Sie ein Bild](/getting-start/flash-img)📤
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](/getting-start/flash-img)
 
 #### Herunterladen {#download}
 

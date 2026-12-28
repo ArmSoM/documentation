@@ -333,7 +333,7 @@ Los pines 3/5 pasan por U34, los pines 32/40 por U35 y los pines 8/10 por U36 (R
 
 ### espejo oficial {#official-mirror}
 
-ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida. [Cómo flashear una imagen](#2-choose-burning-method)📤
+En Google Drive, abra la carpeta de su placa y elija una imagen. [Ver los cambios de ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Grabar una imagen del sistema](#2-choose-burning-method)
 
 #### Descargar {#download}
 

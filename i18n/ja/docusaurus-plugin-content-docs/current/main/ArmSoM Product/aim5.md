@@ -378,7 +378,7 @@ AIM5 V1.0 回路図では、DP ネット ラベルとコネクタ機能名がピ
 
 ### 公式画像 {#official-images}
 
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](#aim-io-image-burning-options)
 
 以下のシステムは、ArmSoM によって正式にテストおよび検証されています。 
 

@@ -448,7 +448,7 @@ github: [Sistema listo](https://github.com/ArmSoM/SystemReady)
 
 ### Imagen oficial {#official-image}
 
-ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida. [Cómo flashear una imagen](/getting-start/flash-img)📤
+En Google Drive, abra la carpeta de su placa y elija una imagen. [Ver los cambios de ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Grabar una imagen del sistema](/getting-start/flash-img)
 
 #### Descargar {#download}
 

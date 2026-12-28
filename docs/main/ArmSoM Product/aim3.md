@@ -169,7 +169,7 @@ All GPIO pins maintain compatibility with NVIDIA Jetson TX2 & Nano development b
 <SdkSourceCards model="aim3" />
 
 ### Official Images
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive.
+Open the folder for your board on Google Drive and select an image. [ArmSoM OS release notes](../Getting%20Started/armsom-os.md#changelog) · [Flash a system image](/getting-start/flash-img)
 
 | OS | Description | Download |
 |:---:|:---|:---:|

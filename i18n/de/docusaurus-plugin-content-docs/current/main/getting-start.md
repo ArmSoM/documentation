@@ -1,6 +1,6 @@
 ---
 title: "Erste Schritte"
-description: "Lernen Sie ArmSoM OS kennen, ein Debian-basiertes Linux-System, das vom ArmSoM-Team angepasst wurde. Beginnen Sie mit dem Image-Flashen, dem ersten Start, der Vernetzung, der Systemkonfiguration und der Anwendungsentwicklung."
+description: "Lernen Sie ArmSoM OS Debian 12 und ArmSoM OS Ubuntu 22.04 LTS kennen. Wählen Sie ein Image, starten Sie Ihr Board und richten Sie Netzwerk und Peripherie ein."
 image: /img/armsom-social-card.png
 slug: /getting-start
 toc_max_heading_level: 2
@@ -31,7 +31,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Erste Schritte {#getting-started}
 
-Prüfen Sie zunächst das Board-Modell. In vier Schritten installieren Sie das System und melden sich an.
+Prüfen Sie zunächst das Board-Modell und [wählen Sie das passende ArmSoM OS-Image](./Getting%20Started/armsom-os.md). In den folgenden vier Schritten installieren Sie das System und melden sich an.
 
 ## Erster Start {#1-preparation-and-first-boot}
 
@@ -40,13 +40,13 @@ Prüfen Sie zunächst das Board-Modell. In vier Schritten installieren Sie das S
 <details className="directory-os">
 <summary>ArmSoM OS und die Desktop-Umgebung</summary>
 
-**ArmSoM OS** basiert auf Debian und wird von ArmSoM für seine Einplatinencomputer und System-on-Modules gepflegt. Es enthält boardspezifische Treiber, Multimedia-Komponenten und [ArmSoM Kamera](./Advanced%20Manual/2.armsom-camera.md). In aktuellen Images für **Debian 12** und **Ubuntu 22.04** aus dem ArmSoM SDK ist [armsom-overlay](./Getting%20Started/14.overlay.md) zur Konfiguration von Peripheriegeräten im Terminal vorinstalliert.
+**ArmSoM OS** ist ein Linux-Betriebssystem für die Einplatinencomputer und System-on-Modules von ArmSoM. Es enthält boardspezifische Treiber, Multimedia-Komponenten und die [ArmSoM-Kameraanwendung](./Advanced%20Manual/2.armsom-camera.md). Sowohl unter **ArmSoM OS Debian 12** als auch unter **ArmSoM OS Ubuntu 22.04 LTS** können Sie Peripheriegeräte über das interaktive Menü von [armsom-overlay](./Getting%20Started/14.overlay.md#menu-config) konfigurieren.
 
-Wählen Sie abhängig von den verfügbaren Images Ihres Produkts einen GNOME- oder XFCE-Desktop oder eine Server-Edition und installieren Sie Software mit APT für Lernen, eingebettete Entwicklung, Multimedia-Anwendungen und Dienstbereitstellung. Entwickler können mit Open Source auch den Kernel, den Gerätebaum und das Root-Dateisystem anpassen [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
+Je nach Board stehen Images mit GNOME oder XFCE sowie Server-Images zur Verfügung. Installieren Sie die benötigte Software mit APT. Mit dem quelloffenen [ArmSoM Linux SDK](./build_and_deploy/armsom-sdk.md) können Sie den Kernel, den Gerätebaum und das Root-Dateisystem anpassen.
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="GNOME-Desktop von ArmSoM OS auf dem SiGE5" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
+  <figcaption className="armsom-image-caption">ArmSoM OS Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

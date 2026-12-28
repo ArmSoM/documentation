@@ -959,7 +959,7 @@ Comprobado con el esquema AIM-IO V1.1. Los números en el diagrama son pines fí
 
 ### Imágenes oficiales   {#official-images}
 
-ArmSoM proporciona las siguientes imágenes oficiales del sistema. Seleccione la carpeta del producto y la versión de la imagen correspondientes en la unidad compartida.
+En Google Drive, abra la carpeta de su placa y elija una imagen. [Ver los cambios de ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Grabar una imagen del sistema](#aim-io-image-burning-options)
 
 Los siguientes sistemas han sido probados y verificados oficialmente por ArmSoM:  
 

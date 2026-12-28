@@ -438,7 +438,7 @@ CM5-IO — это плата ввода-вывода для ArmSoM CM5 разм�
 
 ### Официальное изображение {#official-image}
 
-ArmSoM предоставляет следующие официальные образы системы. Выберите соответствующую папку продукта и версию образа на общем диске. [Как прошить изображение](/getting-start/flash-img)📤
+На Google Диске откройте папку своей платы и выберите нужный образ. [История изменений ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Запись образа системы](/getting-start/flash-img)
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 

@@ -458,7 +458,7 @@ V1.3 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
  
 ### 공식 이미지 {#official-image}
 
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요. [이미지를 플래시하는 방법](/getting-start/flash-img)📤
+Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 선택하세요. [ArmSoM OS 업데이트 내역 보기](../Getting%20Started/armsom-os.md#changelog) · [시스템 이미지 쓰기](/getting-start/flash-img)
 
 #### 다운로드 {#download}
 

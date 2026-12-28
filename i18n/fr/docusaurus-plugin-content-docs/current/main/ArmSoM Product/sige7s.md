@@ -333,7 +333,7 @@ Connecteur 0.8mm(J18)
 
 ### Miroir officiel {#official-mirror}
 
-ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé. [Comment faire pour flasher l'image](#2-choose-burning-method)📤
+Sur Google Drive, ouvrez le dossier de votre carte et choisissez une image. [Notes de version d’ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Flasher une image système](#2-choose-burning-method)
 
 #### Télécharger {#download}
 

@@ -442,7 +442,7 @@ GitHub : [SystemReady](https://github.com/ArmSoM/SystemReady)
 
 ### Official Image
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](/getting-start/flash-img)📤
+Open the folder for your board on Google Drive and select an image. [ArmSoM OS release notes](../Getting%20Started/armsom-os.md#changelog) · [Flash a system image](/getting-start/flash-img)
 
 #### Download
 

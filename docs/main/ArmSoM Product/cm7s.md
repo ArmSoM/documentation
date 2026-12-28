@@ -394,7 +394,7 @@ Google Drive links, including software information and hardware information:
 
 ### Official mirror
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How do I flash a system image?](/getting-start/flash-img)📤📤
+Open the folder for your board on Google Drive and select an image. [ArmSoM OS release notes](../Getting%20Started/armsom-os.md#changelog) · [Flash a system image](/getting-start/flash-img)
 
 The following systems have been officially tested and verified by ArmSoM:
 

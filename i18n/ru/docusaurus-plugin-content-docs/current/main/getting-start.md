@@ -1,6 +1,6 @@
 ---
 title: "Начало работы"
-description: "Встречайте ОС ArmSoM, систему Linux на базе Debian, настроенную командой ArmSoM. Начните с прошивки образа, первой загрузки, настройки сети, настройки системы и разработки приложений."
+description: "Знакомство с ArmSoM OS Debian 12 и ArmSoM OS Ubuntu 22.04 LTS. Выбор и запись образа, первый вход в систему, настройка сети и периферийных устройств."
 image: /img/armsom-social-card.png
 slug: /getting-start
 toc_max_heading_level: 2
@@ -31,7 +31,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Начало работы {#getting-started}
 
-Уточните модель платы. Затем выполните четыре шага, чтобы установить систему и войти в неё.
+Уточните модель платы и [выберите образ ArmSoM OS](./Getting%20Started/armsom-os.md). Затем выполните четыре шага, чтобы установить систему и войти в неё.
 
 ## Первый запуск {#1-preparation-and-first-boot}
 
@@ -40,13 +40,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <details className="directory-os">
 <summary>Об ArmSoM OS и рабочем столе</summary>
 
-**ArmSoM OS** — система на базе Debian, которую ArmSoM поддерживает для своих одноплатных компьютеров и вычислительных модулей. В неё входят драйверы для конкретной платы, мультимедийные компоненты и приложение [Камера ArmSoM](./Advanced%20Manual/2.armsom-camera.md). В новых образах **Debian 12** и **Ubuntu 22.04**, собранных с помощью ArmSoM SDK, предустановлена утилита [armsom-overlay](./Getting%20Started/14.overlay.md) для настройки периферии в терминале.
+**ArmSoM OS** — операционная система Linux для одноплатных компьютеров и вычислительных модулей ArmSoM. В неё входят драйверы для конкретной платы, мультимедийные компоненты и приложение [«Камера ArmSoM»](./Advanced%20Manual/2.armsom-camera.md). В **ArmSoM OS Debian 12** и **ArmSoM OS Ubuntu 22.04 LTS** периферийные устройства можно настроить через интерактивное меню [armsom-overlay](./Getting%20Started/14.overlay.md#menu-config).
 
-В зависимости от доступных образов вашего продукта выберите рабочий стол GNOME или XFCE или версию Server и установите программное обеспечение с APT для обучения, разработки встроенных систем, мультимедийных приложений и развертывания сервисов. Разработчики также могут настраивать ядро, дерево устройств и корневую файловую систему, используя открытый исходный код. [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
+В зависимости от модели платы можно выбрать образ с рабочим столом GNOME или XFCE либо серверную версию. Установите нужные программы с помощью APT. Открытый набор средств разработки [ArmSoM Linux SDK](./build_and_deploy/armsom-sdk.md) позволяет адаптировать ядро, дерево устройств и корневую файловую систему.
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Рабочий стол GNOME в ArmSoM OS на SiGE5" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
+  <figcaption className="armsom-image-caption">ArmSoM OS Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

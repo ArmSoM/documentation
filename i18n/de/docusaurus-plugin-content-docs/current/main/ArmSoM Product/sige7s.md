@@ -333,7 +333,7 @@ Die Pins 3/5 verlaufen durch U34, die Pins 32/40 durch U35 und die Pins 8/10 dur
 
 ### Offizieller Spiegel {#official-mirror}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [So flashen Sie ein Bild](#2-choose-burning-method)📤
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](#2-choose-burning-method)
 
 #### Herunterladen {#download}
 

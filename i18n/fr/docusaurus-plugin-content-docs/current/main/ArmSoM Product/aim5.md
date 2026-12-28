@@ -374,7 +374,7 @@ AIM5 utilise le même support AIM-IO que AIM7. Ce tableau montre la carte J41 su
 
 ### Images officielles {#official-images}
 
-ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé.
+Sur Google Drive, ouvrez le dossier de votre carte et choisissez une image. [Notes de version d’ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Flasher une image système](#aim-io-image-burning-options)
 
 Les systèmes suivants ont été testés et vérifiés officiellement par ArmSoM: 
 

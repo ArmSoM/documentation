@@ -959,7 +959,7 @@ Geprüft anhand des AIM-IO V1.1-Schaltplans. Die Zahlen im Diagramm sind physisc
 
 ### Offizielle Bilder   {#official-images}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus.
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](#aim-io-image-burning-options)
 
 Die folgenden Systeme wurden von ArmSoM offiziell getestet und verifiziert:  
 

@@ -173,7 +173,7 @@ Alle GPIO-Pins bleiben mit den NVIDIA Jetson TX2- und Nano-Entwicklungsboards mi
 <SdkSourceCards model="aim3" />
 
 ### Offizielle Bilder {#official-images}
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus.
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](/getting-start/flash-img)
 
 | OS | Beschreibung | Herunterladen |
 |:---:|:---|:---:|

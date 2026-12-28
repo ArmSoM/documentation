@@ -405,7 +405,7 @@ Google Drive-Links, einschließlich Software- und Hardwareinformationen:
 
 ### Offizieller Spiegel {#official-mirror}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [Wie flashe ich ein Systemabbild?](/getting-start/flash-img)📤📤
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](/getting-start/flash-img)
 
 Die folgenden Systeme wurden von ArmSoM offiziell getestet und verifiziert:
 

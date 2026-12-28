@@ -1,6 +1,6 @@
 ---
 title: 快速入门
-description: "认识 ArmSoM OS：ArmSoM 团队基于 Debian 定制的 Linux 系统。从镜像烧录、首次启动到网络连接、系统配置和应用开发，快速开始使用开发板。"
+description: "了解 ArmSoM OS Debian 12 和 ArmSoM OS Ubuntu 22.04 LTS，从镜像烧录、首次启动到网络连接、系统配置和应用开发，快速开始使用开发板。"
 image: /img/armsom-social-card.png
 slug: /getting-start
 toc_max_heading_level: 2
@@ -31,7 +31,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # 快速入门
 
-首次使用时，请先确认板卡型号。按下面四步完成系统安装与登录。
+首次使用时，请先确认板卡型号，参考 [ArmSoM 官方镜像与更新日志](./Getting%20Started/armsom-os.md) 选择系统版本，再按下面四步完成安装与登录。
 
 ## 首次启动 {#1-准备与启动}
 
@@ -40,13 +40,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <details className="directory-os">
 <summary>了解 ArmSoM OS 与桌面环境</summary>
 
-**ArmSoM OS** 是 ArmSoM 团队基于 Debian 为旗下开发板和核心板定制、维护的操作系统，集成了板级驱动、多媒体组件和[ArmSoM 相机](./Advanced%20Manual/2.armsom-camera.md)等应用。使用新版 ArmSoM SDK 构建的 **Debian 12** 和 **Ubuntu 22.04** 镜像均预装了 [armsom-overlay](./Getting%20Started/14.overlay.md)，可在终端菜单中配置外设。
+**ArmSoM OS** 是 ArmSoM 团队为旗下开发板和核心板定制、维护的 Linux 操作系统，集成了板级驱动、多媒体组件和[ArmSoM 相机](./Advanced%20Manual/2.armsom-camera.md)等应用。**ArmSoM OS Debian 12** 和 **ArmSoM OS Ubuntu 22.04 LTS** 均支持通过 [armsom-overlay](./Getting%20Started/14.overlay.md#menu-config) 图形化配置外设。
 
-根据产品提供的镜像，可选择 GNOME、XFCE 桌面或 Server 版本，通过 APT 安装软件，满足学习、嵌入式开发、多媒体应用和服务部署需求。开发者还可使用开源的 [ArmSoM SDK](./build_and_deploy/armsom-sdk.md) 定制内核、设备树与文件系统。
+根据产品提供的镜像，可选择 GNOME、XFCE 桌面或 Server 版本，通过 APT 安装软件，满足学习、嵌入式开发、多媒体应用和服务部署需求。开发者还可使用开源的 [ArmSoM Linux SDK](./build_and_deploy/armsom-sdk.md) 定制内核、设备树与文件系统。
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5 上的 ArmSoM OS GNOME 桌面" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
+  <figcaption className="armsom-image-caption">ArmSoM OS Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

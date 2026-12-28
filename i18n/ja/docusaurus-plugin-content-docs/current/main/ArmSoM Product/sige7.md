@@ -448,7 +448,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
 
 ### 公式画像 {#official-image}
 
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [画像をフラッシュする方法](/getting-start/flash-img)📤
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](/getting-start/flash-img)
 
 #### ダウンロード {#download}
 

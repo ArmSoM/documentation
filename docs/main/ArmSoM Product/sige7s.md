@@ -331,7 +331,7 @@ Pins 3/5 pass through U34, pins 32/40 through U35, and pins 8/10 through U36 (RS
 
 ### Official mirror
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive. [How to Flash Image](#2-choose-burning-method)📤
+Open the folder for your board on Google Drive and select an image. [ArmSoM OS release notes](../Getting%20Started/armsom-os.md#changelog) · [Flash a system image](#2-choose-burning-method)
 
 #### Download
 

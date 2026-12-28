@@ -405,7 +405,7 @@ CM7S-IO V1.0 回路図と照らし合わせてチェック。図中の番号は�
 
 ### 公式ミラー {#official-mirror}
 
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [システム イメージをフラッシュするにはどうすればよいですか?](/getting-start/flash-img)📤📤
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](/getting-start/flash-img)
 
 以下のシステムは、ArmSoM によって正式にテストおよび検証されています。
 

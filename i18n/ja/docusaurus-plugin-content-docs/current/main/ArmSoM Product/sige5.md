@@ -458,7 +458,7 @@ V1.3 の回路図と照らし合わせて確認。図中の番号は物理的な
  
 ### 公式画像 {#official-image}
 
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [画像をフラッシュする方法](/getting-start/flash-img)📤
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](/getting-start/flash-img)
 
 #### ダウンロード {#download}
 

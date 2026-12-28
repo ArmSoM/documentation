@@ -1,6 +1,6 @@
 ---
 title: "시작하기"
-description: "ArmSoM 팀이 맞춤 제작한 Debian 기반 Linux 시스템, ArmSoM OS를 만나보세요. 이미지 플래싱, 최초 부팅, 네트워킹, 시스템 구성 및 애플리케이션 개발을 시작하세요."
+description: "ArmSoM OS Debian 12와 ArmSoM OS Ubuntu 22.04 LTS를 살펴보고 이미지 기록, 첫 부팅, 네트워크 연결, 시스템 설정과 애플리케이션 개발 방법을 알아보세요."
 image: /img/armsom-social-card.png
 slug: /getting-start
 toc_max_heading_level: 2
@@ -31,7 +31,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # 시작하기 {#getting-started}
 
-먼저 보드 모델을 확인하세요. 아래 네 단계에 따라 시스템을 설치하고 로그인하세요.
+보드 모델을 확인하고 [ArmSoM 공식 이미지 및 업데이트 내역](./Getting%20Started/armsom-os.md)을 참고해 운영 체제를 선택하세요. 아래 네 단계에 따라 시스템을 설치하고 로그인하세요.
 
 ## 첫 부팅 {#1-preparation-and-first-boot}
 
@@ -40,13 +40,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <details className="directory-os">
 <summary>ArmSoM OS 및 데스크톱 환경 소개</summary>
 
-**ArmSoM OS**는 ArmSoM이 자사의 싱글 보드 컴퓨터와 시스템 온 모듈을 위해 개발하고 유지 관리하는 Debian 기반 운영 체제입니다. 보드별 드라이버, 멀티미디어 구성 요소와 [ArmSoM 카메라](./Advanced%20Manual/2.armsom-camera.md)를 제공합니다. 최신 ArmSoM SDK로 빌드한 **Debian 12** 및 **Ubuntu 22.04** 이미지에는 터미널에서 주변 장치를 설정할 수 있는 [armsom-overlay](./Getting%20Started/14.overlay.md)가 기본으로 설치되어 있습니다.
+**ArmSoM OS**는 ArmSoM이 자사 개발 보드와 시스템 온 모듈을 위해 개발하고 유지 관리하는 Linux 운영 체제입니다. 보드별 드라이버, 멀티미디어 구성 요소와 [ArmSoM 카메라](./Advanced%20Manual/2.armsom-camera.md) 등의 앱을 제공합니다. **ArmSoM OS Debian 12**와 **ArmSoM OS Ubuntu 22.04 LTS** 모두 [armsom-overlay](./Getting%20Started/14.overlay.md#menu-config)의 그래픽 메뉴에서 주변 장치를 설정할 수 있습니다.
 
-제품의 사용 가능한 이미지에 따라 GNOME, XFCE 데스크탑 또는 서버 에디션을 선택하고 학습, 임베디드 개발, 멀티미디어 애플리케이션 및 서비스 배포를 위해 APT가 포함된 소프트웨어를 설치하세요. 개발자는 오픈 소스를 사용하여 커널, 장치 트리 및 루트 파일 시스템을 사용자 정의할 수도 있습니다. [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
+제품별로 제공되는 이미지 중 GNOME 또는 XFCE 데스크톱 버전이나 서버 버전을 선택하세요. 학습, 임베디드 개발, 멀티미디어 처리 및 서비스 운영에 필요한 소프트웨어는 APT로 설치할 수 있습니다. 오픈 소스인 [ArmSoM Linux SDK](./build_and_deploy/armsom-sdk.md)로 커널, 장치 트리, 루트 파일 시스템도 맞춤 설정할 수 있습니다.
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="SiGE5의 ArmSoM OS GNOME 데스크톱" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
+  <figcaption className="armsom-image-caption">ArmSoM OS Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

@@ -434,7 +434,7 @@ Sige5上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
 
 ### 官方镜像
 
-ArmSoM 提供以下官方系统镜像，请在网盘中按产品型号选择所需版本。[如何烧录系统镜像？](/getting-start/flash-img)📤
+请在网盘中按产品型号选择所需版本。[查看 ArmSoM OS 更新日志](../Getting%20Started/armsom-os.md#changelog) · [系统镜像烧录](/getting-start/flash-img)
 
 以下系统已由ArmSoM官方测试验证：
 

@@ -438,7 +438,7 @@ Pin 28 Shares `PWM2_CH6_M2 / SAI3_MCLK_M2` mit Lüftersteuerung; Diese können n
 
 ### Offizielles Bild {#official-image}
 
-ArmSoM stellt die folgenden offiziellen Systemabbilder bereit. Wählen Sie den passenden Produktordner und die passende Image-Version im freigegebenen Laufwerk aus. [So flashen Sie ein Bild](/getting-start/flash-img)📤
+Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Versionshinweise zu ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Systemimage flashen](/getting-start/flash-img)
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 

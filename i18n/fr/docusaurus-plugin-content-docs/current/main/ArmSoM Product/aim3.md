@@ -171,7 +171,7 @@ L’alimentation doit fournir le courant de crête de 3A du module, avec une mar
 <SdkSourceCards model="aim3" />
 
 ### Images officielles {#official-images}
-ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé.
+Sur Google Drive, ouvrez le dossier de votre carte et choisissez une image. [Notes de version d’ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Flasher une image système](/getting-start/flash-img)
 
 | OS | Descriptif | Télécharger |
 |:---:|:---|:---:|

@@ -357,7 +357,7 @@ Other UART, SPI and I2C interfaces must be selected according to the LM7 LGA pin
 
 ### Official Images  
 
-ArmSoM provides the following official system images. Select the matching product folder and image version in the shared drive.
+Open the folder for your board on Google Drive and select an image. [ArmSoM OS release notes](../Getting%20Started/armsom-os.md#changelog) · [Flash a system image](/getting-start/flash-img)
 
 The following systems have been tested and verified by ArmSoM officially:  
 

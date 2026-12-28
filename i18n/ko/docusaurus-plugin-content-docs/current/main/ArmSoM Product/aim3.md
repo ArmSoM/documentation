@@ -173,7 +173,7 @@ ArmSoM-AIM3은 고성능과 저전력 소모가 특징인 중·고급 범용 시
 <SdkSourceCards model="aim3" />
 
 ### 공식 이미지 {#official-images}
-ArmSoM는 다음과 같은 공식 시스템 이미지를 제공합니다. 공유 드라이브에서 일치하는 제품 폴더와 이미지 버전을 선택하세요.
+Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 선택하세요. [ArmSoM OS 업데이트 내역 보기](../Getting%20Started/armsom-os.md#changelog) · [시스템 이미지 쓰기](/getting-start/flash-img)
 
 | OS | 설명 | 다운로드 |
 |:---:|:---|:---:|

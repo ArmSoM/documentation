@@ -1,6 +1,6 @@
 ---
 title: "Primeiros passos"
-description: "Conheça o ArmSoM OS, um sistema Linux baseado em Debian e personalizado pela equipe ArmSoM. Comece com atualização de imagem, primeira inicialização, rede, configuração do sistema e desenvolvimento de aplicativos."
+description: "Conheça o ArmSoM OS Debian 12 e o ArmSoM OS Ubuntu 22.04 LTS. Aprenda a gravar a imagem, inicializar a placa, configurar a rede e o sistema e desenvolver aplicativos."
 image: /img/armsom-social-card.png
 slug: /getting-start
 toc_max_heading_level: 2
@@ -31,7 +31,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Primeiros passos {#getting-started}
 
-Confira o modelo da placa. Siga estas quatro etapas para instalar o sistema e iniciar a sessão.
+Confira o modelo da placa e consulte as [imagens oficiais da ArmSoM e o histórico de alterações](./Getting%20Started/armsom-os.md) para escolher a versão do sistema. Siga estas quatro etapas para instalar e acessar o sistema.
 
 ## Primeira inicialização {#1-preparation-and-first-boot}
 
@@ -40,13 +40,13 @@ Confira o modelo da placa. Siga estas quatro etapas para instalar o sistema e in
 <details className="directory-os">
 <summary>Sobre o ArmSoM OS e o ambiente gráfico</summary>
 
-O **ArmSoM OS** é um sistema baseado no Debian que a ArmSoM mantém para seus computadores de placa única e sistemas em módulo. Ele inclui drivers específicos de cada placa, componentes multimídia e o aplicativo [Câmera ArmSoM](./Advanced%20Manual/2.armsom-camera.md). As imagens recentes do **Debian 12** e do **Ubuntu 22.04** geradas com o SDK da ArmSoM incluem o [armsom-overlay](./Getting%20Started/14.overlay.md) para configurar periféricos pelo terminal.
+O **ArmSoM OS** é um sistema operacional Linux que a ArmSoM adapta e mantém para suas placas de desenvolvimento e seus módulos de computação. Ele inclui drivers específicos de cada placa, componentes multimídia e o [aplicativo de câmera da ArmSoM](./Advanced%20Manual/2.armsom-camera.md). Tanto o **ArmSoM OS Debian 12** quanto o **ArmSoM OS Ubuntu 22.04 LTS** permitem configurar periféricos pelo menu gráfico do [armsom-overlay](./Getting%20Started/14.overlay.md#menu-config).
 
-Dependendo das imagens disponíveis do seu produto, escolha um desktop GNOME ou XFCE, ou uma edição Server, e instale software com APT para aprendizagem, desenvolvimento embarcado, aplicativos multimídia e implantação de serviços. Os desenvolvedores também podem personalizar o kernel, a árvore de dispositivos e o sistema de arquivos raiz usando o código aberto [ArmSoM SDK](./build_and_deploy/armsom-sdk.md).
+Conforme as imagens disponíveis para a placa, escolha o ambiente gráfico GNOME ou XFCE ou a edição Server. Use o APT para instalar software educacional, ferramentas de desenvolvimento embarcado, aplicativos multimídia e serviços. Com o [ArmSoM Linux SDK](./build_and_deploy/armsom-sdk.md), de código aberto, você também pode personalizar o kernel, a árvore de dispositivos e o sistema de arquivos raiz.
 
 <figure>
   <img src={useBaseUrl('/img/getting-started/armsom-os-desktop.webp')} alt="Área de trabalho GNOME do ArmSoM OS na SiGE5" width="1920" height="1080" loading="lazy" />
-  <figcaption className="armsom-image-caption">ArmSoM OS · Debian 12 · GNOME</figcaption>
+  <figcaption className="armsom-image-caption">ArmSoM OS Debian 12 · GNOME</figcaption>
 </figure>
 
 </details>

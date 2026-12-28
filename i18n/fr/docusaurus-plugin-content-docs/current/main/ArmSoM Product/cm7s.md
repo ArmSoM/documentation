@@ -396,7 +396,7 @@ Liens Google Drive, y compris les informations sur les logiciels et le matériel
 
 ### Miroir officiel {#official-mirror}
 
-ArmSoM fournit les images système officielles suivantes. Sélectionnez le dossier de produit et la version d'image correspondant dans le lecteur partagé. [Comment clignoter une image système ?](/getting-start/flash-img)📤📤
+Sur Google Drive, ouvrez le dossier de votre carte et choisissez une image. [Notes de version d’ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Flasher une image système](/getting-start/flash-img)
 
 Les systèmes suivants ont été testés et vérifiés officiellement par ArmSoM:
 

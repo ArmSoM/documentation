@@ -68,6 +68,8 @@ const groups = {
     other: /.*/,
   },
   'getting-start': {
+    // The OS overview is linked in the introduction, before the four setup steps.
+    overview: /^armsom-os$/,
     setup: /^(cloud-disk|flash-img|name|board-startup)$/,
     connection: /^(startup-network|vnc-connect|file-cross-trans)$/,
     system: /^(apt-update-sourcelist|apt-update-kernel-packet|armbian-config-tool|config-file_and_device-tree|check-board-information|overlay|ubuntu-rockchip)$/,

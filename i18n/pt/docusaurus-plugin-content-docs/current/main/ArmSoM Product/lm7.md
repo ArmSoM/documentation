@@ -363,7 +363,7 @@ Outras interfaces UART, SPI e I2C devem ser selecionadas de acordo com as defini
 
 ### Imagens Oficiais   {#official-images}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado.
+No Google Drive, abra a pasta da sua placa e escolha uma imagem. [Ver alterações do ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Gravar uma imagem do sistema](/getting-start/flash-img)
 
 Os seguintes sistemas foram testados e verificados oficialmente por ArmSoM:  
 

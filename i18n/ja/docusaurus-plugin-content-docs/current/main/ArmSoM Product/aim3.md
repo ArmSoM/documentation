@@ -173,7 +173,7 @@ ArmSoM-AIM3 は、高性能と低消費電力を特徴とするミッドエン�
 <SdkSourceCards model="aim3" />
 
 ### 公式画像 {#official-images}
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](/getting-start/flash-img)
 
 | OS | 説明 | ダウンロード |
 |:---:|:---|:---:|

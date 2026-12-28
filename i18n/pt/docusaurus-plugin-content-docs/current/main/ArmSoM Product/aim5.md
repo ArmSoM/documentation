@@ -378,7 +378,7 @@ No esquema AIM5 V1.0, os rótulos de rede DP e os nomes das funções do conecto
 
 ### Imagens Oficiais {#official-images}
 
-ArmSoM fornece as seguintes imagens oficiais do sistema. Selecione a pasta do produto e a versão da imagem correspondentes no drive compartilhado.
+No Google Drive, abra a pasta da sua placa e escolha uma imagem. [Ver alterações do ArmSoM OS](../Getting%20Started/armsom-os.md#changelog) · [Gravar uma imagem do sistema](#aim-io-image-burning-options)
 
 Os seguintes sistemas foram testados e verificados oficialmente por ArmSoM: 
 

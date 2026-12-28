@@ -438,7 +438,7 @@ cm5-io ボードは 12V DC 電源を使用します。
 
 ### 公式画像 {#official-image}
 
-ArmSoM は、次の公式システム イメージを提供します。共有ドライブ内の一致する製品フォルダーとイメージ バージョンを選択します。 [画像をフラッシュする方法](/getting-start/flash-img)📤
+Google ドライブでお使いのボードのフォルダを開き、イメージを選択してください。 [ArmSoM OS の更新履歴を見る](../Getting%20Started/armsom-os.md#changelog) · [システムイメージの書き込み](/getting-start/flash-img)
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
