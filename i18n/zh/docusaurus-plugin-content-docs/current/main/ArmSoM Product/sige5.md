@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="sige5" />
 
@@ -289,7 +290,7 @@ Sige5上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
     <summary>
         MIPI CSI0
     </summary>
-0.5mm FPC 连接器(J12)
+FPC 连接器（J12），触点间距 0.3 mm
 
 |Pin |   MIPI-CSI |   描述   |
  :--------: | :---------------------: | :--------: | 
@@ -323,7 +324,7 @@ Sige5上有两个长得一样的Type-C接口，其中Type-C(PD Only)才是电源
     <summary>
        MIPI CSI1
     </summary>
-0.5mm FPC 连接器(J25)
+FPC 连接器（J25），触点间距 0.3 mm
 
 |Pin |   MIPI-CSI |   描述   |
 |:--------: | :---------------------: | :--------: | 
@@ -1169,9 +1170,9 @@ armsom@armsom:~$ date
 
 | 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 |
 | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12)<br/>间距 0.3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI0 · CAM0 (J12) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25)<br/>间距 0.3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 · CAM1 (J25) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
@@ -1606,13 +1607,10 @@ ArmSoM-Sige5 将至少生产到 2034 年 7 月。
 - 从2024年9月25日起，ArmSoM-Sige5的订单将发货版本1.2，配备更新的Wi-Fi模块（SYN43752替代RTL8852BS）。
 
 ## 样品购买
-ArmSoM 独立站: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
 
-ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
+<PurchaseLinks product="sige5" />
 
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 专家视角
 

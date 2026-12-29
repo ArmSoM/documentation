@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
@@ -490,13 +491,10 @@ ip link set can0 up
 Die **Forge1** bleibt in Produktion bis mindestens **Mai 2035**.
 
 ## Kaufen Sie Muster {#purchase-samples}
-ArmSoM Offizielle Website: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)
 
-ArmSoM Offizieller AliExpress-Shop: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html) 
+<PurchaseLinks product="forge1" />
 
-ArmSoM Offizieller Taobao-Shop: [https://item.taobao.com/item.htm?id=895906881225](https://item.taobao.com/item.htm?id=895906881225)
-
-Für OEM und ODM wenden Sie sich bitte an: sales@armsom.org
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Was sagen andere über den Forge1? {#what-do-others-say-about-the-forge1}
 

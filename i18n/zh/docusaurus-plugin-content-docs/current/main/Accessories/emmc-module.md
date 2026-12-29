@@ -8,6 +8,7 @@ slug: /armsom-emmc-module
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM eMMC 模块
 
@@ -90,7 +91,7 @@ df -h /
 
 ## 5. 样品购买 {#样品购买}
 
-ArmSoM 淘宝官方店：[https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
+<PurchaseLinks product="emmc-module" />
 
 进入商品页后选择 **eMMC模块（64GB）**。购买开发板套装时，请先核对套餐是否已包含该模块，避免重复购买。
 

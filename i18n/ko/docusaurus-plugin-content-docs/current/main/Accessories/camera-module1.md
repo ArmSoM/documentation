@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 카메라 모듈 1 {#armsom-camera-module-1}
 
@@ -42,6 +43,8 @@ OV13850 모듈은 다음과 같은 특징을 가지고 있습니다:
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. 핀아웃 {#pinout}
+
+ArmSoM Camera Module 1(OV13850)은 핀 간격이 **0.3 mm**인 31핀 MIPI-CSI 커넥터를 사용합니다.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="FPC 케이블을 연결한 ArmSoM Camera Module 1" />
@@ -96,10 +99,7 @@ OV13850 모듈은 다음과 같은 특징을 가지고 있습니다:
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 4. 샘플 구매 {#purchase-samples}
-ArmSoM 온라인 상점: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM Aliexpress 온라인 상점: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM 타오바오 상점: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM&ODM, 연락주세요: sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

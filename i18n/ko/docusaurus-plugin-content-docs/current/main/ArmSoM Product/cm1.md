@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="armsom-cm1-and-cm1-io-development-kit" className="armsom-section-anchor" />
 
@@ -605,13 +606,9 @@ ArmSoM~CM1는 최소 7월 2035까지 생산됩니다.
 
 ## 샘플 구매 {#purchase-samples}
 
-ArmSoM 독립 사이트: [https://item.taobao.com/item.htm?ft=t&id=965592864051](https://item.taobao.com/item.htm?ft=t&id=965592864051)
+<PurchaseLinks product="cm1" />
 
-ArmSoM AliExpress 공식 매장:
-
-ArmSoM 타오바오 공식 매장: [https://item.taobao.com/item.htm?ft=t&id=965592864051](https://item.taobao.com/item.htm?ft=t&id=965592864051)
-
-OEM 및 ODM의 경우 다음 연락처로 문의하세요. sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 중요 사항 {#important-notes}
 

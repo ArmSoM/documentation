@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -225,9 +226,11 @@ Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Ver
 ## Verfügbarkeit {#availability}
 ArmSoM-AIM3 bleibt mindestens bis August 2034 in Produktion.
 
-## Einkauf {#purchasing}
-- Offizieller Shop: 
-- OEM-Anfragen: sales@armsom.org
+## Kaufen Sie Muster {#purchasing}
+
+<PurchaseLinks product="aim3" />
+
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Wichtige Hinweise {#important-notes}
 :::caution [ESD-Schutz]

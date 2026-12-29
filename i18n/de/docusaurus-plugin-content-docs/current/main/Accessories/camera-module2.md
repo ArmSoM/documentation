@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Kameramodul 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ Das Modul funktioniert mit ArmSoM-Boards, die mit einem IMX219-Kameraanschluss a
 
 ## 5. Kaufen Sie Muster {#purchase-samples}
 
-Bei Muster- oder Großbestellungen bitte angeben **ArmSoM Kameramodul 2 (IMX219)** und Ihr Platinenmodell, damit das Vertriebsteam das Flachbandkabel bestätigen kann. [Kontaktieren Sie den ArmSoM-Vertrieb](mailto:sales@armsom.org)
+Bei Muster- oder Großbestellungen bitte angeben **ArmSoM Kameramodul 2 (IMX219)** und Ihr Platinenmodell, damit das Vertriebsteam das Flachbandkabel bestätigen kann.
+
+<PurchaseLinks product="camera-module2" />

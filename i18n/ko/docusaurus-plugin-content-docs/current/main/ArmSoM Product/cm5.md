@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
 
@@ -115,6 +116,14 @@ ArmSoM-CM5 v1.2의 핀 21에 문제가 있는데 v1.3에서는 수정되었습�
 ![ArmSoM-CM5-front & back](/img/cm/armsom-cm5-front&back1.jpg)
 
 <div className="armsom-image-caption">ArmSoM-CM5-앞 &amp; 뒤</div>
+
+:::info 안테나 연결
+
+위 그림의 왼쪽은 CM5 모듈의 앞면입니다. 왼쪽 위에 있는 두 안테나 커넥터 중 왼쪽은 ANT1, **오른쪽은 ANT0입니다**.
+
+두 커넥터 모두 2.4 GHz 및 5 GHz 대역(5.8 GHz 포함)의 Wi-Fi를 지원합니다. Bluetooth는 ANT0을 사용합니다. **안테나를 하나만 연결할 경우 ANT0에 연결하세요.**
+
+:::
 
 ![ArmSoM-CM5-rpi-cm4-io](/img/cm/cm5-rpi-cm4-io.png)
 
@@ -978,22 +987,49 @@ aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 
 #### FAN {#cm5-io-fan}
 
-CM5 키트에는 0.8mm 커넥터를 사용하는 5V 팬이 함께 제공됩니다.
+CM5 Kit에는 5 V 팬용 0.8 mm 커넥터가 있습니다. SDK 펌웨어는 기본적으로 온도에 따라 팬 속도를 자동으로 조절합니다. 아래 표는 장치 트리에 설정된 6단계의 팬 속도를 보여 줍니다. 온도가 각 임계값에 도달하면 해당 단계로 전환됩니다. 설정은 이미지에 따라 다를 수 있습니다.
 
-팬에는 5가지 기본 상태가 있습니다.
+| 온도 임계값 | 단계 | PWM 값 |
+| --- | --- | --- |
+| 50 °C 미만 | 0 | 0 |
+| 50 °C | 1 | 50 |
+| 55 °C | 2 | 100 |
+| 60 °C | 3 | 150 |
+| 65 °C | 4 | 200 |
+| 70 °C | 5 | 255 |
 
-| 온도 | 상태 | PWM 속도 |
-| ----------- | ----- | --------- |
-| 아래 50°C   | 0     | 0         |
-| 50°C-55°C    | 1     | 50        |
-| 55°C-60°C    | 2     | 100       |
-| 60°C-65°C    | 3     | 150       |
-| 65°C-70°C    | 4     | 200       |
-| 70°C 이상   | 5     | 250       |
+**현재 PWM 값 확인**
+
+`pwm1`은 `0`(정지)부터 `255`(최고 속도)까지의 제어 값을 표시합니다. 이 값으로는 실제 회전 속도(RPM)를 확인할 수 없습니다.
 
 ```bash
-// Check the current speed 
-armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
+```
+
+**8초 동안 최고 속도로 팬 테스트**
+
+`255`를 한 번만 쓰면 자동 온도 제어 기능이 곧바로 값을 덮어쓸 수 있습니다. 다음 명령은 현재 PWM 값을 저장한 다음 `255`를 반복해서 씁니다. 팬이 회전하는지 눈으로 확인합니다.
+
+```bash
+sudo timeout --foreground --preserve-status 8s sh -c '
+  cd /sys/devices/platform/pwm-fan/hwmon/hwmon* || exit 1
+  saved=$(cat pwm1) || exit 1
+  trap "echo $saved > pwm1" EXIT
+  trap "exit 0" HUP INT TERM
+  while :; do
+    echo 255 > pwm1 || exit 1
+    sleep 0.01
+  done
+'
+```
+
+**테스트 후 PWM 값 확인**
+
+8초가 지나거나 `Ctrl+C`를 눌러 중단하면 스크립트가 저장한 PWM 값을 다시 씁니다. 1초 후에 값을 다시 확인합니다. 시스템은 계속 온도에 따라 팬 속도를 자동으로 조절합니다. 테스트 전 값이 `0`이고 온도가 여전히 50 °C 미만이면 팬이 멈추는 것이 정상입니다.
+
+```bash
+sleep 1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
 ```
 
 #### 40 비밀번호 {#cm5-io-40-pin}
@@ -1046,7 +1082,7 @@ Fri Nov 03 2023 10:36:01 UTC
 | --- | --- | --- |
 | MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 (J12)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 (J12) | [SC132GS (DC132, 컬러)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 주의
@@ -1454,13 +1490,9 @@ ArmSoM-CM5는 적어도 8월 2034까지 생산됩니다.
 
 ## 샘플 구매 {#purchase-samples}
 
-ArmSoM 공식 웹사이트: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+<PurchaseLinks product="cm5" />
 
-ArmSoM 공식 AliExpress 매장: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM 공식 타오바오 매장: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-OEM 및 ODM의 경우 다음 연락처로 문의하세요. sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 <span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 

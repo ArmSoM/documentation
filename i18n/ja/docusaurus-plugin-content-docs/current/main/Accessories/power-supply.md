@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ACアダプター
 
-<nav className="armsom-doc-shortcuts" aria-label="セクションへのリンク"><a href="#product-introduction">概要</a><a href="#photos">製品写真</a><a href="#selection">選び方</a><a href="#connection">接続方法</a><a href="#purchase">注文・お問い合わせ</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="セクションへのリンク"><a href="#product-introduction">概要</a><a href="#photos">製品写真</a><a href="#selection">選び方</a><a href="#connection">接続方法</a><a href="#purchase">サンプル購入</a></nav>
 
 ## 1. 概要 {#product-introduction}
 
@@ -58,6 +59,8 @@ ArmSoM のACアダプターには、**5 V の USB-C タイプ**が2種類、**12
 2. ACアダプターの `OUTPUT` 欄で定格出力を確認し、ケーブルをボードに接続してから、電源プラグをコンセントに差し込みます。
 3. 周辺機器の接続時にボードが再起動する場合は、不要な機器を取り外し、ボードと周辺機器の合計消費電流がACアダプターの定格出力電流を超えていないか確認します。
 
-## 5. 注文・お問い合わせ {#purchase}
+## 5. サンプル購入 {#purchase}
 
-サンプルのご依頼、大口注文、コネクターの適合確認は、ボードまたはキャリアボードの型番、定格出力、電源プラグの種類、数量を明記のうえ、[sales@armsom.org](mailto:sales@armsom.org) までご連絡ください。
+<PurchaseLinks product="power-supply" />
+
+大口注文やコネクターの適合確認は、ボードまたはキャリアボードの型番、定格出力、電源プラグの種類、数量を明記のうえ、[sales@armsom.org](mailto:sales@armsom.org) までご連絡ください。

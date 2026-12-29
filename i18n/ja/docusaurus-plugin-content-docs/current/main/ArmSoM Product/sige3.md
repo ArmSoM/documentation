@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
 
@@ -152,6 +153,10 @@ Sige3 には、同じように見える 2 つの Type-C インターフェイス
         <tr>
             <th>オーディオ</th>
             <th><li>1x HDMI オーディオ出力</li><li>1x HP-OUT オーディオ出力</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · 0.3 mmピッチ</li></th>
         </tr>
         <tr>
             <th>USB ポート</th>
@@ -1218,13 +1223,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM～Sige3は少なくとも2034の9月まで生産されます。
 
 ## サンプルを購入する {#purchase-samples}
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-ArmSoM AliExpress公式ストア: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## 注意事項 {#notes}
 

@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-armsom-cm5" className="armsom-section-anchor" />
 
@@ -115,6 +116,14 @@ Las corrientes de la prueba de esfuerzo de CPU corresponden a esas condiciones d
 ![ArmSoM-CM5-front & back](/img/cm/armsom-cm5-front&back1.jpg)
 
 <div className="armsom-image-caption">ArmSoM-CM5-frente &amp; atrás</div>
+
+:::info Conexión de las antenas
+
+La imagen de la izquierda muestra la cara frontal del módulo CM5. Los dos conectores de antena están en la esquina superior izquierda. ANT1 está a la izquierda y **ANT0 a la derecha**.
+
+Ambos conectores admiten Wi-Fi de 2,4 GHz y 5 GHz (incluidos los 5,8 GHz). Bluetooth utiliza ANT0. **Si utilizas una sola antena, conéctala a ANT0.**
+
+:::
 
 ![ArmSoM-CM5-rpi-cm4-io](/img/cm/cm5-rpi-cm4-io.png)
 
@@ -978,22 +987,49 @@ aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 
 #### FAN {#cm5-io-fan}
 
-El Kit CM5 viene con un ventilador 5V que utiliza un conector 0.8mm.
+El kit CM5 dispone de un conector de 0,8 mm para un ventilador de 5 V. De forma predeterminada, el firmware del SDK ajusta la velocidad en función de la temperatura. La tabla muestra los seis niveles configurados en el árbol de dispositivos. Cada nivel se activa al alcanzar el umbral indicado. La configuración puede variar según la imagen.
 
-El ventilador tiene cinco estados predeterminados:
+| Umbral de temperatura | Nivel | Valor PWM |
+| --- | --- | --- |
+| Menos de 50 °C | 0 | 0 |
+| 50 °C | 1 | 50 |
+| 55 °C | 2 | 100 |
+| 60 °C | 3 | 150 |
+| 65 °C | 4 | 200 |
+| 70 °C | 5 | 255 |
 
-| Temperatura | Estado | PWM Velocidad |
-| ----------- | ----- | --------- |
-| Por debajo de 50°C   | 0     | 0         |
-| 50°C-55°C    | 1     | 50        |
-| 55°C-60°C    | 2     | 100       |
-| 60°C-65°C    | 3     | 150       |
-| 65°C-70°C    | 4     | 200       |
-| Por encima de 70°C   | 5     | 250       |
+**Consultar el valor PWM actual**
+
+`pwm1` muestra el valor de control, de `0` (apagado) a `255` (velocidad máxima). No mide la velocidad real en revoluciones por minuto (RPM).
 
 ```bash
-// Check the current speed 
-armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
+```
+
+**Probar el ventilador a velocidad máxima durante 8 segundos**
+
+El control automático puede sobrescribir enseguida el valor `255` si se escribe una sola vez. El siguiente comando guarda el valor PWM actual y luego escribe `255` repetidamente. Compruebe que las aspas giran.
+
+```bash
+sudo timeout --foreground --preserve-status 8s sh -c '
+  cd /sys/devices/platform/pwm-fan/hwmon/hwmon* || exit 1
+  saved=$(cat pwm1) || exit 1
+  trap "echo $saved > pwm1" EXIT
+  trap "exit 0" HUP INT TERM
+  while :; do
+    echo 255 > pwm1 || exit 1
+    sleep 0.01
+  done
+'
+```
+
+**Comprobar el valor PWM después de la prueba**
+
+Al cabo de 8 segundos o al pulsar `Ctrl+C`, el script vuelve a escribir el valor PWM guardado. Espere 1 segundo antes de consultarlo de nuevo. El sistema sigue regulando la velocidad según la temperatura. Si el valor inicial era `0` y la temperatura sigue por debajo de 50 °C, el ventilador debería detenerse.
+
+```bash
+sleep 1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
 ```
 
 #### 40 PIN {#cm5-io-40-pin}
@@ -1046,7 +1082,7 @@ Fri Nov 03 2023 10:36:01 UTC
 | --- | --- | --- |
 | MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 (J12)<br/>paso de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 (J12) | [SC132GS (DC132, color)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Atención
@@ -1454,13 +1490,9 @@ ArmSoM-CM5 permanecerá en producción hasta al menos agosto 2034.
 
 ## Comprar muestras {#purchase-samples}
 
-ArmSoM Sitio web oficial: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+<PurchaseLinks product="cm5" />
 
-ArmSoM Tienda oficial de AliExpress: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM Tienda oficial Taobao: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-Para OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
 
 <span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 

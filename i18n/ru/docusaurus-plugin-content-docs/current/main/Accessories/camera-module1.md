@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Модуль камеры 1 {#armsom-camera-module-1}
 
@@ -42,6 +43,8 @@ ArmSoM использует высокопроизводительную све�
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Распиновка {#pinout}
+
+Модуль ArmSoM Camera Module 1 (OV13850) использует 31-контактный разъём MIPI-CSI с шагом **0,3 мм**.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 с подключённым шлейфом FPC" />
@@ -96,10 +99,7 @@ ArmSoM использует высокопроизводительную све�
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 4. Приобретение образцов {#purchase-samples}
-ArmSoM интернет-магазин: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM Интернет-магазин Алиэкспресс: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).

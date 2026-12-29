@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 카메라 모듈 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
 
 ## 5. 샘플 구매 {#purchase-samples}
 
-샘플 또는 대량 주문의 경우 다음을 지정하십시오. **ArmSoM 카메라 모듈 2 (IMX219)** 판매팀이 리본 케이블을 확인할 수 있도록 보드 모델을 입력하세요. [ArmSoM 영업팀에 문의하세요](mailto:sales@armsom.org)
+샘플 또는 대량 주문의 경우 다음을 지정하십시오. **ArmSoM 카메라 모듈 2 (IMX219)** 판매팀이 리본 케이블을 확인할 수 있도록 보드 모델을 입력하세요.
+
+<PurchaseLinks product="camera-module2" />

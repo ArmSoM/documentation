@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Kit de refrigeración activa {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ La documentación del certificado a continuación se aplica a la variante Sige1/
 
 el **Sige1/3/5/7 variante** está disponible en las siguientes tiendas. Confirme el modelo de placa y la almohadilla térmica correspondiente al realizar el pedido.
 
-| Tienda | Enlace de producto |
-| --- | --- |
-| ArmSoM tienda en línea | [Kit de refrigeración activa Sige](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM tienda AliExpress | [Compra el kit de refrigeración](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM Tienda Taobao | [Compra el kit de refrigeración](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 Para **Variantes AIM7, CM5/CM7S y Sige6**, muestras, almohadillas térmicas y sujetadores coincidentes, pedidos en volumen, documentación OEM/ODM o mecánica, contacto [sales@armsom.org](mailto:sales@armsom.org). Especifique el modelo de placa, la placa portadora, el gabinete y la cantidad para poder confirmar la configuración coincidente.

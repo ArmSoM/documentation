@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="cm5" title="Product Introduction: ArmSoM-CM5" />
 
@@ -109,6 +110,14 @@ The CPU stress-test currents in the table are measurements under those test cond
 ![ArmSoM-CM5-front & back](/img/cm/armsom-cm5-front&back1.jpg)
 
 <div className="armsom-image-caption">ArmSoM-CM5-front &amp; back</div>
+
+:::info Antenna connections
+
+The left image above shows the front of the CM5 module. The two antenna connectors are in the upper-left corner, with ANT1 on the left and **ANT0 on the right**.
+
+Both connectors support 2.4 GHz and 5 GHz Wi-Fi, including 5.8 GHz. Bluetooth uses ANT0. **If you use only one antenna, connect it to ANT0.**
+
+:::
 
 ![ArmSoM-CM5-rpi-cm4-io](/img/cm/cm5-rpi-cm4-io.png)
 
@@ -959,22 +968,49 @@ aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 
 #### FAN {#cm5-io-fan}
 
-The CM5 Kit comes with a 5V fan using a 0.8mm connector.
+The CM5 Kit has a 0.8 mm connector for a 5 V fan. By default, the SDK firmware adjusts fan speed according to temperature. The table shows the six levels configured in the device tree. Each level takes effect at the listed threshold. Settings may vary by image.
 
-The fan has five default states:
+| Temperature threshold | Fan level | PWM value |
+| --- | --- | --- |
+| Below 50 °C | 0 | 0 |
+| 50 °C | 1 | 50 |
+| 55 °C | 2 | 100 |
+| 60 °C | 3 | 150 |
+| 65 °C | 4 | 200 |
+| 70 °C | 5 | 255 |
 
-| Temperature | State | PWM Speed |
-| ----------- | ----- | --------- |
-| Below 50°C   | 0     | 0         |
-| 50°C-55°C    | 1     | 50        |
-| 55°C-60°C    | 2     | 100       |
-| 60°C-65°C    | 3     | 150       |
-| 65°C-70°C    | 4     | 200       |
-| Above 70°C   | 5     | 250       |
+**Check the current PWM value**
+
+`pwm1` shows the fan control setting from `0` (off) to `255` (full speed). It does not measure fan speed in RPM.
 
 ```bash
-// Check the current speed 
-armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
+```
+
+**Test the fan at full speed for 8 seconds**
+
+Automatic fan control can quickly override a single write of `255`. The command below saves the current PWM value and then writes `255` repeatedly. Watch the fan blades to check that they spin.
+
+```bash
+sudo timeout --foreground --preserve-status 8s sh -c '
+  cd /sys/devices/platform/pwm-fan/hwmon/hwmon* || exit 1
+  saved=$(cat pwm1) || exit 1
+  trap "echo $saved > pwm1" EXIT
+  trap "exit 0" HUP INT TERM
+  while :; do
+    echo 255 > pwm1 || exit 1
+    sleep 0.01
+  done
+'
+```
+
+**Check the PWM value after the test**
+
+After 8 seconds or when you press `Ctrl+C`, the script writes back the saved PWM value. Wait 1 second before reading it again. Automatic fan control can still adjust the level as the temperature changes. If the original value was `0` and the temperature is still below 50 °C, the fan should stop.
+
+```bash
+sleep 1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
 ```
 
 #### 40 PIN {#cm5-io-40-pin}
@@ -1027,7 +1063,7 @@ Fri Nov 03 2023 10:36:01 UTC
 | --- | --- | --- |
 | MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (crop)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (crop)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 (J12)<br/>0.3 mm pitch | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 (J12) | [SC132GS (DC132, color)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Caution
@@ -1435,13 +1471,9 @@ ArmSoM-CM5 will remain in production until at least August 2034.
 
 ## Purchase Samples
 
-ArmSoM Official Website: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+<PurchaseLinks product="cm5" />
 
-ArmSoM Official AliExpress Store: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM Official Taobao Store: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-For OEM & ODM, please contact: sales@armsom.org
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).
 
 <span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 

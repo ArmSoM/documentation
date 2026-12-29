@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -112,7 +113,7 @@ import SdkSourceCards from '@site/src/components/SdkSourceCards';
     </div>
 </a>
 
-[Разъём J12 платы W3](/armsom-w3#mipi-csi) поддерживает OV13850 или SC132GS. Проверьте подтяжку RESET на модуле SC132GS.
+[Разъём J12 платы W3](/armsom-w3#mipi-csi) (шаг 0,3 мм) поддерживает OV13850 или SC132GS. Проверьте подтяжку RESET на модуле SC132GS.
 
 <figure className="armsom-doc-figure">
 
@@ -503,14 +504,11 @@ ArmSoM-LM7 имеет чрезвычайно маленький размер, п
 
 ArmSoM-LM7 будут оставаться в производстве как минимум до 2035 января.
 
-## Приобретение образцов  {#purchase-samples}
-ArmSoM интернет-магазин: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
- 
-ArmSoM Интернет-магазин Алиэкспресс: [https://www.aliexpress.com/item/3256805435700769.html](https://www.aliexpress.com/item/3256805435700769.html) 
+## Приобретение образцов {#purchase-samples}
 
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?id=714003739668](https://item.taobao.com/item.htm?id=714003739668)
+<PurchaseLinks product="lm7" />
 
-OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Что другие говорят о W3? {#what-do-others-say-about-the-w3-}
 

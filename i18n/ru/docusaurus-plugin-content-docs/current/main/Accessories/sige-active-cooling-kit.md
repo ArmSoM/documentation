@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Комплект активного охлаждения {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ AIM7, CM5 и CM7S — вычислительные модули. Также пр
 
 Модель **Sige1/3/5/7 вариант** доступен в следующих магазинах. При заказе подтвердите модель платы и соответствующую термопрокладку.
 
-| Магазин | Ссылка на продукт |
-| --- | --- |
-| ArmSoM интернет-магазин | [Комплект активного охлаждения Sige](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM Магазин AliExpress | [Приобретите комплект охлаждения.](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM Магазин Таобао | [Приобретите комплект охлаждения.](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 Для **Варианты AIM7, CM5/CM7S и Sige6**, образцы, соответствующие термопрокладки и крепления, объемные заказы, OEM/ODM или механическую документацию, обращайтесь [sales@armsom.org](mailto:sales@armsom.org). Укажите модель платы, несущую плату, корпус и количество, чтобы можно было подтвердить соответствующую конфигурацию.

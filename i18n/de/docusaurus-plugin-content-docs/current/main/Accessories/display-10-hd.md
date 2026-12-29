@@ -8,6 +8,7 @@ slug: /armsom-display-10-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Anzeige 10 HD {#armsom-display-10-hd}
 
@@ -115,10 +116,6 @@ Geeignet für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informa
 
 ## 6. Kaufen Sie Muster {#purchase-samples}
 
-ArmSoM Onlineshop: [https://www.armsom.org/product-page/armsom-display-10-hd](https://www.armsom.org/product-page/armsom-display-10-hd)
- 
-ArmSoM Aliexpress Online-Shop: [https://aliexpress.com/item/3256806439494827.html](https://aliexpress.com/item/3256806439494827.html) 
+<PurchaseLinks product="display-10-hd" />
 
-ArmSoM Taobao-Shop: [https://item.taobao.com/item.htm?id=770587380434](https://item.taobao.com/item.htm?id=770587380434)
-
-OEM&ODM, bitte kontaktieren Sie: sales@armsom.org
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).

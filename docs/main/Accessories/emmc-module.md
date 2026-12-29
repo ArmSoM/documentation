@@ -8,6 +8,7 @@ slug: /armsom-emmc-module
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM eMMC Module
 
@@ -90,7 +91,7 @@ If the module is not detected, power off and check both connectors first, then c
 
 ## 5. Purchase Samples {#purchase-samples}
 
-ArmSoM official Taobao store: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
+<PurchaseLinks product="emmc-module" />
 
 Select **eMMC模块（64GB）** on the product page. For a board kit, check its contents before ordering the module separately.
 

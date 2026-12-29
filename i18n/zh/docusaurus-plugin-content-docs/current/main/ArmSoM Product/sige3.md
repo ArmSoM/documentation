@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="sige3" />
 
@@ -145,6 +146,10 @@ Sige3上有两个长得一样的Type-C接口，其中Type-C(DC IN)才是电源�
         <tr>
             <th>音频</th>
             <th><li>1x HDMI音频输出</li><li>1x HP-OUT 音频输出</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · 间距 0.3 mm</li></th>
         </tr>
         <tr>
             <th>USB接口</th>
@@ -1191,13 +1196,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM-Sige3 将至少生产到 2034 年 9 月。
 
 ## 样品购买
-ArmSoM 独立站: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-ArmSoM 速卖通官方店: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 注意事项
 

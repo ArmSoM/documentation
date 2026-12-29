@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="forge1-product-introduction" className="armsom-section-anchor" />
 
@@ -490,13 +491,10 @@ ip link set can0 up
 の **Forge1** 少なくとも次の期間まで運用が継続されます **5月2035**.
 
 ## サンプルを購入する {#purchase-samples}
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/forge1](https://www.armsom.org/product-page/forge1)
 
-ArmSoM AliExpress公式ストア: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html) 
+<PurchaseLinks product="forge1" />
 
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=895906881225](https://item.taobao.com/item.htm?id=895906881225)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## Forge1 について他の人は何と言っていますか? {#what-do-others-say-about-the-forge1}
 

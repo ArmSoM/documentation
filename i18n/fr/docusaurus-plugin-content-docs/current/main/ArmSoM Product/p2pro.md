@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="p2pro" title="Présentation du P2pro" />
 
@@ -478,14 +479,11 @@ arecord -D hw:0,0 -c 8 -r 44100 -f S16_LE --period-size=1024 --buffer-size=4096 
 
 <span id="doc-section-5" className="armsom-section-anchor" />
 
-## Acheter des échantillons  {#purchase-samples}
-ArmSoM boutique en ligne : [https://www.armsom.org/product-page/p2pro](https://www.armsom.org/product-page/p2pro)
- 
-ArmSoM Boutique en ligne Aliexpress : [https://www.aliexpress.com/item/3256805779421715.html](https://www.aliexpress.com/item/3256805779421715.html) 
+## Acheter des échantillons {#purchase-samples}
 
-ArmSoM Boutique Taobao : [https://item.taobao.com/item.htm?id=735000017740](https://item.taobao.com/item.htm?id=735000017740)
+<PurchaseLinks product="p2pro" />
 
-OEM et ODM, veuillez contacter : sales@armsom.org
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 

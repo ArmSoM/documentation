@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-aim5" className="armsom-section-anchor" />
 
@@ -1050,9 +1051,9 @@ Lassen Sie die RTC-Batterie angeschlossen und trennen Sie nur die Hauptstromvers
 | CAM0 (J13) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps |
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps |
 | CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (Bildausschnitt)<br/>640×480 @ 30 fps |
-| CAM2 (J12) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| CAM2 (J12)<br/>Raster 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | CAM2 (J12) | [SC132GS (DC132, Farbe)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| CAM3 (J24) | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| CAM3 (J24)<br/>Raster 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | CAM3 (J24) | [SC132GS (DC132, Farbe)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Achtung
@@ -1482,15 +1483,11 @@ Siehe [GPIO Nutzung](<../Interface Usage/2_gpio.md>), [UART Nutzung](<../Interfa
 ArmSoM-AIM5 wird mindestens bis August 2034 in Produktion bleiben.
 
 
-## Kaufen Sie Muster  {#purchase-samples}
+## Kaufen Sie Muster {#purchase-samples}
 
-Informationen zu Preisen und Lieferzeiten für AIM5-Muster erhalten Sie beim [ArmSoM-Vertrieb](https://www.armsom.org/contact-us).
- 
-ArmSoM Aliexpress Online-Shop: [https://www.aliexpress.com/item/3256805434864544.html](https://www.aliexpress.com/item/3256805434864544.html) 
+<PurchaseLinks product="aim5" />
 
-ArmSoM Taobao-Shop: [https://item.taobao.com/item.htm?id=714794342755](https://item.taobao.com/item.htm?id=714794342755)
-
-OEM&ODM, bitte kontaktieren Sie: sales@armsom.org
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Notizen {#notes}
 

@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="kvm" title="제품소개" />
 5분 안에 ArmSoM-KVM에 대해 알아봅시다.
@@ -167,6 +168,8 @@ ArmSoM 팀은 공식 운영체제로 Debian Bullseye를 사용합니다.[이미�
 
 <span id="doc-section-6" className="armsom-section-anchor" />
 
-## 샘플 구매  {#purchase-samples}
+## 샘플 구매 {#purchase-samples}
 
-OEM&ODM, 연락주세요: sales@armsom.org
+<PurchaseLinks product="kvm" />
+
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

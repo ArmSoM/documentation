@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
 
@@ -957,7 +958,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm7s-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 · CAM0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm7s-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 · CAM1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J12)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 
 :::caution 注意
 
@@ -1264,13 +1265,9 @@ ArmSoM～CM7sは少なくとも8月2034まで生産されます。
 
 ## サンプルを購入する {#purchase-samples}
 
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/cm7s](https://www.armsom.org/product-page/cm7s)
+<PurchaseLinks product="cm7s" />
 
-ArmSoM AliExpress公式ストア: [https://aliexpress.ru/item/1005013244630755.html?gatewayAdapt=glo2rus&sku_id=12000060657514869](https://aliexpress.ru/item/1005013244630755.html?gatewayAdapt=glo2rus&sku_id=12000060657514869) 
-
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=1074292029401](https://item.taobao.com/item.htm?id=1074292029401)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## 専門家の視点 {#expert-perspective}
 

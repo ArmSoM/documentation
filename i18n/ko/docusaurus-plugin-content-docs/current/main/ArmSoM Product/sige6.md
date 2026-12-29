@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige6" className="armsom-section-anchor" />
 
@@ -282,7 +283,7 @@ V1.0 회로도와 비교하여 확인했습니다. 다이어그램의 숫자는 
     <summary>
       MIPI CSI1
     </summary>
-0.5mm FPC 커넥터(J13)
+FPC 커넥터(J13, 0.3 mm 피치)
 
 | 핀 | 신호 | 유형 | 설명 |
 | :---: | :--- | :---: | :--- |
@@ -1386,7 +1387,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # Read the RTC clock
 ```
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
-MIPI-CSI 인터페이스는 0v13850을 지원합니다. [카메라 모듈1](./armsom-camera-module1) imx219 카메라
+[ArmSoM Camera Module 1(OV13850)](./armsom-camera-module1)은 뒷면의 MIPI-CSI1(J13, 0.3 mm 피치)에, IMX219는 앞면의 MIPI-CSI0(J12)에 연결합니다.
 - 그림과 같이 카메라 모듈1을 개발 보드 뒷면의 MIPI-CSI1 인터페이스에 연결합니다.
 
 ![armsom-sige6-mipi1](/img/lm/armsom-sige6-mipi1.jpg)
@@ -1647,13 +1648,11 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 
 ArmSoM~Sige6은 적어도 1월 2036까지 생산됩니다.
 
-## 샘플 구매  {#purchase-samples}
-ArmSoM 온라인 상점: 
-ArmSoM Aliexpress 온라인 상점: 
+## 샘플 구매 {#purchase-samples}
 
-ArmSoM 타오바오 상점: https://item.taobao.com/item.htm?id=1091107450553
+<PurchaseLinks product="sige6" />
 
-OEM&ODM, 연락주세요: sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 다른 사람들은 Sige6에 대해 어떻게 말합니까? {#what-do-others-say-about-the-sige6}
 

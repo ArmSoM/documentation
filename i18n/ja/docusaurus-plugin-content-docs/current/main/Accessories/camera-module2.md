@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM カメラモジュール 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ ArmSoM カメラモジュール 2 は、Sony IMX219 センサーを使用して�
 
 ## 5。サンプルを購入する {#purchase-samples}
 
-サンプルまたは大量注文の場合は、次のように指定します **ArmSoM カメラモジュール 2 (IMX219)** 営業チームがリボン ケーブルを確認できるように、ボードのモデルを確認します。 [ArmSoM 販売担当者にお問い合わせください](mailto:sales@armsom.org)
+サンプルまたは大量注文の場合は、次のように指定します **ArmSoM カメラモジュール 2 (IMX219)** 営業チームがリボン ケーブルを確認できるように、ボードのモデルを確認します。
+
+<PurchaseLinks product="camera-module2" />

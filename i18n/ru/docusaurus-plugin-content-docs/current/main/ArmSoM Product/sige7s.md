@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige7s" className="armsom-section-anchor" />
 
@@ -1574,13 +1575,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM-Sige7s будут производиться как минимум до 2034 января.
 
 ## Приобретение образцов {#purchase-samples}
-ArmSoM интернет-магазин: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)
- 
-ArmSoM Интернет-магазин Алиэкспресс: [https://www.aliexpress.com/item/1005013466912805.html?gatewayAdapt=4itemAdapt](https://www.aliexpress.com/item/1005013466912805.html?gatewayAdapt=4itemAdapt)
 
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?id=1094853240285](https://item.taobao.com/item.htm?id=1094853240285)
+<PurchaseLinks product="sige7s" />
 
-OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Примечания {#notes}
 

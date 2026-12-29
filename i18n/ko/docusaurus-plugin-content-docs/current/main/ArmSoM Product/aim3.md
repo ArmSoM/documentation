@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -225,9 +226,11 @@ Google Drive에서 AIM3 폴더를 여세요.
 ## 가용성 {#availability}
 ArmSoM-AIM3는 적어도 8월 2034까지 생산됩니다.
 
-## 구매 {#purchasing}
-- 공식 매장: 
-- OEM 문의: sales@armsom.org
+## 샘플 구매 {#purchasing}
+
+<PurchaseLinks product="aim3" />
+
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 중요 사항 {#important-notes}
 :::caution [ESD 보호]

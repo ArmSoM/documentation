@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Camera module 1
 
@@ -38,6 +39,8 @@ OV13850 模块具有以下特点：
 - AIM5 / AIM7
 
 ## 3. 引脚定义 {#引脚定义}
+
+ArmSoM Camera Module 1（OV13850）使用 31 针 MIPI-CSI 接口，触点间距为 **0.3 mm**。
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="已连接 FPC 排线的 ArmSoM 摄像头 Module 1" />
@@ -91,10 +94,7 @@ OV13850 模块具有以下特点：
 
 
 ## 4. 样品购买 {#样品购买}
-ArmSoM 独立站: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。

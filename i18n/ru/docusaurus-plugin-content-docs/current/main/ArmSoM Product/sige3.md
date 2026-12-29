@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
 
@@ -152,6 +153,10 @@ ArmSoM-Sige3 оснащен Rockchip RK3568B2, высокопроизводит�
         <tr>
             <th>Аудио</th>
             <th><li>1x HDMI аудиовыход</li><li>1x аудиовыход HP-OUT</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · шаг 0,3 мм</li></th>
         </tr>
         <tr>
             <th>USB Порты</th>
@@ -1218,13 +1223,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM-Sige3 будут производиться как минимум до сентября 2034.
 
 ## Приобретение образцов {#purchase-samples}
-ArmSoM Официальный сайт: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-ArmSoM Официальный магазин AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Примечания {#notes}
 

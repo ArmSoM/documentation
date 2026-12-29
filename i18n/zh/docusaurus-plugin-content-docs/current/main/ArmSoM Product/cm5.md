@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="cm5" />
 
@@ -106,6 +107,14 @@ ArmSoM-CM5 v1.2 的 Pin 21 存在无法正常工作的问题，已在 v1.3 中�
 ![ArmSoM-CM5-front & back](/img/cm/armsom-cm5-front&back1.jpg)
 
 <div className="armsom-image-caption">ArmSoM-CM5-front &amp; back</div>
+
+:::info 天线连接说明
+
+上图左侧是 CM5 核心板正面。左上角有两个天线接口，左边是 ANT1，**右边是 ANT0**。
+
+两个接口均支持 2.4 GHz 和 5 GHz（含 5.8 GHz）Wi-Fi。蓝牙使用 ANT0，**只接一根天线时，请接到 ANT0。**
+
+:::
 
 ![ArmSoM-CM5-rpi-cm4-io](/img/cm/cm5-rpi-cm4-io.png)
 
@@ -957,22 +966,49 @@ aplay -D plughw:CARD=rockchipes8388c,DEV=0 /tmp/mic.wav
 
 #### FAN {#cm5-io-fan}
 
-CM5 Kit 配备一个 5V 的风扇，使用 0.8mm 的连接器
+CM5 Kit 提供一个 5 V 风扇接口，使用 0.8 mm 连接器。SDK 固件默认根据温度自动调速。下表列出了设备树中的六个档位。温度达到相应阈值时，系统会切换到对应档位。不同镜像的配置可能有所不同。
 
-以下示例包含六档状态（0–5）；温度阈值与 PWM 值取决于镜像和设备树配置。
+| 温度阈值 | 档位 | PWM 值 |
+| --- | --- | --- |
+| 低于 50 °C | 0 | 0 |
+| 50 °C | 1 | 50 |
+| 55 °C | 2 | 100 |
+| 60 °C | 3 | 150 |
+| 65 °C | 4 | 200 |
+| 70 °C | 5 | 255 |
 
-| 温度       | 状态  | PWM转速 |
-| --------------- | ----- | ------ |
-| 小于50° | 0 | 0 |
-| 50°-55°  | 1 | 50 |
-| 55°-60° | 2 | 100 |
-| 60°-65° | 3 | 150 |
-| 65°-70° | 4 | 200 |
-| 70°以上 | 5 | 250 |
+**查看当前 PWM 值**
 
+`pwm1` 显示风扇的 PWM 控制值（0–255），`0` 表示停转，`255` 表示全速。这个接口无法读取实际转速（RPM）。
+
+```bash
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
 ```
-// 查看当前转速 
-armsom@armsom:~$ cat /sys/class/hwmon/hwmon9/pwm1
+
+**全速试转 8 秒**
+
+单次写入 `255` 可能很快被自动温控覆盖。下面的命令先保存当前 PWM 值，再连续写入 `255`。试转时观察扇叶是否转动。
+
+```bash
+sudo timeout --foreground --preserve-status 8s sh -c '
+  cd /sys/devices/platform/pwm-fan/hwmon/hwmon* || exit 1
+  saved=$(cat pwm1) || exit 1
+  trap "echo $saved > pwm1" EXIT
+  trap "exit 0" HUP INT TERM
+  while :; do
+    echo 255 > pwm1 || exit 1
+    sleep 0.01
+  done
+'
+```
+
+**检查试转后的 PWM 值**
+
+8 秒到时或按 `Ctrl+C` 中断时，脚本会写回试转前的 PWM 值。等待 1 秒后再读取。温控仍会根据温度调整档位。如果原值是 `0` 且温度仍低于 50 °C，风扇应当停转。
+
+```bash
+sleep 1
+cat /sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1
 ```
 
 #### 40 PIN {#cm5-io-40-pin}
@@ -1027,7 +1063,7 @@ armsom@armsom:~$ date
 | --- | --- | --- |
 | MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-使用-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-使用-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (裁剪)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 (J12)<br/>间距 0.3 mm | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 (J12) | [SC132GS（DC132 彩色版）](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
@@ -1440,13 +1476,9 @@ ArmSoM-CM5 将至少生产到 2034 年 8 月。
 
 ## 样品购买
 
-ArmSoM 独立站: [https://www.armsom.org/product-page/cm5](https://www.armsom.org/product-page/cm5)
+<PurchaseLinks product="cm5" />
 
-ArmSoM 速卖通官方店: [https://aliexpress.com/item/3256807679122184.html](https://aliexpress.com/item/3256807679122184.html) 
-
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=842137173767](https://item.taobao.com/item.htm?id=842137173767)
-
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 <span id="cm5-io-doc-section-6" className="armsom-section-anchor" />
 

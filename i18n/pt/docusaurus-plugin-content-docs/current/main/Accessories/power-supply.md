@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Fonte de alimentação
 
-<nav className="armsom-doc-shortcuts" aria-label="Atalhos para as seções"><a href="#product-introduction">Visão geral</a><a href="#photos">Fotos</a><a href="#selection">Como escolher a fonte</a><a href="#connection">Conexão</a><a href="#purchase">Pedidos</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Atalhos para as seções"><a href="#product-introduction">Visão geral</a><a href="#photos">Fotos</a><a href="#selection">Como escolher a fonte</a><a href="#connection">Conexão</a><a href="#purchase">Comprar amostras</a></nav>
 
 ## 1. Visão geral {#product-introduction}
 
@@ -58,6 +59,8 @@ Os valores são aproximados para os modelos indicados. Se houver pouco espaço, 
 2. Confira os valores indicados em `OUTPUT` na etiqueta da fonte. Conecte o cabo à placa e depois ligue a fonte à tomada.
 3. Se a placa reiniciar ao conectar periféricos, desconecte os que não forem essenciais e verifique se a corrente total necessária não ultrapassa a corrente nominal da fonte.
 
-## 5. Pedidos {#purchase}
+## 5. Comprar amostras {#purchase}
 
-Para solicitar amostras, fazer pedidos em grandes quantidades ou verificar a compatibilidade de um conector, escreva para [sales@armsom.org](mailto:sales@armsom.org). Informe o modelo da placa ou da placa portadora, a tensão e a corrente de saída, o tipo de plugue e a quantidade desejada.
+<PurchaseLinks product="power-supply" />
+
+Para fazer pedidos em grandes quantidades ou verificar a compatibilidade de um conector, escreva para [sales@armsom.org](mailto:sales@armsom.org). Informe o modelo da placa ou da placa portadora, a tensão e a corrente de saída, o tipo de plugue e a quantidade desejada.

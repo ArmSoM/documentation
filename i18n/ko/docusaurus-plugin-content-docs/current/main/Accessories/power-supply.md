@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # 전원 어댑터
 
-<nav className="armsom-doc-shortcuts" aria-label="섹션 바로가기"><a href="#product-introduction">제품 소개</a><a href="#photos">제품 사진</a><a href="#selection">선택 방법</a><a href="#connection">연결 방법</a><a href="#purchase">주문 및 문의</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="섹션 바로가기"><a href="#product-introduction">제품 소개</a><a href="#photos">제품 사진</a><a href="#selection">선택 방법</a><a href="#connection">연결 방법</a><a href="#purchase">샘플 구매</a></nav>
 
 ## 1. 제품 소개 {#product-introduction}
 
@@ -58,6 +59,8 @@ ArmSoM 전원 어댑터는 **5 V USB-C** 2종과 **12 V DC 배럴 플러그** 1�
 2. 어댑터의 `OUTPUT` 항목에서 정격 출력을 확인하세요. 케이블을 보드에 연결한 다음 전원 플러그를 콘센트에 꽂으세요.
 3. 주변 기기를 연결할 때 보드가 다시 시작되면 불필요한 기기를 분리하고 보드와 주변 기기의 총소비 전류가 어댑터의 정격 출력 전류를 초과하는지 확인하세요.
 
-## 5. 주문 및 문의 {#purchase}
+## 5. 샘플 구매 {#purchase}
 
-샘플 요청, 대량 주문 또는 커넥터 호환성 문의는 보드 또는 캐리어 보드 모델명, 정격 출력, 전원 플러그 유형, 수량을 적어 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+<PurchaseLinks product="power-supply" />
+
+대량 주문 또는 커넥터 호환성 문의는 보드 또는 캐리어 보드 모델명, 정격 출력, 전원 플러그 유형, 수량을 적어 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

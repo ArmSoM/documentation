@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
 
@@ -152,6 +153,10 @@ Sige3에는 동일해 보이는 두 개의 Type-C 인터페이스가 있지만 �
         <tr>
             <th>오디오</th>
             <th><li>1x HDMI 오디오 출력</li><li>1x HP-OUT 오디오 출력</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · 0.3 mm 피치</li></th>
         </tr>
         <tr>
             <th>USB 포트</th>
@@ -1218,13 +1223,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM~Sige3은 적어도 9월 2034까지 생산됩니다.
 
 ## 샘플 구매 {#purchase-samples}
-ArmSoM 공식 웹사이트: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-ArmSoM 공식 AliExpress 매장: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM 공식 타오바오 매장: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM 및 ODM의 경우 다음 연락처로 문의하세요. sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 메모 {#notes}
 

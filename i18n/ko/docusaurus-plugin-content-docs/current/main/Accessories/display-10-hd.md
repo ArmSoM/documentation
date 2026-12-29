@@ -8,6 +8,7 @@ slug: /armsom-display-10-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 디스플레이 10 HD {#armsom-display-10-hd}
 
@@ -115,10 +116,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## 6. 샘플 구매 {#purchase-samples}
 
-ArmSoM 온라인 상점: [https://www.armsom.org/product-page/armsom-display-10-hd](https://www.armsom.org/product-page/armsom-display-10-hd)
- 
-ArmSoM Aliexpress 온라인 상점: [https://aliexpress.com/item/3256806439494827.html](https://aliexpress.com/item/3256806439494827.html) 
+<PurchaseLinks product="display-10-hd" />
 
-ArmSoM 타오바오 상점: [https://item.taobao.com/item.htm?id=770587380434](https://item.taobao.com/item.htm?id=770587380434)
-
-OEM&ODM, 연락주세요: sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

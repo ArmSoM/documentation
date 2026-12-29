@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige5" className="armsom-section-anchor" />
 
@@ -307,7 +308,7 @@ Cocher le schéma V1.3. Les chiffres du diagramme sont des broches physiques. NC
     <summary>
         MIPI CSI0
     </summary>
-Connecteur FPC 0.5mm (J12)
+Connecteur FPC (J12) au pas de 0,3 mm
 
 | Épingle | MIPI-CSI | Descriptif |
  :--------: | :---------------------: | :--------: | 
@@ -341,7 +342,7 @@ Connecteur FPC 0.5mm (J12)
     <summary>
         MIPI CSI1
     </summary>
-Connecteur FPC 0.5mm(J25)
+Connecteur FPC (J25) au pas de 0,3 mm
 
 |Épingle |   MIPI-CSI |   Descriptif   |
 |:--------: | :---------------------: | :--------: | 
@@ -1188,9 +1189,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 | Port | Module caméra | Résolution et cadence du capteur |
 | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12)<br/>pas de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, couleur)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25)<br/>pas de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, couleur)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Attention
@@ -1631,13 +1632,9 @@ Le ArmSoM-Sige5 sera produit au moins jusqu'en juillet 2034.
 
 ## Acheter des échantillons {#purchase-samples}
 
-Site officiel de ArmSoM : [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
+<PurchaseLinks product="sige5" />
 
-Magasin officiel AliExpress ArmSoM : [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
-
-ArmSoM Taobao Officiel Store: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-Pour OEM et ODM, veuillez contacter : sales@armsom.org
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Que disent les autres sur le Sige5 ? {#what-do-others-say-about-the-sige5-}
 

@@ -8,6 +8,7 @@ slug: /armsom-display-7-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Дисплей 7 HD {#armsom-display-7-hd}
 
@@ -100,8 +101,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 5. Приобретение образцов {#purchase-samples}
-ArmSoM Официальный сайт: [https://www.armsom.org/product-page/armsom-display-7-hd](https://www.armsom.org/product-page/armsom-display-7-hd)
 
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?id=923705669085](https://item.taobao.com/item.htm?id=923705669085)
+<PurchaseLinks product="display-7-hd" />
 
-По вопросам OEM и ODM обращайтесь: [sales@armsom.org](mailto:sales@armsom.org)
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).

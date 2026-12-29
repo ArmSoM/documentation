@@ -15,6 +15,7 @@ toc_max_heading_level: 4
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="aim3" />
 
@@ -235,13 +236,9 @@ ArmSoM-AIM3 将至少生产到 2034 年 8 月。
 
 ## 样品购买
 
-ArmSoM 独立站: 
+<PurchaseLinks product="aim3" />
 
-ArmSoM 速卖通官方店: 
-
-ArmSoM 淘宝官方店: 
-
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 注意事项
 

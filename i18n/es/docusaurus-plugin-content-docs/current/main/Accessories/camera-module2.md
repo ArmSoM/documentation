@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Módulo de cámara 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ El módulo funciona con placas ArmSoM equipadas con un puerto de cámara IMX219.
 
 ## 5. Comprar muestras {#purchase-samples}
 
-Para muestras o pedidos por volumen, especifique **ArmSoM Módulo de cámara 2 (IMX219)** y el modelo de su placa para que el equipo de ventas pueda confirmar el cable plano. [Contacto ArmSoM ventas](mailto:sales@armsom.org)
+Para muestras o pedidos por volumen, especifique **ArmSoM Módulo de cámara 2 (IMX219)** y el modelo de su placa para que el equipo de ventas pueda confirmar el cable plano.
+
+<PurchaseLinks product="camera-module2" />

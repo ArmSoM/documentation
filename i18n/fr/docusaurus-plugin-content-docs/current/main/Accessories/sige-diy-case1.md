@@ -8,6 +8,7 @@ sidebar_position: 17
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Cas de bricolage Sige 1 {#sige-diy-case-1}
 
@@ -59,10 +60,7 @@ Veuillez noter que le Sige DIY Case 1 et le Sige Active Cooling Kit ne peuvent p
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 5. Acheter des échantillons {#purchase-samples}
-ArmSoM boutique en ligne : [Cas de bricolage Sige 1](https://www.armsom.org/product-page/sige7-metal-shell)
- 
-ArmSoM Boutique en ligne Aliexpress : [https://aliexpress.com/item/3256806616037097.html](https://aliexpress.com/item/3256806616037097.html)
 
-ArmSoM Boutique Taobao : [https://item.taobao.com/item.htm?ft=t&id=781227693681](https://item.taobao.com/item.htm?ft=t&id=781227693681)
+<PurchaseLinks product="sige-diy-case1" />
 
-OEM et ODM, veuillez contacter : sales@armsom.org
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).

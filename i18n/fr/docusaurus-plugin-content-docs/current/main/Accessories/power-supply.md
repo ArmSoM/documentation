@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Bloc d’alimentation
 
-<nav className="armsom-doc-shortcuts" aria-label="Accès rapide aux sections"><a href="#product-introduction">Présentation</a><a href="#photos">Photos</a><a href="#selection">Choix du modèle</a><a href="#connection">Branchement</a><a href="#purchase">Commande</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Accès rapide aux sections"><a href="#product-introduction">Présentation</a><a href="#photos">Photos</a><a href="#selection">Choix du modèle</a><a href="#connection">Branchement</a><a href="#purchase">Commander des échantillons</a></nav>
 
 ## 1. Présentation {#product-introduction}
 
@@ -58,6 +59,8 @@ Ces valeurs sont indicatives pour les modèles présentés. Si l’espace est li
 2. Vérifiez les valeurs indiquées sous `OUTPUT` sur le bloc d’alimentation. Raccordez le câble à la carte, puis branchez le bloc sur la prise murale.
 3. Si la carte redémarre lorsque vous branchez des périphériques, déconnectez ceux qui ne sont pas indispensables. Vérifiez que le courant total requis ne dépasse pas le courant nominal du bloc.
 
-## 5. Commande {#purchase}
+## 5. Commander des échantillons {#purchase}
 
-Pour demander un échantillon, passer une commande en volume ou vérifier la compatibilité d’un connecteur, écrivez à [sales@armsom.org](mailto:sales@armsom.org). Indiquez le modèle de la carte ou de la carte porteuse, la tension et le courant de sortie, le type de fiche secteur et la quantité souhaitée.
+<PurchaseLinks product="power-supply" />
+
+Pour passer une commande en volume ou vérifier la compatibilité d’un connecteur, écrivez à [sales@armsom.org](mailto:sales@armsom.org). Indiquez le modèle de la carte ou de la carte porteuse, la tension et le courant de sortie, le type de fiche secteur et la quantité souhaitée.

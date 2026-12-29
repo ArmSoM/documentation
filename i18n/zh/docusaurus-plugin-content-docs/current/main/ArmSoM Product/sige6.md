@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="sige6" />
 
@@ -275,7 +276,7 @@ Sige6 的 CPU 包含两颗 Arm Cortex-A76 和六颗 Arm Cortex-A55 核心，采�
     <summary>
       MIPI CSI1
     </summary>
-0.5mm FPC 连接器(J13)
+FPC 连接器（J13），触点间距 0.3 mm
 
 | 引脚 (Pin) | 信号名称 (Signal) | 类型 (Type) | 描述 (Description) |
 | :---: | :--- | :---: | :--- |
@@ -1362,7 +1363,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # 读取rtc时钟
 ```
 
 #### 3.13 MIPI-CSI
-MIPI-CSI接口分别支持0v13850摄像头[camera-module1](./armsom-camera-module1)和imx219摄像头
+[ArmSoM Camera Module 1（OV13850）](./armsom-camera-module1) 使用背面的 MIPI-CSI1（J13，间距 0.3 mm），IMX219 使用正面的 MIPI-CSI0（J12）。
 - camera-module1摄像头接开发板背面的MIPI-CSI1接口，如图所示：
 
 ![armsom-sige6-mipi1](/img/lm/armsom-sige6-mipi1.jpg)
@@ -1623,13 +1624,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 ArmSoM-Sige6 将至少生产到 2034 年 5 月。
 
 ## 样品购买
-ArmSoM 独立站:
- 
-ArmSoM 速卖通官方店: 
 
-ArmSoM 淘宝官方店: https://item.taobao.com/item.htm?id=1091107450553
+<PurchaseLinks product="sige6" />
 
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 专家视角
 

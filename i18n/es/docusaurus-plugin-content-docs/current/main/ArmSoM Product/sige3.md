@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
 
@@ -152,6 +153,10 @@ En el Sige3, hay dos interfaces tipo C que parecen idénticas, pero solo una de 
         <tr>
             <th>Audio</th>
             <th><li>1x HDMI salida de audio</li><li>1x Salida de audio HP-OUT</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · paso de 0,3 mm</li></th>
         </tr>
         <tr>
             <th>USB Puertos</th>
@@ -1218,13 +1223,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 El ArmSoM-Sige3 se producirá al menos hasta el 2034 de septiembre.
 
 ## Comprar muestras {#purchase-samples}
-ArmSoM Sitio web oficial: [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-ArmSoM Tienda oficial de AliExpress: [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM Tienda oficial Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-Para OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Notas {#notes}
 

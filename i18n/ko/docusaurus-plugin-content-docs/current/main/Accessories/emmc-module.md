@@ -8,6 +8,7 @@ slug: /armsom-emmc-module
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM eMMC 모듈 {#armsom-emmc-module}
 
@@ -96,7 +97,7 @@ df -h /
 
 ## 5. 샘플 구매 {#purchase-samples}
 
-ArmSoM 타오바오 공식 매장: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
+<PurchaseLinks product="emmc-module" />
 
 선택 **eMMC模块（64GB）** 제품 페이지에서. 보드 키트의 경우 모듈을 별도로 주문하기 전에 내용물을 확인하십시오.
 

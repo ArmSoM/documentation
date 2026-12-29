@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Блок питания
 
-<nav className="armsom-doc-shortcuts" aria-label="Разделы статьи"><a href="#product-introduction">Обзор</a><a href="#photos">Фотографии</a><a href="#selection">Выбор блока питания</a><a href="#connection">Подключение</a><a href="#purchase">Заказ</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Разделы статьи"><a href="#product-introduction">Обзор</a><a href="#photos">Фотографии</a><a href="#selection">Выбор блока питания</a><a href="#connection">Подключение</a><a href="#purchase">Заказ образцов</a></nav>
 
 ## 1. Обзор {#product-introduction}
 
@@ -58,6 +59,8 @@ ArmSoM выпускает два блока питания с **USB-C на 5 В*
 2. Проверьте параметры в строке `OUTPUT` на корпусе блока питания. Подключите кабель к плате, затем вставьте вилку блока питания в розетку.
 3. Если при подключении периферии плата перезагружается, отключите необязательные устройства и сравните суммарный ток потребления с номинальным выходным током блока питания.
 
-## 5. Заказ {#purchase}
+## 5. Заказ образцов {#purchase}
 
-Для заказа образцов, оптовой закупки или проверки совместимости штекера напишите на [sales@armsom.org](mailto:sales@armsom.org). Укажите модель платы или несущей платы, выходное напряжение и ток, тип сетевой вилки и количество блоков питания.
+<PurchaseLinks product="power-supply" />
+
+Для оптовой закупки или проверки совместимости штекера напишите на [sales@armsom.org](mailto:sales@armsom.org). Укажите модель платы или несущей платы, выходное напряжение и ток, тип сетевой вилки и количество блоков питания.

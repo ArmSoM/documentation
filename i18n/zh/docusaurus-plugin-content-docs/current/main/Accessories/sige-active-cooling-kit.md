@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 主动散热套件
 
@@ -270,10 +271,6 @@ Sige1/3/5/7 款可参考 [ArmSoM 安装视频](https://www.youtube.com/watch?v=a
 
 **Sige1/3/5/7 款**可通过以下店铺购买，选购时请确认适用板型与配套导热垫。
 
-| 渠道 | 商品链接 |
-| --- | --- |
-| ArmSoM 独立站 | [Sige 主动散热套件](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM 速卖通官方店 | [购买散热套件](https://www.aliexpress.com/item/3256807357737339.html) |
-| ArmSoM 淘宝官方店 | [购买散热套件](https://item.taobao.com/item.htm?id=770587380434) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 **AIM7、CM5/CM7S、Sige6 款**的样品、配套导热垫与固定件，以及批量采购、OEM/ODM 和结构资料，请联系 [sales@armsom.org](mailto:sales@armsom.org)。咨询时请注明板型、载板、外壳和数量，便于确认配套规格。

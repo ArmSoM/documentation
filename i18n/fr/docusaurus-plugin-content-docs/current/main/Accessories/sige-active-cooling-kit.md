@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Kit de refroidissement actif {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ La documentation du certificat ci-dessous s'applique à la variante Sige1/3/5/7.
 
 Le **Variante Sige1/3/5/7** est disponible dans les magasins suivants. Confirmez le modèle de carte et le tampon thermique correspondant lors de la commande.
 
-| Magasin | Lien produit |
-| --- | --- |
-| ArmSoM boutique en ligne | [Kit de refroidissement actif Sige](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM boutique AliExpress | [Achetez le kit de refroidissement](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoMmagasin Taobao | [Achetez le kit de refroidissement](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 Pour **Variantes AIM7, CM5/CM7S et Sige6**, échantillons, tampons thermiques et fixations correspondants, commandes en volume, documentation OEM/ODM ou mécanique, contact [sales@armsom.org](mailto:sales@armsom.org). Spécifiez le modèle de carte, la carte de support, le boîtier et la quantité afin que la configuration correspondante puisse être confirmée.

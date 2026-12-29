@@ -8,6 +8,7 @@ slug: /armsom-display-7-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Affichage 7 HD {#armsom-display-7-hd}
 
@@ -100,8 +101,7 @@ Idéal pour les projets interactifs tels que les tablettes, les systèmes de div
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 5. Acheter des échantillons {#purchase-samples}
-ArmSoM Site officiel : [https://www.armsom.org/product-page/armsom-display-7-hd](https://www.armsom.org/product-page/armsom-display-7-hd)
 
-ArmSoM Boutique Taobao : [https://item.taobao.com/item.htm?id=923705669085](https://item.taobao.com/item.htm?id=923705669085)
+<PurchaseLinks product="display-7-hd" />
 
-Pour les demandes OEM et ODM, veuillez contacter : [sales@armsom.org](mailto:sales@armsom.org)
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).

@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -225,9 +226,11 @@ ArmSoM-AIM3 — это однокристальная система общег�
 ## Доступность {#availability}
 ArmSoM-AIM3 будут производиться как минимум до августа 2034.
 
-## Покупка {#purchasing}
-- Официальный магазин: 
-- OEM запросы: sales@armsom.org
+## Приобретение образцов {#purchasing}
+
+<PurchaseLinks product="aim3" />
+
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Важные примечания {#important-notes}
 :::caution

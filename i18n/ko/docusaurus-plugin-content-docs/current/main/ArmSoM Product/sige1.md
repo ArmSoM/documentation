@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige1" className="armsom-section-anchor" />
 
@@ -1298,13 +1299,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM~Sige1은 적어도 8월 2034까지 생산됩니다.
 
 ## 샘플 구매 {#purchase-samples}
-ArmSoM 공식 웹사이트: [https://www.armsom.org/product-page/Sige1](https://www.armsom.org/product-page/Sige1)
 
-ArmSoM 공식 AliExpress 매장: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html)
+<PurchaseLinks product="sige1" />
 
-ArmSoM 공식 타오바오 매장: [https://item.taobao.com/item.htm?id=824590173298](https://item.taobao.com/item.htm?id=824590173298)
-
-OEM 및 ODM의 경우 다음 연락처로 문의하세요. sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 메모 {#notes}
 

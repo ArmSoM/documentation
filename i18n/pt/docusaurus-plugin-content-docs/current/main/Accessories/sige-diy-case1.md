@@ -8,6 +8,7 @@ sidebar_position: 17
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Estojo DIY Sige 1 {#sige-diy-case-1}
 
@@ -59,10 +60,7 @@ Observe que o Sige DIY Case 1 e o Sige Active Cooling Kit não podem ser usados 
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 5. Comprar amostras {#purchase-samples}
-ArmSoM loja on-line: [Estojo DIY Sige 1](https://www.armsom.org/product-page/sige7-metal-shell)
- 
-ArmSoM Loja online Aliexpress: [https://aliexpress.com/item/3256806616037097.html](https://aliexpress.com/item/3256806616037097.html)
 
-ArmSoM Loja Taobao: [https://item.taobao.com/item.htm?ft=t&id=781227693681](https://item.taobao.com/item.htm?ft=t&id=781227693681)
+<PurchaseLinks product="sige-diy-case1" />
 
-OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).

@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM カメラモジュール 1 {#armsom-camera-module-1}
 
@@ -42,6 +43,8 @@ OV13850 モジュールには次の特徴があります。
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3。ピン配列 {#pinout}
+
+ArmSoM Camera Module 1（OV13850）は、ピッチ **0.3 mm** の 31 ピン MIPI-CSI コネクタを使用します。
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="FPC ケーブルを接続した ArmSoM Camera Module 1" />
@@ -96,10 +99,7 @@ OV13850 モジュールには次の特徴があります。
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 4。サンプルを購入する {#purchase-samples}
-ArmSoMオンラインショップ: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM Aliexpressオンラインショップ: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM淘宝網ショップ: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM&ODM、お問い合わせください: sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。

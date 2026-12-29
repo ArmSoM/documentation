@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige5" className="armsom-section-anchor" />
 
@@ -310,7 +311,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
     <summary>
         MIPI CSI0
     </summary>
-0.5mm Разъем FPC (J12)
+Разъём FPC (J12) с шагом 0,3 мм
 
 | Пин-код | MIPI-CSI | Описание |
  :--------: | :---------------------: | :--------: | 
@@ -344,7 +345,7 @@ ArmSoM-Sige5 использует высокопроизводительную �
     <summary>
         MIPI CSI1
     </summary>
-0.5mm Разъем FPC (J25)
+Разъём FPC (J25) с шагом 0,3 мм
 
 |Пин-код |   MIPI-CSI |   Описание   |
 |:--------: | :---------------------: | :--------: | 
@@ -1204,9 +1205,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 | Разъём | Модуль камеры | Разрешение и частота кадров сенсора |
 | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12)<br/>шаг 0,3 мм | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, цветной)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25)<br/>шаг 0,3 мм | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, цветной)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Внимание
@@ -1647,13 +1648,9 @@ ArmSoM-Sige5 будут производиться как минимум до 20
 
 ## Приобретение образцов {#purchase-samples}
 
-ArmSoM Официальный сайт: [https://www.armsom.org/product-page/sige5](https://www.armsom.org/product-page/sige5)
+<PurchaseLinks product="sige5" />
 
-ArmSoM Официальный магазин AliExpress: [https://aliexpress.com/item/3256806760032306.html](https://aliexpress.com/item/3256806760032306.html)
-
-ArmSoM Официальный магазин Taobao: [https://item.taobao.com/item.htm?id=790341533736](https://item.taobao.com/item.htm?id=790341533736)
-
-Для OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Что другие говорят о Sige5? {#what-do-others-say-about-the-sige5-}
 

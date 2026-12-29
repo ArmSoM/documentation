@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige7" className="armsom-section-anchor" />
 
@@ -296,7 +297,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
         MIPI CSI0
     </summary>
     
-0.5mm FPCコネクタ(J12)
+FPC コネクタ（J12、0.3 mm ピッチ）
 
 | ピン       | 信号名                | 説明                                                                 |
 |-----------|---------------------------|-----------------------------------------------------------------------------|
@@ -330,7 +331,7 @@ Sige7 には同一の Type-C ポートが 2 つありますが、電源入力用
     <summary>
         MIPI CSI1
     </summary>
-0.5mm FPCコネクタ(J25)
+FPC コネクタ（J25、0.3 mm ピッチ）
 
 |ピン |   MIPI-CSI |   説明   |
 |:--------: | :---------------------: | :--------: | 
@@ -1199,9 +1200,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 | ポート | カメラモジュール | センサーの解像度とフレームレート |
 | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
@@ -1635,14 +1636,11 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 
 ArmSoM～Sige7は少なくとも2034の1月まで生産されます。
 
-## サンプルを購入する  {#purchase-samples}
-ArmSoMオンラインショップ: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
+## サンプルを購入する {#purchase-samples}
 
-ArmSoM Aliexpressオンラインショップ: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html)
+<PurchaseLinks product="sige7" />
 
-ArmSoM淘宝網ショップ: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM&ODM、お問い合わせください: sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## Sige7 について他の人は何と言っていますか? {#what-do-others-say-about-the-sige7}
 

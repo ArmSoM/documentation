@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige7s" className="armsom-section-anchor" />
 
@@ -1574,13 +1575,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 El ArmSoM-Sige7s se producirá al menos hasta el 2034 de enero.
 
 ## Comprar muestras {#purchase-samples}
-ArmSoM tienda online: [https://www.armsom.org/product-page/sige7s](https://www.armsom.org/product-page/sige7s)
- 
-ArmSoM Tienda online Aliexpress: [https://www.aliexpress.com/item/1005013466912805.html?gatewayAdapt=4itemAdapt](https://www.aliexpress.com/item/1005013466912805.html?gatewayAdapt=4itemAdapt)
 
-ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?id=1094853240285](https://item.taobao.com/item.htm?id=1094853240285)
+<PurchaseLinks product="sige7s" />
 
-OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Notas {#notes}
 

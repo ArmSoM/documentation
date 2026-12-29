@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="armsom-cm7s-product-introduction" className="armsom-section-anchor" />
 
@@ -957,7 +958,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm7s-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 · CAM0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm7s-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (recorte)<br/>640×480 @ 30 fps |
-| MIPI-CSI1 · CAM1 (J12) | [ArmSoM Camera Module 1 (OV13850)](#ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J12)<br/>passo de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 
 :::caution Atenção
 
@@ -1264,13 +1265,9 @@ ArmSoM-CM7s será produzido pelo menos até agosto 2034.
 
 ## Comprar amostras {#purchase-samples}
 
-ArmSoM Site Oficial: [https://www.armsom.org/product-page/cm7s](https://www.armsom.org/product-page/cm7s)
+<PurchaseLinks product="cm7s" />
 
-ArmSoM Loja oficial do AliExpress: [https://aliexpress.ru/item/1005013244630755.html?gatewayAdapt=glo2rus&sku_id=12000060657514869](https://aliexpress.ru/item/1005013244630755.html?gatewayAdapt=glo2rus&sku_id=12000060657514869) 
-
-ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?id=1074292029401](https://item.taobao.com/item.htm?id=1074292029401)
-
-Para OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Perspectiva do Especialista {#expert-perspective}
 

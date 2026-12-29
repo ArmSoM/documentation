@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # 电源
 
-<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#product-introduction">产品介绍</a><a href="#photos">产品展示</a><a href="#selection">电源选型</a><a href="#connection">连接与使用</a><a href="#purchase">购买与咨询</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="章节快捷导航"><a href="#product-introduction">产品介绍</a><a href="#photos">产品展示</a><a href="#selection">电源选型</a><a href="#connection">连接与使用</a><a href="#purchase">样品购买</a></nav>
 
 ## 1. 产品介绍 {#product-introduction}
 
@@ -58,6 +59,8 @@ ArmSoM 提供两款 **5 V Type-C 电源**和一款 **12 V DC 圆孔电源**，�
 2. 核对电源铭牌上的「直流输出」或 `OUTPUT`，先将线缆接到板卡供电口，再将电源插入交流插座。
 3. 如果接入外设后板卡反复重启，可先断开非必要外设，再核对板卡与外设的总电流需求是否超过电源的额定输出电流。
 
-## 5. 购买与咨询 {#purchase}
+## 5. 样品购买 {#purchase}
 
-如需样品、批量采购或确认圆孔插头尺寸，请联系 [sales@armsom.org](mailto:sales@armsom.org)，并注明开发板或载板型号、输出规格、插头版本和数量。
+<PurchaseLinks product="power-supply" />
+
+如需批量采购或确认圆孔插头尺寸，请联系 [sales@armsom.org](mailto:sales@armsom.org)，并注明开发板或载板型号、输出规格、插头版本和数量。

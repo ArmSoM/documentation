@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Module caméra 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ Le module fonctionne avec les cartes ArmSoM équipées d'un port caméra IMX219.
 
 ## 5. Acheter des échantillons {#purchase-samples}
 
-Pour les échantillons ou les commandes en volume, précisez **ArmSoM Module caméra 2 (IMX219)** et le modèle de votre carte afin que l'équipe commerciale puisse confirmer le câble ruban. [Contacter ArmSoM ventes](mailto:sales@armsom.org)
+Pour les échantillons ou les commandes en volume, précisez **ArmSoM Module caméra 2 (IMX219)** et le modèle de votre carte afin que l'équipe commerciale puisse confirmer le câble ruban.
+
+<PurchaseLinks product="camera-module2" />

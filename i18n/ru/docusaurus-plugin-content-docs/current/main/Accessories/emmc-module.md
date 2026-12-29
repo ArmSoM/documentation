@@ -8,6 +8,7 @@ slug: /armsom-emmc-module
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM eMMC Модуль {#armsom-emmc-module}
 
@@ -96,7 +97,7 @@ df -h /
 
 ## 5. Приобретение образцов {#purchase-samples}
 
-ArmSoM Официальный магазин Таобао: [https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868](https://item.taobao.com/item.htm?id=1102453604774&skuId=6323671086868)
+<PurchaseLinks product="emmc-module" />
 
 Выбрать **eMMC模块（64GB）** на странице продукта. В случае комплекта платы проверьте его содержимое, прежде чем заказывать модуль отдельно.
 

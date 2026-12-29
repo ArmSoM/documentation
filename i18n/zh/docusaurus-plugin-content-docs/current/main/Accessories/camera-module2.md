@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 摄像头 Module 2
 
@@ -76,4 +77,6 @@ ArmSoM 摄像头 Module 2 采用 Sony IMX219 图像传感器，可拍摄最高 3
 
 ## 5. 样品购买 {#purchase-samples}
 
-咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 2（IMX219）** 和使用的开发板型号，以便确认排线。[联系 ArmSoM 销售](mailto:sales@armsom.org)
+咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 2（IMX219）** 和使用的开发板型号，以便确认排线。
+
+<PurchaseLinks product="camera-module2" />

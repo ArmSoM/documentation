@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige3" className="armsom-section-anchor" />
 
@@ -150,6 +151,10 @@ Le ArmSoM-Sige3 est équipé du Rockchip RK3568B2, un processeur d'application q
         <tr>
             <th>Audio</th>
             <th><li>Sortie audio 1x HDMI</li><li>Sortie audio 1x HP-OUT</li></th>
+        </tr>
+        <tr>
+            <th>MIPI-CSI</th>
+            <th><li>ArmSoM Camera Module 1 (OV13850) · pas de 0,3 mm</li></th>
         </tr>
         <tr>
             <th>Ports USB</th>
@@ -1203,13 +1208,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 Le ArmSoM-Sige3 sera produit au moins jusqu'en septembre 2034.
 
 ## Acheter des échantillons {#purchase-samples}
-Site officiel de ArmSoM : [https://www.armsom.org/product-page/Sige3](https://www.armsom.org/product-page/Sige3)
 
-Magasin officiel AliExpress ArmSoM : [https://www.aliexpress.com/store/1102800175](https://www.aliexpress.com/store/1102800175)
+<PurchaseLinks product="sige3" />
 
-ArmSoM Taobao Officiel Store: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-Pour OEM et ODM, veuillez contacter : sales@armsom.org
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Annexe {#notes}
 

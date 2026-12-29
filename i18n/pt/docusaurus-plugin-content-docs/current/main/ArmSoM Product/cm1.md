@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="armsom-cm1-and-cm1-io-development-kit" className="armsom-section-anchor" />
 
@@ -605,13 +606,9 @@ ArmSoM-CM1 será produzido pelo menos até julho 2035.
 
 ## Comprar amostras {#purchase-samples}
 
-ArmSoM Site Independente: [https://item.taobao.com/item.htm?ft=t&id=965592864051](https://item.taobao.com/item.htm?ft=t&id=965592864051)
+<PurchaseLinks product="cm1" />
 
-ArmSoM Loja Oficial AliExpress:
-
-ArmSoM Loja Oficial Taobao: [https://item.taobao.com/item.htm?ft=t&id=965592864051](https://item.taobao.com/item.htm?ft=t&id=965592864051)
-
-Para OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Notas importantes {#important-notes}
 

@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Power Supply
 
-<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Overview</a><a href="#photos">Product photos</a><a href="#selection">Choosing a supply</a><a href="#connection">Connection</a><a href="#purchase">Ordering</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Section shortcuts"><a href="#product-introduction">Overview</a><a href="#photos">Product photos</a><a href="#selection">Choosing a supply</a><a href="#connection">Connection</a><a href="#purchase">Purchase Samples</a></nav>
 
 ## 1. Overview {#product-introduction}
 
@@ -58,6 +59,8 @@ These figures are reference values for the models shown. Check the actual adapte
 2. Check the adapter's `OUTPUT` rating, connect the cable to the board, then plug the adapter into the wall outlet.
 3. If the board restarts when you connect peripherals, disconnect nonessential devices and check the combined current requirement against the power supply rating.
 
-## 5. Ordering {#purchase}
+## 5. Purchase Samples {#purchase}
 
-For samples, bulk orders or connector checks, email [sales@armsom.org](mailto:sales@armsom.org) with the board or carrier model, output rating, wall plug type and quantity.
+<PurchaseLinks product="power-supply" />
+
+For bulk orders or connector checks, email [sales@armsom.org](mailto:sales@armsom.org) with the board or carrier model, output rating, wall plug type and quantity.

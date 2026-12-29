@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -112,7 +113,7 @@ LM7 の従来仕様である 4.0V ±5%（3.8–4.2V）は推奨安定化目標�
     </div>
 </a>
 
-[W3 の J12](/armsom-w3#mipi-csi) には OV13850 または SC132GS を接続できます。SC132GS はモジュール側の RESET プルアップを確認してください。
+[W3 の J12](/armsom-w3#mipi-csi)（0.3 mmピッチ） には OV13850 または SC132GS を接続できます。SC132GS はモジュール側の RESET プルアップを確認してください。
 
 <figure className="armsom-doc-figure">
 
@@ -505,14 +506,11 @@ ArmSoM-W3 の最初の公式リリース発表はここでご覧ください:  [
 
 ArmSoM～LM7 は少なくとも2035 1 月まで生産されます。
 
-## サンプルを購入する  {#purchase-samples}
-ArmSoMオンラインショップ: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
- 
-ArmSoM Aliexpressオンラインショップ: [https://www.aliexpress.com/item/3256805435700769.html](https://www.aliexpress.com/item/3256805435700769.html) 
+## サンプルを購入する {#purchase-samples}
 
-ArmSoM淘宝網ショップ: [https://item.taobao.com/item.htm?id=714003739668](https://item.taobao.com/item.htm?id=714003739668)
+<PurchaseLinks product="lm7" />
 
-OEM&ODM、お問い合わせください: sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## 他の人は W3 について何と言っていますか? {#what-do-others-say-about-the-w3-}
 

@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -112,7 +113,7 @@ Mantém-se 4.0V ±5% (3.8–4.2V) como objetivo de regulação recomendado para 
     </div>
 </a>
 
-[O conector J12 da W3](/armsom-w3#mipi-csi) aceita OV13850 ou SC132GS. Verifique o pull-up de RESET no módulo SC132GS.
+[O conector J12 da W3](/armsom-w3#mipi-csi) (passo de 0,3 mm) aceita OV13850 ou SC132GS. Verifique o pull-up de RESET no módulo SC132GS.
 
 <figure className="armsom-doc-figure">
 
@@ -505,14 +506,11 @@ Aqui estão algumas dicas para sua referência de design:
 
 ArmSoM-LM7 permanecerá em produção pelo menos até janeiro 2035.
 
-## Comprar amostras  {#purchase-samples}
-ArmSoM loja on-line: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
- 
-ArmSoM Loja online Aliexpress: [https://www.aliexpress.com/item/3256805435700769.html](https://www.aliexpress.com/item/3256805435700769.html) 
+## Comprar amostras {#purchase-samples}
 
-ArmSoM Loja Taobao: [https://item.taobao.com/item.htm?id=714003739668](https://item.taobao.com/item.htm?id=714003739668)
+<PurchaseLinks product="lm7" />
 
-OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
 
 ## O que os outros dizem sobre o W3? {#what-do-others-say-about-the-w3-}
 

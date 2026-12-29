@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Active Cooling Kit
 
@@ -264,10 +265,6 @@ The certificate documentation below applies to the Sige1/3/5/7 variant.
 
 The **Sige1/3/5/7 variant** is available from the following stores. Confirm the board model and matching thermal pad when ordering.
 
-| Store | Product link |
-| --- | --- |
-| ArmSoM online shop | [Sige Active Cooling Kit](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM AliExpress store | [Purchase the cooling kit](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM Taobao store | [Purchase the cooling kit](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 For **AIM7, CM5/CM7S and Sige6 variants**, samples, matching thermal pads and fasteners, volume orders, OEM/ODM or mechanical documentation, contact [sales@armsom.org](mailto:sales@armsom.org). Specify the board model, carrier board, enclosure and quantity so the matching configuration can be confirmed.

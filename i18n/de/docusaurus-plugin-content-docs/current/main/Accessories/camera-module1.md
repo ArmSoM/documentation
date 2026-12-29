@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Kameramodul 1 {#armsom-camera-module-1}
 
@@ -42,6 +43,8 @@ Dual Wire Serial Bus Control (SCCB)
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Pinbelegung {#pinout}
+
+Das ArmSoM Camera Module 1 (OV13850) verwendet einen 31-poligen MIPI-CSI-Anschluss mit einem Raster von **0,3 mm**.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 mit angeschlossenem FPC-Flachbandkabel" />
@@ -96,10 +99,7 @@ Dual Wire Serial Bus Control (SCCB)
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 4. Kaufen Sie Muster {#purchase-samples}
-ArmSoM Onlineshop: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM Aliexpress Online-Shop: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM Taobao-Shop: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM&ODM, bitte kontaktieren Sie: sales@armsom.org
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).

@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige7" className="armsom-section-anchor" />
 
@@ -296,7 +297,7 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
         MIPI CSI0
     </summary>
     
-0.5mm Conector FPC (J12)
+Conector FPC (J12) com passo de 0,3 mm
 
 | Fixar       | Nome do sinal                | Descrição                                                                 |
 |-----------|---------------------------|-----------------------------------------------------------------------------|
@@ -330,7 +331,7 @@ Existem duas portas Tipo C idênticas em Sige7, mas apenas a porta Tipo C (somen
     <summary>
         MIPI CSI1
     </summary>
-0.5mm Conector FPC (J25)
+Conector FPC (J25) com passo de 0,3 mm
 
 |Fixar |   MIPI-CSI |   Descrição   |
 |:--------: | :---------------------: | :--------: | 
@@ -1199,9 +1200,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 | Porta | Módulo de câmera | Resolução e taxa de quadros do sensor |
 | --- | --- | --- |
-| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI0 · CAM0 (J12)<br/>passo de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, colorido)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
-| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
+| MIPI-CSI1 · CAM1 (J25)<br/>passo de 0,3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
 | MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, colorido)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Atenção
@@ -1635,14 +1636,11 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 
 O ArmSoM-Sige7 será produzido pelo menos até janeiro 2034.
 
-## Comprar amostras  {#purchase-samples}
-ArmSoM loja on-line: [https://www.armsom.org/product-page/sige7](https://www.armsom.org/product-page/sige7)
+## Comprar amostras {#purchase-samples}
 
-ArmSoM Loja online Aliexpress: [https://aliexpress.com/item/3256806184323776.html](https://aliexpress.com/item/3256806184323776.html)
+<PurchaseLinks product="sige7" />
 
-ArmSoM Loja Taobao: [https://item.taobao.com/item.htm?id=757023687970](https://item.taobao.com/item.htm?id=757023687970)
-
-OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
 
 ## O que os outros dizem sobre o Sige7? {#what-do-others-say-about-the-sige7}
 

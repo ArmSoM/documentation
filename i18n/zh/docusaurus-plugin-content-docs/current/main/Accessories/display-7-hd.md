@@ -8,6 +8,7 @@ slug: /armsom-display-7-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Display 7 HD
 
@@ -104,8 +105,7 @@ ArmSoM  Display 7 HD 是一款彩色有源矩阵薄膜晶体管（TFT）液晶�
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 5. 样品购买 {#样品购买}
-ArmSoM 独立站: [https://www.armsom.org/product-page/armsom-display-7-hd](https://www.armsom.org/product-page/armsom-display-7-hd)
- 
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=923705669085](https://item.taobao.com/item.htm?id=923705669085)
 
-OEM&ODM,  请联系: sales@armsom.org
+<PurchaseLinks product="display-7-hd" />
+
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。

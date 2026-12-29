@@ -8,6 +8,7 @@ sidebar_position: 17
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Чехол Sige Diy 1 {#sige-diy-case-1}
 
@@ -59,10 +60,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 5. Приобретение образцов {#purchase-samples}
-ArmSoM интернет-магазин: [Чехол Sige Diy 1](https://www.armsom.org/product-page/sige7-metal-shell)
- 
-ArmSoM Интернет-магазин Алиэкспресс: [https://aliexpress.com/item/3256806616037097.html](https://aliexpress.com/item/3256806616037097.html)
 
-ArmSoM Магазин Таобао: [https://item.taobao.com/item.htm?ft=t&id=781227693681](https://item.taobao.com/item.htm?ft=t&id=781227693681)
+<PurchaseLinks product="sige-diy-case1" />
 
-OEM и ODM, пожалуйста, свяжитесь с: sales@armsom.org
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).

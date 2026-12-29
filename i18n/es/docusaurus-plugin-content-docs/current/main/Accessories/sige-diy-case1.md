@@ -8,6 +8,7 @@ sidebar_position: 17
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Estuche Sige Diy 1 {#sige-diy-case-1}
 
@@ -59,10 +60,7 @@ Tenga en cuenta que el estuche Sige DIY 1 y el kit de enfriamiento activo Sige n
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 5. Comprar muestras {#purchase-samples}
-ArmSoM tienda online: [Estuche Sige Diy 1](https://www.armsom.org/product-page/sige7-metal-shell)
- 
-ArmSoM Tienda online Aliexpress: [https://aliexpress.com/item/3256806616037097.html](https://aliexpress.com/item/3256806616037097.html)
 
-ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?ft=t&id=781227693681](https://item.taobao.com/item.htm?ft=t&id=781227693681)
+<PurchaseLinks product="sige-diy-case1" />
 
-OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).

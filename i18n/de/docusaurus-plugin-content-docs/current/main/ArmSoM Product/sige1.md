@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige1" className="armsom-section-anchor" />
 
@@ -1298,13 +1299,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 Die ArmSoM-Sige1 werden mindestens bis August 2034 produziert.
 
 ## Kaufen Sie Muster {#purchase-samples}
-ArmSoM Offizielle Website: [https://www.armsom.org/product-page/Sige1](https://www.armsom.org/product-page/Sige1)
 
-ArmSoM Offizieller AliExpress-Shop: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html)
+<PurchaseLinks product="sige1" />
 
-ArmSoM Offizieller Taobao-Shop: [https://item.taobao.com/item.htm?id=824590173298](https://item.taobao.com/item.htm?id=824590173298)
-
-Für OEM und ODM wenden Sie sich bitte an: sales@armsom.org
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
 
 ## Notizen {#notes}
 

@@ -9,10 +9,11 @@ slug: /power-supply
 ---
 
 import PowerSupplyPhotos from '@site/src/components/PowerSupplyPhotos';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Netzteil
 
-<nav className="armsom-doc-shortcuts" aria-label="Abschnittsnavigation"><a href="#product-introduction">Überblick</a><a href="#photos">Produktfotos</a><a href="#selection">Auswahl</a><a href="#connection">Anschluss</a><a href="#purchase">Bestellung</a></nav>
+<nav className="armsom-doc-shortcuts" aria-label="Abschnittsnavigation"><a href="#product-introduction">Überblick</a><a href="#photos">Produktfotos</a><a href="#selection">Auswahl</a><a href="#connection">Anschluss</a><a href="#purchase">Muster bestellen</a></nav>
 
 ## 1. Überblick {#product-introduction}
 
@@ -58,6 +59,8 @@ Die Angaben sind Richtwerte für die abgebildeten Modelle. Bei wenig Platz prüf
 2. Prüfen Sie die Angaben unter `OUTPUT` auf dem Netzteil. Schließen Sie das Kabel an das Board an und stecken Sie dann das Netzteil in die Steckdose.
 3. Falls das Board beim Anschließen von Peripheriegeräten neu startet, trennen Sie alle nicht benötigten Geräte. Vergleichen Sie den Gesamtstrombedarf mit dem maximalen Ausgangsstrom des Netzteils.
 
-## 5. Bestellung {#purchase}
+## 5. Muster bestellen {#purchase}
 
-Für Muster, größere Bestellungen oder Fragen zur Passform des Steckers schreiben Sie an [sales@armsom.org](mailto:sales@armsom.org). Geben Sie das Modell des Boards oder der Trägerplatine, die gewünschte Ausgangsspannung und Stromstärke, den Netzsteckertyp und die Stückzahl an.
+<PurchaseLinks product="power-supply" />
+
+Für größere Bestellungen oder Fragen zur Passform des Steckers schreiben Sie an [sales@armsom.org](mailto:sales@armsom.org). Geben Sie das Modell des Boards oder der Trägerplatine, die gewünschte Ausgangsspannung und Stromstärke, den Netzsteckertyp und die Stückzahl an.

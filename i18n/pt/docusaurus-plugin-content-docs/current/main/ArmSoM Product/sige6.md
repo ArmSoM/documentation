@@ -17,6 +17,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige6" className="armsom-section-anchor" />
 
@@ -282,7 +283,7 @@ As direções são relativas à placa/SoC: I = entrada, O = saída, P = potênci
     <summary>
       MIPI CSI1
     </summary>
-0.5mm Conector FPC (J13)
+Conector FPC (J13) com passo de 0,3 mm
 
 | Fixar | Sinal | Tipo | Descrição |
 | :---: | :--- | :---: | :--- |
@@ -1386,7 +1387,7 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0  # Read the RTC clock
 ```
 
 #### 3.13 MIPI-CSI {#313-mipi-csi}
-A interface MIPI-CSI suporta 0v13850 [módulo de câmera1](./armsom-camera-module1) e câmeras imx219
+O [ArmSoM Camera Module 1 (OV13850)](./armsom-camera-module1) usa o MIPI-CSI1 na parte traseira da placa (J13, passo de 0,3 mm). O IMX219 usa o MIPI-CSI0 na parte frontal (J12).
 - Conecte o módulo da câmera 1 à interface MIPI-CSI1 na parte traseira da placa de desenvolvimento, conforme mostrado na imagem:
 
 ![armsom-sige6-mipi1](/img/lm/armsom-sige6-mipi1.jpg)
@@ -1647,13 +1648,11 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/3600000.npu/gove
 
 O ArmSoM-Sige6 será produzido pelo menos até janeiro 2036.
 
-## Comprar amostras  {#purchase-samples}
-ArmSoM loja on-line: 
-ArmSoM Loja online Aliexpress: 
+## Comprar amostras {#purchase-samples}
 
-ArmSoM Loja Taobao: https://item.taobao.com/item.htm?id=1091107450553
+<PurchaseLinks product="sige6" />
 
-OEM e ODM, entre em contato com: sales@armsom.org
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
 
 ## O que os outros dizem sobre o Sige6? {#what-do-others-say-about-the-sige6}
 

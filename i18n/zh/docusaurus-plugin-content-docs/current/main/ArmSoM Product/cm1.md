@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="cm1" />
 
@@ -606,12 +607,9 @@ ArmSoM-CM1 将至少生产到 2035 年 7 月。
 
 ## 样品购买
 
-ArmSoM 独立站: [https://www.armsom.org/product-page/cm1](https://www.armsom.org/product-page/cm1)
+<PurchaseLinks product="cm1" />
 
-
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?ft=t&id=965592864051](https://item.taobao.com/item.htm?ft=t&id=965592864051)
-
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 注意事项
 

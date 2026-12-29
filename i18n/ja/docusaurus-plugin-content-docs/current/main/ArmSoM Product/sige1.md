@@ -16,6 +16,7 @@ import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
 import FlashOptions from '@site/src/components/FlashOptions';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-sige1" className="armsom-section-anchor" />
 
@@ -1298,13 +1299,10 @@ armsom@armsom:~$ echo performance | sudo tee /sys/class/devfreq/fdab0000.npu/gov
 ArmSoM～Sige1は少なくとも8月2034まで生産されます。
 
 ## サンプルを購入する {#purchase-samples}
-ArmSoM 公式ウェブサイト: [https://www.armsom.org/product-page/Sige1](https://www.armsom.org/product-page/Sige1)
 
-ArmSoM AliExpress公式ストア: [https://aliexpress.com/item/3256807356692995.html](https://aliexpress.com/item/3256807356692995.html)
+<PurchaseLinks product="sige1" />
 
-ArmSoM タオバオ公式ストア: [https://item.taobao.com/item.htm?id=824590173298](https://item.taobao.com/item.htm?id=824590173298)
-
-OEM および ODM については、以下にお問い合わせください。 sales@armsom.org
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## 注意事項 {#notes}
 

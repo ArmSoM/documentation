@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Camera Module 2
 
@@ -76,4 +77,6 @@ The module works with ArmSoM boards equipped with an IMX219 camera port. The tab
 
 ## 5. Purchase Samples {#purchase-samples}
 
-For samples or volume orders, specify **ArmSoM Camera Module 2 (IMX219)** and your board model so the sales team can confirm the ribbon cable. [Contact ArmSoM sales](mailto:sales@armsom.org)
+For samples or volume orders, specify **ArmSoM Camera Module 2 (IMX219)** and your board model so the sales team can confirm the ribbon cable.
+
+<PurchaseLinks product="camera-module2" />

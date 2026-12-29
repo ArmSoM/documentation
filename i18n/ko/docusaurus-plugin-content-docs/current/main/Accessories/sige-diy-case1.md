@@ -8,6 +8,7 @@ sidebar_position: 17
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # Sige DIY 케이스 1 {#sige-diy-case-1}
 
@@ -59,10 +60,7 @@ Sige DIY 케이스 1와 Sige Active Cooling Kit는 함께 사용할 수 없습�
 <span id="doc-section-4" className="armsom-section-anchor" />
 
 ## 5. 샘플 구매 {#purchase-samples}
-ArmSoM 온라인 상점: [Sige DIY 케이스 1](https://www.armsom.org/product-page/sige7-metal-shell)
- 
-ArmSoM Aliexpress 온라인 상점: [https://aliexpress.com/item/3256806616037097.html](https://aliexpress.com/item/3256806616037097.html)
 
-ArmSoM 타오바오 상점: [https://item.taobao.com/item.htm?ft=t&id=781227693681](https://item.taobao.com/item.htm?ft=t&id=781227693681)
+<PurchaseLinks product="sige-diy-case1" />
 
-OEM&ODM, 연락주세요: sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

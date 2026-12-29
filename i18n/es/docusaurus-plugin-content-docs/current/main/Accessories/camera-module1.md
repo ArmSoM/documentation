@@ -8,6 +8,7 @@ sidebar_position: 15
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Módulo de cámara 1 {#armsom-camera-module-1}
 
@@ -42,6 +43,8 @@ Control de bus serie de doble cable (SCCB)
 <span id="doc-section-2" className="armsom-section-anchor" />
 
 ## 3. Configuración de pines {#pinout}
+
+El ArmSoM Camera Module 1 (OV13850) utiliza un conector MIPI-CSI de 31 contactos con un paso de **0,3 mm**.
 
 <figure className="armsom-doc-figure" style={{maxWidth: 1040}}>
   <img src={useBaseUrl('/img/accessories/camera-module1-ribbon.webp')} width="1640" height="365" style={{height: 'auto'}} alt="ArmSoM Camera Module 1 con el cable plano FPC conectado" />
@@ -96,10 +99,7 @@ Control de bus serie de doble cable (SCCB)
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 4. Comprar muestras {#purchase-samples}
-ArmSoM tienda online: [https://www.armsom.org/product-page/camera-module-1](https://www.armsom.org/product-page/camera-module-1)
- 
-ArmSoM Tienda online Aliexpress: [https://aliexpress.com/item/3256806937514891.html](https://aliexpress.com/item/3256806937514891.html) 
 
-ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?ft=t&id=802634842391](https://item.taobao.com/item.htm?ft=t&id=802634842391)
+<PurchaseLinks product="camera-module1" />
 
-OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).

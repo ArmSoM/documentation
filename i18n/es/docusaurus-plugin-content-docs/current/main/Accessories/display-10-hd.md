@@ -8,6 +8,7 @@ slug: /armsom-display-10-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Pantalla 10 HD {#armsom-display-10-hd}
 
@@ -115,10 +116,6 @@ Adecuado para proyectos interactivos como tabletas, sistemas de entretenimiento 
 
 ## 6. Comprar muestras {#purchase-samples}
 
-ArmSoM tienda online: [https://www.armsom.org/product-page/armsom-display-10-hd](https://www.armsom.org/product-page/armsom-display-10-hd)
- 
-ArmSoM Tienda online Aliexpress: [https://aliexpress.com/item/3256806439494827.html](https://aliexpress.com/item/3256806439494827.html) 
+<PurchaseLinks product="display-10-hd" />
 
-ArmSoM Tienda Taobao: [https://item.taobao.com/item.htm?id=770587380434](https://item.taobao.com/item.htm?id=770587380434)
-
-OEM y ODM, póngase en contacto con: sales@armsom.org
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).

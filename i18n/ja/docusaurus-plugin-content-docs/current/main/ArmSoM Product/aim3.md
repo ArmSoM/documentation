@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -225,9 +226,11 @@ Google ドライブの AIM3 フォルダを開いてください。
 ## 可用性 {#availability}
 ArmSoM～AIM3 は少なくとも2034 8 月まで生産されます。
 
-## 購入する {#purchasing}
-- 公式ストア: 
-- OEMに関するお問い合わせ: sales@armsom.org
+## サンプルを購入する {#purchasing}
+
+<PurchaseLinks product="aim3" />
+
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
 ## 重要な注意事項 {#important-notes}
 :::caution [ESD保護]

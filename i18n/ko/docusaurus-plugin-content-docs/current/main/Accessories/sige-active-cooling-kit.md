@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 활성 냉각 키트 {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ AIM7, CM5/CM7S 및 Sige6 기계 문서는 하나의 Google 드라이브 폴더�
 
 는 **Sige1/3/5/7 변형** 다음 매장에서 구매하실 수 있습니다. 주문 시 보드 모델과 일치하는 열 패드를 확인하십시오.
 
-| 매장 | 제품 링크 |
-| --- | --- |
-| ArmSoM 온라인 상점 | [Sige Active 냉각 키트](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM AliExpress 매장 | [냉각 키트 구매](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM 타오바오 매장 | [냉각 키트 구매](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 에 대한 **AIM7, CM5/CM7S 및 Sige6 변형**, 샘플, 일치하는 열 패드 및 패스너, 대량 주문, OEM/ODM 또는 기계 문서, 연락처 [sales@armsom.org](mailto:sales@armsom.org). 일치하는 구성을 확인할 수 있도록 보드 모델, 캐리어 보드, 엔클로저 및 수량을 지정합니다.

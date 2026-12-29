@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Aktives Kühlset {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ Die untenstehende Zertifikatsdokumentation gilt für die Variante Sige1/3/5/7.
 
 Die **Variante Sige1/3/5/7** ist in den folgenden Geschäften erhältlich. Bestätigen Sie bei der Bestellung das Platinenmodell und das passende Wärmeleitpad.
 
-| Speichern | Produktlink |
-| --- | --- |
-| ArmSoM Online-Shop | [Sige Aktivkühlungsset](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM AliExpress-Shop | [Kaufen Sie das Kühlset](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM Taobao-Laden | [Kaufen Sie das Kühlset](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 Für **Varianten AIM7, CM5/CM7S und Sige6**, Muster, passende Wärmeleitpads und Befestigungselemente, Großbestellungen, OEM/ODM oder mechanische Dokumentation, Kontakt [sales@armsom.org](mailto:sales@armsom.org). Geben Sie das Platinenmodell, die Trägerplatine, das Gehäuse und die Menge an, damit die passende Konfiguration bestätigt werden kann.

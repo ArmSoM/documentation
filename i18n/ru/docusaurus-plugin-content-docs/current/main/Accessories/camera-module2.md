@@ -8,6 +8,7 @@ sidebar_position: 15.5
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Модуль камеры 2 {#armsom-camera-module-2}
 
@@ -76,4 +77,6 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 
 ## 5. Приобретение образцов {#purchase-samples}
 
-Для образцов или объемных заказов укажите **ArmSoM Модуль камеры 2 (IMX219)** и модель вашей платы, чтобы отдел продаж мог подтвердить ленточный кабель. [Контакт ArmSoM отдел продаж](mailto:sales@armsom.org)
+Для образцов или объемных заказов укажите **ArmSoM Модуль камеры 2 (IMX219)** и модель вашей платы, чтобы отдел продаж мог подтвердить ленточный кабель.
+
+<PurchaseLinks product="camera-module2" />

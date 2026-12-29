@@ -8,6 +8,7 @@ slug: /armsom-display-7-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM 디스플레이 7 HD {#armsom-display-7-hd}
 
@@ -100,8 +101,7 @@ ArmSoM 디스플레이 7 HD는 비정질 실리콘 TFT를 스위칭 장치로 �
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 5. 샘플 구매 {#purchase-samples}
-ArmSoM 공식 사이트: [https://www.armsom.org/product-page/armsom-display-7-hd](https://www.armsom.org/product-page/armsom-display-7-hd)
 
-ArmSoM 타오바오 스토어: [https://item.taobao.com/item.htm?id=923705669085](https://item.taobao.com/item.htm?id=923705669085)
+<PurchaseLinks product="display-7-hd" />
 
-OEM 및 ODM 문의는 다음 연락처로 문의하세요. [sales@armsom.org](mailto:sales@armsom.org)
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.

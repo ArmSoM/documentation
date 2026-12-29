@@ -15,6 +15,7 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="product-introduction-lm7" className="armsom-section-anchor" />
 
@@ -112,7 +113,7 @@ LM7의 기존 4.0V ±5% (3.8–4.2V)는 권장 안정화 목표로 유지합니�
     </div>
 </a>
 
-[W3의 J12](/armsom-w3#mipi-csi)는 OV13850 또는 SC132GS를 지원합니다. SC132GS 모듈의 RESET 풀업을 확인하세요.
+[W3의 J12](/armsom-w3#mipi-csi)(0.3 mm 피치)는 OV13850 또는 SC132GS를 지원합니다. SC132GS 모듈의 RESET 풀업을 확인하세요.
 
 <figure className="armsom-doc-figure">
 
@@ -503,14 +504,11 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
 
 ArmSoM-LM7는 적어도 1월 2035까지 생산됩니다.
 
-## 샘플 구매  {#purchase-samples}
-ArmSoM 온라인 상점: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
- 
-ArmSoM Aliexpress 온라인 상점: [https://www.aliexpress.com/item/3256805435700769.html](https://www.aliexpress.com/item/3256805435700769.html) 
+## 샘플 구매 {#purchase-samples}
 
-ArmSoM 타오바오 상점: [https://item.taobao.com/item.htm?id=714003739668](https://item.taobao.com/item.htm?id=714003739668)
+<PurchaseLinks product="lm7" />
 
-OEM&ODM, 연락주세요: sales@armsom.org
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
 
 ## 다른 사람들은 W3에 대해 뭐라고 말합니까? {#what-do-others-say-about-the-w3-}
 

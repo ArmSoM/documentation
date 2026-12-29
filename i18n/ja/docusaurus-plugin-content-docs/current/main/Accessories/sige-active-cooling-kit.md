@@ -11,6 +11,7 @@ toc_max_heading_level: 4
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HeatsinkKit from '@site/src/components/HeatsinkKit';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM アクティブ冷却キット {#armsom-active-cooling-kit}
 
@@ -270,10 +271,6 @@ AIM7、CM5/CM7S、Sige6 の機械文書は、1 つの Google ドライブ フォ
 
 の **Sige1/3/5/7 バリアント** 以下の店舗からお求めいただけます。ご注文の際は、ボードのモデルと対応するサーマルパッドをご確認ください。
 
-| ストア | 製品リンク |
-| --- | --- |
-| ArmSoMオンラインショップ | [Sige アクティブ冷却キット](https://www.armsom.org/product-page/sige-active-cooling-kit) |
-| ArmSoM AliExpress ストア | [冷却キットを購入する](https://aliexpress.com/item/3256807357737339.html) |
-| ArmSoM 淘宝網店 | [冷却キットを購入する](https://item.taobao.com/item.htm?id=824930133991) |
+<PurchaseLinks product="sige-active-cooling-kit" />
 
 のために **AIM7、CM5/CM7S、Sige6 のバリエーション**、サンプル、適合するサーマルパッドとファスナー、大量注文、OEM/ODM または機械文書、お問い合わせ [sales@armsom.org](mailto:sales@armsom.org)。ボードのモデル、キャリアボード、エンクロージャ、数量を指定すると、適合する構成を確認できます。

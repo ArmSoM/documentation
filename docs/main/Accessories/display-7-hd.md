@@ -8,6 +8,7 @@ slug: /armsom-display-7-hd
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 # ArmSoM Display 7 HD
 
@@ -100,8 +101,7 @@ Ideal for interactive projects such as tablets, entertainment systems, and infor
 <span id="doc-section-3" className="armsom-section-anchor" />
 
 ## 5. Purchase Samples {#purchase-samples}
-ArmSoM Official Site: [https://www.armsom.org/product-page/armsom-display-7-hd](https://www.armsom.org/product-page/armsom-display-7-hd)
 
-ArmSoM Taobao Store: [https://item.taobao.com/item.htm?id=923705669085](https://item.taobao.com/item.htm?id=923705669085)
+<PurchaseLinks product="display-7-hd" />
 
-For OEM&ODM inquiries, please contact: [sales@armsom.org](mailto:sales@armsom.org)
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).

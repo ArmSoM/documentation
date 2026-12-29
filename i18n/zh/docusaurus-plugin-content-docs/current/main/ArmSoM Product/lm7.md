@@ -15,6 +15,7 @@ toc_max_heading_level: 4
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
+import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="lm7-产品简介" className="armsom-section-anchor" />
 
@@ -100,7 +101,7 @@ LM7 原规格中的 4.0V ±5%（3.8–4.2V）作为推荐稳压目标保留；5.
     </div>
 </a>
 
-在 [W3 的 J12](/armsom-w3#mipi-csi) 上可选 OV13850 或 SC132GS。使用 SC132GS 前，请确认模组侧有 RESET 上拉。
+在 [W3 的 J12](/armsom-w3#mipi-csi)（间距 0.3 mm）上可选 OV13850 或 SC132GS。使用 SC132GS 前，请确认模组侧有 RESET 上拉。
 
 <figure className="armsom-doc-figure">
 
@@ -448,13 +449,10 @@ ArmSoM-LM7 将至少生产到 2035 年 1 月。
 <span id="doc-section-6" className="armsom-section-anchor" />
 
 ## 样品购买
-ArmSoM 独立站: [https://www.armsom.org/product-page/lm7-development-kit](https://www.armsom.org/product-page/lm7-development-kit)
- 
-ArmSoM 速卖通官方店: [https://www.aliexpress.com/item/3256805435700769.html](https://www.aliexpress.com/item/3256805435700769.html) 
 
-ArmSoM 淘宝官方店: [https://item.taobao.com/item.htm?id=714003739668](https://item.taobao.com/item.htm?id=714003739668)
+<PurchaseLinks product="lm7" />
 
-OEM&ODM,  请联系: sales@armsom.org
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
 ## 专家视角
 
