@@ -1007,7 +1007,7 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>AIM7 2D</h2>
+            <h2>AIM7 2D / 3D</h2>
         </div>
     </div>
 </a>
@@ -1039,7 +1039,7 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>사례 3D</h2>
+            <h2>케이스 3D 모델</h2>
         </div>
     </div>
 </a>

@@ -423,7 +423,7 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
 
 ### 하드웨어 문서 {#hardware-documentation}
 
-CM7s 및 CM7s-IO 회로도, DXF 파일 및 기타 하드웨어 자료를 받으세요.
+CM7s 및 CM7s-IO의 회로도와 DXF 파일, CM7s 모듈의 3D 모델을 다운로드할 수 있습니다.
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>구글 드라이브 링크</span>
 </a>
@@ -447,7 +447,8 @@ CM7s 및 CM7s-IO 회로도, DXF 파일 및 기타 하드웨어 자료를 받으�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -479,7 +480,7 @@ CM7s 및 CM7s-IO 회로도, DXF 파일 및 기타 하드웨어 자료를 받으�
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>사례 3D</h2>
+            <h2>케이스 3D 모델</h2>
         </div>
     </div>
 </a>

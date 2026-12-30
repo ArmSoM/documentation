@@ -451,7 +451,7 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### 다운로드 {#download}
+<span id="download" className="armsom-section-anchor" />
 
 다음 시스템은 ArmSoM 공식에 의해 테스트되고 검증되었습니다.
 
@@ -493,7 +493,7 @@ Google 드라이브에서 사용 중인 보드의 폴더를 열고 이미지를 
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

@@ -414,7 +414,7 @@ Les systèmes suivants ont été testés et vérifiés officiellement par ArmSoM
 
 ### documentation matérielle {#hardware-documentation}
 
-Obtenez les schémas CM7s et CM7s-IO, les fichiers DXF et d'autres matériels matériels
+Téléchargez les schémas et les fichiers DXF du CM7s et du CM7s-IO, ainsi que le modèle 3D du module CM7s.
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>Lien Google Drive</span>
 </a>
@@ -438,7 +438,8 @@ Obtenez les schémas CM7s et CM7s-IO, les fichiers DXF et d'autres matériels ma
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -470,7 +471,7 @@ Obtenez les schémas CM7s et CM7s-IO, les fichiers DXF et d'autres matériels ma
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Cas 3D</h2>
+            <h2>Modèle 3D du boîtier</h2>
         </div>
     </div>
 </a>

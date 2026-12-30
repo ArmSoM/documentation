@@ -1002,7 +1002,7 @@ Lien de téléchargement:
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>AIM7 2D</h2>
+            <h2>AIM7 2D / 3D</h2>
         </div>
     </div>
 </a>
@@ -1034,7 +1034,7 @@ Lien de téléchargement:
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Cas 3D</h2>
+            <h2>Modèle 3D du boîtier</h2>
         </div>
     </div>
 </a>

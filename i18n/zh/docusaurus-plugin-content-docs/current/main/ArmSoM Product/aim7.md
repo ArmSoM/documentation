@@ -931,7 +931,7 @@ AIM-IO板是专为AIM模块开发者设计的扩展板，旨在帮助完成系�
 
 ### 硬件资料
 
-获取开发套件原理图、PCB、DXF等硬件资料，快速投入开发
+下载开发套件的原理图、PCB 文件、DXF 图纸，以及 AIM7 核心板的 3D 模型。
 
 <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
   <span>百度网盘链接</span>
@@ -957,7 +957,7 @@ AIM-IO板是专为AIM模块开发者设计的扩展板，旨在帮助完成系�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>AIM7 2D</h2>
+            <h2>AIM7 2D / 3D</h2>
         </div>
     </div>
 </a>
@@ -989,7 +989,7 @@ AIM-IO板是专为AIM模块开发者设计的扩展板，旨在帮助完成系�
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Case 3D</h2>
+            <h2>外壳 3D 模型</h2>
         </div>
     </div>
 </a>

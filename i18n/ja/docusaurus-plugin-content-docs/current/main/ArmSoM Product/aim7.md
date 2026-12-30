@@ -1007,7 +1007,7 @@ Google ドライブでお使いのボードのフォルダを開き、イメー�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>AIM7 2D</h2>
+            <h2>AIM7 2D / 3D</h2>
         </div>
     </div>
 </a>
@@ -1039,7 +1039,7 @@ Google ドライブでお使いのボードのフォルダを開き、イメー�
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>ケース3D</h2>
+            <h2>ケースの 3D モデル</h2>
         </div>
     </div>
 </a>

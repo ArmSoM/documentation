@@ -451,7 +451,7 @@ Google ドライブでお使いのボードのフォルダを開き、イメー�
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### ダウンロード {#download}
+<span id="download" className="armsom-section-anchor" />
 
 以下のシステムは、ArmSoM 公式によってテストおよび検証されています。
 
@@ -493,7 +493,7 @@ Google ドライブでお使いのボードのフォルダを開き、イメー�
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

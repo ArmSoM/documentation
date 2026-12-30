@@ -406,7 +406,7 @@ CM7s-IO Board 使用12V DC供电。
 
 ### 硬件资料
 
-获取 CM7s 与 CM7s-IO 的原理图、DXF 等硬件资料
+下载 CM7s 核心板和 CM7s-IO 底板的原理图、DXF 图纸，以及 CM7s 核心板的 3D 模型。
 
 <a href="https://pan.baidu.com/s/14qfAZM3QqgJPuFVjKRSBUw?pwd=arms#list/path=%2F" class="btn">
   <span>百度网盘链接</span>
@@ -431,7 +431,8 @@ CM7s-IO Board 使用12V DC供电。
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -463,7 +464,7 @@ CM7s-IO Board 使用12V DC供电。
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Case 3D</h2>
+            <h2>外壳 3D 模型</h2>
         </div>
     </div>
 </a>

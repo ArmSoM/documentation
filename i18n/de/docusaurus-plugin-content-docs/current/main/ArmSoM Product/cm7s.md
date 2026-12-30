@@ -423,7 +423,7 @@ Die folgenden Systeme wurden von ArmSoM offiziell getestet und verifiziert:
 
 ### Hardware-Dokumentation {#hardware-documentation}
 
-Erhalten Sie CM7s- und CM7s-IO-Schaltpläne, DXF-Dateien und andere Hardwarematerialien
+Hier finden Sie Schaltpläne und DXF-Dateien für CM7s und CM7s-IO sowie das 3D-Modell des CM7s-Moduls.
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>Google Drive-Link</span>
 </a>
@@ -447,7 +447,8 @@ Erhalten Sie CM7s- und CM7s-IO-Schaltpläne, DXF-Dateien und andere Hardwaremate
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -479,7 +480,7 @@ Erhalten Sie CM7s- und CM7s-IO-Schaltpläne, DXF-Dateien und andere Hardwaremate
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Fall 3D</h2>
+            <h2>3D-Gehäusemodell</h2>
         </div>
     </div>
 </a>

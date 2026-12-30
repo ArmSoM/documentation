@@ -451,7 +451,7 @@ Wählen Sie auf Google Drive im Ordner Ihres Boards das passende Image aus. [Ver
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### Herunterladen {#download}
+<span id="download" className="armsom-section-anchor" />
 
 Die folgenden Systeme wurden von ArmSoM-Beamten getestet und verifiziert:
 
@@ -493,7 +493,7 @@ Adresse der Netzwerkfestplatte:
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

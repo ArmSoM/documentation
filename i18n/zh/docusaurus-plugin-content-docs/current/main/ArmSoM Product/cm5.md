@@ -473,7 +473,7 @@ CM5-IO Board 使用12V DC供电。
             </div>
             <div class="content">
                 <h2>CM5 核心板</h2>
-                <p>原理图、二维图纸</p>
+                <p>原理图、2D 图纸、3D 模型</p>
             </div>
         </div>
     </a>

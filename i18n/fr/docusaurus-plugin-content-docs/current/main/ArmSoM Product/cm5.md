@@ -443,7 +443,7 @@ Sur Google Drive, ouvrez le dossier de votre carte et choisissez une image. [Not
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### Télécharger {#download}
+<span id="download" className="armsom-section-anchor" />
 
 Les systèmes suivants ont été testés et vérifiés par le responsable ArmSoM:
 
@@ -485,7 +485,7 @@ Adresse du disque réseau :
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

@@ -423,7 +423,7 @@ Google ドライブでお使いのボードのフォルダを開き、イメー�
 
 ### hardware documentation {#hardware-documentation}
 
-CM7s および CM7s-IO 回路図、DXF ファイル、その他のハードウェア資料を入手します
+CM7s と CM7s-IO の回路図と DXF ファイル、および CM7s モジュールの 3D モデルをダウンロードできます。
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>Googleドライブのリンク</span>
 </a>
@@ -447,7 +447,8 @@ CM7s および CM7s-IO 回路図、DXF ファイル、その他のハードウ�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -479,7 +480,7 @@ CM7s および CM7s-IO 回路図、DXF ファイル、その他のハードウ�
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>ケース3D</h2>
+            <h2>ケースの 3D モデル</h2>
         </div>
     </div>
 </a>

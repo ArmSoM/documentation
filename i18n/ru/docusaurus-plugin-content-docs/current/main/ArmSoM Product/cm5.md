@@ -451,7 +451,7 @@ CM5-IO — это плата ввода-вывода для ArmSoM CM5 разм�
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### Скачать {#download}
+<span id="download" className="armsom-section-anchor" />
 
 Следующие системы были протестированы и проверены официальным лицом ArmSoM:
 
@@ -493,7 +493,7 @@ CM5-IO — это плата ввода-вывода для ArmSoM CM5 разм�
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

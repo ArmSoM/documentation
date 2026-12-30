@@ -999,7 +999,7 @@ Download link:
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>AIM7 2D</h2>
+            <h2>AIM7 2D / 3D</h2>
         </div>
     </div>
 </a>
@@ -1031,7 +1031,7 @@ Download link:
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Case 3D</h2>
+            <h2>3D Enclosure Model</h2>
         </div>
     </div>
 </a>

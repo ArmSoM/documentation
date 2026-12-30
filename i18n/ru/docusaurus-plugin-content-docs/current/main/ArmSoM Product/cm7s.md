@@ -423,7 +423,7 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
 
 ### документация по оборудованию {#hardware-documentation}
 
-Получите схемы CM7s и CM7s-IO, файлы DXF и другие материалы по аппаратному обеспечению.
+Скачайте схемы и файлы DXF для CM7s и CM7s-IO, а также 3D-модель модуля CM7s.
 <a href="https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56" class="btn">
   <span>Ссылка на Google Диск</span>
 </a>
@@ -447,7 +447,8 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
             <i>📃</i>
         </div>
         <div class="content">
-            <h2>CM7s / CM7s-IO 2D</h2>
+            <h2>CM7s 2D / 3D</h2>
+            <p>CM7s-IO 2D</p>
         </div>
     </div>
 </a>
@@ -479,7 +480,7 @@ CM7s-IO — это плата ввода-вывода для ArmSoM CM7s раз�
             <i>💡</i>
         </div>
         <div class="content">
-            <h2>Дело 3D</h2>
+            <h2>3D-модель корпуса</h2>
         </div>
     </div>
 </a>

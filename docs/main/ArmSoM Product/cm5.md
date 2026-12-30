@@ -440,7 +440,7 @@ Open the folder for your board on Google Drive and select an image. [ArmSoM OS r
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### Download
+<span id="download" className="armsom-section-anchor" />
 
 The following systems have been tested and verified by ArmSoM official:
 
@@ -482,7 +482,7 @@ Network disk address:
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>

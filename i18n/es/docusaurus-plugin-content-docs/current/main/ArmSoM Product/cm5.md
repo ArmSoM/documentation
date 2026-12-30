@@ -451,7 +451,7 @@ En Google Drive, abra la carpeta de su placa y elija una imagen. [Ver los cambio
 
 <span id="cm5-io-download" className="armsom-section-anchor" />
 
-#### Descargar {#download}
+<span id="download" className="armsom-section-anchor" />
 
 Los siguientes sistemas han sido probados y verificados por ArmSoM oficial:
 
@@ -493,7 +493,7 @@ Dirección del disco de red:
             </div>
             <div class="content">
                 <h2>CM5</h2>
-                <p>SCH, 2D</p>
+                <p>SCH, 2D, 3D</p>
             </div>
         </div>
     </a>
