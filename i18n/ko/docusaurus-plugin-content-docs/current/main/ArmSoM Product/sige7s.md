@@ -1289,6 +1289,8 @@ sudo apt-get install gstreamer1.0*
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
+미리보기를 축소할 때 `bilinear2`를 사용하면 가는 선과 글자 가장자리의 계단 현상이 줄어듭니다.
+
 **부팅 시 기본값 · 3280×2464 @ 15 fps**
 
 **JPEG 사진 촬영**
@@ -1314,7 +1316,8 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -1349,28 +1352,103 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
-    videoscale ! video/x-raw,width=960,height=540 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=960,height=540 ! \
     videoconvert ! ximagesink sync=false
 ```
 
-| IMX219 | 명령 |
-| --- | --- |
-| 1640×1232 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30` |
-| 640×480 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 640x480 --fps 30` |
+</details>
+
+<details>
+<summary>모드 변경 1640×1232 @ 30 fps</summary>
+
+```bash
+sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30
+armsom-camera status --camera imx219
+```
+
+이 모드에서는 동영상 녹화 명령을 실행할 때만 RGA 변환을 비활성화합니다. H.264 하드웨어 인코딩은 계속 MPP가 처리합니다. 미리보기 큐에는 최대 3프레임이 저장됩니다.
+
+**JPEG 사진 촬영**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-1640x1232.jpg
+```
+
+**H.264 동영상 약 10초 녹화(MP4)**
+
+```bash
+GST_MPP_NO_RGA=1 gst-launch-1.0 -e \
+    v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-1640x1232.mp4
+```
+
+**데스크톱 미리보기(창 크기: 820×616)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    queue max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+</details>
+
+<details>
+<summary>모드 변경 640×480 @ 30 fps</summary>
+
+```bash
+sudo armsom-camera set --camera imx219 --size 640x480 --fps 30
+armsom-camera status --camera imx219
+```
+
+**JPEG 사진 촬영**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-640x480.jpg
+```
+
+**H.264 동영상 약 10초 녹화(MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-640x480.mp4
+```
+
+**데스크톱 미리보기(창 크기: 640×480)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+</details>
 
 **기본 모드 복원**
 
 ```bash
 sudo armsom-camera reset --camera imx219
+armsom-camera status --camera imx219
 ```
-
-</details>
 
 <figure className="armsom-doc-figure">
 
-![SiGE7S와 IMX219로 촬영한 사진](/img/lm/armsom-sige7s-isp.jpg)
+![IMX219 카메라 미리보기](/img/lm/armsom-sige7s-isp.jpg)
 
-<figcaption>SiGE7S와 IMX219로 촬영한 사진</figcaption>
+<figcaption>IMX219 카메라 미리보기</figcaption>
 </figure>
 
 :::tip

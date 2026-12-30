@@ -1289,6 +1289,8 @@ Puede capturar fotos y vídeos en las ediciones de escritorio y Server. La vista
 
 [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) · [ArmSoM Camera Module 2](/armsom-camera-module2)
 
+Al reducir la vista previa, `bilinear2` suaviza los bordes dentados de las líneas finas y el texto.
+
 **Modo predeterminado al arrancar · 3280×2464 @ 15 fps**
 
 **Capturar una imagen JPEG**
@@ -1314,7 +1316,8 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=150 ! \
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=3280,height=2464,framerate=15/1 ! \
-    videoscale ! video/x-raw,width=820,height=616 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=820,height=616 ! \
     videoconvert ! ximagesink sync=false
 ```
 
@@ -1349,28 +1352,103 @@ gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
     video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! \
-    videoscale ! video/x-raw,width=960,height=540 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=960,height=540 ! \
     videoconvert ! ximagesink sync=false
 ```
 
-| IMX219 | Comando |
-| --- | --- |
-| 1640×1232 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30` |
-| 640×480 @ 30 fps | `sudo armsom-camera set --camera imx219 --size 640x480 --fps 30` |
+</details>
+
+<details>
+<summary>Cambiar a 1640×1232 @ 30 fps</summary>
+
+```bash
+sudo armsom-camera set --camera imx219 --size 1640x1232 --fps 30
+armsom-camera status --camera imx219
+```
+
+En este modo, solo el comando de grabación desactiva la conversión por RGA. MPP sigue codificando H.264 por hardware. La cola de vista previa admite hasta tres fotogramas.
+
+**Capturar una imagen JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-1640x1232.jpg
+```
+
+**Grabar unos 10 segundos de vídeo H.264 (MP4)**
+
+```bash
+GST_MPP_NO_RGA=1 gst-launch-1.0 -e \
+    v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-1640x1232.mp4
+```
+
+**Vista previa en el escritorio (tamaño de la ventana: 820×616)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=1640,height=1232,framerate=30/1 ! \
+    queue max-size-buffers=3 max-size-bytes=0 max-size-time=0 ! \
+    videoscale method=bilinear2 n-threads=2 ! \
+    video/x-raw,width=820,height=616 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+</details>
+
+<details>
+<summary>Cambiar a 640×480 @ 30 fps</summary>
+
+```bash
+sudo armsom-camera set --camera imx219 --size 640x480 --fps 30
+armsom-camera status --camera imx219
+```
+
+**Capturar una imagen JPEG**
+
+```bash
+gst-launch-1.0 -q v4l2src device=/dev/video11 io-mode=mmap num-buffers=60 ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    videorate drop-only=true ! video/x-raw,framerate=1/1 ! \
+    jpegenc quality=95 ! multifilesink location=imx219-640x480.jpg
+```
+
+**Grabar unos 10 segundos de vídeo H.264 (MP4)**
+
+```bash
+gst-launch-1.0 -e v4l2src device=/dev/video11 io-mode=mmap num-buffers=300 ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    identity drop-allocation=true ! mpph264enc level=51 ! \
+    h264parse ! mp4mux ! filesink location=imx219-640x480.mp4
+```
+
+**Vista previa en el escritorio (tamaño de la ventana: 640×480)**
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video11 io-mode=mmap ! \
+    video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! \
+    videoconvert ! ximagesink sync=false
+```
+
+</details>
 
 **Restaurar el modo predeterminado**
 
 ```bash
 sudo armsom-camera reset --camera imx219
+armsom-camera status --camera imx219
 ```
-
-</details>
 
 <figure className="armsom-doc-figure">
 
-![Foto tomada con el IMX219 en SiGE7S](/img/lm/armsom-sige7s-isp.jpg)
+![Vista previa de la cámara IMX219](/img/lm/armsom-sige7s-isp.jpg)
 
-<figcaption>Foto tomada con el IMX219 en SiGE7S</figcaption>
+<figcaption>Vista previa de la cámara IMX219</figcaption>
 </figure>
 
 :::tip
