@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. Présentation du produit {#product-introduction}
 
-Le modèle d'affichage ArmSoM Display 10 HD1 est un module ALL O'clock TFT LCD (Thin Film Transistor Liquid Crystal Display). Ce modèle est composé d'un panneau LCD TFT, d'un circuit de commande et d'un rétroéclairage, et dispose également d'une zone d'affichage active mesurée en diagonale de 10.1 pouces avec une résolution FHD (1200 horizontale par 1920 pixel vertical) dans une disposition en bandes. Afficher les couleurs 16.7M par l'entrée de signal R.G.B 8 bits.
+Le modèle d'affichage ArmSoM Display 10 HD1 est un module ALL O'clock TFT LCD (Thin Film Transistor Liquid Crystal Display). Ce modèle est composé d'un panneau LCD TFT, d'une **dalle tactile capacitive**, d'un circuit de commande et d'un rétroéclairage, et dispose également d'une zone d'affichage active mesurée en diagonale de 10.1 pouces avec une résolution FHD (1200 horizontale par 1920 pixel vertical) dans une disposition en bandes. Afficher les couleurs 16.7M par l'entrée de signal R.G.B 8 bits.
 
-Convient aux projets interactifs tels que les tablettes, les systèmes de divertissement et les tableaux de bord d'informations.
+Vous pouvez toucher l’écran ou y faire glisser le doigt pour interagir avec une tablette, un système de divertissement ou un tableau de bord interactif.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ Convient aux projets interactifs tels que les tablettes, les systèmes de divert
 ## 2. Compatibilité {#compatibility}
 - Taille 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ Convient aux projets interactifs tels que les tablettes, les systèmes de divert
 - Pas de pixel : 0.1128 (H)×0.1128(V) mm 
 - Disposition des pixels : bande verticale RVB 
 - Mode d'affichage : IPS 
+- Technologie tactile : capacitive
 - Traitement de surface : AG 
 - Rétroéclairage : LED blanche 
 - Interface système : 4 voie MIPI 

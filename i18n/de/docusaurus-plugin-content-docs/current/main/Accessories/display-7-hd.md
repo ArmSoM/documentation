@@ -18,13 +18,14 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 Das ArmSoM Display 7 HD ist ein Farb-Aktivmatrix-Dünnschichttransistor (TFT)-Flüssigkristalldisplay (LCD), das amorphes Silizium-TFT als Schaltgerät verwendet. Dieses Modell besteht aus folgenden Komponenten:
 - TFT-LCD-Panel
+- **Kapazitives Touchpanel**
 - Fahrkurs
 - Hintergrundbeleuchtungssystem
 - Adapterplatine
 
 Dieses TFT-LCD verfügt über a **7.0-Zoll diagonal gemessener aktiver Anzeigebereich** mit **WXGA-Auflösung** (800 horizontal × 1280 vertikale Pixel).
 
-Ideal für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informations-Dashboards.
+Das Display lässt sich durch Tippen und Wischen mit dem Finger bedienen und eignet sich für Tablets, Unterhaltungssysteme und interaktive Dashboards.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -64,6 +65,7 @@ Ideal für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informatio
 
 ### 3.3 Schnittstellen & Hardware {#interfaces--hardware}
 - **Schnittstelle:** MIPI (Mobile Industry Processor Interface)  
+- **Touch-Technologie:** Kapazitiv
 - **Hintergrundbeleuchtung:** Weiße LED  
 - **Treiber-IC:** GH8555BL  
 

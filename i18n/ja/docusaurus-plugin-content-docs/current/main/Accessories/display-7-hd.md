@@ -18,13 +18,14 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ArmSoM ディスプレイ 7 HD は、スイッチング デバイスとしてアモルファス シリコン TFT を使用するカラー アクティブ マトリックス薄膜トランジスタ (TFT) 液晶ディスプレイ (LCD) です。このモデルは次のコンポーネントで構成されます。
 - TFT液晶パネル
+- **静電容量式タッチパネル**
 - 駆動回路
 - バックライトシステム
 - アダプターボード
 
 このTFT LCDの特徴は、 **7.0 インチの対角測定されたアクティブ表示領域** と **WXGA解像度** (水平800 × 垂直1280 ピクセル)。
 
-タブレット、エンターテイメント システム、情報ダッシュボードなどのインタラクティブなプロジェクトに最適です。
+指で画面をタップしたりスワイプしたりできます。タブレット、エンターテインメントシステム、情報ダッシュボードなどに適しています。
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -64,6 +65,7 @@ ArmSoM ディスプレイ 7 HD は、スイッチング デバイスとしてア
 
 ### 3.3 インターフェースとハードウェア {#interfaces--hardware}
 - **インターフェース:** MIPI (モバイル産業プロセッサー・インターフェース)  
+- **タッチ方式:** 静電容量式
 - **バックライト:** 白色LED  
 - **ドライバーIC:** GH8555BL  
 

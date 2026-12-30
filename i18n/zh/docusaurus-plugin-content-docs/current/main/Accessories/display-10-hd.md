@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. 产品介绍 {#product-introduction}
 
-ArmSoM Display 10 HD1 是一款全时 TFT LCD（薄膜晶体管液晶显示器）模块。 该型号由 TFT LCD 面板、驱动电路和背光组成，并具有 10.1 英寸对角线测量的活动显示区域，分辨率为 FHD（水平 1200 x 垂直 1920 像素），分辨率为条纹排列。 通过8位R.G.B信号输入显示16.7M颜色。
+ArmSoM Display 10 HD1 是一款 10.1 英寸全时 TFT LCD（薄膜晶体管液晶显示器）模块，配有 TFT LCD 面板、**电容式触摸面板**、驱动电路和背光。屏幕分辨率为 FHD（1200 × 1920 像素），采用 RGB 垂直条纹排列，通过 8 位 RGB 信号输入可显示约 1670 万种颜色。
 
-可用于平板电脑、娱乐系统和信息仪表板等交互式项目。
+屏幕支持用手指点按和滑动，适用于平板电脑、娱乐系统和信息仪表板等交互式项目。
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -29,6 +29,7 @@ ArmSoM Display 10 HD1 是一款全时 TFT LCD（薄膜晶体管液晶显示器�
 ## 2. 兼容性 {#兼容性}
 - Sige 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-1" className="armsom-section-anchor" />
@@ -41,6 +42,7 @@ ArmSoM Display 10 HD1 是一款全时 TFT LCD（薄膜晶体管液晶显示器�
 - 像素间距：0.1128(H)×0.1128(V) mm
 - 像素排列：RGB竖条纹
 - 显示模式：IPS
+- 触摸方式：电容式
 - 表面处理：AG
 - 背光：白色LED
 - 系统接口：4通道MIPI

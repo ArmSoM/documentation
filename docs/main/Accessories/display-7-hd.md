@@ -18,13 +18,14 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 The ArmSoM Display 7 HD is a color active-matrix thin-film transistor (TFT) liquid crystal display (LCD) that uses amorphous silicon TFT as the switching device. This model consists of the following components:
 - TFT LCD Panel
+- **Capacitive touch panel**
 - Driving Circuit
 - Backlight System
 - Adapter Board
 
 This TFT LCD features a **7.0-inch diagonally measured active display area** with **WXGA resolution** (800 horizontal × 1280 vertical pixels).
 
-Ideal for interactive projects such as tablets, entertainment systems, and information dashboards.
+You can tap and swipe directly on the screen, making it suitable for tablets, entertainment systems, and interactive dashboards.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -64,6 +65,7 @@ Ideal for interactive projects such as tablets, entertainment systems, and infor
 
 ### 3.3 Interfaces & Hardware {#interfaces--hardware}
 - **Interface:** MIPI (Mobile Industry Processor Interface)  
+- **Touch Technology:** Capacitive
 - **Backlight:** White LED  
 - **Driver IC:** GH8555BL  
 

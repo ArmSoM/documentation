@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. 제품소개 {#product-introduction}
 
-디스플레이 모델 ArmSoM 디스플레이 10 HD1은 ALL O' clock TFT LCD(Thin Film Transistor Liquid Crystal Display) 모듈입니다. 이 모델은 TFT LCD 패널, 구동 회로 및 백라이트로 구성되어 있으며 스트라이프 배열의 FHD(1200 가로 x 1920 세로 픽셀) 해상도를 갖춘 10.1인치 대각선 측정 활성 디스플레이 영역을 갖습니다. 8 비트 R.G.B 신호 입력으로 16.7M 색상을 표시합니다.
+디스플레이 모델 ArmSoM 디스플레이 10 HD1은 ALL O' clock TFT LCD(Thin Film Transistor Liquid Crystal Display) 모듈입니다. 이 모델은 TFT LCD 패널, **정전식 터치 패널**, 구동 회로 및 백라이트로 구성되어 있으며 스트라이프 배열의 FHD(1200 가로 x 1920 세로 픽셀) 해상도를 갖춘 10.1인치 대각선 측정 활성 디스플레이 영역을 갖습니다. 8 비트 R.G.B 신호 입력으로 16.7M 색상을 표시합니다.
 
-태블릿, 엔터테인먼트 시스템, 정보 대시보드와 같은 대화형 프로젝트에 적합합니다.
+화면을 손가락으로 탭하거나 쓸어넘길 수 있어 태블릿, 엔터테인먼트 시스템, 대화형 정보 대시보드 등에 적합합니다.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 ## 2. 호환성 {#compatibility}
 - 시게 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 - 픽셀 피치: 0.1128 (H)×0.1128(V) mm 
 - 픽셀 배열: RGB 세로 줄무늬 
 - 디스플레이 모드: IPS 
+- 터치 방식: 정전식
 - 표면 처리: AG 
 - 백라이트: 백색 LED 
 - 시스템 인터페이스: 4 차선 MIPI 

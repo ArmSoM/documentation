@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. Produkteinführung {#product-introduction}
 
-Das Anzeigemodell ArmSoM Display 10 HD1 ist ein ALL-O‘-Clock-TFT-LCD-Modul (Thin Film Transistor Liquid Crystal Display). Dieses Modell besteht aus einem TFT-LCD-Panel, einer Treiberschaltung und einer Hintergrundbeleuchtung und verfügt außerdem über einen aktiven Anzeigebereich mit einer diagonal gemessenen Diagonale von 10.1 Zoll und einer FHD-Auflösung (1200 horizontal x 1920 vertikal Pixel) in Streifenanordnung. Anzeige von 16.7M Farben durch 8 Bit RGB-Signaleingang.
+Das Anzeigemodell ArmSoM Display 10 HD1 ist ein ALL-O‘-Clock-TFT-LCD-Modul (Thin Film Transistor Liquid Crystal Display). Dieses Modell besteht aus einem TFT-LCD-Panel, einem **kapazitiven Touchpanel**, einer Treiberschaltung und einer Hintergrundbeleuchtung und verfügt außerdem über einen aktiven Anzeigebereich mit einer diagonal gemessenen Diagonale von 10.1 Zoll und einer FHD-Auflösung (1200 horizontal x 1920 vertikal Pixel) in Streifenanordnung. Anzeige von 16.7M Farben durch 8 Bit RGB-Signaleingang.
 
-Geeignet für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informations-Dashboards.
+Das Display lässt sich durch Tippen und Wischen mit dem Finger bedienen und eignet sich für Tablets, Unterhaltungssysteme und interaktive Dashboards.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ Geeignet für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informa
 ## 2. Kompatibilität {#compatibility}
 - Sige 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ Geeignet für interaktive Projekte wie Tablets, Unterhaltungssysteme und Informa
 - Pixelabstand: 0.1128 (H)×0.1128(V) mm 
 - Pixelanordnung: RGB-Vertikalstreifen 
 - Anzeigemodus: IPS 
+- Touch-Technologie: Kapazitiv
 - Oberflächenbehandlung: AG 
 - Hintergrundbeleuchtung: Weiße LED 
 - Systemschnittstelle: 4 Spur MIPI 

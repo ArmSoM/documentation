@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1。製品紹介 {#product-introduction}
 
-ディスプレイ モデル ArmSoM ディスプレイ 10 HD1 は、ALL O‘ クロック TFT LCD (薄膜トランジスタ液晶ディスプレイ) モジュールです。このモデルは、TFT LCD パネル、駆動回路、バックライトで構成されており、ストライプ配置で FHD (水平 1200 x 垂直 1920 ピクセル) 解像度の10.1 インチの対角測定アクティブ表示領域を備えています。 8ビットR.G.B信号入力により16.7M色を表示します。
+ディスプレイ モデル ArmSoM ディスプレイ 10 HD1 は、ALL O‘ クロック TFT LCD (薄膜トランジスタ液晶ディスプレイ) モジュールです。このモデルは、TFT LCD パネル、**静電容量式タッチパネル**、駆動回路、バックライトで構成されており、ストライプ配置で FHD (水平 1200 x 垂直 1920 ピクセル) 解像度の10.1 インチの対角測定アクティブ表示領域を備えています。 8ビットR.G.B信号入力により16.7M色を表示します。
 
-タブレット、エンターテイメント システム、情報ダッシュボードなどのインタラクティブなプロジェクトに適しています。
+指で画面をタップしたりスワイプしたりできます。タブレット、エンターテインメントシステム、情報ダッシュボードなどに適しています。
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 ## 2。互換性 {#compatibility}
 - シゲ 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 - 画素ピッチ：0.1128(H)×0.1128(V)mm 
 - 画素配列：RGB縦ストライプ 
 - 表示モード：IPS 
+- タッチ方式：静電容量式
 - 表面処理：AG 
 - バックライト：白色LED 
 - システムインターフェース: 4 レーン MIPI 

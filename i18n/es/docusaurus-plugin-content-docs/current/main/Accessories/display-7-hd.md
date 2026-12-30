@@ -18,13 +18,14 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 La ArmSoM Display 7 HD es una pantalla de cristal líquido (LCD) con transistor de película delgada (TFT) de matriz activa en color que utiliza TFT de silicio amorfo como dispositivo de conmutación. Este modelo consta de los siguientes componentes:
 - Panel LCD TFT
+- **Panel táctil capacitivo**
 - Circuito de conducción
 - Sistema de retroiluminación
 - Placa adaptadora
 
 Esta pantalla LCD TFT cuenta con una **Área de visualización activa medida en diagonal de 7.0 pulgadas** con **resolución WXGA** (800 horizontal × 1280 píxeles verticales).
 
-Ideal para proyectos interactivos como tabletas, sistemas de entretenimiento y paneles de información.
+La pantalla permite tocar y deslizar el dedo sobre la superficie. Es adecuada para tabletas, sistemas de entretenimiento y paneles de información interactivos.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -64,6 +65,7 @@ Ideal para proyectos interactivos como tabletas, sistemas de entretenimiento y p
 
 ### 3.3 Interfaces y hardware {#interfaces--hardware}
 - **Interfaz:** MIPI (Interfaz de procesador de la industria móvil)  
+- **Tecnología táctil:** Capacitiva
 - **Luz de fondo:** LED blanco  
 - **Controlador IC:** GH8555BL  
 

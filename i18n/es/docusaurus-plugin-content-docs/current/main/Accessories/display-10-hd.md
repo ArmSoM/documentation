@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. Introducción del producto {#product-introduction}
 
-El modelo de pantalla ArmSoM Pantalla 10 HD1 es un módulo TFT LCD (pantalla de cristal líquido con transistor de película delgada) TODAS las horas. Este modelo está compuesto por un panel LCD TFT, un circuito de conducción y una luz de fondo, y también tiene un área de visualización activa medida en diagonal de 10.1 pulgadas con resolución FHD (1200 horizontal por 1920 vertical de píxeles) en una disposición de rayas. Muestra 16.7M colores mediante entrada de señal R.G.B de 8 bits.
+El modelo de pantalla ArmSoM Pantalla 10 HD1 es un módulo TFT LCD (pantalla de cristal líquido con transistor de película delgada) TODAS las horas. Este modelo está compuesto por un panel LCD TFT, un **panel táctil capacitivo**, un circuito de conducción y una luz de fondo, y también tiene un área de visualización activa medida en diagonal de 10.1 pulgadas con resolución FHD (1200 horizontal por 1920 vertical de píxeles) en una disposición de rayas. Muestra 16.7M colores mediante entrada de señal R.G.B de 8 bits.
 
-Adecuado para proyectos interactivos como tabletas, sistemas de entretenimiento y paneles de información.
+La pantalla permite tocar y deslizar el dedo sobre la superficie. Es adecuada para tabletas, sistemas de entretenimiento y paneles de información interactivos.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ Adecuado para proyectos interactivos como tabletas, sistemas de entretenimiento 
 ## 2. Compatibilidad {#compatibility}
 - Sige 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ Adecuado para proyectos interactivos como tabletas, sistemas de entretenimiento 
 - Paso de píxeles: 0.1128 (H)×0.1128(V) mm 
 - Disposición de píxeles: franja vertical RGB 
 - Modo de visualización: IPS 
+- Tecnología táctil: Capacitiva
 - Tratamiento superficial: AG 
 - Luz de fondo: LED blanco 
 - Interfaz del sistema: 4 carril MIPI 

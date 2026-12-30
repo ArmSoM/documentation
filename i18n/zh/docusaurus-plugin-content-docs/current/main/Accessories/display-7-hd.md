@@ -19,6 +19,8 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 ArmSoM  Display 7 HD 是一款彩色有源矩阵薄膜晶体管（TFT）液晶显示屏（LCD），采用非晶硅 TFT 作为开关器件。该型号由以下组件构成：
 - ​TFT LCD 面板​​
 
+- **电容式触摸面板**
+
 - ​驱动电路​​
 
 - ​背光系统
@@ -27,7 +29,7 @@ ArmSoM  Display 7 HD 是一款彩色有源矩阵薄膜晶体管（TFT）液晶�
 
 此 TFT LCD 的​​有效显示区域对角线尺寸为 7.0 英寸​​，支持 ​​WXGA 分辨率​​（800 水平像素 × 1280 垂直像素）。
 
-可用于平板电脑、娱乐系统和信息仪表板等交互式项目。
+屏幕支持用手指点按和滑动，适用于平板电脑、娱乐系统和信息仪表板等交互式项目。
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -67,6 +69,7 @@ ArmSoM  Display 7 HD 是一款彩色有源矩阵薄膜晶体管（TFT）液晶�
 
 ### 3.3 接口与硬件 {#接口与硬件}
 - **接口 (Interface):** MIPI（移动行业处理器接口）  
+- **触摸方式 (Touch Technology):** 电容式 (Capacitive)
 - **背光 (Backlight):** 白色 LED (White LED)  
 - **驱动芯片 (IC):** GH8555BL  
 

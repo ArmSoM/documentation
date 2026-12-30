@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. Product Introduction {#product-introduction}
 
-The display model  ArmSoM Display 10 HD1 is a ALL O‘ clock TFT LCD (Thin Film Transistor Liquid Crystal Display) module. This model is Composed of a TFT LCD panel, a driving circuit and a back light, and also has a 10.1 inch diagonally measured active display area with FHD(1200 horizontal by 1920 vertical pixel) resolution in a stripe arrangement. Display 16.7M colors by 8 bit R.G.B signal input.
+The ArmSoM Display 10 HD1 is a 10.1-inch TFT LCD (thin-film transistor liquid crystal display) module with wide viewing angles. It includes a TFT LCD panel, a **capacitive touch panel**, a driver circuit, and a backlight. The display has an FHD resolution of 1200 × 1920 pixels with a vertical RGB stripe layout and displays 16.7 million colors with 8-bit RGB input.
 
-Suitable for interactive projects such as tablets, entertainment systems, and information dashboards.
+You can tap and swipe directly on the screen, making it suitable for tablets, entertainment systems, and interactive dashboards.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ Suitable for interactive projects such as tablets, entertainment systems, and in
 ## 2. Compatibility {#compatibility}
 - Sige 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ Suitable for interactive projects such as tablets, entertainment systems, and in
 - Pixel pitch:  0.1128 (H)×0.1128(V) mm 
 - Pixel arrangement:  RGB Vertical stripe 
 - Display mode:  IPS 
+- Touch technology: Capacitive
 - Surface treatment:  AG 
 - Back-light:  White LED 
 - System interface:  4 lane MIPI 

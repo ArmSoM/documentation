@@ -18,13 +18,14 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ArmSoM 디스플레이 7 HD는 비정질 실리콘 TFT를 스위칭 장치로 사용하는 컬러 액티브 매트릭스 TFT(박막 트랜지스터) 액정 디스플레이(LCD)입니다. 이 모델은 다음 구성 요소로 구성됩니다.
 - TFT LCD 패널
+- **정전식 터치 패널**
 - 구동회로
 - 백라이트 시스템
 - 어댑터 보드
 
 이 TFT LCD의 특징은 **7.0인치 대각선으로 측정된 활성 디스플레이 영역** 와 **WXGA 해상도** (800 가로 × 1280 세로 픽셀).
 
-태블릿, 엔터테인먼트 시스템, 정보 대시보드와 같은 대화형 프로젝트에 이상적입니다.
+화면을 손가락으로 탭하거나 쓸어넘길 수 있어 태블릿, 엔터테인먼트 시스템, 대화형 정보 대시보드 등에 적합합니다.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-7hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-7hd.png')} alt="armsom-display-7hd" /></a>
@@ -64,6 +65,7 @@ ArmSoM 디스플레이 7 HD는 비정질 실리콘 TFT를 스위칭 장치로 �
 
 ### 3.3 인터페이스 및 하드웨어 {#interfaces--hardware}
 - **인터페이스:** MIPI (모바일 산업 프로세서 인터페이스)  
+- **터치 방식:** 정전식
 - **백라이트:** 백색 LED  
 - **드라이버 IC:** GH8555BL  
 

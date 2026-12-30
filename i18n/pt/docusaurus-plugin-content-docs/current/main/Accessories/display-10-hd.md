@@ -16,9 +16,9 @@ import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 ## 1. Introdução do produto {#product-introduction}
 
-O modelo de display ArmSoM Display 10 HD1 é um módulo ALL O' clock TFT LCD (Thin Film Transistor Liquid Crystal Display). Este modelo é composto por um painel LCD TFT, um circuito de acionamento e uma luz de fundo, e também possui uma área de exibição ativa medida diagonalmente de 10.1 polegadas com resolução FHD (1200 horizontal por 1920 pixel vertical) em um arranjo de listras. Exibir 16.7M cores por entrada de sinal RGB de 8 bits.
+O modelo de display ArmSoM Display 10 HD1 é um módulo ALL O' clock TFT LCD (Thin Film Transistor Liquid Crystal Display). Este modelo é composto por um painel LCD TFT, um **painel de toque capacitivo**, um circuito de acionamento e uma luz de fundo, e também possui uma área de exibição ativa medida diagonalmente de 10.1 polegadas com resolução FHD (1200 horizontal por 1920 pixel vertical) em um arranjo de listras. Exibir 16.7M cores por entrada de sinal RGB de 8 bits.
 
-Adequado para projetos interativos como tablets, sistemas de entretenimento e painéis de informações.
+Você pode tocar na tela e deslizar o dedo sobre ela. A tela é adequada para tablets, sistemas de entretenimento e painéis de informações interativos.
 
 <figure className="armsom-doc-figure">
   <a href="/img/accessories/armsom-display-10hd.png" target="_blank" rel="noopener noreferrer"><img src={useBaseUrl('/img/accessories/armsom-display-10hd.png')} alt="armsom-display-10hd" /></a>
@@ -31,6 +31,7 @@ Adequado para projetos interativos como tablets, sistemas de entretenimento e pa
 ## 2. Compatibilidade {#compatibility}
 - Sige 3/5/7
 - CM5
+- CM7s
 - LM7 & W3
 
 <span id="doc-section-2" className="armsom-section-anchor" />
@@ -42,6 +43,7 @@ Adequado para projetos interativos como tablets, sistemas de entretenimento e pa
 - Distância de pixel: 0.1128 (H)×0.1128(V) mm 
 - Arranjo de pixels: faixa vertical RGB 
 - Modo de exibição: IPS 
+- Tecnologia de toque: Capacitiva
 - Tratamento de superfície: AG 
 - Luz de fundo: LED branco 
 - Interface do sistema: 4 pista MIPI 
