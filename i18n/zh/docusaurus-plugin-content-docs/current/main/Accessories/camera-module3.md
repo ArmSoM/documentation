@@ -81,6 +81,8 @@ SC132GS 在 10 位线性模式下最高可达 120 fps。搭配下列板卡使用
 
 ## 6. 样品购买 {#purchase-samples}
 
-咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 3（SC132GS）** 和开发板或底板型号，以便确认配套排线。
-
 <PurchaseLinks product="camera-module3" />
+
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
+
+咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 3（SC132GS）** 和开发板或底板型号，以便确认配套排线。

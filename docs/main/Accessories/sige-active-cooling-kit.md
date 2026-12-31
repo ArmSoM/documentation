@@ -267,4 +267,6 @@ The **Sige1/3/5/7 variant** is available from the following stores. Confirm the 
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-For **AIM7, CM5/CM7S and Sige6 variants**, samples, matching thermal pads and fasteners, volume orders, OEM/ODM or mechanical documentation, contact [sales@armsom.org](mailto:sales@armsom.org). Specify the board model, carrier board, enclosure and quantity so the matching configuration can be confirmed.
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).
+
+For samples, matching thermal pads and fasteners, mechanical documentation or bulk orders for **AIM7, CM5/CM7S and Sige6**, include the board model, carrier board, enclosure and quantity in your email so we can confirm the right kit.

@@ -81,6 +81,8 @@ Recherchez `SC132GS` ou `DC132` dans le [dossier Google Drive d’ArmSoM](https:
 
 ## 6. Commander des échantillons {#purchase-samples}
 
-Pour toute demande d’échantillons ou de commande en volume, indiquez la référence **ArmSoM Module caméra 3 (SC132GS)** et le modèle de votre carte de développement ou carte porteuse. L’équipe commerciale pourra ainsi vérifier quelle nappe convient à votre carte.
-
 <PurchaseLinks product="camera-module3" />
+
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
+
+Pour toute demande d’échantillons ou de commande en volume, indiquez la référence **ArmSoM Module caméra 3 (SC132GS)** et le modèle de votre carte de développement ou carte porteuse. L’équipe commerciale pourra ainsi vérifier quelle nappe convient à votre carte.

@@ -87,6 +87,8 @@ dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-c
 
 ## 5. 샘플 구매 {#purchase-samples}
 
-샘플 또는 대량 주문의 경우 다음을 지정하십시오. **ArmSoM 카메라 모듈 2 (IMX219)** 판매팀이 리본 케이블을 확인할 수 있도록 보드 모델을 입력하세요.
-
 <PurchaseLinks product="camera-module2" />
+
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+
+샘플 또는 대량 주문의 경우 다음을 지정하십시오. **ArmSoM 카메라 모듈 2 (IMX219)** 판매팀이 리본 케이블을 확인할 수 있도록 보드 모델을 입력하세요.

@@ -99,6 +99,6 @@ df -h /
 
 <PurchaseLinks product="emmc-module" />
 
-選択 **eMMC模块（64GB）** 製品ページにあります。ボードキットの場合は、モジュールを個別に注文する前に、その内容を確認してください。
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
 
-OEM/ODM および一括問い合わせ: [sales@armsom.org](mailto:sales@armsom.org)
+商品ページで **eMMC模块（64GB）** を選択してください。ボードキットを購入する場合は、モジュールを別途注文する前に、キットに含まれているかをご確認ください。大口注文についても上記のメールアドレスまでお問い合わせください。

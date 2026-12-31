@@ -273,4 +273,6 @@ AIM7, CM5/CM7S 및 Sige6 기계 문서는 하나의 Google 드라이브 폴더�
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-에 대한 **AIM7, CM5/CM7S 및 Sige6 변형**, 샘플, 일치하는 열 패드 및 패스너, 대량 주문, OEM/ODM 또는 기계 문서, 연락처 [sales@armsom.org](mailto:sales@armsom.org). 일치하는 구성을 확인할 수 있도록 보드 모델, 캐리어 보드, 엔클로저 및 수량을 지정합니다.
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+
+**AIM7, CM5/CM7S, Sige6용** 샘플, 호환되는 방열 패드와 고정 부품, 기구 자료를 요청하거나 대량 주문하실 때는 이메일에 보드 모델명, 캐리어 보드, 케이스 및 수량을 적어 주세요. 해당 정보로 적합한 구성을 확인해 드립니다.

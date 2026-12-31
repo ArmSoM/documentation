@@ -87,6 +87,8 @@ dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-c
 
 ## 5. Приобретение образцов {#purchase-samples}
 
-Для образцов или объемных заказов укажите **ArmSoM Модуль камеры 2 (IMX219)** и модель вашей платы, чтобы отдел продаж мог подтвердить ленточный кабель.
-
 <PurchaseLinks product="camera-module2" />
+
+По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).
+
+Для образцов или объемных заказов укажите **ArmSoM Модуль камеры 2 (IMX219)** и модель вашей платы, чтобы отдел продаж мог подтвердить ленточный кабель.

@@ -1,7 +1,4 @@
 export default {
-  aim3: {
-    sales: 'mailto:sales@armsom.org',
-  },
   aim5: {
     quote: 'https://www.armsom.org/contact-us',
     aliexpress: 'https://www.aliexpress.com/item/3256805434864544.html',
@@ -31,9 +28,6 @@ export default {
     store: 'https://www.armsom.org/product-page/forge1',
     aliexpress: 'https://aliexpress.com/item/3256807356692995.html',
     taobao: 'https://item.taobao.com/item.htm?id=895906881225',
-  },
-  kvm: {
-    sales: 'mailto:sales@armsom.org',
   },
   lm7: {
     store: 'https://www.armsom.org/product-page/lm7-development-kit',
@@ -85,10 +79,11 @@ export default {
     taobao: 'https://item.taobao.com/item.htm?ft=t&id=802634842391',
   },
   'camera-module2': {
-    sales: 'mailto:sales@armsom.org',
+    store: 'https://www.armsom.org/product-page/camera-module-2',
+    taobao: 'https://item.taobao.com/item.htm?id=1111743874687',
   },
   'camera-module3': {
-    sales: 'mailto:sales@armsom.org',
+    taobao: 'https://item.taobao.com/item.htm?id=1114009112446',
   },
   'display-10-hd': {
     store: 'https://www.armsom.org/product-page/armsom-display-10-hd',

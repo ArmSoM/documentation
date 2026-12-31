@@ -81,6 +81,8 @@ Procure `SC132GS` ou `DC132` no [Google Drive da ArmSoM](https://drive.google.co
 
 ## 6. Comprar amostras {#purchase-samples}
 
-Para solicitar amostras ou fazer pedidos em grande quantidade, informe **ArmSoM Camera Module 3 (SC132GS)** e o modelo da placa de desenvolvimento ou de expansão. Assim, a equipe de vendas poderá confirmar qual cabo flexível você precisa usar.
-
 <PurchaseLinks product="camera-module3" />
+
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
+
+Para solicitar amostras ou fazer pedidos em grande quantidade, informe **ArmSoM Camera Module 3 (SC132GS)** e o modelo da placa de desenvolvimento ou de expansão. Assim, a equipe de vendas poderá confirmar qual cabo flexível você precisa usar.

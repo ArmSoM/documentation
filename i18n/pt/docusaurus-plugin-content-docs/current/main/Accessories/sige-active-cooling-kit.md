@@ -273,4 +273,6 @@ O **Sige1/3/5/7 variante** está disponível nas seguintes lojas. Confirme o mod
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-Para **Variantes AIM7, CM5/CM7S e Sige6**, amostras, almofadas térmicas e fixadores correspondentes, pedidos de volume, OEM/ODM ou documentação mecânica, entre em contato [sales@armsom.org](mailto:sales@armsom.org). Especifique o modelo da placa, placa transportadora, gabinete e quantidade para que a configuração correspondente possa ser confirmada.
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
+
+Para as versões **AIM7, CM5/CM7S e Sige6**, você pode solicitar por e-mail amostras, almofadas térmicas e fixadores compatíveis ou documentação mecânica, além de fazer pedidos em grandes quantidades. Informe o modelo da placa, a placa portadora, o gabinete e a quantidade para que possamos confirmar a configuração adequada.

@@ -15,7 +15,6 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
-import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="kvm" title="Product Introduction" />
 Let's get to know the ArmSoM-KVM in 5 minutes.
@@ -166,7 +165,5 @@ Check the [hardware interfaces](#interface-topology) before connecting the board
 <span id="doc-section-6" className="armsom-section-anchor" />
 
 ## Purchase Samples
-
-<PurchaseLinks product="kvm" />
 
 For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).

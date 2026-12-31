@@ -93,6 +93,6 @@ df -h /
 
 <PurchaseLinks product="emmc-module" />
 
-进入商品页后选择 **eMMC模块（64GB）**。购买开发板套装时，请先核对套餐是否已包含该模块，避免重复购买。
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 
-OEM/ODM 与批量采购：[sales@armsom.org](mailto:sales@armsom.org)
+进入商品页后选择 **eMMC模块（64GB）**。购买开发板套装时，请先核对套餐是否已包含该模块，避免重复购买。批量采购也可通过上述邮箱咨询。

@@ -63,4 +63,6 @@ Os valores são aproximados para os modelos indicados. Se houver pouco espaço, 
 
 <PurchaseLinks product="power-supply" />
 
-Para fazer pedidos em grandes quantidades ou verificar a compatibilidade de um conector, escreva para [sales@armsom.org](mailto:sales@armsom.org). Informe o modelo da placa ou da placa portadora, a tensão e a corrente de saída, o tipo de plugue e a quantidade desejada.
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
+
+Para fazer pedidos em grandes quantidades ou verificar a compatibilidade do conector, informe no e-mail o modelo da placa ou da placa portadora, a tensão e a corrente de saída, o tipo de plugue e a quantidade desejada.

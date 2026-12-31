@@ -273,4 +273,6 @@ Sige1/3/5/7 款可参考 [ArmSoM 安装视频](https://www.youtube.com/watch?v=a
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-**AIM7、CM5/CM7S、Sige6 款**的样品、配套导热垫与固定件，以及批量采购、OEM/ODM 和结构资料，请联系 [sales@armsom.org](mailto:sales@armsom.org)。咨询时请注明板型、载板、外壳和数量，便于确认配套规格。
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
+
+如需 **AIM7、CM5/CM7S、Sige6 款**的样品、配套导热垫与固定件、结构资料，或需批量采购，请在邮件中注明板型、载板、外壳和数量，以便确认配套规格。

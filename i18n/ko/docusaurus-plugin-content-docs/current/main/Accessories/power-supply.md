@@ -63,4 +63,6 @@ ArmSoM 전원 어댑터는 **5 V USB-C** 2종과 **12 V DC 배럴 플러그** 1�
 
 <PurchaseLinks product="power-supply" />
 
-대량 주문 또는 커넥터 호환성 문의는 보드 또는 캐리어 보드 모델명, 정격 출력, 전원 플러그 유형, 수량을 적어 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+
+대량 주문이나 커넥터 호환성 확인이 필요한 경우 이메일에 보드 또는 캐리어 보드 모델명, 정격 출력, 전원 플러그 유형과 수량을 적어 주세요.

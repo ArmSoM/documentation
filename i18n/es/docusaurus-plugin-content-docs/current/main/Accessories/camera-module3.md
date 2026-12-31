@@ -81,6 +81,8 @@ Busque `SC132GS` o `DC132` en [Google Drive de ArmSoM](https://drive.google.com/
 
 ## 6. Comprar muestras {#purchase-samples}
 
-Para solicitar muestras o hacer un pedido al por mayor, indique **ArmSoM Camera Module 3 (SC132GS)** y el modelo de su placa de desarrollo o placa portadora. Así, el equipo de ventas podrá confirmar qué cable plano necesita.
-
 <PurchaseLinks product="camera-module3" />
+
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
+
+Para solicitar muestras o hacer un pedido al por mayor, indique **ArmSoM Camera Module 3 (SC132GS)** y el modelo de su placa de desarrollo o placa portadora. Así, el equipo de ventas podrá confirmar qué cable plano necesita.

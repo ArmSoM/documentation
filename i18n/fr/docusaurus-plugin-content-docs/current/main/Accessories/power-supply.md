@@ -63,4 +63,6 @@ Ces valeurs sont indicatives pour les modèles présentés. Si l’espace est li
 
 <PurchaseLinks product="power-supply" />
 
-Pour passer une commande en volume ou vérifier la compatibilité d’un connecteur, écrivez à [sales@armsom.org](mailto:sales@armsom.org). Indiquez le modèle de la carte ou de la carte porteuse, la tension et le courant de sortie, le type de fiche secteur et la quantité souhaitée.
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
+
+Pour passer une commande en volume ou vérifier la compatibilité du connecteur, indiquez dans votre message le modèle de la carte ou de la carte porteuse, la tension et le courant de sortie, le type de fiche secteur et la quantité souhaitée.

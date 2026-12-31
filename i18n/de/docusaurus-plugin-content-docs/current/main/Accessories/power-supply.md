@@ -63,4 +63,6 @@ Die Angaben sind Richtwerte für die abgebildeten Modelle. Bei wenig Platz prüf
 
 <PurchaseLinks product="power-supply" />
 
-Für größere Bestellungen oder Fragen zur Passform des Steckers schreiben Sie an [sales@armsom.org](mailto:sales@armsom.org). Geben Sie das Modell des Boards oder der Trägerplatine, die gewünschte Ausgangsspannung und Stromstärke, den Netzsteckertyp und die Stückzahl an.
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
+
+Für größere Bestellungen oder Fragen zur Passform des Steckers geben Sie in Ihrer E-Mail das Modell des Boards oder der Trägerplatine, die gewünschte Ausgangsspannung und Stromstärke, den Netzsteckertyp und die Stückzahl an.

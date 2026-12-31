@@ -99,6 +99,6 @@ Wenn das Modul nicht erkannt wird, schalten Sie es aus, überprüfen Sie zunäch
 
 <PurchaseLinks product="emmc-module" />
 
-Auswählen **eMMC模块（64GB）** auf der Produktseite. Überprüfen Sie bei einem Board-Kit dessen Inhalt, bevor Sie das Modul separat bestellen.
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
 
-OEM/ODM- und Massenanfragen: [sales@armsom.org](mailto:sales@armsom.org)
+Wählen Sie auf der Produktseite **eMMC模块（64GB）** aus. Prüfen Sie bei einem Board-Kit vor einer separaten Bestellung, ob das Modul bereits enthalten ist. Für Großbestellungen können Sie ebenfalls die oben genannte E-Mail-Adresse nutzen.

@@ -273,4 +273,6 @@ Le **Variante Sige1/3/5/7** est disponible dans les magasins suivants. Confirmez
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-Pour **Variantes AIM7, CM5/CM7S et Sige6**, échantillons, tampons thermiques et fixations correspondants, commandes en volume, documentation OEM/ODM ou mécanique, contact [sales@armsom.org](mailto:sales@armsom.org). Spécifiez le modèle de carte, la carte de support, le boîtier et la quantité afin que la configuration correspondante puisse être confirmée.
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
+
+Pour les versions **AIM7, CM5/CM7S et Sige6**, vous pouvez demander par e-mail des échantillons, des tampons thermiques et des fixations adaptés ou la documentation mécanique, ou encore passer une commande en volume. Précisez le modèle de la carte, la carte porteuse, le boîtier et la quantité pour que nous puissions confirmer la configuration adaptée.

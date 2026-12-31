@@ -99,6 +99,6 @@ Si le module n'est pas détecté, éteignez et vérifiez d'abord les deux connec
 
 <PurchaseLinks product="emmc-module" />
 
-Sélectionnez **eMMC模块（64GB）** sur la page produit. Pour un kit carte, vérifiez son contenu avant de commander le module séparément.
+Pour toute demande OEM ou ODM, écrivez à [sales@armsom.org](mailto:sales@armsom.org).
 
-OEM/ODM et demandes en gros : [sales@armsom.org](mailto:sales@armsom.org)
+Sélectionnez **eMMC模块（64GB）** sur la page produit. Si vous achetez un kit, vérifiez qu’il ne contient pas déjà le module avant de le commander séparément. Vous pouvez aussi écrire à l’adresse ci-dessus pour les commandes en volume.

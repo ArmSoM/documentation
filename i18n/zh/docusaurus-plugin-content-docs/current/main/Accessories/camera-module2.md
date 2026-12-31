@@ -87,6 +87,8 @@ dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-c
 
 ## 5. 样品购买 {#purchase-samples}
 
-咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 2（IMX219）** 和使用的开发板型号，以便确认排线。
-
 <PurchaseLinks product="camera-module2" />
+
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
+
+咨询样品或批量采购时，请注明 **ArmSoM 摄像头 Module 2（IMX219）** 和使用的开发板型号，以便确认排线。

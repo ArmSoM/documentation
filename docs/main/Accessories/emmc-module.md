@@ -93,6 +93,6 @@ If the module is not detected, power off and check both connectors first, then c
 
 <PurchaseLinks product="emmc-module" />
 
-Select **eMMC模块（64GB）** on the product page. For a board kit, check its contents before ordering the module separately.
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).
 
-OEM/ODM and bulk enquiries: [sales@armsom.org](mailto:sales@armsom.org)
+Select **eMMC模块（64GB）** on the product page. For a board kit, check its contents before ordering the module separately. You can also use the email address above for bulk orders.

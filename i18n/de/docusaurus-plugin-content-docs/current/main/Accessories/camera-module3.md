@@ -81,6 +81,8 @@ Suchen Sie im [Google-Drive-Ordner von ArmSoM](https://drive.google.com/drive/fo
 
 ## 6. Muster bestellen {#purchase-samples}
 
-Geben Sie bei Anfragen zu Mustern oder größeren Stückzahlen die Bezeichnung **ArmSoM Kameramodul 3 (SC132GS)** und das Modell Ihres Boards oder Ihrer Trägerplatine an. So kann das Vertriebsteam prüfen, welches Flachbandkabel Sie benötigen.
-
 <PurchaseLinks product="camera-module3" />
+
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
+
+Geben Sie bei Anfragen zu Mustern oder größeren Stückzahlen die Bezeichnung **ArmSoM Kameramodul 3 (SC132GS)** und das Modell Ihres Boards oder Ihrer Trägerplatine an. So kann das Vertriebsteam prüfen, welches Flachbandkabel Sie benötigen.

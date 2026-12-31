@@ -63,4 +63,6 @@ ArmSoM 提供两款 **5 V Type-C 电源**和一款 **12 V DC 圆孔电源**，�
 
 <PurchaseLinks product="power-supply" />
 
-如需批量采购或确认圆孔插头尺寸，请联系 [sales@armsom.org](mailto:sales@armsom.org)，并注明开发板或载板型号、输出规格、插头版本和数量。
+如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
+
+如需批量采购或确认圆孔插头尺寸，请在邮件中注明开发板或载板型号、输出规格、插头版本和数量。

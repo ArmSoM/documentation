@@ -15,7 +15,6 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
-import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="kvm" title="Введение продукта" />
 Давайте познакомимся с ArmSoM-KVM за 5 минут.
@@ -169,7 +168,5 @@ ArmSoM тесно сотрудничает с ikasinfo, чтобы предос�
 <span id="doc-section-6" className="armsom-section-anchor" />
 
 ## Приобретение образцов {#purchase-samples}
-
-<PurchaseLinks product="kvm" />
 
 По вопросам OEM и ODM пишите на [sales@armsom.org](mailto:sales@armsom.org).

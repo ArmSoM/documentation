@@ -87,6 +87,8 @@ dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-c
 
 ## 5. Kaufen Sie Muster {#purchase-samples}
 
-Bei Muster- oder Großbestellungen bitte angeben **ArmSoM Kameramodul 2 (IMX219)** und Ihr Platinenmodell, damit das Vertriebsteam das Flachbandkabel bestätigen kann.
-
 <PurchaseLinks product="camera-module2" />
+
+Bei OEM-/ODM-Anfragen wenden Sie sich an [sales@armsom.org](mailto:sales@armsom.org).
+
+Bei Muster- oder Großbestellungen bitte angeben **ArmSoM Kameramodul 2 (IMX219)** und Ihr Platinenmodell, damit das Vertriebsteam das Flachbandkabel bestätigen kann.

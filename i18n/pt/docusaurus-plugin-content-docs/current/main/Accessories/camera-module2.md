@@ -87,6 +87,8 @@ dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-c
 
 ## 5. Comprar amostras {#purchase-samples}
 
-Para amostras ou pedidos de volume, especifique **ArmSoM Módulo de câmera 2 (IMX219)** e o modelo da sua placa para que a equipe de vendas possa confirmar o cabo plano.
-
 <PurchaseLinks product="camera-module2" />
+
+Para consultas sobre OEM e ODM, escreva para [sales@armsom.org](mailto:sales@armsom.org).
+
+Para amostras ou pedidos de volume, especifique **ArmSoM Módulo de câmera 2 (IMX219)** e o modelo da sua placa para que a equipe de vendas possa confirmar o cabo plano.

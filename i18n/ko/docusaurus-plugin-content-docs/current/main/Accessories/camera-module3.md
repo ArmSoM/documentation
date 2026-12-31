@@ -81,6 +81,8 @@ W3의 J12를 사용하기 전에 위 표의 ‘LM7 + W3’ 링크를 열어 W3 �
 
 ## 6. 샘플 구매 {#purchase-samples}
 
-샘플이나 대량 구매에 관해 문의할 때는 호환되는 케이블을 확인할 수 있도록 **ArmSoM 카메라 모듈 3(SC132GS)** 제품명과 개발 보드 또는 캐리어 보드의 모델명을 함께 알려 주세요.
-
 <PurchaseLinks product="camera-module3" />
+
+OEM/ODM 관련 문의는 [sales@armsom.org](mailto:sales@armsom.org)로 보내 주세요.
+
+샘플이나 대량 구매에 관해 문의할 때는 호환되는 케이블을 확인할 수 있도록 **ArmSoM 카메라 모듈 3(SC132GS)** 제품명과 개발 보드 또는 캐리어 보드의 모델명을 함께 알려 주세요.

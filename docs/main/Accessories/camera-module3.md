@@ -81,6 +81,8 @@ Search for `SC132GS` or `DC132` in [ArmSoM Google Drive](https://drive.google.co
 
 ## 6. Purchase Samples {#purchase-samples}
 
-For samples or volume orders, specify **ArmSoM Camera Module 3 (SC132GS)** and your board or carrier board model so the sales team can confirm which ribbon cable you need.
-
 <PurchaseLinks product="camera-module3" />
+
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).
+
+For samples or volume orders, specify **ArmSoM Camera Module 3 (SC132GS)** and your board or carrier board model so the sales team can confirm which ribbon cable you need.

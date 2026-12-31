@@ -15,7 +15,6 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
-import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="kvm" title="製品紹介" />
 ArmSoM-KVM について 5 分で理解しましょう。
@@ -169,7 +168,5 @@ ArmSoM チームは、公式オペレーティング システムとして Debia
 <span id="doc-section-6" className="armsom-section-anchor" />
 
 ## サンプルを購入する {#purchase-samples}
-
-<PurchaseLinks product="kvm" />
 
 OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。

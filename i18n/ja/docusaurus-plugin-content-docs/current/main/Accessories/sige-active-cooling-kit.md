@@ -273,4 +273,6 @@ AIM7、CM5/CM7S、Sige6 の機械文書は、1 つの Google ドライブ フォ
 
 <PurchaseLinks product="sige-active-cooling-kit" />
 
-のために **AIM7、CM5/CM7S、Sige6 のバリエーション**、サンプル、適合するサーマルパッドとファスナー、大量注文、OEM/ODM または機械文書、お問い合わせ [sales@armsom.org](mailto:sales@armsom.org)。ボードのモデル、キャリアボード、エンクロージャ、数量を指定すると、適合する構成を確認できます。
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
+
+**AIM7、CM5/CM7S、Sige6 用**のサンプル、対応するサーマルパッドや固定部品、機構資料のご請求、または大口注文の際は、適合する構成を確認できるよう、メールにボードの型番、キャリアボード、筐体、数量をご記入ください。

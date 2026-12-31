@@ -63,4 +63,6 @@ ArmSoM のACアダプターには、**5 V の USB-C タイプ**が2種類、**12
 
 <PurchaseLinks product="power-supply" />
 
-大口注文やコネクターの適合確認は、ボードまたはキャリアボードの型番、定格出力、電源プラグの種類、数量を明記のうえ、[sales@armsom.org](mailto:sales@armsom.org) までご連絡ください。
+OEM・ODM に関するお問い合わせは [sales@armsom.org](mailto:sales@armsom.org) までお寄せください。
+
+大口注文やコネクターの適合確認の際は、メールにボードまたはキャリアボードの型番、定格出力、電源プラグの種類、数量をご記入ください。

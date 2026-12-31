@@ -15,7 +15,6 @@ hide_title: true
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
-import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <span id="aim3-product-overview" className="armsom-section-anchor" />
 
@@ -227,8 +226,6 @@ Abre la carpeta AIM3 en Google Drive.
 ArmSoM-AIM3 permanecerá en producción hasta al menos agosto 2034.
 
 ## Comprar muestras {#purchasing}
-
-<PurchaseLinks product="aim3" />
 
 Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
 

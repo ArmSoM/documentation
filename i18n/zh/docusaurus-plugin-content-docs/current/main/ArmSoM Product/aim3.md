@@ -15,7 +15,6 @@ toc_max_heading_level: 4
 import ProductIntro from '@site/src/components/ProductIntro';
 import ProductAccessories from '@site/src/components/ProductAccessories';
 import SdkSourceCards from '@site/src/components/SdkSourceCards';
-import PurchaseLinks from '@site/src/components/PurchaseLinks';
 
 <ProductIntro model="aim3" />
 
@@ -235,8 +234,6 @@ AIM3所有引脚均与 NVIDIA Jetson TX2 &  NVIDIA Jetson Nano兼容，尺寸相
 ArmSoM-AIM3 将至少生产到 2034 年 8 月。
 
 ## 样品购买
-
-<PurchaseLinks product="aim3" />
 
 如需 OEM/ODM 服务，请联系 [sales@armsom.org](mailto:sales@armsom.org)。
 

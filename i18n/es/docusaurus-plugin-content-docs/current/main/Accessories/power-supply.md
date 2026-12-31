@@ -63,4 +63,6 @@ Las medidas y los pesos son orientativos para los modelos indicados. Si el espac
 
 <PurchaseLinks product="power-supply" />
 
-Para realizar pedidos al por mayor o comprobar la compatibilidad de un conector, escriba a [sales@armsom.org](mailto:sales@armsom.org). Indique el modelo de la placa o de la placa portadora, la tensión y la corriente de salida, el tipo de enchufe y la cantidad deseada.
+Para consultas sobre OEM y ODM, escriba a [sales@armsom.org](mailto:sales@armsom.org).
+
+Para realizar pedidos al por mayor o comprobar la compatibilidad del conector, indique en el correo el modelo de la placa o de la placa portadora, la tensión y la corriente de salida, el tipo de enchufe y la cantidad deseada.

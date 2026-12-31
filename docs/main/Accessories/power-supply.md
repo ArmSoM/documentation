@@ -63,4 +63,6 @@ These figures are reference values for the models shown. Check the actual adapte
 
 <PurchaseLinks product="power-supply" />
 
-For bulk orders or connector checks, email [sales@armsom.org](mailto:sales@armsom.org) with the board or carrier model, output rating, wall plug type and quantity.
+For OEM/ODM inquiries, contact [sales@armsom.org](mailto:sales@armsom.org).
+
+For bulk orders or to check connector compatibility, include the board or carrier model, output rating, wall plug type and quantity in your email.
