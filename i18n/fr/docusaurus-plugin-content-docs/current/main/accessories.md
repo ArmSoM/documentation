@@ -7,6 +7,7 @@ toc_max_heading_level: 2
 directory:
   camera-module1: {label: "ArmSoM Camera Module 1", summary: "OV13850 · 13 Mpx"}
   camera-module2: {label: "ArmSoM Camera Module 2", summary: "IMX219 · 8 Mpx"}
+  camera-module3: {label: "ArmSoM Camera Module 3", summary: "SC132GS · 1,3 Mpx"}
   display-10-hd: {label: "ArmSoM Display 10 HD", summary: "10,1 pouces · 1200 × 1920"}
   display-7-hd: {label: "ArmSoM Display 7 HD", summary: "7 pouces · 800 × 1280"}
   sige-active-cooling-kit: {label: "Refroidissement actif ArmSoM", summary: "4 modèles selon la carte"}

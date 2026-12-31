@@ -9,7 +9,7 @@ import products from '../ProductIntro/products.zh';
 import './overview.css';
 
 const thumbnails = new Set([
-  ...Object.keys(products), 'camera-module1', 'camera-module2', 'display-10-hd',
+  ...Object.keys(products), 'camera-module1', 'camera-module2', 'camera-module3', 'display-10-hd',
   'display-7-hd', 'sige-active-cooling-kit', 'sige-diy-case1', 'emmc-module', 'power-supply',
 ]);
 

@@ -87,6 +87,9 @@ export default {
   'camera-module2': {
     sales: 'mailto:sales@armsom.org',
   },
+  'camera-module3': {
+    sales: 'mailto:sales@armsom.org',
+  },
   'display-10-hd': {
     store: 'https://www.armsom.org/product-page/armsom-display-10-hd',
     aliexpress: 'https://aliexpress.com/item/3256806439494827.html',

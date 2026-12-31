@@ -7,6 +7,7 @@ toc_max_heading_level: 2
 directory:
   camera-module1: {label: "ArmSoM Camera Module 1", summary: "OV13850 · 약 1,300만 화소"}
   camera-module2: {label: "ArmSoM Camera Module 2", summary: "IMX219 · 800만 화소"}
+  camera-module3: {label: "ArmSoM Camera Module 3", summary: "SC132GS · 130만 화소"}
   display-10-hd: {label: "ArmSoM Display 10 HD", summary: "10.1인치 · 1200 × 1920"}
   display-7-hd: {label: "ArmSoM Display 7 HD", summary: "7인치 · 800 × 1280"}
   sige-active-cooling-kit: {label: "ArmSoM 액티브 쿨링 키트", summary: "보드별 4종"}
