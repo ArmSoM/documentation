@@ -50,16 +50,16 @@ MIPI-CSI 接口在默认情况是关闭状态的，需要使能才能使用
 sudo vi /boot/uEnv/uEnv.txt
 ```
 
-这里以激活 armsom-sige5-camera-ov13850-cs0 为例，将 armsom-sige5-camera-ov13850-cs0 打开如下:
+以 SiGE5 为例，仅在 J12（CAM0）启用 ArmSoM Camera Module 1（OV13850）。
 
-```
-# CAM0
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-# CAM1
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+```ini
+# armsom-camera-m1 (OV13850, J12 CAM0)
+dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+# armsom-camera-m1 (OV13850, J25 CAM1)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
-将dtoverlay前的`#`去掉，编辑完成后，保存文件并退出编辑器 重启系统使配置生效：
+J12 的其他摄像头选项保持注释，保存文件后重启。
 
 ```
 // 先执行sync

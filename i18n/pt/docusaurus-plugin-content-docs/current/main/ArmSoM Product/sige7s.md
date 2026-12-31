@@ -1238,9 +1238,12 @@ Nas imagens do Debian 12 e do Ubuntu 22.04 geradas com a versão mais recente do
 
 Execute `sudo armsom-overlay` em um terminal. Use ↑/↓ e a barra de espaço para desmarcar o módulo anterior e selecionar o novo na mesma porta. Pressione Esc, selecione **OK** em **Review** e pressione Enter. Consulte o [guia de overlays](/advanced-manual/overlay#menu-config).
 
+- J10 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J10, 0x10)`
+- J10 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J10, 0x1a)`
+
 **Método 2: Editar o arquivo uEnv manualmente**
 
-J10 usa `0x10` por padrão. Para usar `0x1a`, adicione `#` no início da primeira linha `dtoverlay` e remova-o da segunda.
+Este exemplo ativa `0x10` no J10. Para usar `0x1a`, adicione `#` no início da primeira linha `dtoverlay` e remova-o da segunda.
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1248,9 +1251,9 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberrypi-camera-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-m2-imx219-j10-overlay.dtbo
 ```
 
 :::info Observação

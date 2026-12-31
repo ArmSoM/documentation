@@ -48,16 +48,16 @@ Für Images von Debian 12 und Ubuntu 22.04, die mit dem aktuellen ArmSoM SDK ers
 sudo vi /boot/uEnv/uEnv.txt
 ```
 
-Hier ist ein Beispiel für die Aktivierung von armom-sige5-camera-ov13850-cs0. Um armsom-sige5-camera-ov13850-cs0 zu öffnen, verwenden Sie Folgendes:
+Dieses Beispiel für das SiGE5 aktiviert das ArmSoM Camera Module 1 (OV13850) nur an J12 (CAM0).
 
-```
-# CAM0
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-# CAM1
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+```ini
+# armsom-camera-m1 (OV13850, J12 CAM0)
+dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+# armsom-camera-m1 (OV13850, J25 CAM1)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
-Entfernen Sie die `#` Speichern Sie vor dtoverlay und nach der Bearbeitung die Datei und verlassen Sie den Editor, um das System neu zu starten, damit die Konfiguration wirksam wird:
+Lassen Sie die übrigen Kameraeinträge für J12 auskommentiert. Speichern Sie die Datei und starten Sie das System neu.
 
 ```bash
 // Run sync first

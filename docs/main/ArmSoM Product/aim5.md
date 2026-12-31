@@ -1030,9 +1030,9 @@ Leave the RTC battery connected and disconnect only the main power. Power on aga
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (crop)<br/>640×480 @ 30 fps |
 | CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (crop)<br/>640×480 @ 30 fps |
 | CAM2 (J12)<br/>0.3 mm pitch | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM2 (J12) | [SC132GS (DC132, color)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM2 (J12) | [ArmSoM Camera Module 3 (SC132GS, color)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | CAM3 (J24)<br/>0.3 mm pitch | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM3 (J24) | [SC132GS (DC132, color)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM3 (J24) | [ArmSoM Camera Module 3 (SC132GS, color)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Caution
 
@@ -1049,6 +1049,15 @@ On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose on
 
 Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
 
+- J13 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J13, 0x10)`
+- J13 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J13, 0x1a)`
+- J49 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J49, 0x10)`
+- J49 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J49, 0x1a)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM2)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM2)`
+- J24 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J24 CAM3)`
+- J24 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J24 CAM3)`
+
 **Method 2: Edit uEnv manually**
 
 In the boot configuration file, remove the leading `#` from the line for your port and module. Comment out the other camera entries for that port.
@@ -1060,23 +1069,23 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 ```ini
 # CAM0 (J13)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-raspberrypi-camera-v2-imx219-j13-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j13-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-raspberrypi-camera-v2-imx219-j49-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j49-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs2-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m1-ov13850-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m3-sc132gs-cs2-overlay.dtbo
 
 # CAM3 (J24)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs3-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m1-ov13850-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m3-sc132gs-cs3-overlay.dtbo
 ```
 
 :::info Note
@@ -1283,7 +1292,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-###### SC132GS (DC132) {#aim-io-sc132gs}
+###### ArmSoM Camera Module 3 (SC132GS) {#aim-io-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **Default at startup · 1080×1280 @ 60 fps**
 

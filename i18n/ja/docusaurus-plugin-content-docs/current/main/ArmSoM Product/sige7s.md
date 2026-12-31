@@ -1238,9 +1238,12 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
 
+- J10 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J10, 0x10)`
+- J10 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J10, 0x1a)`
+
 **方法2：uEnv を手動で編集する**
 
-J10 の初期設定は `0x10` です。`0x1a` を使う場合は、1 つ目の `dtoverlay` 行の先頭に `#` を付け、2 つ目の行の先頭から `#` を削除してください。
+この例では J10 で `0x10` を有効にしています。`0x1a` を使う場合は、1 つ目の `dtoverlay` 行の先頭に `#` を付け、2 つ目の行の先頭から `#` を削除してください。
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1248,9 +1251,9 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberrypi-camera-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-m2-imx219-j10-overlay.dtbo
 ```
 
 :::info 補足

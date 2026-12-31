@@ -1196,9 +1196,12 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
 
+- J10 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J10, 0x10)`
+- J10 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J10, 0x1a)`
+
 **方法二：手动编辑 uEnv**
 
-J10 默认启用 `0x10`。改用 `0x1a` 时，在第一条 `dtoverlay` 前加 `#`，去掉第二条前的 `#`。
+以下示例在 J10 启用 `0x10`。改用 `0x1a` 时，在第一条 `dtoverlay` 前加 `#`，去掉第二条前的 `#`。
 
 ```bash
 sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
@@ -1206,9 +1209,9 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7s.txt
 
 ```ini
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberry-pi-camera-module-v2-imx219-j10-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-raspberrypi-camera-v2-imx219-j10-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-module2-imx219-j10-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-sige7s-armsom-camera-m2-imx219-j10-overlay.dtbo
 ```
 
 :::info 说明

@@ -59,6 +59,16 @@ ArmSoM 摄像头 Module 2 采用 Sony IMX219 图像传感器，可拍摄最高 3
 1. 将开发板断电，把排线一端接到摄像头模组，另一端接到上表所列的开发板摄像头接口。两端的金属触点分别对准插座触点，插好后扣紧锁扣。
 2. 给开发板上电，打开摄像头配置，为刚接线的接口选择 **IMX219** 并启用。
 
+CM5 搭配 CM4 Nano B IO 底板时，运行 `sudo armsom-overlay`，按 IMX219 的实际 I²C 地址选择 CAM0 选项。手动编辑 `/boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt` 时，两项只启用一项。下例启用 `0x1a`。
+
+- Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (IMX219, CAM0, 0x10)`
+- ArmSoM Camera Module 2 → `armsom-camera-m2 (IMX219, CAM0, 0x1a)`
+
+```ini
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
+```
+
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
     src={useBaseUrl('/img/accessories/camera-module2-ribbon.webp')}

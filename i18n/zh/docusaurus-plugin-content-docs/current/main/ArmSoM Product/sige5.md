@@ -1171,9 +1171,9 @@ armsom@armsom:~$ date
 | 接口与位号 | 摄像头模组 | 传感器分辨率与帧率 |
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J12)<br/>间距 0.3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI0 · CAM0 (J12) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 3（SC132GS 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | MIPI-CSI1 · CAM1 (J25)<br/>间距 0.3 mm | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-使用-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI1 · CAM1 (J25) | [SC132GS（DC132 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 3（SC132GS 彩色版）](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
 
@@ -1188,6 +1188,11 @@ armsom@armsom:~$ date
 
 在终端运行 `sudo armsom-overlay`。用 ↑ / ↓ 移动，按空格取消同一接口的旧选项，再勾选已接入的模组。按 Esc 进入 **Review**，选择 **OK** 并回车保存。详见 [overlay 图形化配置](/advanced-manual/overlay#menu-config)。
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM0)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM0)`
+- J25 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J25 CAM1)`
+- J25 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J25 CAM1)`
+
 **方法二：手动编辑 uEnv**
 
 编辑启动配置文件，去掉所接模组对应行前的 `#`，注释同一接口的其他摄像头配置。
@@ -1198,12 +1203,12 @@ sudo nano /boot/uEnv/uEnvarmsom-sige5.txt
 
 ```ini
 # MIPI-CSI0 · CAM0 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J25)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs1-overlay.dtbo
 ```
 
 :::info 说明
@@ -1335,7 +1340,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-##### SC132GS (DC132) {#sige-manual-sc132gs}
+##### ArmSoM Camera Module 3 (SC132GS) {#sige-manual-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **开机默认 · 1080×1280 @ 60 fps**
 

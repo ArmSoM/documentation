@@ -1203,9 +1203,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 | 포트 | 카메라 모듈 | 센서 해상도 및 프레임 속도 |
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J12)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 3 (SC132GS, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | MIPI-CSI1 · CAM1 (J25)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 3 (SC132GS, 컬러)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 주의
 
@@ -1220,6 +1220,11 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM0)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM0)`
+- J25 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J25 CAM1)`
+- J25 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J25 CAM1)`
+
 **방법 2: uEnv 파일 직접 편집하기**
 
 부팅 설정 파일에서 사용하는 포트와 모듈에 해당하는 줄 앞의 `#`을 지우고 같은 포트의 다른 카메라 항목은 주석 처리하세요.
@@ -1230,12 +1235,12 @@ sudo nano /boot/uEnv/uEnvarmsom-sige5.txt
 
 ```ini
 # MIPI-CSI0 · CAM0 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J25)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs1-overlay.dtbo
 ```
 
 :::info 참고
@@ -1371,7 +1376,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-##### SC132GS (DC132) {#sige-manual-sc132gs}
+##### ArmSoM Camera Module 3 (SC132GS) {#sige-manual-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **부팅 시 기본값 · 1080×1280 @ 60 fps**
 

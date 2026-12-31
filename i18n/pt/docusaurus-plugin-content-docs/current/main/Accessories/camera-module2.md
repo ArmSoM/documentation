@@ -59,6 +59,16 @@ O módulo funciona com placas ArmSoM equipadas com porta de câmera IMX219. A ta
 1. Com a placa desligada, conecte a fita entre o módulo da câmera e a porta da câmera da placa listada acima. Alinhe os contatos metálicos com os contatos em cada soquete e feche ambas as travas.
 2. Ligue a placa e abra as configurações da câmera. Selecione **IMX219** para a porta que você conectou e habilite-a.
 
+Em um CM5 com a placa base CM4 Nano B IO, execute `sudo armsom-overlay` e selecione a opção CAM0 correspondente ao endereço I²C do IMX219. Ao editar `/boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt` manualmente, ative apenas uma das duas opções. O exemplo usa `0x1a`.
+
+- Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (IMX219, CAM0, 0x10)`
+- ArmSoM Camera Module 2 → `armsom-camera-m2 (IMX219, CAM0, 0x1a)`
+
+```ini
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
+```
+
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
     src={useBaseUrl('/img/accessories/camera-module2-ribbon.webp')}

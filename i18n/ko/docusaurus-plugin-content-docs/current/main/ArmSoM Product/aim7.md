@@ -1664,9 +1664,9 @@ RTC 배터리를 연결된 상태로 두고 주 전원만 분리합니다. 몇 �
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
 | CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-csi-imx219) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
 | CAM2 (J12)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM2 (J12) | [SC132GS (DC132, 컬러)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM2 (J12) | [ArmSoM Camera Module 3 (SC132GS, 컬러)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | CAM3 (J24)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM3 (J24) | [SC132GS (DC132, 컬러)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM3 (J24) | [ArmSoM Camera Module 3 (SC132GS, 컬러)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 주의
 
@@ -1685,6 +1685,15 @@ RTC 배터리를 연결된 상태로 두고 주 전원만 분리합니다. 몇 �
 
 터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
 
+- J13 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J13, 0x10)`
+- J13 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J13, 0x1a)`
+- J49 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J49, 0x10)`
+- J49 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J49, 0x1a)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM2)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM2)`
+- J24 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J24 CAM3)`
+- J24 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J24 CAM3)`
+
 **방법 2: uEnv 파일 직접 편집하기**
 
 부팅 설정 파일에서 사용하는 포트와 모듈에 해당하는 줄 앞의 `#`을 지우고 같은 포트의 다른 카메라 항목은 주석 처리하세요.
@@ -1696,23 +1705,23 @@ sudo nano /boot/uEnv/uEnvarmsom-aim7-io.txt
 ```ini
 # CAM0 (J13)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j13-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberrypi-camera-v2-imx219-j13-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-module2-imx219-j13-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberry-pi-camera-module-v2-imx219-j49-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-raspberrypi-camera-v2-imx219-j49-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-module2-imx219-j49-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs2-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m1-ov13850-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m3-sc132gs-cs2-overlay.dtbo
 
 # CAM3 (J24)
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-ov13850-cs3-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-camera-sc132gs-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m1-ov13850-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-aim7-armsom-camera-m3-sc132gs-cs3-overlay.dtbo
 ```
 
 :::info 참고
@@ -1992,7 +2001,9 @@ sudo armsom-camera reset --camera ov13850
 
 </details>
 
-###### SC132GS (DC132) {#aim-io-sc132gs}
+###### ArmSoM Camera Module 3 (SC132GS) {#aim-io-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **부팅 시 기본값 · 1080×1280 @ 60 fps**
 

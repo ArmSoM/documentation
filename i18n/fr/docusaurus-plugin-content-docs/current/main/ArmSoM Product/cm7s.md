@@ -951,6 +951,10 @@ Sur les images Debian 12 et Ubuntu 22.04 créées avec la dernière version du S
 
 Exécutez `sudo armsom-overlay` dans un terminal. Utilisez les flèches ↑/↓ et la barre d’espace pour décocher l’ancien module et sélectionner le nouveau sur le même port. Appuyez sur Esc, sélectionnez **OK** dans **Review**, puis appuyez sur Enter. Consultez le [guide des overlays](/advanced-manual/overlay#menu-config).
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CSI1)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J25 CAM0, 0x10)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J25 CAM0, 0x1a)`
+
 **Méthode 2 : Modifier uEnv manuellement**
 
 Dans le fichier de démarrage, retirez le `#` en début de ligne pour le port et le module utilisés. Mettez en commentaire les autres lignes de caméra de ce port.
@@ -962,12 +966,12 @@ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```ini
 # MIPI-CSI0 · CAM0 (J25)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J12)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
 :::info Remarque

@@ -975,6 +975,10 @@ armsom@armsom:~$ sudo hwclock -r -f /dev/rtc0
 
 端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CSI1)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J25 CAM0, 0x10)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J25 CAM0, 0x1a)`
+
 **方法2：uEnv を手動で編集する**
 
 起動設定ファイルで、使用するポートとモジュールに該当する行の先頭から `#` を削除し、同じポートのほかのカメラの行をコメントアウトします。
@@ -986,12 +990,12 @@ sudo nano /boot/uEnv/uEnvarmsom-cm7s-io.txt
 ```ini
 # MIPI-CSI0 · CAM0 (J25)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J12)
-#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588s-armsom-cm7s-io-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
 :::info 補足

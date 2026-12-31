@@ -1083,7 +1083,7 @@ Fri Nov 03 2023 10:36:01 UTC
 | MIPI-CSI0 (J25) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
 | MIPI-CSI0 (J25) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#cm5-io-using-raspberry-pi-camera-module-2) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (크롭)<br/>640×480 @ 30 fps |
 | MIPI-CSI1 (J12)<br/>0.3 mm 피치 | [ArmSoM Camera Module 1 (OV13850)](#cm5-io-using-the-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI1 (J12) | [SC132GS (DC132, 컬러)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 (J12) | [ArmSoM Camera Module 3 (SC132GS, 컬러)](#cm5-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 주의
 
@@ -1099,10 +1099,10 @@ Fri Nov 03 2023 10:36:01 UTC
 
 터미널에서 `sudo armsom-overlay`를 실행합니다. ↑/↓와 Space 키로 해당 포트의 기존 선택을 해제하고 새 모듈을 선택합니다. Esc를 누른 다음 **Review** 화면에서 **OK**를 선택하고 Enter를 누릅니다. 자세한 내용은 [오버레이 설정 가이드](/advanced-manual/overlay#menu-config)를 참고하세요.
 
-- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (imx219-cs0)`
-- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (imx219-cs0)`
-- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (ov13850-cs1)`
-- J12 · SC132GS → `ArmSoM DC132 (SC132GS, J12 CSI1)`
+- J25 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J25 CS0, 0x10)`
+- J25 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J25 CS0, 0x1a)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CSI1)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CSI1)`
 
 **방법 2: uEnv 파일 직접 편집하기**
 
@@ -1115,13 +1115,13 @@ sudo nano /boot/uEnv/uEnvarmsom-cm5-io.txt
 ```ini
 # MIPI-CSI0 (J25)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-raspberry-cam-v2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-cam-m2-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
 
 # MIPI-CSI1 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-cam-m1-ov13850-cs1-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-dc132-sc132gs-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-camera-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-io-armsom-camera-m3-sc132gs-cs1-overlay.dtbo
 ```
 
 :::info 참고
@@ -1331,7 +1331,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-###### SC132GS (DC132) {#cm5-io-sc132gs}
+###### ArmSoM Camera Module 3 (SC132GS) {#cm5-io-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **부팅 시 기본값 · 1080×1280 @ 60 fps**
 

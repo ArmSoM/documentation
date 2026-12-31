@@ -1201,9 +1201,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 | ポート | カメラモジュール | センサーの解像度とフレームレート |
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J12)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 3 (SC132GS, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | MIPI-CSI1 · CAM1 (J25)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 3 (SC132GS, カラー)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
 
@@ -1217,6 +1217,11 @@ Fri 3rd Nov 10:36:01 UTC 2023
 
 端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM0)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM0)`
+- J25 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J25 CAM1)`
+- J25 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J25 CAM1)`
+
 **方法2：uEnv を手動で編集する**
 
 起動設定ファイルで、使用するポートとモジュールに該当する行の先頭から `#` を削除し、同じポートのほかのカメラの行をコメントアウトします。
@@ -1227,12 +1232,12 @@ sudo nano /boot/uEnv/uEnvarmsom-sige7.txt
 
 ```ini
 # MIPI-CSI0 · CAM0 (J12)
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-ov13850-csi0-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-sc132gs-csi0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-armsom-camera-m1-ov13850-csi0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-armsom-camera-m3-sc132gs-csi0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J25)
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-ov13850-csi1-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-camera-sc132gs-csi1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-armsom-camera-m1-ov13850-csi1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3588-armsom-sige7-armsom-camera-m3-sc132gs-csi1-overlay.dtbo
 ```
 
 :::info 補足
@@ -1368,7 +1373,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-##### SC132GS (DC132) {#sige-manual-sc132gs}
+##### ArmSoM Camera Module 3 (SC132GS) {#sige-manual-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **起動時の既定値 · 1080×1280 @ 60 fps**
 

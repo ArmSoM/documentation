@@ -1187,9 +1187,9 @@ Fri 3rd Nov 10:36:01 UTC 2023
 | Port | Camera module | Sensor resolution and frame rate |
 | --- | --- | --- |
 | MIPI-CSI0 · CAM0 (J12)<br/>0.3 mm pitch | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI0 · CAM0 (J12) | [SC132GS (DC132, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI0 · CAM0 (J12) | [ArmSoM Camera Module 3 (SC132GS, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | MIPI-CSI1 · CAM1 (J25)<br/>0.3 mm pitch | [ArmSoM Camera Module 1 (OV13850)](#sige-manual-using-armsom-camera-module1) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| MIPI-CSI1 · CAM1 (J25) | [SC132GS (DC132, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| MIPI-CSI1 · CAM1 (J25) | [ArmSoM Camera Module 3 (SC132GS, color)](#sige-manual-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution Caution
 
@@ -1204,6 +1204,11 @@ On Debian 12 and Ubuntu 22.04 images built with the latest ArmSoM SDK, choose on
 
 Run `sudo armsom-overlay` in a terminal. Use ↑/↓ and Space to clear the old selection and select the new module on the same port. Press Esc, select **OK** in **Review**, and press Enter. See the [overlay guide](/advanced-manual/overlay#menu-config).
 
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM0)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM0)`
+- J25 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J25 CAM1)`
+- J25 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J25 CAM1)`
+
 **Method 2: Edit uEnv manually**
 
 In the boot configuration file, remove the leading `#` from the line for your port and module. Comment out the other camera entries for that port.
@@ -1214,12 +1219,12 @@ sudo nano /boot/uEnv/uEnvarmsom-sige5.txt
 
 ```ini
 # MIPI-CSI0 · CAM0 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs0-overlay.dtbo
 
 # MIPI-CSI1 · CAM1 (J25)
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-sc132gs-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m3-sc132gs-cs1-overlay.dtbo
 ```
 
 :::info Note
@@ -1355,7 +1360,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-##### SC132GS (DC132) {#sige-manual-sc132gs}
+##### ArmSoM Camera Module 3 (SC132GS) {#sige-manual-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **Default at startup · 1080×1280 @ 60 fps**
 

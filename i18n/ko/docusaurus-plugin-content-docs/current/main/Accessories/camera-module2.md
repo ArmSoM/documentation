@@ -59,6 +59,16 @@ ArmSoM 카메라 모듈 2은 Sony IMX219 센서를 사용하여 최대 3280 × 2
 1. 보드의 전원이 꺼진 상태에서 카메라 모듈과 위에 나열된 보드의 카메라 포트 사이에 리본을 연결합니다. 금속 접점을 각 소켓의 접점에 맞춘 다음 두 걸쇠를 모두 닫습니다.
 2. 보드의 전원을 켜고 카메라 설정을 엽니다. 선택 **IMX219** 연결한 포트에 대해 활성화합니다.
 
+CM5를 CM4 Nano B IO 보드와 함께 사용할 때는 `sudo armsom-overlay`를 실행하고 IMX219의 I²C 주소에 맞는 CAM0 항목을 선택하세요. `/boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt` 파일을 직접 편집할 때는 두 항목 중 하나만 활성화하세요. 아래 예시는 `0x1a`를 사용합니다.
+
+- Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (IMX219, CAM0, 0x10)`
+- ArmSoM Camera Module 2 → `armsom-camera-m2 (IMX219, CAM0, 0x1a)`
+
+```ini
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
+```
+
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
     src={useBaseUrl('/img/accessories/camera-module2-ribbon.webp')}

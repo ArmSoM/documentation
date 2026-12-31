@@ -1052,9 +1052,9 @@ RTC バッテリーは接続したままにし、主電源のみを切断しま�
 | CAM1 (J49) | [Raspberry Pi Camera Module 2 (IMX219, 0x10)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps |
 | CAM1 (J49) | [ArmSoM Camera Module 2 (IMX219, 0x1a)](#aim-io-imx219-camera) | **3280×2464 @ 15 fps**<br/>1640×1232 @ 30 fps<br/>1920×1080 @ 30 fps (クロップ)<br/>640×480 @ 30 fps |
 | CAM2 (J12)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM2 (J12) | [SC132GS (DC132, カラー)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM2 (J12) | [ArmSoM Camera Module 3 (SC132GS, カラー)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 | CAM3 (J24)<br/>0.3 mmピッチ | [ArmSoM Camera Module 1 (OV13850)](#aim-io-ov13850-camera) | **2112×1568 @ 30 fps**<br/>4224×3136 @ 7.5 fps |
-| CAM3 (J24) | [SC132GS (DC132, カラー)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
+| CAM3 (J24) | [ArmSoM Camera Module 3 (SC132GS, カラー)](#aim-io-sc132gs) | 1080×1280 @ 15 / 25 / 30 / **60** / 120 fps |
 
 :::caution 注意
 
@@ -1071,6 +1071,15 @@ RTC バッテリーは接続したままにし、主電源のみを切断しま�
 
 端末で `sudo armsom-overlay` を実行します。↑/↓ と Space で対象ポートの現在の選択を解除し、新しいモジュールを選びます。Esc を押し、**Review** で **OK** を選んで Enter を押します。詳しくは[オーバーレイ設定ガイド](/advanced-manual/overlay#menu-config)をご覧ください。
 
+- J13 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J13, 0x10)`
+- J13 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J13, 0x1a)`
+- J49 · Raspberry Pi Camera Module 2 (`0x10`) → `raspberrypi-camera-v2 (IMX219, J49, 0x10)`
+- J49 · ArmSoM Camera Module 2 (`0x1a`) → `armsom-camera-m2 (IMX219, J49, 0x1a)`
+- J12 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J12 CAM2)`
+- J12 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J12 CAM2)`
+- J24 · ArmSoM Camera Module 1 → `armsom-camera-m1 (OV13850, J24 CAM3)`
+- J24 · ArmSoM Camera Module 3 → `armsom-camera-m3 (SC132GS, J24 CAM3)`
+
 **方法2：uEnv を手動で編集する**
 
 起動設定ファイルで、使用するポートとモジュールに該当する行の先頭から `#` を削除し、同じポートのほかのカメラの行をコメントアウトします。
@@ -1082,23 +1091,23 @@ sudo nano /boot/uEnv/uEnvarmsom-aim5-io.txt
 ```ini
 # CAM0 (J13)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs0-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-raspberrypi-camera-v2-imx219-j13-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j13-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m2-imx219-j13-overlay.dtbo
 
 # CAM1 (J49)
 # Raspberry Pi Camera Module 2 (IMX219, 0x10)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-imx219-cs1-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-raspberrypi-camera-v2-imx219-j49-overlay.dtbo
 # ArmSoM Camera Module 2 (IMX219, 0x1a)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-module2-imx219-j49-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m2-imx219-j49-overlay.dtbo
 
 # CAM2 (J12)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs2-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m1-ov13850-cs2-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m3-sc132gs-cs2-overlay.dtbo
 
 # CAM3 (J24)
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-ov13850-cs3-overlay.dtbo
-#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-camera-sc132gs-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m1-ov13850-cs3-overlay.dtbo
+#dtoverlay=/dtb/overlay/rk3576-armsom-aim5-armsom-camera-m3-sc132gs-cs3-overlay.dtbo
 ```
 
 :::info 補足
@@ -1305,7 +1314,9 @@ sudo armsom-camera reset --camera ov13850
 <figcaption>armsom-camera-module-1</figcaption>
 </figure>
 
-###### SC132GS (DC132) {#aim-io-sc132gs}
+###### ArmSoM Camera Module 3 (SC132GS) {#aim-io-sc132gs}
+
+[ArmSoM Camera Module 3](/armsom-camera-module3)
 
 **起動時の既定値 · 1080×1280 @ 60 fps**
 

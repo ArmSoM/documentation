@@ -48,16 +48,16 @@ ArmSoM 제품에서는 MIPI-CSI 핀 1가 카메라 모듈의 1핀에 연결됩�
 sudo vi /boot/uEnv/uEnv.txt
 ```
 
-armsom-sige5-camera-ov13850-cs0을 활성화하는 예는 다음과 같습니다. armsom-sige5-camera-ov13850-cs0을 열려면 다음을 사용하십시오.
+이 SiGE5 예시에서는 J12(CAM0)에서만 ArmSoM Camera Module 1(OV13850)을 활성화합니다.
 
-```
-# CAM0
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-# CAM1
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+```ini
+# armsom-camera-m1 (OV13850, J12 CAM0)
+dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+# armsom-camera-m1 (OV13850, J25 CAM1)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
-제거 `#` dtoverlay 이전, 편집 후 파일을 저장하고 편집기를 종료하여 구성이 적용되도록 시스템을 다시 시작합니다.
+J12의 다른 카메라 항목은 주석 처리한 상태로 두세요. 파일을 저장하고 재부팅하세요.
 
 ```bash
 // Run sync first

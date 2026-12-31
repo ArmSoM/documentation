@@ -59,6 +59,16 @@ ArmSoM Модуль камеры 2 использует датчик Sony IMX219
 1. При выключенной плате подключите шлейф между модулем камеры и портом камеры на плате, указанным выше. Совместите металлические контакты с контактами в каждом гнезде, затем закройте обе защелки.
 2. Включите плату и откройте настройки камеры. Выбрать **IMX219** для порта, который вы подключили, и включите его.
 
+На CM5 с платой CM4 Nano B IO запустите `sudo armsom-overlay` и выберите пункт CAM0, соответствующий адресу I²C датчика IMX219. При ручном редактировании `/boot/uEnv/uEnvarmsom-cm5-cm4-nano-b-io.txt` включите только одну из двух строк. В примере выбран адрес `0x1a`.
+
+- Raspberry Pi Camera Module 2 → `raspberrypi-camera-v2 (IMX219, CAM0, 0x10)`
+- ArmSoM Camera Module 2 → `armsom-camera-m2 (IMX219, CAM0, 0x1a)`
+
+```ini
+#dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-raspberrypi-camera-v2-imx219-cs0-overlay.dtbo
+dtoverlay=/dtb/overlay/rk3576-armsom-cm5-cm4-nano-b-io-armsom-camera-m2-imx219-cs0-overlay.dtbo
+```
+
 <figure className="armsom-doc-figure" style={{maxWidth: 500}}>
   <img
     src={useBaseUrl('/img/accessories/camera-module2-ribbon.webp')}

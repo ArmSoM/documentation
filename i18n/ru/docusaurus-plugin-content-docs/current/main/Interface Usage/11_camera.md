@@ -48,16 +48,16 @@ MIPI-CSI (Интерфейс мобильного промышленного п�
 sudo vi /boot/uEnv/uEnv.txt
 ```
 
-Вот пример активацииarmom-sige5-camera-ov13850-cs0. Чтобы открытьarmom-sige5-camera-ov13850-cs0, используйте следующее:
+В этом примере для SiGE5 модуль ArmSoM Camera Module 1 (OV13850) включён только на разъёме J12 (CAM0).
 
-```
-# CAM0
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-# CAM1
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+```ini
+# armsom-camera-m1 (OV13850, J12 CAM0)
+dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+# armsom-camera-m1 (OV13850, J25 CAM1)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
-Удалите `#` перед dtoverlay, после редактирования сохраните файл и выйдите из редактора, чтобы перезагрузить систему, чтобы настройки вступили в силу:
+Оставьте остальные строки для камер на J12 закомментированными. Сохраните файл и перезагрузите систему.
 
 ```bash
 // Run sync first

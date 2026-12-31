@@ -48,16 +48,16 @@ ArmSoM 製品では、MIPI-CSI ピン 1 はカメラモジュールのピン 1 �
 sudo vi /boot/uEnv/uEnv.txt
 ```
 
-以下は、armsom-sige5-camera-ov13850-cs0 をアクティブ化する例です。 armom-sige5-camera-ov13850-cs0 を開くには、次のコマンドを使用します。
+この SiGE5 の例では、J12（CAM0）でのみ ArmSoM Camera Module 1（OV13850）を有効にします。
 
-```
-# CAM0
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs0-overlay.dtbo
-# CAM1
-dtoverlay=/dtb/overlay/rk3576-armsom-sige5-camera-ov13850-cs1-overlay.dtbo
+```ini
+# armsom-camera-m1 (OV13850, J12 CAM0)
+dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs0-overlay.dtbo
+# armsom-camera-m1 (OV13850, J25 CAM1)
+#dtoverlay=/dtb/overlay/rk3576-armsom-sige5-armsom-camera-m1-ov13850-cs1-overlay.dtbo
 ```
 
-を削除します。 `#` dtoverlay の前、編集後に、ファイルを保存してエディターを終了し、システムを再起動して構成を有効にします。
+J12 の他のカメラ設定はコメントアウトしたままにします。ファイルを保存して再起動します。
 
 ```bash
 // Run sync first
